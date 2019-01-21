@@ -1,6 +1,6 @@
-# ADI / Intel PSG Development Platforms
+# Arrow High-Speed Converter Platforms featuring technology from Analog Devices & Intel PSG
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/home.jpg" width="600" />
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/wiki_intro.png" width="800" />
 
 # Table of Contents
 1. [Introduction](#introduction)
@@ -11,6 +11,16 @@
 6. [Terms of Use](#terms-of-use)
 
 ## Introduction
+The Arrow High-Speed Converter Platforms provide example designs for users that need to implement solutions using high performance Analog to Digital and Digital to Analog converters. Typical applications include Software Defined Radio and Radar.
+
+These converters offer the flexibility of a selectable wideband frequency range. The converter hardware footprint is reduced by the utilization of the space-saving, high-speed JESD204B serial interface. These interfaces are typically comprised of multiple RX / TX Gbps rate serial interfaces. Intel PSG SoC FPGAs are well suited to interface to these converters and are featured prominently in these platforms. The SoC FPGAs include powerful ARM Cortex-A processors. 
+
+Custom device drivers run under Linux on the processors. User space applications, such as the IIO Oscilloscope, send data to and from the converters via Linux IIO custom device drivers. 
+
+Arrow Electronics has used production ready FPGA System on Modules (SOM) in these platforms. They meet stringent industrial requirements and  can be used in end user custom products. They can reduce design complexity and enhance time to market.
+
+Each platform is provided with a unique Quick Start Guide ensuring a good Out of Box experience. Complete example design source code is provided in repositories. This includes source for Linux and FPGA HDL code.  
+
 ## Platforms
 The following platforms are available
 
