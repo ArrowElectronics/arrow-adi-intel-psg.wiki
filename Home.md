@@ -17,9 +17,11 @@ These converters offer the flexibility of a selectable wideband frequency range.
 
 Custom device drivers run under Linux on the processors. User space applications, such as the IIO Oscilloscope, send data to and from the converters via Linux IIO custom device drivers. 
 
-Arrow Electronics has used production ready FPGA System on Modules (SOM) in these platforms. They meet stringent industrial requirements and  can be used in end user custom products. They can reduce design complexity and enhance time to market.
+Arrow Electronics has used production ready FPGA System on Modules (SOM) in these platforms. They meet stringent industrial requirements and  can be used in end user custom products. SOMs reduce design complexity and enhance time to market.
 
-Each platform is provided with a unique Quick Start Guide ensuring a good Out of Box experience. Complete example design source code is provided in repositories. This includes source for Linux and FPGA HDL code.  
+Each platform is provided with a unique Quick Start Guide ensuring a good Out of Box experience. Complete example design source code is provided in repositories. This includes source for Linux and FPGA HDL code. 
+
+All examples are based on original content provided by Analog Devices and Intel PSG. 
 
 ## Platforms
 The following platforms are available
