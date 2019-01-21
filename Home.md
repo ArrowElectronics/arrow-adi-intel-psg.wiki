@@ -11,7 +11,7 @@
 6. [Terms of Use](#terms-of-use)
 
 ## Introduction
-The Arrow High-Speed Converter Platforms provide example designs for users that need to implement solutions using high performance Analog to Digital and Digital to Analog converters. Typical applications include Software Defined Radio and Radar.
+The Arrow High-Speed Converter Platforms provide example designs for high performance Analog to Digital and Digital to Analog converters. Typical applications include Software Defined Radio and Radar.
 
 These converters offer the flexibility of a selectable wideband frequency range. The converter hardware footprint is reduced by the utilization of the space-saving, high-speed JESD204B serial interface. These interfaces are typically comprised of multiple RX / TX Gbps rate serial interfaces. Intel PSG SoC FPGAs are well suited to interface to these converters and are featured prominently in these platforms. The SoC FPGAs include powerful ARM Cortex-A processors. 
 
