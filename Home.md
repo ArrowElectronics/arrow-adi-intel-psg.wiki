@@ -11,13 +11,22 @@
 6. [Terms of Use](#terms-of-use)
 
 ## Introduction
-The Arrow High-Speed Converter Platforms provide example designs for high performance Analog to Digital and Digital to Analog converters. Typical applications include Software Defined Radio and Radar.
+Arrow High-Speed Converter Platforms include example designs for high performance Analog to Digital (ADC) and Digital to Analog (DAC) converters. Typical end user applications of this technology include Software Defined Radio and Radar.
 
-These converters offer the flexibility of a selectable wideband frequency range. The converter hardware footprint is reduced by the utilization of the space-saving, high-speed JESD204B serial interface. These interfaces are typically comprised of multiple RX / TX Gbps rate serial interfaces. Intel PSG SoC FPGAs are well suited to interface to these converters and are featured prominently in these platforms. The SoC FPGAs include powerful ARM Cortex-A processors. 
-
-Custom device drivers run under Linux on the processors. User space applications, such as the IIO Oscilloscope, send data to and from the converters via Linux IIO custom device drivers. 
+These converters offer the flexibility of a selectable wideband frequency range. The converter hardware footprint is reduced by the utilization of the space-saving, high-speed JESD204B serial interface. These interfaces are typically comprised of multiple Giga bit per second serial interfaces. Intel PSG SoC FPGAs are well suited to interface to these converters and are featured prominently in these platforms. Intel PSG SoC FPGAs include powerful ARM Cortex-A processors. 
 
 Arrow Electronics has used production ready FPGA System on Modules (SOM) in these platforms. They meet stringent industrial requirements and  can be used in end user custom products. SOMs reduce design complexity and enhance time to market.
+
+A platform is typically comprised of:
+* SoC FPGA SOM
+* Carrier card with FMC HPC connector
+* ADI FMC converter board
+
+Example designs include:
+* FPGA HDL code 
+* Linux operating system
+* Custom IIO Linux device drivers  
+* IIO Oscilloscope, a Linux user space application 
 
 Each platform is provided with a unique Quick Start Guide ensuring a good Out of Box experience. Complete example design source code is provided in repositories. This includes source for Linux and FPGA HDL code. 
 
