@@ -7,6 +7,13 @@ The Arrow High Speed Data Acquisition Development kit is comprised of six (6) co
 * (1) 5' [CAT-6A 1000BASE-T GigE Ethernet Cable]
 * [AC to 12VDC@5A] power supply
 
+## Software Needed
+There are a few software components which need to be installed in order to run this demo successfully:
+
+1. [Virtual Machine](#virtual-machine)
+2. [Network IP Scanner](#network-ip-scanner)
+3. [IIO Oscilloscope](#iio-oscilloscope)
+
 ## Assembling the kit
 * Assemble the 3 boards as shown in the image below:
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/A10SoC-ADRV9371.png" width="800" />
@@ -28,10 +35,17 @@ The Arrow High Speed Data Acquisition Development kit is comprised of six (6) co
 
 ## Obtaining the SD Card image
 
-## Getting the Virtual Machine
+## Virtual Machine
 If running this demo on a Microsoft Windows machine, a Virtual Machine running a Linux OS is required.
 
-## connect the kit to your network and get its ip address
+## Network IP Scanner
+Using a utility like [Angry IP Scanner] or similar determine the IP address of the Arria 10 dev board on your network. The Hostname should appear like this; 
+
+                 (Image Place Holder)
+
+## IIO Oscilloscope
+IIO Oscilloscope is a tool developed by Analog Devices. It can be downloaded for windows or Linux from this web site: 
+https://wiki.analog.com/resources/tools-software/linux-software/iio_oscilloscope 
 
 ## open the vm and iio oscilloscope
 
@@ -43,3 +57,5 @@ If running this demo on a Microsoft Windows machine, a Virtual Machine running a
 [RG316 SMA RF Cables]: <https://www.arrow.com/en/products/135101-01-m0.25/amphenol-rf>
 [CAT-6A 1000BASE-T GigE Ethernet Cable]: <https://www.arrow.com/en/products/mp-6arj45snng-005/amphenol>
 [AC to 12VDC@5A]: <https://www.arrow.com/en/products/gst60a12-p1j/mean-well-enterprises>
+[Angry IP Scanner]: <https://angryip.org/>
+
