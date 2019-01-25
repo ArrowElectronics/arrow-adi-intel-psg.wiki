@@ -8,6 +8,7 @@ The Arrow High Speed Data Acquisition Development kit is comprised of six (6) co
 * [AC to 12VDC@5A] power supply
 
 ## Assembling the kit
+#### Image is just a place holder
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/A10SoC-ADRV9371.png" width="800" />
 
 ## Obtaining the SD Card image
