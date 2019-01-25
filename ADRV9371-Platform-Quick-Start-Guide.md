@@ -8,8 +8,23 @@ The Arrow High Speed Data Acquisition Development kit is comprised of six (6) co
 * [AC to 12VDC@5A] power supply
 
 ## Assembling the kit
-#### Image is just a place holder
+* Assemble the 3 boards as shown in the image below:
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/A10SoC-ADRV9371.png" width="800" />
+
+* Connect an RF Cables for loopback operation between J305 and J200 for the TX1/RX1 and between J306 and J201 for the TX2/RX2 channel as shown in Fig below:
+
+                  (Image Place Holder)
+
+* Connect the Ethernet cable between the PC and J400 of the Critical Link Carrier board.
+
+                 (Image Place Holder)
+
+
+* Connect the 12VDC power source to P700 of the Critical Link Carrier board.
+
+                 (Image Place Holder)
+
+
 
 ## Obtaining the SD Card image
 
