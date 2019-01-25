@@ -5,6 +5,7 @@
 # Table of Contents
 1. [Introduction](#introduction)
 2. [Platforms](#platforms)
+3. [JESD204B IP stack](jesd204b-ip-stack)
 3. [IIO Oscilloscope](#iio-oscilloscope)
 4. [IIO](#iio)
 5. [LibIIO](#libiio)
@@ -40,7 +41,7 @@ The following platforms are available
 * [ADRV9009 Platform User Guide](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9009-Platform-User-Guide)
 
 
-
+## JESD204B IP Stack
 ## IIO Oscilloscope
 ## IIO
 ## LibIIO
