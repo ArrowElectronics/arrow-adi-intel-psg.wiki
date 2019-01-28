@@ -44,11 +44,15 @@ Critical Link offers a VM on their support website, with installation instructio
 
 
 ## Network IP Scanner
+This step is performed inside of the Virtual Machine.
+
 Using a utility like [Angry IP Scanner] or similar determine the IP address of the Arria 10 dev board on your network. The Hostname should appear like this; 
 
                  (Image Place Holder)
 
 ## IIO Oscilloscope
+This step is performed inside of the Virtual Machine.
+
 IIO Oscilloscope is a tool developed by Analog Devices. It can be downloaded for windows or Linux from this web site: 
 https://wiki.analog.com/resources/tools-software/linux-software/iio_oscilloscope 
 
