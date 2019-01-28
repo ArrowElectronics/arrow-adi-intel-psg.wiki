@@ -35,6 +35,9 @@ There are a few software components which need to be installed in order to run t
 
 ## Virtual Machine
 If running this demo on a Microsoft Windows machine, a Virtual Machine running a Linux OS is required.
+Critical Link offers a VM on their support website:
+[MitySOM-A10S Development Virtual Machine](https://support.criticallink.com/redmine/projects/mitysom_a10s/wiki/Development_VM)
+
 
 ## Network IP Scanner
 Using a utility like [Angry IP Scanner] or similar determine the IP address of the Arria 10 dev board on your network. The Hostname should appear like this; 
