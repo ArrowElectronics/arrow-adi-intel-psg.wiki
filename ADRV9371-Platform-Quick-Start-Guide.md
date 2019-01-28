@@ -59,7 +59,7 @@ https://wiki.analog.com/resources/tools-software/linux-software/iio_oscilloscope
 
 ## play
 
-[ADRV9371-W/PCBZ]: <https://www.analog.com/en/design-center/evaluation-hardware-and-software/evaluation-boards-kits/eval-adrv9371.html>
+[ADRV9371-W/PCBZ]: <https://www.arrow.com/en/products/adrv9371-wpcbz/analog-devices>
 [MitySOM-A10S development kit]: <https://www.arrow.com/en/products/80-001201/critical-link>
 [RG316 SMA RF Cables]: <https://www.arrow.com/en/products/135101-01-m0.25/amphenol-rf>
 [CAT-6A 1000BASE-T GigE Ethernet Cable]: <https://www.arrow.com/en/products/mp-6arj45snng-005/amphenol>
