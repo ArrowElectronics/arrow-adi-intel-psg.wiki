@@ -34,9 +34,13 @@ There are a few software components which need to be installed in order to run t
 ## Obtaining the SD Card image
 
 ## Virtual Machine
-If running this demo on a Microsoft Windows machine, a Virtual Machine running a Linux OS is required.
-Critical Link offers a VM on their support website:
+If running this demo on a Microsoft Windows machine, a Virtual Machine (VM) running a Linux OS is required.
+The VM needs to run inside of a [VirtualBox](https://www.virtualbox.org/wiki/Downloads) which needs to be downloaded and installed (with default settings).
+
+Critical Link offers a VM on their support website, with installation instructions:
 [MitySOM-A10S Development Virtual Machine](https://support.criticallink.com/redmine/projects/mitysom_a10s/wiki/Development_VM)
+
+**\[Note\]\:** Make sure you install the VirtualBox version called out in the Critical Link instructions.
 
 
 ## Network IP Scanner
