@@ -2,10 +2,8 @@
 The Arrow High Speed Data Acquisition Development kit is comprised of six (6) components:
 * Analog Devices [ADRV9371-W/PCBZ] data converter board
 * Critical Link [MitySOM-A10S SOM] p/n: 80-001124
-* Critical Link [MitySOM-A10S development kit] (carrier board) p/n: 80-001201
+* Critical Link [MitySOM-A10S development kit] p/n: 80-001201 (includes Ethernet cable and AC/DC 12V@5A Power Supply)
 * (2) 9" [RG316 SMA RF Cables]
-* (1) 5' [CAT-6A 1000BASE-T GigE Ethernet Cable]
-* [AC to 12VDC@5A] power supply
 
 ## Software Needed
 There are a few software components which need to be installed in order to run this demo successfully:
