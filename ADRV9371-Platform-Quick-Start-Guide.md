@@ -1,8 +1,7 @@
 ## Hardware Needed
 The Arrow High Speed Data Acquisition Development kit is comprised of six (6) components:
 * Analog Devices [ADRV9371-W/PCBZ] data converter board
-* Critical Link [MitySOM-A10S SOM] p/n: 80-001124
-* Critical Link [MitySOM-A10S development kit] p/n: 80-001201 (includes Ethernet cable and AC/DC 12V@5A Power Supply)
+* Critical Link [MitySOM-A10S development kit] p/n: 80-001201 (includes MitySOM-A10S SOM p/n: 80-001124, Ethernet cable, and AC/DC 12V@5A Power Supply)
 * (2) 9" [RG316 SMA RF Cables]
 
 ## Software Needed
@@ -61,8 +60,7 @@ https://wiki.analog.com/resources/tools-software/linux-software/iio_oscilloscope
 ## play
 
 [ADRV9371-W/PCBZ]: <https://www.analog.com/en/design-center/evaluation-hardware-and-software/evaluation-boards-kits/eval-adrv9371.html>
-[MitySOM-A10S SOM]: <https://www.criticallink.com/product/mitysom-a10s/>
-[MitySOM-A10S development kit]: <https://www.criticallink.com/product/mitysom-a10s-development-kit/>
+[MitySOM-A10S development kit]: <https://www.arrow.com/en/products/80-001201/critical-link>
 [RG316 SMA RF Cables]: <https://www.arrow.com/en/products/135101-01-m0.25/amphenol-rf>
 [CAT-6A 1000BASE-T GigE Ethernet Cable]: <https://www.arrow.com/en/products/mp-6arj45snng-005/amphenol>
 [AC to 12VDC@5A]: <https://www.arrow.com/en/products/gst60a12-p1j/mean-well-enterprises>
