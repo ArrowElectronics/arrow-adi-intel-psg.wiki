@@ -1,5 +1,5 @@
 ## Hardware Needed
-The Arrow High Speed Data Acquisition Development kit is comprised of six (6) components:
+The Arrow High Speed Data Acquisition Development kit is comprised of three (3) components:
 * Analog Devices [ADRV9371-W/PCBZ] data converter board
 * Critical Link [MitySOM-A10S development kit] p/n: 80-001201 (includes MitySOM-A10S SOM p/n: 80-001124, Ethernet cable, and AC/DC 12V@5A Power Supply)
 * (2) 9" [RG316 SMA RF Cables]
