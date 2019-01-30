@@ -34,12 +34,16 @@ There are a few software components which need to be installed in order to run t
 
 ## Virtual Machine
 If running this demo on a Microsoft Windows machine, a Virtual Machine (VM) running a Linux OS is required.
-The VM needs to run inside of a [VirtualBox](https://www.virtualbox.org/wiki/Downloads) which needs to be downloaded and installed (with default settings).
+The VM needs to run inside of a 
 
-Critical Link offers a VM on their support website, with installation instructions:
-[MitySOM-A10S Development Virtual Machine](https://support.criticallink.com/redmine/projects/mitysom_a10s/wiki/Development_VM)
+### Getting a VM
+1. Download a [VMware Workstation Player](https://www.vmware.com/products/workstation-player/workstation-player-evaluation.html) and install it.
+2. Download the Arrow [Ubuntu-64bit](https://s3.amazonaws.com/arrow_sjk/Ubuntu+64-bit.7z) VM and unzip it.
+3. Open the VMware Workstation Player.
+    1. Click on the \"*Open a Virtual Machine*\"
+    2. Navigate to the unzipped \"*Ubuntu 64-bit.vmx*\" file and double-click it.
+4. Click \"*Play virtual machine". You will be asked about copying or moving it, select \"*I Copied it*\"
 
-**\[Note\]\:** Make sure you install the VirtualBox version called out in the Critical Link instructions.
 
 
 ## Network IP Scanner
