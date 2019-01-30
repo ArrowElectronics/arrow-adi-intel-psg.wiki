@@ -48,9 +48,18 @@ You should see the Ubuntu 64-bit VM in the image below:
 
 
 ## Network IP Scanner
+
+The IP address of the Arria 10 dev board on your network needs to be determined using a Network IP Scanner tool.
+
 This step is performed inside of the Virtual Machine.
 
-Using a utility like [Angry IP Scanner] or similar determine the IP address of the Arria 10 dev board on your network. The Hostname should appear like this; 
+### Install Network Scanner 
+
+* In a Linux terminal window, execute the command \"*sudo apt-get install gdebi*\" to install \"*gdebi*\" needed for installing \"*Angrey IP Scanner*\".  The password is **soceds1**
+* At the linux propmpt, enter \"*wget http://github.com/angryip/ipscan/releases/download/3.5.5/ipscan_3.5.5_amd64.deb*\" to download the IP Scanner
+* At the linux prompt, enter \"*sudo gdebi ipscan_3.5.5_amd64.deb*\",and enter password when asked, to install the IP scanner.
+
+### Running the Network Scanner 
 
                  (Image Place Holder)
 
@@ -68,6 +77,5 @@ https://wiki.analog.com/resources/tools-software/linux-software/iio_oscilloscope
 [MitySOM-A10S development kit]: <https://www.arrow.com/en/products/80-001201/critical-link>
 [RG316 SMA RF Cables]: <https://www.arrow.com/en/products/135101-01-m0.25/amphenol-rf>
 [CAT-6A 1000BASE-T GigE Ethernet Cable]: <https://www.arrow.com/en/products/mp-6arj45snng-005/amphenol>
-[AC to 12VDC@5A]: <https://www.arrow.com/en/products/gst60a12-p1j/mean-well-enterprises>
-[Angry IP Scanner]: <https://angryip.org/>
+[Angry IP Scanner]: <https://github.com/angryip/ipscan/releases>
 
