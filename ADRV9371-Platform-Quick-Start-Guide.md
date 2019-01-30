@@ -44,7 +44,7 @@ The VM needs to run inside of a
     2. Navigate to the unzipped \"*Ubuntu 64-bit.vmx*\" file and double-click it.
 4. Click \"*Play virtual machine". You will be asked about copying or moving it, select \"*I Copied it*\"
 You should see the Ubuntu 64-bit VM in the image below:
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/ubuntu.png" width="700" />
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/tree/master/images/Ubuntu.png" width="700" />
 
 
 ## Network IP Scanner
