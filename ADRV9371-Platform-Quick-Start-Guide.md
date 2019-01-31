@@ -1,8 +1,8 @@
 # Table of Contents
 1. [Introduction](#introduction)
 2. [Hardware Components](#hardware-components)
-3. [Assembling the Platform](#assembling-the-platform)
-5. [Prepare and install the SD Card](prepare-and-install-the-sd-card)
+3. [Assemble the Platform](#assemble-the-platform)
+5. [Prepare and Install the SD Card](#prepare-and-install-the-sd-card)
 6. [Software Components](#software-components)
 7. [Run the Demonstration](#run-the-demonstration)
 
@@ -21,7 +21,7 @@ The Arrow High Speed Data Acquisition Development kit is comprised of three (3) 
 * Critical Link [MitySOM-A10S development kit] p/n: 80-001201 (includes MitySOM-A10S SOM p/n: 80-001124, Ethernet cable, and AC/DC 12V@5A Power Supply)
 * (2) 9" [RG316 SMA RF Cables]
 
-## Assembling the Platform
+## Assemble the Platform
 * Assemble the 3 boards as shown in the image below:
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/A10SoC-ADRV9371.png" width="800" />
 
@@ -40,11 +40,9 @@ The Arrow High Speed Data Acquisition Development kit is comprised of three (3) 
 
 
 
-## Prepare and install the SD Card
+## Prepare and Install the SD Card
 
-### Copy the Linux system image to the SD card
-***
-
+### Copy the bootable image to the SD card
 This section explains how to create the SD card necessary to boot Linux.
 
 The steps required to create the SD card are:
