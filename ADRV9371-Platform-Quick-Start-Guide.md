@@ -3,9 +3,7 @@
 2. [Hardware Components](#hardware-components)
 3. [Assembling the Platform](#assembling-the-platform)
 4. [Software Components](#software-components)
-5. [Virtual Machine](#virtual-machine)
-6. [Network IP Scanner](#network-ip-scanner)
-7. [IIO Oscilloscope](#iio-oscilloscope)
+5. [Run the Demonstration](#run-the-demonstration)
 
 ## Introduction
 
@@ -45,11 +43,11 @@ There are a few software components which need to be installed in order to run t
 
 
 
-## Virtual Machine
+### Virtual Machine
 If running this demo on a Microsoft Windows machine, a Virtual Machine (VM) running a Linux OS is required.
 The VM needs to run inside of a 
 
-### Getting a VM
+#### Getting a VM
 1. Download a [VMware Workstation Player](https://www.vmware.com/products/workstation-player/workstation-player-evaluation.html) and install it.
 2. Download the Arrow [Ubuntu-64bit](https://s3.amazonaws.com/arrow_sjk/Ubuntu+64-bit.7z) VM and unzip it.
 3. Open the VMware Workstation Player.
@@ -60,24 +58,29 @@ You should see the Ubuntu 64-bit VM in the image below:
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/Ubuntu.png" width="700" />
 
 
-## Network IP Scanner
+### Network IP Scanner
 
 The IP address of the Arria 10 dev board on your network needs to be determined using a Network IP Scanner tool.
 
 * Acquire and install [Angry IP Scanner](https://angryip.org/).
-* Run the Network Scanner
 
-                 (Image Place Holder)
-
-## IIO Oscilloscope
+### IIO Oscilloscope
 This step is performed inside of the Virtual Machine.
 
 IIO Oscilloscope is a tool developed by Analog Devices. It can be downloaded for windows or Linux from this web site: 
 https://wiki.analog.com/resources/tools-software/linux-software/iio_oscilloscope 
 
-## open the vm and iio oscilloscope
+## Run the Demonstration
 
-## play
+### Determine the Platforms Network IP address
+* Run the Network Scanner
+
+                 (Image Place Holder)
+
+
+### Open the VM and Launch IIO Oscilloscope
+
+### Create Plots
 
 [ADRV9371-W/PCBZ]: <https://www.arrow.com/en/products/adrv9371-wpcbz/analog-devices>
 [MitySOM-A10S development kit]: <https://www.arrow.com/en/products/80-001201/critical-link>
