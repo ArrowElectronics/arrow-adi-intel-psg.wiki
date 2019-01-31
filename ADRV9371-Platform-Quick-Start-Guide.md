@@ -82,6 +82,8 @@ $ tar -xzf placeholder.img.tar.gz
 
 6. Press the write button
 
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/win32diskimager.jpg" />
+
 ### Install the SD Card
 
 ## Software Components
