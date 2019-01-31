@@ -55,7 +55,7 @@ $ tar -xzf placeholder.img.tar.gz
 ```
 3. Determine the device associated with the SD card on the host.
 ```sh
-$ cat /proc/partitions before and after inserting the card in the reader. Let's say it is /dev/sdx/
+$ cat /proc/partitions before and after inserting the card in the reader. eg. /dev/sdx/
 ```
 4. Use dd utility to write the SD image to the SD card. Use soceds1 as the password when prompted.
 ```sh 
@@ -66,7 +66,7 @@ $ sudo dd if=placeholder.img of=/dev/sdx bs=512
 $ sudo sync
 ```
 ### Copy the bootable image to the SD card using a Windows host
-1. Download the Linux SD card image archive.
+1. Download the SD card image archive.
 ```sh
 placeholder link goes here
 ```
@@ -84,7 +84,10 @@ $ tar -xzf placeholder.img.tar.gz
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/win32diskimager.jpg" />
 
+
 ### Install the SD Card
+
+Place the SD card in the blah blah blah ...................
 
 ## Software Components
 There are a few software components which need to be installed in order to run this demo successfully:
