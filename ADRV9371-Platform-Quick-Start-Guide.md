@@ -1,8 +1,8 @@
 # Table of Contents
 1. [Introduction](#introduction)
 2. [Hardware Components](#hardware-components)
-3. [Software Components](#software-components)
-4. [Assembling the Platform](#assembling-the-platform)
+3. [Assembling the Platform](#assembling-the-platform)
+4. [Software Components](#software-components)
 5. [Virtual Machine](#virtual-machine)
 6. [Network IP Scanner](#network-ip-scanner)
 7. [IIO Oscilloscope](#iio-oscilloscope)
@@ -14,13 +14,6 @@ The Arrow High Speed Data Acquisition Development kit is comprised of three (3) 
 * Analog Devices [ADRV9371-W/PCBZ] data converter board
 * Critical Link [MitySOM-A10S development kit] p/n: 80-001201 (includes MitySOM-A10S SOM p/n: 80-001124, Ethernet cable, and AC/DC 12V@5A Power Supply)
 * (2) 9" [RG316 SMA RF Cables]
-
-## Software Components
-There are a few software components which need to be installed in order to run this demo successfully:
-
-1. [Virtual Machine](#virtual-machine)
-2. [Network IP Scanner](#network-ip-scanner)
-3. [IIO Oscilloscope](#iio-oscilloscope)
 
 ## Assembling the Platform
 * Assemble the 3 boards as shown in the image below:
@@ -42,6 +35,15 @@ There are a few software components which need to be installed in order to run t
 
 
 ### Obtaining the SD Card image
+
+## Software Components
+There are a few software components which need to be installed in order to run this demo successfully:
+
+1. [Virtual Machine](#virtual-machine)
+2. [Network IP Scanner](#network-ip-scanner)
+3. [IIO Oscilloscope](#iio-oscilloscope)
+
+
 
 ## Virtual Machine
 If running this demo on a Microsoft Windows machine, a Virtual Machine (VM) running a Linux OS is required.
