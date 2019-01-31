@@ -11,7 +11,7 @@ The ADRV9371 Platform is a complete development platform for applications that r
 
 This Quick Start Guide describes the hardware and software setup needed to run the Example Design.
 
-In addition this Guide instructs the user how to use the example design to verify interoperability between the FPGA and the Radioverse device. This is done by using the IIO Oscilloscope application to generate outbound DAC waveforms that are looped back to the ADC and displayed in time or frequency domains.
+In addition this Guide instructs the user how to use the example design to verify interoperability between the FPGA and the AD9371. This is done by using the IIO Oscilloscope application to generate outbound DAC waveforms that are looped back to the ADC and displayed in time or frequency domains.
  
 
 ## Hardware Components
@@ -39,7 +39,33 @@ The Arrow High Speed Data Acquisition Development kit is comprised of three (3) 
 
 
 
-### Obtaining the SD Card image
+### Write the Linux to the SD Card
+#### Creating an SD Card using a Linux Host
+This section explains how to create the SD card necessary to boot Linux.
+
+The steps required to create the SD card are:
+
+1. Download the Linux SD card image archive.
+placeholder.img.tar.gz
+
+2. Extract the Linux SD card image from the binaries archive.
+```sh
+$ tar -xzf sockit-gsrd-16.0-sdcard.img.tar.gz
+```
+3. Determine the device associated with the SD card on the host.
+```sh
+$ cat /proc/partitions before and after inserting the card in the reader. Let's say it is /dev/sdx/
+```
+4. Use dd utility to write the SD image to the SD card. Use soceds1 as the password when prompted.
+```sh 
+$ sudo dd if=sockit-gsrd-16.0-sdcard.img of=/dev/sdx bs=512
+```
+5. Use sync utility to flush the changes to the SD card.
+```sh 
+$ sudo sync
+```
+
+### Install the SD Card
 
 ## Software Components
 There are a few software components which need to be installed in order to run this demo successfully:
