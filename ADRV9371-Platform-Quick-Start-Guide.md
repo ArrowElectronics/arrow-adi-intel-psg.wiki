@@ -85,9 +85,9 @@ $ tar -xzf placeholder.img.tar.gz
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/win32diskimager.jpg" />
 
 
-### Install the SD Card
+### Boot the system
 
-Place the SD card in the blah blah blah ...................
+Place the SD card in the blah blah blah and turn on the Platform
 
 ## Software Components
 There are a few software components which need to be installed in order to run this demo successfully:
