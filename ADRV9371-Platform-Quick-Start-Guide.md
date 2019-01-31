@@ -1,17 +1,28 @@
-## Hardware Needed
+# Table of Contents
+1. [Introduction](#introduction)
+2. [Hardware Components](#hardware-components)
+3. [Software Components](#software-components)
+4. [Assembling the Platform](#assembling-the-platform)
+5. [Virtual Machine](#virtual-machine)
+6. [Network IP Scanner](#network-ip-scanner)
+7. [IIO Oscilloscope](#iio-oscilloscope)
+
+## Introduction
+
+## Hardware Components
 The Arrow High Speed Data Acquisition Development kit is comprised of three (3) components:
 * Analog Devices [ADRV9371-W/PCBZ] data converter board
 * Critical Link [MitySOM-A10S development kit] p/n: 80-001201 (includes MitySOM-A10S SOM p/n: 80-001124, Ethernet cable, and AC/DC 12V@5A Power Supply)
 * (2) 9" [RG316 SMA RF Cables]
 
-## Software Needed
+## Software Components
 There are a few software components which need to be installed in order to run this demo successfully:
 
 1. [Virtual Machine](#virtual-machine)
 2. [Network IP Scanner](#network-ip-scanner)
 3. [IIO Oscilloscope](#iio-oscilloscope)
 
-## Assembling the kit
+## Assembling the Platform
 * Assemble the 3 boards as shown in the image below:
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/A10SoC-ADRV9371.png" width="800" />
 
@@ -30,7 +41,7 @@ There are a few software components which need to be installed in order to run t
 
 
 
-## Obtaining the SD Card image
+### Obtaining the SD Card image
 
 ## Virtual Machine
 If running this demo on a Microsoft Windows machine, a Virtual Machine (VM) running a Linux OS is required.
