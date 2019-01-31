@@ -7,6 +7,13 @@
 
 ## Introduction
 
+The ADRV9371 Platform is a complete development platform for applications that require high-performance radios over a wideband frequency range. It connects an Intel PSG Arria 10 SoC FPGA to an ADRV9371 evaluation board by using the space-saving high-speed JESD204B serial interface.  
+
+This Quick Start Guide describes the hardware and software setup needed to run the Example Design.
+
+In addition this Guide instructs the user how to use the example design to verify interoperability between the FPGA and the Radioverse device. This is done by using the IIO Oscilloscope application to generate outbound DAC waveforms that are looped back to the ADC and displayed in time or frequency domains.
+ 
+
 ## Hardware Components
 The Arrow High Speed Data Acquisition Development kit is comprised of three (3) components:
 * Analog Devices [ADRV9371-W/PCBZ] data converter board
