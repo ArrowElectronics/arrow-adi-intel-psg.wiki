@@ -16,7 +16,7 @@ In addition this Guide instructs the user how to use the example design to verif
  
 
 ## Hardware Components
-The Arrow High Speed Data Acquisition Development kit is comprised of three (3) components:
+The ADRV9371 Platform is comprised of three (3) components:
 * Analog Devices [ADRV9371-W/PCBZ] data converter board
 * Critical Link [MitySOM-A10S development kit] p/n: 80-001201 (includes MitySOM-A10S SOM p/n: 80-001124, Ethernet cable, and AC/DC 12V@5A Power Supply)
 * (2) 9" [RG316 SMA RF Cables]
@@ -42,14 +42,13 @@ The Arrow High Speed Data Acquisition Development kit is comprised of three (3) 
 
 ## Prepare and Install the SD Card
 
-### Copy the bootable image to the SD card
-This section explains how to create the SD card necessary to boot Linux.
+This can be done with a Linux or Windows host. Both sets of instructions are listed below.
 
-The steps required to create the SD card are:
-
+### Copy the bootable image to the SD card using a Linux host
 1. Download the Linux SD card image archive.
-placeholder.img.tar.gz
-
+```sh
+placeholder link goes here
+```
 2. Extract the Linux SD card image from the binaries archive.
 ```sh
 $ tar -xzf sockit-gsrd-16.0-sdcard.img.tar.gz
@@ -66,6 +65,23 @@ $ sudo dd if=sockit-gsrd-16.0-sdcard.img of=/dev/sdx bs=512
 ```sh 
 $ sudo sync
 ```
+### Copy the bootable image to the SD card using a Windows host
+1. Download the Linux SD card image archive.
+```sh
+placeholder link goes here
+```
+2. Extract the Linux SD card image from the binaries archive using a BASH shell
+```sh
+$ tar -xzf sockit-gsrd-16.0-sdcard.img.tar.gz
+```
+3. Get disk imaging software [Win32diskimager](http://sourceforge.net/projects/win32diskimager)
+
+4. Use dd utility to write the SD image to the SD card. Use soceds1 as the password when prompted.
+```sh 
+$ sudo dd if=sockit-gsrd-16.0-sdcard.img of=/dev/sdx bs=512
+```
+5. Use sync utility to flush the changes to the SD card.
+```sh 
 
 ### Install the SD Card
 
