@@ -2,8 +2,9 @@
 1. [Introduction](#introduction)
 2. [Hardware Components](#hardware-components)
 3. [Assembling the Platform](#assembling-the-platform)
-4. [Software Components](#software-components)
-5. [Run the Demonstration](#run-the-demonstration)
+5. [Prepare and install the SD Card](prepare-and-install-the-sd-card)
+6. [Software Components](#software-components)
+7. [Run the Demonstration](#run-the-demonstration)
 
 ## Introduction
 
@@ -39,8 +40,11 @@ The Arrow High Speed Data Acquisition Development kit is comprised of three (3) 
 
 
 
-### Write the Linux to the SD Card
-#### Creating an SD Card using a Linux Host
+## Prepare and install the SD Card
+
+### Copy the Linux system image to the SD card
+***
+
 This section explains how to create the SD card necessary to boot Linux.
 
 The steps required to create the SD card are:
