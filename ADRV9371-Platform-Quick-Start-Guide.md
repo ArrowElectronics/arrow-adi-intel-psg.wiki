@@ -45,11 +45,11 @@ The ADRV9371 Platform is comprised of three (3) components:
 This can be done with a Linux or Windows host. Both sets of instructions are listed below.
 
 ### Copy the bootable image to the SD card using a Linux host
-1. Download the Linux SD card image archive.
+1. Download the SD card image archive.
 ```sh
 placeholder link goes here
 ```
-2. Extract the Linux SD card image from the binaries archive.
+2. Extract the SD card image from the binaries archive.
 ```sh
 $ tar -xzf placeholder.img.tar.gz
 ```
@@ -70,7 +70,7 @@ $ sudo sync
 ```sh
 placeholder link goes here
 ```
-2. Extract the Linux SD card image from the binaries archive using a BASH shell
+2. Extract the SD card image from the binaries archive using a BASH shell
 ```sh
 $ tar -xzf placeholder.img.tar.gz
 ```
