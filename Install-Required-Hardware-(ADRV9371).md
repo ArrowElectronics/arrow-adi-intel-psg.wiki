@@ -22,3 +22,6 @@ The ADRV9371 Platform is comprised of three (3) components:
                  (Image Place Holder)
 
 
+[ADRV9371-W/PCBZ]: <https://www.arrow.com/en/products/adrv9371-wpcbz/analog-devices>
+[MitySOM-A10S development kit]: <https://www.arrow.com/en/products/80-001201/critical-link>
+[RG316 SMA RF Cables]: <https://www.arrow.com/en/products/135101-01-m0.25/amphenol-rf>
