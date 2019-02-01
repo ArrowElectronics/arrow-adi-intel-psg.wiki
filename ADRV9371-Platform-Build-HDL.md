@@ -14,28 +14,48 @@
    
  
 #### Follow these steps to  
-1.  [Test](#test)  
--  obtain a [Clone the ADI HDL repository](#Clone of the ADI HDL repository)  
-- **examine** the repository structure  
-- **examine** the build process  
-- **examine** the files required for a build process  
-- **copy** an existing base_design/board design and  
-- **modify** it to create a new one  
+-  [obtain a clone of the ADI HDL repository](#1-.-clone-the-adi-hdl-repository)     
+-  [examine the repository structure](#examine-the-repository-file-structure)  
+-  [examine the build process](#examine-the-build-process)  
+-  [examine the files required for a project build](#examine-files-required-for-project-build)  
+-  [copy an existing base_design/board design](#copy-an-existing-base_design-for-an-existing-board_design-project-to-a-new-folder-and-rename-it-to-create-a-new-one)  
+-  [modify it to create a new one](#modify-the-copied-design-files-and-folders-to-complete-the-ad9371_mitysom_a10s-project)  
+  
   
   
 
-#### 1. Clone the ADI HDL repository  
+###  Clone the ADI HDL repository  
    a.  open a git shell such as Git BASH  
    b.  navigate to a selected directory  
    c.  git clone [https://github.com/analogdevicesinc/hdl.git](https://github.com/analogdevicesinc/hdl.git)  
    d.        cd hdl  
    e.        git checkout hdl_2018_r1  
 
-#### 2.  Examine the repository file structure  
+###  Examine the repository file structure  
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/repository_file_struct.png" width="800" />   
 
-### Test
+###  Examine the build process  
+  
+A typical build command would be executed from a shell from the hdl directory.  Generically, it would look like this:  
+    **make <board_design>.<base_design>**  
+
+A specific example would be  
+    **make ad9371x.a10soc**  
+
+A **makefile** representing the **specific base design** for that particular **board design** is located in the **hdl/projects/<board_design>/<base_design> directory  
+  
+This makefile includes a generic project-altera.mk which will perform builds for all altera base board projects.  
+  
+### Examine files required for project build  
+  
+The following **files** must be present for a **successful** build flow in these **specific** folders  
+  ####  a. project/<board_design>/<base_design>  
+
+    system_top.v -top level verilog hdl file  
+  
+    system_qsys -top level qsys tcl file.  Qsys system is subdivided into three main sections  
+
 
 
 
