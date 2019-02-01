@@ -17,7 +17,7 @@ The VM needs to run inside of a
 3. Open the VMware Workstation Player.
     1. Click on the \"*Open a Virtual Machine*\"
     2. Navigate to the unzipped \"*Ubuntu 64-bit.vmx*\" file and double-click it.
-4. Click \"*Play virtual machine". You will be asked about copying or moving it, select \"*I Copied it*\"
+4. Click \"*Play virtual machine*\". You will be asked about copying or moving it, select \"*I Copied it*\"
 You should see the Ubuntu 64-bit VM in the image below:
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/Ubuntu.png" width="700" />
 
@@ -29,7 +29,12 @@ The IP address of the Arria 10 dev board on your network needs to be determined 
 * Acquire and install [Angry IP Scanner](https://angryip.org/).
 
 ### IIO Oscilloscope
-This step is performed inside of the Virtual Machine.
 
 IIO Oscilloscope is a tool developed by Analog Devices. It can be downloaded for windows or Linux from this web site: 
-https://wiki.analog.com/resources/tools-software/linux-software/iio_oscilloscope 
+https://wiki.analog.com/resources/tools-software/linux-software/iio_oscilloscope
+
+**NOTE:** IIO Oscilloscope is already pre-installed in the VM. 
+
+
+
+[**Return to Quick Start Guide Table of Contents**](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9371-Platform-Quick-Start-Guide)
