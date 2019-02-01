@@ -1,8 +1,8 @@
 # Table of Contents
-1. [Introduction](#introduction)
-2. [Required Hardware Components](#required-hardware-components)
+1. [Introduction](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/adrv9371-quick-start-guide-introduction)
+2. [Install Required Hardware](#install-required-hardware)
 3. [Prepare and Install the SD Card](#prepare-and-install-the-sd-card)
-4. [Required Software Components](#required-software-components)
+4. [Install Required Software](#install-required-software)
 5. [Run the Demonstration](#run-the-demonstration)
 
 ## Introduction
@@ -14,7 +14,7 @@ This Quick Start Guide describes the hardware and software setup needed to run t
 In addition this Guide instructs the user how to use the example design to verify interoperability between the FPGA and the AD9371. This is done by using the IIO Oscilloscope application to generate outbound DAC waveforms that are looped back to the ADC and displayed in time or frequency domains.
  
 
-## Required Hardware Components
+## Install Required Hardware
 The ADRV9371 Platform is comprised of three (3) components:
 * Analog Devices [ADRV9371-W/PCBZ] data converter board
 * Critical Link [MitySOM-A10S development kit] p/n: 80-001201 (includes MitySOM-A10S SOM p/n: 80-001124, Ethernet cable, and AC/DC 12V@5A Power Supply)
@@ -88,7 +88,7 @@ $ tar -xzf placeholder.img.tar.gz
 
 Place the SD card in the blah blah blah and turn on the Platform
 
-## Required Software Components
+## Install Required Software
 There are a few software components which need to be installed in order to run this demo successfully:
 
 1. [Virtual Machine](#virtual-machine)
