@@ -1,0 +1,24 @@
+## Install Required Hardware
+The ADRV9371 Platform is comprised of three (3) components:
+* Analog Devices [ADRV9371-W/PCBZ] data converter board
+* Critical Link [MitySOM-A10S development kit] p/n: 80-001201 (includes MitySOM-A10S SOM p/n: 80-001124, Ethernet cable, and AC/DC 12V@5A Power Supply)
+* (2) 9" [RG316 SMA RF Cables]
+
+### Assemble the Hardware
+* Assemble the 3 boards as shown in the image below:
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/A10SoC-ADRV9371.png" width="800" />
+
+* Connect an RF Cables for loopback operation between J305 and J200 for the TX1/RX1 and between J306 and J201 for the TX2/RX2 channel as shown in Fig below:
+
+                  (Image Place Holder)
+
+* Connect the Ethernet cable between the PC and J400 of the Critical Link Carrier board.
+
+                 (Image Place Holder)
+
+
+* Connect the 12VDC power source to P700 of the Critical Link Carrier board.
+
+                 (Image Place Holder)
+
+
