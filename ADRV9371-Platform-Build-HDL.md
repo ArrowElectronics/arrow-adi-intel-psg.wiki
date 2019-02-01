@@ -14,16 +14,16 @@
    
  
 ### Follow these steps to...  
--  [obtain a clone of the ADI HDL repository](#clone-the-adi-hdl-repository)     
--  [examine the repository structure](#examine-the-repository-file-structure)  
--  [examine the build process](#examine-the-build-process)  
--  [examine the files required for a project build](#examine-files-required-for-project-build)  
--  [copy an existing base_design/board design](#copy-an-existing-base_design-for-an-existing-board_design-project-to-a-new-folder-and-rename-it-to-create-a-new-one)  
--  [modify it to create a new one](#modify-the-copied-design-files-and-folders-to-complete-the-ad9371_mitysom_a10s-project)  
--  [testing](#testing-mode)
+-  [obtain a clone of the ADI HDL repository](#1---clone-the-adi-hdl-repository)     
+-  [examine the repository structure](#2---examine-the-repository-file-structure)  
+-  [examine the build process](#3---examine-the-build-process)  
+-  [examine the files required for a project build](#4---examine-files-required-for-project-build)  
+-  [copy an existing base_design/board design](#5---copy-an-existing-base_design-for-an-existing-board_design-project-to-a-new-folder-and-rename-it-to-create-a-new-one)  
+-  [modify it to create a new one](#6---modify-the-copied-design-files-and-folders-to-complete-the-ad9371_mitysom_a10s-project)  
+-  [execute the build](#7---execute-the-build)  
 
 <br><br>
-### Clone the ADI HDL repository  
+### 1 - Clone the ADI HDL repository  
 &nbsp;&nbsp;&nbsp;&nbsp;a.  open a git shell such as Git BASH  
 &nbsp;&nbsp;&nbsp;&nbsp;b.  navigate to a selected directory  
 &nbsp;&nbsp;&nbsp;&nbsp;c.  git clone  [https://github.com/analogdevicesinc/hdl.git](https://github.com/analogdevicesinc/hdl.git)  
@@ -34,26 +34,30 @@
         git checkout hdl_2018_r1  
 
 <br><br>
-###  Examine the repository file structure  
+###  2 - Examine the repository file structure  
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/repository_file_struct.png" width="800" />   
 
-###  Examine the build process  
+###  3 - Examine the build process  
   
 A typical build command would be executed from a shell from the hdl directory.  Generically, it would look like this:  
-    **make <board_design>.<base_design>**  
+    
+    make <board_design>.<base_design>  
 
 A specific example would be  
-    **make ad9371x.a10soc**  
+   
+     make ad9371x.a10soc  
 
 A **makefile** representing the **specific base design** for that particular **board design** is located in the **hdl/projects/<board_design>/<base_design> directory  
   
 This makefile includes a generic project-altera.mk which will perform builds for all altera base board projects.  
 <br><br>  
-### Examine files required for project build  
+### 4 - Examine files required for project build  
   
 The following **files** must be present for a **successful** build flow in these **specific** folders  
-####  a. project/<board_design>/<base_design>  
+  
+
+#### a. project/<board_design>/<base_design>  
 
     system_top.v -top level verilog hdl file  
   
@@ -69,7 +73,8 @@ The following **files** must be present for a **successful** build flow in these
     Makefile - makefile for a base_design specific to a board_design  
   
 #### b. projects/<board_design>/common  
-        <board_design>_qsys.tcl - converter and jesd204b qsys system common to a board_design for multiple base_designs  
+        
+    <board_design>_qsys.tcl - converter and jesd204b qsys system common to a board_design for multiple base_designs  
 	
 #### c. projects/common/<base_design>  		
         <base_design>_system_qsys.tcl - common system peripherals such as hps component, hps ddr4, gpio,  spi master, gpio etc
@@ -87,12 +92,12 @@ The following **files** must be present for a **successful** build flow in these
 #### e. projects/scripts  
         adi_project_alt.tcl - tool revision and base_board specific build information      
 <br><br>
-### Copy an existing base_design for an existing board_design project to a new folder and rename it to create a new one  
+### 5 - Copy an existing base_design for an existing board_design project to a new folder and rename it to create a new one  
 ####  a. Select an appropriate name for the new base_design. Based on the Critical Link product naming convention example might be mitysom_a10s  
 ####  b. In this instance the final design is based on arria 10 soc technology. Copy the projects/ad9371x/a10soc folder to projects/ad9371x/mitysom_a10s folder.  
 ####  c. copy project/common/a10s0c to project/common/mitysom_a10s. Change all file names from a10soc_ to mitysom_a10s_  
 <br><br>	
-###  Modify the copied files and folders to complete the ad9371_mitysom_a10s project  
+###  6 - Modify the copied design files and folders to complete the ad9371_mitysom_a10s project  
 ####  a. edit project/scripts/adi_project_alt.tcl add entry for mitysom_a10s  
 ####  b. edit project/common/mitysom_a10s_system_qsys.tcl, project/common/mitysom_a10s_system_assign.tcl  
    i. modify appropriate hps components to match the som. io_dedicated, io_shared, ddr controller settings  
@@ -116,13 +121,12 @@ edit the <b>Makefile</b>. change all <b>a10soc</b> references to <b>mitysom_a10s
 		
 		edit the system_constr.sdc. modify clock definitions where necessary  
 
-### Execute the build
+### 7 - Execute the build
 
 		a. open a bash shell such as the nios2 command shell
 		b. cd to the hdl directory 
 		c. make adrv9371x.mitysom_a10s
 
-Testing Mode
 
 
 
