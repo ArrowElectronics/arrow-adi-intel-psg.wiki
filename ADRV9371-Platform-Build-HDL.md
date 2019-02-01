@@ -14,21 +14,25 @@
    
  
 ### Follow these steps to...  
--  [obtain a clone of the ADI HDL repository](#1-.-clone-the-adi-hdl-repository)     
+-  [obtain a clone of the ADI HDL repository](#clone-the-adi-hdl-repository)     
 -  [examine the repository structure](#examine-the-repository-file-structure)  
 -  [examine the build process](#examine-the-build-process)  
 -  [examine the files required for a project build](#examine-files-required-for-project-build)  
 -  [copy an existing base_design/board design](#copy-an-existing-base_design-for-an-existing-board_design-project-to-a-new-folder-and-rename-it-to-create-a-new-one)  
 -  [modify it to create a new one](#modify-the-copied-design-files-and-folders-to-complete-the-ad9371_mitysom_a10s-project)  
--  [testing](#testing-mode)  
+-  [testing](#testing-mode)
 
-<br><br><br> 
-###  Clone the ADI HDL repository  
-   a.  open a git shell such as Git BASH  
-   b.  navigate to a selected directory  
-   c.  git clone [https://github.com/analogdevicesinc/hdl.git](https://github.com/analogdevicesinc/hdl.git)  
-   d.        cd hdl  
-   e.        git checkout hdl_2018_r1  
+<br><br>
+### Clone the ADI HDL repository  
+&nbsp;&nbsp;&nbsp;&nbsp;a.  open a git shell such as Git BASH  
+&nbsp;&nbsp;&nbsp;&nbsp;b.  navigate to a selected directory  
+&nbsp;&nbsp;&nbsp;&nbsp;c.  git clone  [https://github.com/analogdevicesinc/hdl.git](https://github.com/analogdevicesinc/hdl.git)  
+&nbsp;&nbsp;&nbsp;&nbsp;d.  Then exec  
+
+        cd hdl  
+
+        git checkout hdl_2018_r1  
+
 <br><br>
 ###  Examine the repository file structure  
 
@@ -83,6 +87,41 @@ The following **files** must be present for a **successful** build flow in these
 #### e. projects/scripts  
         adi_project_alt.tcl - tool revision and base_board specific build information      
 <br><br>
+### Copy an existing base_design for an existing board_design project to a new folder and rename it to create a new one  
+####  a. Select an appropriate name for the new base_design. Based on the Critical Link product naming convention example might be mitysom_a10s  
+####  b. In this instance the final design is based on arria 10 soc technology. Copy the projects/ad9371x/a10soc folder to projects/ad9371x/mitysom_a10s folder.  
+####  c. copy project/common/a10s0c to project/common/mitysom_a10s. Change all file names from a10soc_ to mitysom_a10s_  
+<br><br>	
+###  Modify the copied files and folders to complete the ad9371_mitysom_a10s project  
+####  a. edit project/scripts/adi_project_alt.tcl add entry for mitysom_a10s  
+####  b. edit project/common/mitysom_a10s_system_qsys.tcl, project/common/mitysom_a10s_system_assign.tcl  
+   i. modify appropriate hps components to match the som. io_dedicated, io_shared, ddr controller settings  
+
+   ii. modify associated quartus pin placement, io_standard etc assignments  
+
+####  c. edit project/common/mitysom_a10s_system_plddr4_dacfifo_qsys.tcl, project/common/mitysom_a10s_pldrdr4_assign.tcl 
+ 
+   &nbsp;&nbsp;&nbsp;&nbsp;modify appropriate fpga  ddr controller settings   
+   &nbsp;&nbsp;&nbsp;&nbsp;modify associated quartus pin placement, io_standard etc assignments   
+
+####  d. edit project/ad9371x/mitysom_a10s files  
+edit the <b>Makefile</b>. change all <b>a10soc</b> references to <b>mitysom_a10s</b>
+		
+		edit the system_qsys.tcl change all a10soc references to mitysom_a10s
+		
+		edit the system_project.tcl change all a10soc references to mitysom_a10s. modify pin location assignments etc
+		
+		edit the system_top.v add or remove signals when porting from Intel PSG A10 SoC development kit to the MitySOM
+		development kit
+		
+		edit the system_constr.sdc. modify clock definitions where necessary  
+
+### Execute the build
+
+		a. open a bash shell such as the nios2 command shell
+		b. cd to the hdl directory 
+		c. make adrv9371x.mitysom_a10s
+
 Testing Mode
 
 
