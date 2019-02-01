@@ -8,7 +8,7 @@ This can be done with a Linux or Windows host. Both sets of instructions are lis
 
 ### Copy the bootable image to the SD card using a Linux host
 
-Note for idiots: please dont erase your computer hard drive.
+ sjk note: please dont erase your computer hard drive.
 
 1. Download the SD card image archive.
 ```sh
