@@ -9,6 +9,7 @@
      - modify the existing hdl project (items 2 through 7)
 
 Notes: combine build hdl & build linux into one pag called Build the Example Design
+       add boards description page from word doc
 
 
 
