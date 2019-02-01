@@ -8,6 +8,8 @@
      - how to port the som to a customer specific product
      - modify the existing hdl project (items 2 through 7)
 
+Notes: combine build hdl & build linux into one pag called Build the Example Design
+
 
 
 
