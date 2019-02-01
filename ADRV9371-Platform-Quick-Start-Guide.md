@@ -1,6 +1,6 @@
 # Table of Contents
 1. [Introduction](#introduction)
-2. [Install Required Hardware](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/adrv9371-quick-start-guide-install-required-hardware)
+2. [Install Required Hardware](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/Install-Required-Hardware-(ADRV9371))
 3. [Prepare and Install the SD Card](#prepare-and-install-the-sd-card)
 4. [Install Required Software](#install-required-software)
 5. [Run the Demonstration](#run-the-demonstration)
