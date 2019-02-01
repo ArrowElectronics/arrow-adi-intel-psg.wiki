@@ -1,7 +1,7 @@
 # Table of Contents
 1. [Introduction](#introduction)
 2. [Install Required Hardware](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/Install-Required-Hardware-(ADRV9371))
-3. [Prepare and Install the SD Card](#prepare-and-install-the-sd-card)
+3. [Prepare and Install the SD Card](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/Prepare-and-Install-the-SD-Card-(ADRV9371))
 4. [Install Required Software](#install-required-software)
 5. [Run the Demonstration](#run-the-demonstration)
 
@@ -14,79 +14,8 @@ This Quick Start Guide describes the hardware and software setup needed to run t
 In addition this Guide instructs the user how to use the example design to verify interoperability between the FPGA and the AD9371. This is done by using the IIO Oscilloscope application to generate outbound DAC waveforms that are looped back to the ADC and displayed in time or frequency domains.
  
 
-## Install Required Hardware
-The ADRV9371 Platform is comprised of three (3) components:
-* Analog Devices [ADRV9371-W/PCBZ] data converter board
-* Critical Link [MitySOM-A10S development kit] p/n: 80-001201 (includes MitySOM-A10S SOM p/n: 80-001124, Ethernet cable, and AC/DC 12V@5A Power Supply)
-* (2) 9" [RG316 SMA RF Cables]
-
-### Assemble the Hardware
-* Assemble the 3 boards as shown in the image below:
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/A10SoC-ADRV9371.png" width="800" />
-
-* Connect an RF Cables for loopback operation between J305 and J200 for the TX1/RX1 and between J306 and J201 for the TX2/RX2 channel as shown in Fig below:
-
-                  (Image Place Holder)
-
-* Connect the Ethernet cable between the PC and J400 of the Critical Link Carrier board.
-
-                 (Image Place Holder)
 
 
-* Connect the 12VDC power source to P700 of the Critical Link Carrier board.
-
-                 (Image Place Holder)
-
-
-
-## Prepare and Install the SD Card
-
-This can be done with a Linux or Windows host. Both sets of instructions are listed below.
-
-### Copy the bootable image to the SD card using a Linux host
-1. Download the SD card image archive.
-```sh
-placeholder link goes here
-```
-2. Extract the SD card image from the binaries archive.
-```sh
-$ tar -xzf placeholder.img.tar.gz
-```
-3. Determine the device associated with the SD card on the host.
-```sh
-$ cat /proc/partitions before and after inserting the card in the reader. eg. /dev/sdx/
-```
-4. Use dd utility to write the SD image to the SD card. Use soceds1 as the password when prompted.
-```sh 
-$ sudo dd if=placeholder.img of=/dev/sdx bs=512
-```
-5. Use sync utility to flush the changes to the SD card.
-```sh 
-$ sudo sync
-```
-### Copy the bootable image to the SD card using a Windows host
-1. Download the SD card image archive.
-```sh
-placeholder link goes here
-```
-2. Extract the SD card image from the binaries archive using a BASH shell
-```sh
-$ tar -xzf placeholder.img.tar.gz
-```
-3. Get disk imaging software [Win32diskimager](http://sourceforge.net/projects/win32diskimager)
-
-4. Insert the SD Adaptor. Use Windows Explorer to determine the drive letter
-
-5. Select the Image File. Navigate to placeholder.img
-
-6. Press the write button
-
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/win32diskimager.jpg" />
-
-
-### Boot the system
-
-Place the SD card in the blah blah blah and turn on the Platform
 
 ## Install Required Software
 There are a few software components which need to be installed in order to run this demo successfully:
