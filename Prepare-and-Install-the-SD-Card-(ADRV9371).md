@@ -51,4 +51,4 @@ $ tar -xzf placeholder.img.tar.gz
 
 Place the SD card in the blah blah blah and turn on the Platform
 
-[**Return to Table of Contents**](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9371-Platform-Quick-Start-Guide)
+[**Return to Quick Start Guide Table of Contents**](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9371-Platform-Quick-Start-Guide)
