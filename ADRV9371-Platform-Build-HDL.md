@@ -1,3 +1,5 @@
+Notes: add prerequisites. eg Quartus installation.
+
 # Building A Cloned HDL Project
 
 ### A typical project diagram looks like this:
