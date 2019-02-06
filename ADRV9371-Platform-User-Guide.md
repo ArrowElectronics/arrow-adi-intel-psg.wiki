@@ -1,7 +1,5 @@
 ## Introduction
 
- 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/mitysom_adrv9371_block_diagram.PNG" width="800" />
 Note: needs to be edited.
 
 The ADRV9371 Platform is a complete development platform for applications that require high-performance radios over a wideband frequency range. It connects an Intel PSG Arria 10 SoC FPGA to an ADRV9371 evaluation board by using the space-saving high-speed JESD204B serial interface. 
