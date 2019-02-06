@@ -1,5 +1,7 @@
 ## Introduction
 
+ 
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/mitysom_adrv9371_block_diagram.PNG" width="800" />
 Note: needs to be edited.
 
 The ADRV9371 Platform is a complete development platform for applications that require high-performance radios over a wideband frequency range. It connects an Intel PSG Arria 10 SoC FPGA to an ADRV9371 evaluation board by using the space-saving high-speed JESD204B serial interface. 
@@ -18,7 +20,7 @@ o	Software defined radios (SDR)
 1. [Quick Start Guide](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9371-Platform-Quick-Start-Guide)
 2. [Build HDL](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9371-Platform-Build-HDL)
 3. [Build Linux](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9371-Platform-Build-Linux)
-4. Architecture
+4. [Architecture](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9371-Platform-Build-Linux)
 5. Additional pages
      - simple software example
      - how to port the som to a customer specific product
