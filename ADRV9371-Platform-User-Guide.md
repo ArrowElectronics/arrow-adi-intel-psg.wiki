@@ -1,3 +1,15 @@
+## Introduction
+
+The Arrow High-Speed Radio Card Development Board is a complete development platform for applications that require high-performance radios over a wideband frequency range,  with the space-saving high-speed GSPS JESD204B serial interface. 
+Featuring Analog Devices’ AD9371, a highly integrated wideband RF transceiver with integrated synthesizers and DSP functions, and the Intel Arria 10 SoC FPGA on the Critical Link MitySOM-A10S , the kit allows them to communicate across 4 serial lanes in each direction at speeds of up to 6.144Gbps per lane.  Also provided are all the timing and power components required to both develop solutions and demonstrate the capabilities of JESD204B.  
+With lane rates up to 6.144Gbps this is the ideal platform for developing a wide range of applications including:
+o	3G/4G micro and macro base stations
+o	3G/4G multicarrier picocells
+o	FDD and TDD antenna systems
+o	Microwave NLOS backhaul systems
+o	Test and measurement applications
+o	Software defined radios (SDR) 
+
 # Table of Contents
 1. [Quick Start Guide](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9371-Platform-Quick-Start-Guide)
 2. [Build HDL](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9371-Platform-Build-HDL)
