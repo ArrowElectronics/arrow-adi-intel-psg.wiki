@@ -16,10 +16,9 @@ o	Software defined radios (SDR)
 
 # Table of Contents
 1. [Quick Start Guide](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9371-Platform-Quick-Start-Guide)
-2. [Build HDL](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9371-Platform-Build-HDL)
-3. [Build Linux](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9371-Platform-Build-Linux)
-4. [Architecture](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9371-Platform-Architecture)
-5. Additional pages
+2. [Build the Example Design](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9371-Platform-Build-the-Example-Design
+3. [Architecture](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9371-Platform-Architecture)
+4. Additional pages
      - simple software example
      - how to port the som to a customer specific product
      - modify the existing hdl project (items 2 through 7)
