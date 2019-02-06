@@ -10,7 +10,7 @@ The ADRV9371 Platform is comprised of three (3) components:
 
 * Connect an RF Cables for loopback operation between J305 and J200 for the TX1/RX1 and between J306 and J201 for the TX2/RX2 channel as shown in Fig below:
 
-                  (Image Place Holder)
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/RF_Cables.PNG" width="800" />
 
 * Connect the Ethernet cable between the PC and J400 of the Critical Link Carrier board.
 
