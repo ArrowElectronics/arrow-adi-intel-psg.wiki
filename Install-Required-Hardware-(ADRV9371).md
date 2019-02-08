@@ -17,13 +17,14 @@ The ADRV9371 Platform is comprised of three (3) components:
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/RF_Cables.PNG" width="800" />
 
 
+* Connect the 12VDC power source to P700 of the Critical Link Carrier board and slide the **POWER** switch to the **ON** position.
+
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/P700_num.PNG" width="400" />
+
 * Connect the Ethernet cable between the PC and J400 of the Critical Link Carrier board.
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/J400_num.PNG" width="400" />
 
-* Connect the 12VDC power source to P700 of the Critical Link Carrier board.
-
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/P700_num.PNG" width="400" />
 
 [**Return to Quick Start Guide Table of Contents**](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9371-Platform-Quick-Start-Guide)
 
