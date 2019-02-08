@@ -21,7 +21,7 @@ o	Software defined radios (SDR)
 4. Additional pages
      - simple software example
      - how to port the som to a customer specific product
-     - [modify the existing hdl project](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9371-Platform-Build-HDL)  
+     - [modify the existing hdl project](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9371-Platform-modify-the-existing-hdl-project)  
 
 5. Appendix
      - useful links
