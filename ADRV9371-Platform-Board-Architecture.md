@@ -66,12 +66,18 @@ The major components of the Critical Link MitySOM-A10S are identified by numbers
 
 
 ## [Critical Link MitySOM-A10S Development Kit](https://www.criticallink.com/product/mitysom-a10s-development-kit/)
-•	Two FMC loopback interfaces supporting gigabit transceivers, LVDS and single-ended I/Os
-•	One quad small-form-factor pluggable (QSFP) and one SFP+ port
-•	PCIe x8 edge connector
-•	Serial digital interface (SDI) channel
-•	AC adapter power cables
-•	Ethernet and USB cables
+
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/A10S_DK_n.png" width="700" />
+
+The major components of the Critical Link MitySOM-A10S Development Kit are identified by numbers:
+
+1. MitySOM-A10S
+2. Ethernet RJ-45 interface
+3. USB-OTG interface
+4. USB-serial interface
+5. FMC loopback interfaces supporting gigabit transceivers, LVDS and single-ended I/Os
+6. PCIe x8 edge connector (optional)
+7. Power management
 
 
 
