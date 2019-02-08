@@ -1,6 +1,6 @@
 # Table of Contents
 1. [Critical Link MitySOM-A10S System On Module](#critical-link-mitysom-a10s-system-on-module)
-2. [Analog Devices ADRV9371-WPCBZ Development Board](#analog-devices-adrv9371-w-/-pcbz-development-board)
+2. [Analog Devices ADRV9371-WPCBZ Development Board](#analog-devices-adrv9371-wideband-pcbz-development-board)
 
 
 Notes      - talk to the above block diagram
@@ -114,7 +114,7 @@ Figure 8 depicts a detailed view of the Critical Link MitySOM-A10S development k
  
 Figure 26: Critical Link MitySOM-A10S Dev Kit Block Diagram
 
-## Analog Devices ADRV9371-W/PCBZ Development Board
+## Analog Devices ADRV9371-Wideband PCBZ Development Board
 The ADRV9371-W/PRBZ FMC radio card (Figure 9) features the AD9371 highly integrated RF Transceiver shown in Figure 9. 
 
  
