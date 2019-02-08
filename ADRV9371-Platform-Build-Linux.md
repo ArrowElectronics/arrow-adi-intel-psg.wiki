@@ -35,8 +35,6 @@
 
 # Build with user Linux Host  
   
-### 4b - Kernel and Device tree build instructions 
-  
 &nbsp;&nbsp;&nbsp;&nbsp;<b>a - Setting up the tool chain</b>  
   
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1. Download the Linaro toolchain: https://releases.linaro.org/components/toolchain/binaries/latest-
