@@ -12,7 +12,7 @@ Notes      - talk to the above block diagram
 
 The highly-configurable, medium-form-factor Critical Link MitySOM-A10S system on a module featuring the Intel Arria10 SoC  (system on a chip) with dual core Arm Cortex A9 32-bit RISC processors is shown in the figure (5) below.  In addition to the processor, the module includes on-board power supplies, two DDR4 RAM memory subsystems, optional eMMC, micro SD card, a fan controller, RTC, a USB 2.0 on the go (OTG) port, and a temperature sensor. The MitySOM-A10S provides a complete and flexible CPU infrastructure for highly integrated embedded systems.
 
- 
+ https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/A10S_SOM_n.PNG
 
 Figure 22: MitySOM-A10S, Critical Link Arria 10 SX FPGA System On Module
 
