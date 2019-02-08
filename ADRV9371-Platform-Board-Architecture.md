@@ -1,5 +1,15 @@
-4.	Board Descriptions
-4.1	Critical Link MitySOM-A10S System On Module
+# Table of Contents
+1. [Critical Link MitySOM-A10S System On Module](#critical-link-mitysom-a10s-system-on-module)
+2. [Analog Devices ADRV9371-W/PCBZ Development Board](#analog-devices-adrv9371-w/pcbz-development-board)
+
+
+Notes      - talk to the above block diagram
+      - provide links to an appendix (packages of bom , schematics etc)
+      - links to datasheets etc
+
+
+## Critical Link MitySOM-A10S System On Module
+
 The highly-configurable, medium-form-factor Critical Link MitySOM-A10S system on a module featuring the Intel Arria10 SoC  (system on a chip) with dual core Arm Cortex A9 32-bit RISC processors is shown in the figure (5) below.  In addition to the processor, the module includes on-board power supplies, two DDR4 RAM memory subsystems, optional eMMC, micro SD card, a fan controller, RTC, a USB 2.0 on the go (OTG) port, and a temperature sensor. The MitySOM-A10S provides a complete and flexible CPU infrastructure for highly integrated embedded systems.
 
  
@@ -104,7 +114,7 @@ Figure 8 depicts a detailed view of the Critical Link MitySOM-A10S development k
  
 Figure 26: Critical Link MitySOM-A10S Dev Kit Block Diagram
 
-4.2	Analog Devices ADRV9371-W/PCBZ Development Board
+## Analog Devices ADRV9371-W/PCBZ Development Board
 The ADRV9371-W/PRBZ FMC radio card (Figure 9) features the AD9371 highly integrated RF Transceiver shown in Figure 9. 
 
  
