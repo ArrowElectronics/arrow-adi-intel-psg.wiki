@@ -1,6 +1,6 @@
 # Table of Contents
 1. [Critical Link MitySOM-A10S System On Module](#critical-link-mitysom-a10s-system-on-module)
-2. [Analog Devices ADRV9371-W/PCBZ Development Board](#analog-devices-adrv9371-w/pcbz-development-board)
+2. [Analog Devices ADRV9371-WPCBZ Development Board](#analog-devices-adrv9371-w-/-pcbz-development-board)
 
 
 Notes      - talk to the above block diagram
