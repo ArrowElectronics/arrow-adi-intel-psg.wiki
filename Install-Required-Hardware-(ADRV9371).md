@@ -14,7 +14,7 @@ The ADRV9371 Evaluation Platform is comprised of three (3) components:
 
 3. Connect the Ethernet cable between J400 and a router on the same network as the PC.
 
-4. Plug the microSD card containing the software image into the slot on the bottom side of the SOM board.
+4. Plug the [microSD] card containing the software image into the slot on the bottom side of the SOM board.
 
 5. Slide the **POWER** switch to the **ON** position.
 
@@ -23,3 +23,4 @@ The ADRV9371 Evaluation Platform is comprised of three (3) components:
 [ADRV9371-W/PCBZ]: <https://www.arrow.com/en/products/adrv9371-wpcbz/analog-devices>
 [MitySOM-A10S development kit]: <https://www.arrow.com/en/products/80-001201/critical-link>
 [RG316 SMA RF Cables]: <https://www.arrow.com/en/products/135101-01-m0.25/amphenol-rf>
+[microSD]: <https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/Prepare-and-Install-the-SD-Card-(ADRV9371)>
