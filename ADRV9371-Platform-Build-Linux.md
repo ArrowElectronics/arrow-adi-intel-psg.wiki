@@ -1,70 +1,39 @@
-# Building a cloned Linux project  
-  
-#### The linux kernel source is held in the adi github repository.  
-  
-### Follow these steps to...  
--  [obtain a clone of the ADI Linux repository](#1---clone-the-adi-linux-repository)      
--  [build the FPGA image](#2---build-the-fpga-image)  
--  [build using Intel PSG Processes](#3---build-the-following-using-traditional-intel-psg-processes)  
--  [building the kernel](#4a---building-the-kernel)  
--  [build the kernel and device tree](#4b---kernel-and-device-tree-build-instructions)  
--  [verification process](#6---verification-of-process---rick-matsick)  
-  
+# Table of Contents
 
-### 1 - Clone the ADI linux repository
+1. [Build with provided Virtual Machine](#build-with-provided-virtual-machine)
+2. [Build with user Linux Host](#build-with-user-linux-host) 
 
-&nbsp;&nbsp;&nbsp;&nbsp;1. open a git shell such as Git BASH  
-  
+# Build with provided Virtual Machine  
 
-&nbsp;&nbsp;&nbsp;&nbsp;2. navigate to a selected directory  
-  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1. Source the environment  
 
-&nbsp;&nbsp;&nbsp;&nbsp;3. git clone [https://github.com/analogdevicesinc/linux.git](#https://github.com/analogdevicesinc/linux.git)  
+            . ~/gcc-linaro/gcc-linaro-5.5.0-2017.10-x86_64_arm-linux-gnueabi/env.sh  
   
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2. Clone the git repo  
 
-&nbsp;&nbsp;&nbsp;&nbsp;4. cd hdl  
+            git clone https://github.com/dvincelette/linux.git git status  
   
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3. Change into the new repo  
+  
+            cd linux  
 
-&nbsp;&nbsp;&nbsp;&nbsp;5. git checkout altera_4.9 ?? confirm . Does this include source for the a10 soc version of the ad9371 ?? confirm  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;4. Check out the Altera 4.9 branch  
   
+            git checkout altera_4.9  
+  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;5. Set the defconfig  
 
-The linux bootable SD card image for these soc development platforms can be downloaded here https://wiki.analog.com/resources/tools-software/linux-software/embedded_arm_images#download_linux_image
+            make socfpga_adi_defconfig  
+  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;6. Build the kernel  
+  
+            make zImage  
+  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7. Build the device tree blob  
 
-The image contains a common rootfs for all platforms. It also provides specific fpga images, devicetrees, bootloader and kernel images for each specific platform. The rootfs is based on linaro 14.04. adi has added utilities such asiiod daemon, iio oscilloscope etc. to the image. The utilities can be remotely upgraded.
+            make mitysom_a10s_devkit_adrv9371.dtb 
 
-__Below is a snapshot of the folder structure on the SD card__
-  
-
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/sd_card_folder_structure.png" width="800" />
-
-### 2 - Build the FPGA image  
-  
-&nbsp;&nbsp;&nbsp;&nbsp;use the process described in [Build HDL](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9371-Platform-Build-HDL)  
-  
-### 3 - Build the following using traditional Intel PSG processes  
-  
-&nbsp;&nbsp;&nbsp;&nbsp;a. uboot preloader  
-  
-
-&nbsp;&nbsp;&nbsp;&nbsp;b. devicetree. Use the following templates located in ___linux/arch/arm/boot/dts___ in altera_4.9 branch or master ?? confirm  
-  
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1. &nbsp;__socfpga_arria10.dtsi__  
-  
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2. &nbsp;__socfpga_arria10_socdk.dtsi__  
-  
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3. &nbsp;__adi-ad9371.dtsi__  
-  
-  
-### 4a - Building the kernel  
-  
-&nbsp;&nbsp;&nbsp;&nbsp;- modify the ___socfpga_adi_defconfig___ configuration file found in ___linux/arch/arm/configs___  in __altera_4.6__ branch _(?? A version does exist in altera_4.9 but does not include any jesd/converter drivers ??)_  
-  
-
-&nbsp;&nbsp;&nbsp;&nbsp;- Use the __altera_4.9__ branch in the adi linux tree  _(??? Need a branch that includes the ad9371 driver source in linux/drivers/adc/iio)_  
-  
+# Build with user Linux Host  
   
 ### 4b - Kernel and Device tree build instructions 
   
