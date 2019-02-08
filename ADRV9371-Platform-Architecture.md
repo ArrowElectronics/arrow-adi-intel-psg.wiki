@@ -4,12 +4,7 @@
 1. [Board architecture](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9371-Platform-Board-Architecture)
 2. [FPGA architecture](#board-architecture)
 3. [Software architecture](#board-architecture)
-1. [Quick Start Guide](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9371-Platform-Quick-Start-Guide)
-## Board architecture
 
-      - talk to the above block diagram
-      - provide links to an appendix (packages of bom , schematics etc)
-      - links to datasheets etc
 
 ## FPGA architecture
 
