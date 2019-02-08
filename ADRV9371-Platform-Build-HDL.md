@@ -1,18 +1,12 @@
+# Introduction
 
+This section describes how to download the HDL design from the ADI github repository. The designs can be built by using make in a Shell. The following steps describe how to do this.
+
+	make adrv9371.mitySOM_a10s
+	
+...will build the qsys and quartus projects and then generate and compile them. This approach guarantees quality of results for anyone initially working with these designs.
 
 # Building A Cloned HDL Project
-
- 
-
-
-  
-<br><br>
-   
-ADI uses _github_ as their open repository of choice.  All of their design source (hw & sw) is provided as clear readable text and is fully available to the public.  This includes their proprietary JESD204 Interface framework. Both hw and sw projects use a make driven flow. Hw project sources are comprised of tcl, make & hdl scripts.  HW project builds by end users are simple.  For example typing this in a shell:
-
-	make <board_design>.<base_design>
-	
-...will build the qsys and quartus projects and then generate and compile them. This approach guarantees quality of results for anyone initially working with these designs.  
   
 An installation of ___Quartus Prime Standard___ is required to build the project (this project uses ___version 18.0.0___)
   
