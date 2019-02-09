@@ -1,6 +1,6 @@
 # Table of Contents
-1. [Critical Link MitySOM-A10S System On Module](#critical-link-mitysom-a10s-system-on-module)
-2. [Critical Link MitySOM-A10S Development Kit](#critical-link-mitysom-a10s-development-kit)
+1. [Critical Link MitySOM-A10S Development Kit](#critical-link-mitysom-a10s-development-kit)
+2. [Critical Link MitySOM-A10S System On Module](#critical-link-mitysom-a10s-system-on-module)
 3. [Analog Devices ADRV9371-WPCBZ Development Board](#analog-devices-adrv9371-wideband-pcbz-development-board)
 
 
@@ -8,61 +8,6 @@ Notes      - talk to the above block diagram
       - provide links to an appendix (packages of bom , schematics etc)
       - links to datasheets etc
 
-
-## [Critical Link MitySOM-A10S System On Module](https://www.CriticalLink.com/product/mitysom-a10s/)
-
-The Critical Link MitySOM-A10S system on a module featuring the Intel Arria10 SoC  (system on a chip) with dual core Arm Cortex A9 32-bit RISC processors is a highly-configurable, medium-form-factor module.  In addition to the processor, the module includes on-board power supplies, two DDR4 RAM memory subsystems, optional eMMC, micro SD card, a fan controller, RTC, a USB 2.0 on the go (OTG) port, and a temperature sensor. The MitySOM-A10S provides a complete and flexible CPU infrastructure for highly integrated embedded systems.
-
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/A10S_SOM_n.PNG" width="500" />
-
-The major components of the Critical Link MitySOM-A10S are identified by numbers:
-
-1. Intel Arria 10 SX Processor:
-      -	Dual ARM Cortex A9 MPU
-      -	Up to 1500 MHz max clock speed
-      -	Dual NEON SIMD Coprocessors
-      -	32KB L1 Program Cache (per core)
-      -	32KB L1 Data Cache (per core)
-      -	512 KB L2 Cache (shared)
-      -	Up to 138 User FPGA I/O pins
-      -	Up to 4 additional HPS Only Pins
-      -	Twelve 8 Gbps Transceiver Pairs
-
-2. Bank 1: Up to 4 GB DDR4 
-      - 32 bits wide
-      - 8.5 GBps burst transfer rate shared with HPS
-
-3. Bank 2: Up to 2 GB DDR4
-      - 16 bits wide
-      - 4.24 GBps burst transfer rate
-
-4. JTAG connector on-module
-
-5. On board MicroSD Card Interface
-
-6. Optional eMMC
-
-7. Hirose Connector
-
-8. FMC Connector
-
-* Integrated Power Management
-* On Board USB 2.0 PHY
-* On Board RTC
-* 2 On Board Temperature Sensors
-* Power, Reset and Clock Management
-
-* Arria-10 FPGA Fabric
-      - Up to 480K Logic Elements (LE)
-      - 460MHx Global Clock
-      - Up to 28Mb M20K Memory
-      - Up to 4.3Mb MLAB Memory
-      - Up To 1368 Floating Point Multipliers 
-      - Up To 2736 Fixed Point Multipliers 
-      - 32 Global Clock Networks 
-      - Twelve 8 Gbps Transceivers 
-      - 1 x8 PCIe Hard IP Block (Up to Gen 3) 
-      - 1 x4 Bonded Set 
 
 
 ## [Critical Link MitySOM-A10S Development Kit](https://www.criticallink.com/product/mitysom-a10s-development-kit/)
@@ -80,11 +25,62 @@ The major components of the Critical Link MitySOM-A10S Development Kit are ident
 7. Power management
 
 
+## [Critical Link MitySOM-A10S System On Module](https://www.CriticalLink.com/product/mitysom-a10s/)
+
+The Critical Link MitySOM-A10S system on a module featuring the Intel Arria10 SoC  (system on a chip) with dual core Arm Cortex A9 32-bit RISC processors is a highly-configurable, medium-form-factor module.  In addition to the processor, the module includes on-board power supplies, two DDR4 RAM memory subsystems, optional eMMC, micro SD card, a fan controller, RTC, a USB 2.0 on the go (OTG) port, and a temperature sensor. The MitySOM-A10S provides a complete and flexible CPU infrastructure for highly integrated embedded systems.
+
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/A10S_SOM_n.PNG" width="500" />
+
+The major components of the Critical Link MitySOM-A10S are identified by numbers:
+
+1. Intel Arria 10 
+    - SX Processor:
+      -	Dual ARM Cortex A9 MPU
+      -	Up to 1500 MHz max clock speed
+      -	Dual NEON SIMD Coprocessors
+      -	32KB L1 Program Cache (per core)
+      -	32KB L1 Data Cache (per core)
+      -	512 KB L2 Cache (shared)
+      -	Up to 138 User FPGA I/O pins
+      -	Up to 4 additional HPS Only Pins
+      -	Twelve 8 Gbps Transceiver Pairs
+    - FPGA Fabric:
+      - Up to 480K Logic Elements (LE)
+      - 460MHx Global Clock
+      - Up to 28Mb M20K Memory
+      - Up to 4.3Mb MLAB Memory
+      - Up To 1368 Floating Point Multipliers 
+      - Up To 2736 Fixed Point Multipliers 
+      - 32 Global Clock Networks 
+      - Twelve 8 Gbps Transceivers 
+      - 1 x8 PCIe Hard IP Block (Up to Gen 3) 
+      - 1 x4 Bonded Set 
+
+2. Bank 1: Up to 4 GB DDR4 
+      - 32 bits wide
+      - 8.5 GBps burst transfer rate shared with HPS
+
+3. Bank 2: Up to 2 GB DDR4
+      - 16 bits wide
+      - 4.24 GBps burst transfer rate
+
+4. JTAG connector on-module
+
+5. On board MicroSD Card Interface (bottom side)
+
+6. Optional eMMC
+
+7. Hirose 144-pin Board-to-Board Connector
+
+8. FMC (HPC) Board-to-Board Connector
+
+* Integrated Power Management
+* On Board USB 2.0 PHY
+* On Board RTC
+* 2 On Board Temperature Sensors
+* Power, Reset and Clock Management
 
 
-
-
- 
 
 Figure 24: MitySOM-A10S Board Functional Block Diagram
 
