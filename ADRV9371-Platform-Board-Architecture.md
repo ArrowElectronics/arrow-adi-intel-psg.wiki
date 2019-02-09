@@ -1,7 +1,7 @@
 # Table of Contents
 1. [Critical Link MitySOM-A10S Development Kit](#critical-link-mitysom-a10s-development-kit)
 2. [Critical Link MitySOM-A10S System On Module](#critical-link-mitysom-a10s-system-on-module)
-3. [Analog Devices ADRV9371-WPCBZ Development Board](#analog-devices-adrv9371-wideband-pcbz-development-board)
+3. [Analog Devices ADRV9371-W/PCBZ Development Board](#analog-devices-adrv9371-wideband-pcbz-development-board)
 
 
 Notes      - talk to the above block diagram
@@ -80,75 +80,41 @@ The major components of the Critical Link MitySOM-A10S are identified by numbers
 * 2 On Board Temperature Sensors
 * Power, Reset and Clock Management
 
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/A10S_SOM_bd.PNG" width="700" />
 
 
-Figure 24: MitySOM-A10S Board Functional Block Diagram
+## [Analog Devices ADRV9371-Wideband PCBZ Development Board](https://www.analog.com/en/design-center/evaluation-hardware-and-software/evaluation-boards-kits/eval-adrv9371.html)
 
-
-
-
-
-
-
-The MitySOM Devkit with the MitySOM-A10s attached to it is shown in Figure 7 below, with components identified.
-
-
-
+The ADRV9371-W/PRBZ FMC radio card features the AD9371 highly integrated RF Transceiver. 
  
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/ADRV9371_TB_n.PNG" width="1000" />
 
-Figure 25: MitySOM Devkit with  MitySOM-A10S attached
+1. [AD9371] - Integrated, Dual RF Transceiver
 
+    - 2x Differential Transmit outputs
+    - 2x Differential Receive Inputs
+    - 2x Observation Receiver Inputs
+    - 1x Sniffer Receiver Path Input
+    - JESD2048B digital interface
 
+2. [AD7291] - 8-Channel, I2C, 12-Bit SAR ADC with Temperature Sensor
+3. EEPROM - Board ID
+4. [AD9528] - JESD204B Clock Generator with 14 LVDS/HSTL Outputs
+5. VCXO - 122.8MHz VCXO
+6. [ADP5054] - Quad Buck Regulator PMIC
 
+The develpment boardcomes with:
+* Two 8GB SD cards:
+    - One for Linux driver and IIO Scope (AD-FMC-SDCARD)
+    - One for Windows-based GUI (ADRV9371-SDCARD)
 
-
-Figure 8 depicts a detailed view of the Critical Link MitySOM-A10S development kit and IP blocks implemented in the FPGA.
- 
-Figure 26: Critical Link MitySOM-A10S Dev Kit Block Diagram
-
-## Analog Devices ADRV9371-Wideband PCBZ Development Board
-The ADRV9371-W/PRBZ FMC radio card (Figure 9) features the AD9371 highly integrated RF Transceiver shown in Figure 9. 
-
- 
-Figure 27: Analog Devices ADRV9371-W/PCBZ Development Board Top View
-
- 
-Figure 28: Analog Devices AD9371 Highly Integrated RF Transceiver
-
-In figures 11 and 12 below, the top view and the bottom view of the Analog Devices ADRV9371-W/PCBZ Development boar are shown, for identification purposes.
-
- 
-Figure 29: Analog Devices ADRV9371-W/PCBZ Development Board Top View
-
- 
-Figure 30: Analog Devices ADRV9371-W/PCBZ Development Board Bottom View
-
-Figure 13 is a block diagram of the ADRV9371-W/PCBZ Eval board (Development Board).  In this diagram one can see how the clock is being sourced from the onboard 122.88MHz voltage controller crystal oscillator feeding the AD9528 JESD204B clock generator which provides all of the clocks to both the AD9371 module and the FMC connector, where it will route to the Critical Link MitySOM A10S.  Also shown is the ADP5054 quad buck regulator integrated power solution powered by the FMC connector, the AD7291 8-channel, 12-bit SAR voltage sensor, and the hi-speed RX and Tx links connecting from the AD9371 to the FMC connector.
+The block diagram of the ADRV9371-W/PCBZ Eval board (below) shows the major components.  The clock is being sourced from the onboard 122.88MHz voltage controller crystal oscillator feeding the AD9528 JESD204B clock generator which provides all of the clocks to both the AD9371 module and the FMC connector, where it will route to the Critical Link MitySOM A10S.  Also shown is the ADP5054 quad buck regulator integrated power solution powered by the FMC connector, the AD7291 8-channel, 12-bit SAR voltage sensor, and the hi-speed RX and Tx links connecting from the AD9371 to the FMC connector.
 
 
- 
-
-Figure 31: ADRV9371-W/PCBZ Evaluation Board Block Diagram
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/adrv9371_bd.PNG" width="500" />
 
 
-
- 
-
-
-Figure 32: Analog Devices AD-FMCDAQ2-EBZ Evaluation Board Top (Left) and Bottom (Right)
-https://www.analog.com/en/design-center/evaluation-hardware-and-software/evaluation-boards-kits/EVAL-ADRV9371.html
-The ADRV9371-W/PCBZ Evaluation Board contains the following.
-•	AD9371 with
-o	2x Differential Transmit outputs
-o	2x Differential Receive Inputs
-o	2x Observation Receiver Inputs
-o	1x Sniffer Receiver Path Input
-o	JESD2048B digital interface
-•	AD9528-1 14-Output 1GHz Clock Generator
-•	FPGA Mezzanine Card (FMC) High-Speed Connector
-Also:
-•	ADP5054 Quad Buck Regulator Integrated Power Solution
-•	Miscellaneous Timing components
-•	Two 8GB SD cards
-o	One for Linux driver and IIO Scope (AD-FMC-SDCARD)
-o	One for Windows-based GUI (ADRV9371-SDCARD)
+[AD9371]: <https://www.analog.com/en/products/ad9371.html>
+[AD7291]: <https://www.analog.com/en/products/ad7291.html>
+[AD9528]: <https://www.analog.com/en/products/ad9528.html>
+[ADP5054]: <https://www.analog.com/en/products/adp5054.html>
