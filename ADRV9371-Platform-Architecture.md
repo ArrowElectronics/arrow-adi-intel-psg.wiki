@@ -1,4 +1,4 @@
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/mitysom_adrv9371_block_diagram.PNG" width="800" />
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/ad9371_platform.PNG" width="800" />
 
 # Table of Contents
 1. [Board architecture](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9371-Platform-Board-Architecture)
