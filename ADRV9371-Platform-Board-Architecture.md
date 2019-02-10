@@ -4,9 +4,7 @@
 3. [Analog Devices ADRV9371-W/PCBZ Development Board](#analog-devices-adrv9371-wideband-pcbz-development-board)
 
 
-Notes      - talk to the above block diagram
-      - provide links to an appendix (packages of bom , schematics etc)
-      - links to datasheets etc
+The block diagram above shows the data path and design components used to implement a JESD204B interface between the Arria-10's HPS and the AD9371 via the FMC connector.
 
 
 
