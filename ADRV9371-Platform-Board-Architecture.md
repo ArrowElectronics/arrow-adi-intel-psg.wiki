@@ -113,6 +113,9 @@ The block diagram of the ADRV9371-W/PCBZ Eval board (below) shows the major comp
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/adrv9371_bd.PNG" width="500" />
 
+[**Return to Board Architecture Table of Contents**](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9371-Platform-Board-Architecture)
+
+[**Return to Quick Start Guide Table of Contents**](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9371-Platform-Quick-Start-Guide)
 
 [AD9371]: <https://www.analog.com/en/products/ad9371.html>
 [AD7291]: <https://www.analog.com/en/products/ad7291.html>
