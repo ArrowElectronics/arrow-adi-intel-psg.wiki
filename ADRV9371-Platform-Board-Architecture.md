@@ -15,7 +15,6 @@ Notes      - talk to the above block diagram
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/A10S_DK_n.png" width="700" />
 
 The major components of the Critical Link MitySOM-A10S Development Kit are identified by numbers:
-
 1. MitySOM-A10S
 2. Ethernet RJ-45 interface
 3. USB-OTG interface
@@ -55,23 +54,16 @@ The major components of the Critical Link MitySOM-A10S are identified by numbers
       - Twelve 8 Gbps Transceivers 
       - 1 x8 PCIe Hard IP Block (Up to Gen 3) 
       - 1 x4 Bonded Set 
-
 2. Bank 1: Up to 4 GB DDR4 
       - 32 bits wide
       - 8.5 GBps burst transfer rate shared with HPS
-
 3. Bank 2: Up to 2 GB DDR4
       - 16 bits wide
       - 4.24 GBps burst transfer rate
-
 4. JTAG connector on-module
-
 5. On board MicroSD Card Interface (bottom side)
-
 6. Optional eMMC
-
 7. Hirose 144-pin Board-to-Board Connector
-
 8. FMC (HPC) Board-to-Board Connector
 
 * Integrated Power Management
@@ -90,13 +82,11 @@ The ADRV9371-W/PRBZ FMC radio card features the AD9371 highly integrated RF Tran
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/ADRV9371_TB_n.PNG" width="1000" />
 
 1. [AD9371] - Integrated, Dual RF Transceiver
-
     - 2x Differential Transmit outputs
     - 2x Differential Receive Inputs
     - 2x Observation Receiver Inputs
     - 1x Sniffer Receiver Path Input
     - JESD2048B digital interface
-
 2. [AD7291] - 8-Channel, I2C, 12-Bit SAR ADC with Temperature Sensor
 3. EEPROM - Board ID
 4. [AD9528] - JESD204B Clock Generator with 14 LVDS/HSTL Outputs
