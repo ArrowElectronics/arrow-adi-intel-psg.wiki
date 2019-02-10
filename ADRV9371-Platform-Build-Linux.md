@@ -37,8 +37,7 @@
   
 &nbsp;&nbsp;&nbsp;&nbsp;<b>a - Setting up the tool chain</b>  
   
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1. Download the Linaro toolchain: https://releases.linaro.org/components/toolchain/binaries/latest-
-5/arm-linux-gnueabi/gcc-linaro-5.5.0-2017.10-x86_64_arm-linux-gnueabi.tar.xz  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1. Download the Linaro toolchain: https://releases.linaro.org/components/toolchain/binaries/latest-5/arm-linux-gnueabi/gcc-linaro-5.5.0-2017.10-x86_64_arm-linux-gnueabi.tar.xz  
   
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2. Create a directory to extract the toolchain to  
@@ -100,5 +99,8 @@ Call it env.sh in ~/gcc-linaro/gcc-linaro-5.5.0-2017.10-x86_64_arm-linux-gnueabi
 linux: https://github.com/dvincelette/linux branch: altera_4.9  
 
 hdl: https://github.com/dvincelette/hdl  branch: cl_dev  
- 
-### 6 - Verification of Process - Rick Matsick  
+  
+<br><br>
+  
+**[Return to Build the Example Design](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9371-Platform-Build-the-Example-Design)**  
+**[Return to ADRV9371 Platform User Guide](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9371-Platform-User-Guide)**  
