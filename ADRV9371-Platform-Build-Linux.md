@@ -93,13 +93,6 @@ Call it env.sh in ~/gcc-linaro/gcc-linaro-5.5.0-2017.10-x86_64_arm-linux-gnueabi
 
             make mitysom_a10s_devkit_adrv9371.dtb  
   
-
-#### Dan Vincelette github repository  
-
-linux: https://github.com/dvincelette/linux branch: altera_4.9  
-
-hdl: https://github.com/dvincelette/hdl  branch: cl_dev  
-  
 <br><br>
   
 **[Return to Build the Example Design](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9371-Platform-Build-the-Example-Design)**  
