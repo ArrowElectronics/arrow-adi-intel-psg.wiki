@@ -15,5 +15,7 @@ An installation of ___Quartus Prime Standard___ is required to build the hw refe
 ### Install the VM and software  
 
 For instructions on installing the _Virtual Machine_, _Linux_, the _Network IP Scanner_, and the _IIO Oscilloscope_ visit the [Install Required Software](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/Install-Required-Software-(ADRV9371)) section of this wiki  
+  
+<br><br>  
 
 Return to [Build the Example Design](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9371-Platform-Build-the-Example-Design)
