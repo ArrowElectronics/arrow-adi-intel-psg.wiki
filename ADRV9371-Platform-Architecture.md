@@ -65,7 +65,7 @@ This module contains the PHY in the form of four (4) SERDES transceivers which c
 
 ### Receive Path
  
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/rx_path.PNG" width="900" />
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/rx_path.PNG" width="700" />
 
 The analog RF signals flow through the two coaxial cables from the TX path and back into the ADRV9371-W/PCBZ board through two additional SMA RF connectors routed to the AD9371’s 2-channel ADC. The signal is then sampled and digitized and converted back into the JESD204B standard. The Observation Receiver (OS RX) is not used in this demo.
 
@@ -83,24 +83,23 @@ The RX JESD LINK (PHY) contains two (2) Serdes transceivers running at 6.144Gbps
 ##### RX JESD IP
 The RX JESD IP has two (2) lanes for processing data from the Serdes transceivers. Each of the lanes handles link synchronization, lane alignment, character replacement, and optionally descrambling the data (if scrambled in the TX). The data goes through an elastic buffer before it exits to the RX Channel in the AD9371 IP block.
  
-Figure 19: RX JESD IP Lane
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/rx_jesd204_ip_lane.PNG" width="300" />
 
 Additional detailed information can be found at:
-
 https://wiki.analog.com/resources/fpga/peripherals/jesd204/axi_jesd204_rx
 
-##### 3.1.2.3	RX CHANNEL
+##### RX CHANNEL
 
 Each of the two (2) lanes drive a pair of rx_channel blocks each. This pair of channels splits the 32-bit incoming data into 16-bit for the I, and 16-bit for the Q processing. The RX CHANNEL has an optional DC filter and optional IQ correction circuit.
  
-Figure 20: RX CHANNEL pair
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/rx_ch_pair.PNG" width="300" />
 
-##### 3.1.2.4	RX PACK
+##### RX PACK
 The RX PACK module takes the four (4) 16-bit data streams along with their associated valid signals and packs them into a 64-bit bus to most efficiently present them to the RX DMA.
  
-Figure 21: RX CPACK
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/jesd204b_cpack.PNG" width="300" />
 
-##### 3.1.2.5	RX DMA
+##### RX DMA
 The RX DMA module contains a 256x64 FIFO which can process up to 16 bursts of 128-bytes/burst. The DMA sends data from FIFO to the DDR4 memory on the board.
 
 ## Software architecture
