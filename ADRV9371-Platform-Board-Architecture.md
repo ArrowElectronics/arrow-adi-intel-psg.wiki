@@ -4,7 +4,7 @@
 3. [Analog Devices ADRV9371-W/PCBZ Development Board](#analog-devices-adrv9371-wideband-pcbz-development-board)
 
 
-The block diagram above shows the data path and design components used to implement a JESD204B interface between the Arria-10's HPS and the AD9371 via the FMC connector.
+The 3 boards listed above are used to implement a JESD204B interface between the Arria-10's HPS and the AD9371.
 
 
 
@@ -12,8 +12,10 @@ The block diagram above shows the data path and design components used to implem
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/A10S_DK_n.png" width="700" />
 
+The Critical Link MitySOM-A10S Development Kit is comprised of 2 boards, a SOM and a carrier board. The MitySOM-A10S SOM plugs into the carrier board via 2 connectors, a hirose 144-pin, and a VITA-57 HPC FMC connector.
+
 The major components of the Critical Link MitySOM-A10S Development Kit are identified by numbers:
-1. MitySOM-A10S
+1. [MitySOM-A10S](#critical-link-mitysom-a10s-system-on-module)
 2. Ethernet RJ-45 interface
 3. USB-OTG interface
 4. USB-serial interface
