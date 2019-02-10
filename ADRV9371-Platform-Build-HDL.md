@@ -1,10 +1,10 @@
 # Introduction
 
-This section describes how to download the HDL design from the ADI github repository. The designs can be built by using make in a Shell. The following steps describe how to do this.
+This section describes how to download the HDL design from the ADI github repository. The designs can be built by using *make* in a *shell* (**Nios II command shell** is preferred). The following steps describe how to do this.  A specific example would be
 
 	make adrv9371.mitySOM_a10s
 	
-...will build the qsys and quartus projects and then generate and compile them. This approach guarantees quality of results for anyone initially working with these designs.
+This will build the **platform designer** (formerly called *qsys*) and **quartus** projects and then generate and compile them. This approach guarantees quality of results for anyone initially working with these designs.
 
 # Building A Cloned HDL Project
   
@@ -20,7 +20,12 @@ An installation of ___Quartus Prime Standard___ is required to build the project
 <br><br>  
   
 ### 1 - Install Quartus  
--a
+  
+- Visit the  [Download Center for FPGAs](http://fpgasoftware.intel.com/18.0/?edition=standard&platform=windows&download_manager=dlm3)  
+- Make sure to select standard edition and release 18.0 in the pulldowns
+- Follow the instructions on the page  
+
+ 
   
 ### 2 - Launch a Shell  
   
