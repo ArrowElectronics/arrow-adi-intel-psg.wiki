@@ -16,29 +16,24 @@ This will build the **platform designer** (formerly called *qsys*) and **quartus
 
   
 ### 1 - Launch a Shell  
+- Open a Nios II command shell for Quartus Prime 18.0    
   
 
 ### 2 - Clone the ADI HDL repository  
-&nbsp;&nbsp;&nbsp;&nbsp;a.  open a git shell such as Git BASH  
+- navigate to a selected directory  
   
-&nbsp;&nbsp;&nbsp;&nbsp;b.  navigate to a selected directory  
+- git clone  [https://github.com/analogdevicesinc/hdl.git](https://github.com/analogdevicesinc/hdl.git)  
   
-&nbsp;&nbsp;&nbsp;&nbsp;c.  git clone  [https://github.com/analogdevicesinc/hdl.git](https://github.com/analogdevicesinc/hdl.git)  
-  
-&nbsp;&nbsp;&nbsp;&nbsp;d.  Then exec the following...  
+- Then do the following...  
 
         cd hdl  
         git checkout hdl_2018_r1  
 
 
 
-### 3 - Execute the build
+### 3 - Execute the build  
 
-&nbsp;&nbsp;&nbsp;&nbsp;  a. &nbsp;open a bash shell such as the nios2 command shell  
-  
-&nbsp;&nbsp;&nbsp;&nbsp;  b. &nbsp;cd to the hdl directory  
-  
-&nbsp;&nbsp;&nbsp;&nbsp;  c. &nbsp; make adrv9371x.mitysom_a10s  
+        make adrv9371x.mitysom_a10s  
   
 <br><br>  
 
