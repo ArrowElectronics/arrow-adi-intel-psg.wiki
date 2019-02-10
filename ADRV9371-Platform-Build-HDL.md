@@ -8,29 +8,17 @@ This will build the **platform designer** (formerly called *qsys*) and **quartus
 
 # Building A Cloned HDL Project
   
-An installation of ___Quartus Prime Standard___ is required to build the project (this project uses ___version 18.0.0___)
+
+### Follow these steps to...    
+-  [launch a shell](#1---launch-a-shell)  
+-  [obtain a clone of the ADI HDL repository](#2---clone-the-adi-hdl-repository) 
+-  [execute the build](#3---execute-the-build)  
+
+  
+### 1 - Launch a Shell  
   
 
-### Follow these steps to...  
--  [install quartus](#1---clone-the-adi-hdl-repository)  
--  [launch a shell](#2---launch-a-shell)  
--  [obtain a clone of the ADI HDL repository](#3---clone-the-adi-hdl-repository) 
--  [execute the build](#4---execute-the-build)  
-
-<br><br>  
-  
-### 1 - Install Quartus  
-  
-- Visit the  [Download Center for FPGAs](http://fpgasoftware.intel.com/18.0/?edition=standard&platform=windows&download_manager=dlm3)  
-- Make sure to select standard edition and release 18.0 in the pulldowns
-- Follow the instructions on the page  
-
- 
-  
-### 2 - Launch a Shell  
-  
-
-### 3 - Clone the ADI HDL repository  
+### 2 - Clone the ADI HDL repository  
 &nbsp;&nbsp;&nbsp;&nbsp;a.  open a git shell such as Git BASH  
   
 &nbsp;&nbsp;&nbsp;&nbsp;b.  navigate to a selected directory  
@@ -44,7 +32,7 @@ An installation of ___Quartus Prime Standard___ is required to build the project
 
 
 
-### 4 - Execute the build
+### 3 - Execute the build
 
 &nbsp;&nbsp;&nbsp;&nbsp;  a. &nbsp;open a bash shell such as the nios2 command shell  
   
