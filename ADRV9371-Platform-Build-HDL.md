@@ -35,7 +35,9 @@ This will build the **platform designer** (formerly called *qsys*) and **quartus
 
         make adrv9371x.mitysom_a10s  
   
-<br><br>  
+<br><br> 
+
+The build can take a significant period of time to complete. Open and regularly refresh the adrv9371x_mitysom_a10s_quartus.txt file in a text editor to monitor progress. 
 
 **[Return to Build the Example Design](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9371-Platform-Build-the-Example-Design)**  
 **[Return to ADRV9371 Platform User Guide](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9371-Platform-User-Guide)**  
