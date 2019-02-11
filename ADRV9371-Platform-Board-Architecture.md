@@ -1,10 +1,16 @@
+ncn Note: I will be adding numbers to the 2 images below.
+
+
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/mitysom_adrv9371_block_diagram.PNG" width="800" />
+
+The ADRV9371 Platform uses 3 boards to implement a JESD204B interface between the Arria-10's HPS and the AD9371.
+
+
 # Table of Contents
 1. [Critical Link MitySOM-A10S Development Kit](#critical-link-mitysom-a10s-development-kit)
 2. [Critical Link MitySOM-A10S System On Module](#critical-link-mitysom-a10s-system-on-module)
 3. [Analog Devices ADRV9371-W/PCBZ Development Board](#analog-devices-adrv9371-wideband-pcbz-development-board)
 
-
-The 3 boards listed above are used to implement a JESD204B interface between the Arria-10's HPS and the AD9371.
 
 
 
