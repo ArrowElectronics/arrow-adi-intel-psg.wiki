@@ -2,8 +2,8 @@
 
 # Table of Contents
 1. [Board architecture](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9371-Platform-Board-Architecture)
-2. [FPGA architecture](#board-architecture)
-3. [Software architecture](#board-architecture)
+2. [FPGA architecture](#fpga-architecture)
+3. [Software architecture](#software-architecture)
 
 
 ## FPGA architecture
