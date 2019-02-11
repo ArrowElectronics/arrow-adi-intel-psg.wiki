@@ -1,7 +1,6 @@
-ncn Note: I will be adding numbers to the 2 images below.
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/assembled_kit_n.png" width="800" />
 
-
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/mitysom_adrv9371_block_diagram.PNG" width="800" />
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/adrv9371_platform_bd_n.PNG" width="800" />
 
 The ADRV9371 Platform uses 3 boards to implement a JESD204B interface between the Arria-10's HPS and the AD9371.
 
