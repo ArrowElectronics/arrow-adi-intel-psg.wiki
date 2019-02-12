@@ -50,8 +50,4 @@ $ tar -xzf placeholder.img.tar.gz
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/win32diskimager.jpg" />
 
 
-### Boot the system
-
-Place the SD card in the blah blah blah and turn on the Platform
-
 [**Return to Quick Start Guide Table of Contents**](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9371-Platform-Quick-Start-Guide)
