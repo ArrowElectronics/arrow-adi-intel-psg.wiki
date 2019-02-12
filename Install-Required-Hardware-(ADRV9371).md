@@ -35,13 +35,14 @@ The ADRV9371 Evaluation Platform is comprised of three (3) components:
 
 * #### Connect an RG316 SMA RF Cable between J305 (8) and J200 (9)
 
-* #### [Prepare the microSD card] containing the software image and plug it into the slot on the bottom side of the SOM board.
+* #### Ensure that the ***SOM POWER*** slide switch is in the ***5V**** position.
 
-5. Slide the **POWER** switch to the **ON** position.
+* #### [Prepare the microSD card](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/Prepare-and-Install-the-SD-Card-(ADRV9371)) containing the software image and plug it into the slot on the bottom side of the SOM board.
+
+* #### Slide the **POWER** switch (5) to the **ON** position.
 
 [**Return to Quick Start Guide Table of Contents**](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9371-Platform-Quick-Start-Guide)
 
 [ADRV9371-W/PCBZ]: <https://www.arrow.com/en/products/adrv9371-wpcbz/analog-devices>
 [MitySOM-A10S development kit]: <https://www.arrow.com/en/products/80-001201/critical-link>
 [RG316 SMA RF Cable]: <https://www.arrow.com/en/products/135101-01-m0.25/amphenol-rf>
-[Prepare the microSD card](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/Prepare-and-Install-the-SD-Card-(ADRV9371))
