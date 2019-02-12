@@ -44,4 +44,4 @@ The ADRV9371 Evaluation Platform is comprised of three (3) components:
 [ADRV9371-W/PCBZ]: <https://www.arrow.com/en/products/adrv9371-wpcbz/analog-devices>
 [MitySOM-A10S development kit]: <https://www.arrow.com/en/products/80-001201/critical-link>
 [RG316 SMA RF Cable]: <https://www.arrow.com/en/products/135101-01-m0.25/amphenol-rf>
-[Prepare the microSD card] 
+[Prepare the microSD card](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/Prepare-and-Install-the-SD-Card-(ADRV9371))
