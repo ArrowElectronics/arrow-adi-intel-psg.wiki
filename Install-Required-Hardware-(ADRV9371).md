@@ -8,13 +8,34 @@ The ADRV9371 Evaluation Platform is comprised of three (3) components:
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/kit_assembled.png" width="800" />
 
-1. Plug the ADRV9371 board into the FMC (J300) connector on the Critical Link carrier card.
+* #### Install the included Fansink
 
-2. Connect the 12VDC power source to P700 of the Critical Link Carrier board 
+1. Remove the backing from the underside of the heatsink to expose the thermal pad.
+2. Position the fansink on the Arria-10 with the 2-clip side closest to J1, the fan header. Make sure the 2-clip feet are under the FPGA.
 
-3. Connect the Ethernet cable between J400 and a router on the same network as the PC.
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/Fansink_2-clip.png" width="300" />
 
-4. Plug the card containing the software image into the slot on the bottom side of the SOM board.
+3. Insert the 2-tab side of provided fansink tool into the available slots on the clip and pull the handle up while pressing the clip down until it clicks under the FPGA.
+
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/Fansink_1-clip.png" width="300" />
+
+4. Plug the fan into J1.
+
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/fansink_j1.png" width="300" />
+
+
+
+* #### Plug the ADRV9371 board (1) into the FMC (J300) connector on the Critical Link carrier card.
+
+* #### Connect the 12VDC power source (2) to P700 of the Critical Link Carrier board.
+
+* #### Connect the Ethernet cable (3) between J400 and a router on the same network as the PC.
+
+* #### Connect an RG316 SMA RF Cable between J306 (6) and J201 (7)
+
+* #### Connect an RG316 SMA RF Cable between J305 (8) and J200 (9)
+
+* #### [Prepare the microSD card] containing the software image and plug it into the slot on the bottom side of the SOM board.
 
 5. Slide the **POWER** switch to the **ON** position.
 
@@ -22,4 +43,5 @@ The ADRV9371 Evaluation Platform is comprised of three (3) components:
 
 [ADRV9371-W/PCBZ]: <https://www.arrow.com/en/products/adrv9371-wpcbz/analog-devices>
 [MitySOM-A10S development kit]: <https://www.arrow.com/en/products/80-001201/critical-link>
-[RG316 SMA RF Cables]: <https://www.arrow.com/en/products/135101-01-m0.25/amphenol-rf>
+[RG316 SMA RF Cable]: <https://www.arrow.com/en/products/135101-01-m0.25/amphenol-rf>
+[Prepare the microSD card] 
