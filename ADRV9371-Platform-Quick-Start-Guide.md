@@ -1,4 +1,7 @@
 # Table of Contents
+
+Follow the steps in the order shown below.
+
 1. [Introduction](#introduction)
 2. [Prepare and Install the SD Card](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/Prepare-and-Install-the-SD-Card-(ADRV9371))
 3. [Install Required Hardware](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/Install-Required-Hardware-(ADRV9371))
