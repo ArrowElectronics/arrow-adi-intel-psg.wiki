@@ -15,7 +15,7 @@ The ADRV9371 Evaluation Platform is comprised of three (3) components:
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/Fansink_2-clip.png" width="300" />
 
-3. Insert the 2-tab side of provided fansink tool into the available slots on the clip and pull the handle up while pressing the clip down until it clicks under the FPGA.
+3. Insert the 2-tab side of the provided fansink tool into the available slots on the clip and pull the handle up while pressing the clip down until it clicks under the FPGA.
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/Fansink_1-clip.png" width="300" />
 
