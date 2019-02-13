@@ -13,15 +13,15 @@ The ADRV9371 Evaluation Platform is comprised of three (3) components:
 1. Remove the backing from the underside of the heatsink to expose the thermal pad.
 2. Position the fansink on the Arria-10 with the 2-clip side closest to J3, the fan header. Make sure the 2-clip feet are under the FPGA.
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/Fansink_2-clip.png" width="300" />
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/Fansink_2-clip.png" width="200" />
 
 3. Insert the 2-tab side of the provided fansink tool into the available slots on the clip and pull the handle up while pressing the clip down until it clicks under the FPGA.
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/Fansink_1-clip.png" width="300" />
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/Fansink_1-clip.png" width="200" />
 
 4. Plug the fan into J3.
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/fansink_j1.png" width="300" />
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/fansink_j1.png" width="200" />
 
 
 
@@ -31,9 +31,9 @@ The ADRV9371 Evaluation Platform is comprised of three (3) components:
 
 * #### Connect the Ethernet cable (#3) between J400 and a router on the same network as the PC.
 
-* #### Connect an RG316 SMA RF Cable between J306 (#6) and J201 (#7)
+* #### Connect an RG316 SMA RF Cable between J306 (#6) and J201 (#7) of the ADRV9371 board.
 
-* #### Connect an RG316 SMA RF Cable between J305 (#8) and J200 (#9)
+* #### Connect an RG316 SMA RF Cable between J305 (#8) and J200 (#9) of the ADRV9371 board.
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/RF_Cables.PNG" width="300" />
 
