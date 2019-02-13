@@ -13,7 +13,7 @@ The ADRV9371 Evaluation Platform is comprised of three (3) components:
 1. Remove the backing from the underside of the heatsink to expose the thermal pad.
 2. Position the fansink on the Arria-10 with the 2-clip side closest to J3, the fan header. Make sure the 2-clip feet are under the FPGA.
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/Fansink_2-clip.png" width="300" />
+<center><img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/Fansink_2-clip.png" width="300" /><center>
 
 3. Insert the 2-tab side of the provided fansink tool into the available slots on the clip and pull the handle up while pressing the clip down until it clicks under the FPGA.
 
