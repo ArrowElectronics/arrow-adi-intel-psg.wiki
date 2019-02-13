@@ -19,7 +19,7 @@ The ADRV9371 Evaluation Platform is comprised of three (3) components:
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/Fansink_1-clip.png" width="300" />
 
-4. Plug the fan into J1.
+4. Plug the fan into J3.
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/fansink_j1.png" width="300" />
 
