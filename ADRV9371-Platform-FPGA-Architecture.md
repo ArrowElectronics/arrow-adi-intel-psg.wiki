@@ -91,3 +91,7 @@ The RX PACK module takes the four (4) 16-bit data streams along with their assoc
 
 ##### RX DMA
 The RX DMA module contains a 256x64 FIFO which can process up to 16 bursts of 128-bytes/burst. The DMA sends data from FIFO to the DDR4 memory on the board.
+
+[**Return to Board Architecture Table of Contents**](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9371-Platform-Board-Architecture)
+
+[**Return to Platform Architecture Table of Contents**](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9371-Platform-Architecture)
