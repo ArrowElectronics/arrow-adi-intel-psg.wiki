@@ -25,21 +25,21 @@ The ADRV9371 Evaluation Platform is comprised of three (3) components:
 
 
 
-* #### Plug the ADRV9371 board (1) into the FMC (J300) connector on the Critical Link carrier card.
+* #### Plug the ADRV9371 board (#1) into the FMC (J300) connector on the Critical Link carrier card.
 
-* #### Connect the 12VDC power source (2) to P700 of the Critical Link Carrier board.
+* #### Connect the 12VDC power source (#2) to P700 of the Critical Link Carrier board.
 
-* #### Connect the Ethernet cable (3) between J400 and a router on the same network as the PC.
+* #### Connect the Ethernet cable (#3) between J400 and a router on the same network as the PC.
 
-* #### Connect an RG316 SMA RF Cable between J306 (6) and J201 (7)
+* #### Connect an RG316 SMA RF Cable between J306 (#6) and J201 (#7)
 
-* #### Connect an RG316 SMA RF Cable between J305 (8) and J200 (9)
+* #### Connect an RG316 SMA RF Cable between J305 (#8) and J200 (#9)
 
 * #### Ensure that the ***SOM POWER*** slide switch is in the ***5V**** position.
 
 * #### [Prepare the microSD card](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/Prepare-and-Install-the-SD-Card-(ADRV9371)) containing the software image and plug it into the slot on the bottom side of the SOM board.
 
-* #### Slide the **POWER** switch (5) to the **ON** position.
+* #### Slide the **POWER** switch (#5) to the **ON** position.
 
 [**Return to Quick Start Guide Table of Contents**](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9371-Platform-Quick-Start-Guide)
 
