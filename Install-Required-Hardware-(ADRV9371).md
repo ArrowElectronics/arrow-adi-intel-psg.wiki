@@ -13,15 +13,15 @@ The ADRV9371 Evaluation Platform is comprised of three (3) components:
 1. Remove the backing from the underside of the heatsink to expose the thermal pad.
 2. Position the fansink on the Arria-10 with the 2-clip side closest to J3, the fan header. Make sure the 2-clip feet are under the FPGA.
 
-<center><img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/Fansink_2-clip.png" width="300" /><center>
+<p align="center"><img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/Fansink_2-clip.png" width="300" ></p>
 
 3. Insert the 2-tab side of the provided fansink tool into the available slots on the clip and pull the handle up while pressing the clip down until it clicks under the FPGA.
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/Fansink_1-clip.png" width="300" />
+<p align="center"><img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/Fansink_1-clip.png" width="300" ></p>
 
 4. Plug the fan into J3.
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/fansink_j1.png" width="300" />
+<p align="center"><img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/fansink_j1.png" width="300" ></p>
 
 
 
@@ -35,7 +35,7 @@ The ADRV9371 Evaluation Platform is comprised of three (3) components:
 
 * #### Connect an RG316 SMA RF Cable between J305 (#8) and J200 (#9)
 
-* #### Ensure that the ***SOM POWER*** slide switch is in the ***5V**** position.
+* #### Ensure that the ***SOM POWER*** slide switch is in the ***5V*** position.
 
 * #### [Prepare the microSD card](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/Prepare-and-Install-the-SD-Card-(ADRV9371)) containing the software image and plug it into the slot on the bottom side of the SOM board.
 
