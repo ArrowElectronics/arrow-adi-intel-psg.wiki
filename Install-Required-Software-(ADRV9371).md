@@ -9,7 +9,7 @@ There are a few software components which need to be installed in order to run t
 
 ### Virtual Machine
 If running this demo on a Microsoft Windows machine, a Virtual Machine (VM) running a Linux OS is required.
-The VM needs to run inside of a 
+The VM needs to run inside of a player like VMware.
 
 #### Getting a VM
 1. Download a [VMware Workstation Player](https://www.vmware.com/products/workstation-player/workstation-player-evaluation.html) and install it.
