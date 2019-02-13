@@ -1,7 +1,7 @@
 ## Install Required Hardware
 The ADRV9371 Evaluation Platform is comprised of three (3) components:
 * Analog Devices [ADRV9371-W/PCBZ] data converter board
-* Critical Link [MitySOM-A10S development kit] p/n: 80-001201 (includes MitySOM-A10S SOM p/n: 80-001124, Ethernet cable, and AC/DC 12V@5A Power Supply)
+* Critical Link [MitySOM-A10S development kit] p/n: 80-001201 (includes MitySOM-A10S SOM p/n: 80-001124, Fansink, Ethernet cable, and AC/DC 12V@5A Power Supply)
 * (2) 9" [RG316 SMA RF Cables]
 
 ### Assemble the Hardware
