@@ -16,11 +16,19 @@ This will build the **platform designer** (formerly called *qsys*) and **quartus
 
   
 ### 1 - Launch a Shell  
-- Open a Nios II command shell for Quartus Prime 18.0    
+- Open a Nios II command shell for Quartus Prime 18.0 from your install area:  
+<br>    
+  
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/Nios_II_command_shell_select.png" width="700" />
   
 
 ### 2 - Clone the ADI HDL repository  
-- navigate to a selected directory  
+- create and navigate to a selected directory where the project will be stored  
+  
+        $ cd <path to ADRV9371 project location on your machine>
+        $ mkdir <ADRV9371 projectname>
+        $ cd <ADRV9371 projectname>  
+ 
   
 - git clone  [https://github.com/analogdevicesinc/hdl.git](https://github.com/analogdevicesinc/hdl.git)  
   
