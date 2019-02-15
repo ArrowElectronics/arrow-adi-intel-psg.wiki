@@ -15,4 +15,4 @@ For instructions on installing the _Virtual Machine_ visit the [Install Required
   
 <br><br>  
 
-Return to [Build the Example Design](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9371-Platform-Build-the-Example-Design)
+__[Return to Build the Example Design](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9371-Platform-Build-the-Example-Design)__
