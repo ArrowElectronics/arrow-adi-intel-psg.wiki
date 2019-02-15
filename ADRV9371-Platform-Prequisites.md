@@ -7,7 +7,7 @@ An installation of ___Quartus Prime Standard___ is required to build the hw refe
 - Download the tools from the [Download Center for FPGAs](http://fpgasoftware.intel.com/18.0/?edition=standard&platform=windows&download_manager=dlm3)  
 - Make sure to select ___standard edition___ and ___release 18.0___ in the pulldowns
 - Follow the instructions on the page.  
-- Obtain licenses for Quartus. You can request an evaluation license online.
+- Obtain [licenses](https://www.intel.com/content/www/us/en/programmable/support/support-resources/support-centers/licensing.html) for Quartus. You can request an evaluation license online.
   
 ### Install the VM and software  
 
