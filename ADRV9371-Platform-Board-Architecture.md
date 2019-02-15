@@ -82,11 +82,11 @@ The major components of the Critical Link MitySOM-A10S are identified by numbers
 
 ## [Analog Devices ADRV9371-Wideband PCBZ Development Board](https://www.analog.com/en/design-center/evaluation-hardware-and-software/evaluation-boards-kits/eval-adrv9371.html)
 
-The ADRV9371-W/PRBZ FMC radio card features the AD9371 highly integrated RF Transceiver. 
+The ADRV9371-W/PRBZ FMC radio card features the [AD9371] highly integrated RF Transceiver. 
  
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/ADRV9371_TB_n.PNG" width="1000" />
 
-1. [AD9371] - Integrated, Dual RF Transceiver
+1. [AD9371 Integrated, Dual RF Transceiver](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/ad9371_full_bd.PNG)
     - 2x Differential Transmit outputs
     - 2x Differential Receive Inputs
     - 2x Observation Receiver Inputs
