@@ -8,7 +8,7 @@ This can be done with a Linux or Windows host. Both sets of instructions are lis
 
 ### Copy the bootable image to the SD card using a Linux host
 
- Excercise caution: dd targeted at an incorrect drive letter can brick your computer.
+ Exercise caution: dd targeted at an incorrect drive letter can brick your computer.
 
 1. Download the SD card image [mitysom_a10_9371_20190212r1.tar.gz](https://s3.amazonaws.com/arrow_sjk/mitysom_a10_9371_20190212r1.tar.gz)
 
