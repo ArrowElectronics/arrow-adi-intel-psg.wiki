@@ -7,8 +7,8 @@ An installation of ___Quartus Prime Standard___ is required to build the hw refe
 - Download the tools from the [Download Center for FPGAs](http://fpgasoftware.intel.com/18.0/?edition=standard&platform=windows&download_manager=dlm3)  
 - Make sure to select ___standard edition___ and ___release 18.0___ in the pulldowns
 - Follow the instructions on the page.  
-- Obtain [licenses](https://www.intel.com/content/www/us/en/programmable/support/support-resources/support-centers/licensing.html) for Quartus. ~~You can request an evaluation license online.~~  _is this true?  Im not sure they can_
-  
+- To obtain a quartus license, visit the [Self-Service Licensing Center](https://www.intel.com/content/www/us/en/programmable/support/support-resources/support-centers/licensing.html).  For a temporary license, select ___Generate Companion or Temporary Licenses___  in the navigation table.  
+
 ### Install the VM and software  
 
 For instructions on installing the _Virtual Machine_ visit the [Install Required Software](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/Install-Required-Software-(ADRV9371)) section of this wiki. 
