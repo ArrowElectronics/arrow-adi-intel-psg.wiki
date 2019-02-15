@@ -35,18 +35,21 @@ The shell will look something like this:
         $ cd <ADRV9371 projectname>  
  
   
-- git clone  [https://github.com/analogdevicesinc/hdl.git](https://github.com/analogdevicesinc/hdl.git)  
+- exec the clone command  
   
-- Then do the following...  
+        $ git clone https://github.com/analogdevicesinc/hdl.git  
 
-        cd hdl  
-        git checkout hdl_2018_r1  
+  
+- then do the following to update the files in the working tree...  
+
+        $ cd hdl  
+        $ git checkout hdl_2018_r1  
 
 
 
 ### 3 - Execute the build  
 
-        make adrv9371x.mitysom_a10s  
+        $ make adrv9371x.mitysom_a10s  
   
 The build can take a significant period of time to complete. Open and regularly refresh the adrv9371x_mitysom_a10s_quartus.txt file in a text editor to monitor progress. This is located in the hdl/projects/adrv9371x/mitysom_a10s subdirectory.
 
