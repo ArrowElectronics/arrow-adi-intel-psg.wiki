@@ -24,6 +24,8 @@ The ADRV9371 Evaluation Platform is comprised of three (3) components:
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/fansink_j1.png" width="200" />
 
 
+<br></br>
+***Note:*** The (#1) - (#9) labels reference the yellow dots on the figure above.
 
 * #### Plug the ADRV9371 board (#1) into the FMC (J300) connector on the Critical Link carrier card.
 
