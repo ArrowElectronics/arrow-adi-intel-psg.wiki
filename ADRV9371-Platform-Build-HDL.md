@@ -2,7 +2,7 @@
 
 This section describes how to download the HDL design from the ADI github repository. The designs can be built by using *make* in a *shell* (**Nios II command shell** is preferred). The following steps describe how to do this.  A specific example would be
 
-	make adrv9371.mitySOM_a10s
+	$ make adrv9371.mitySOM_a10s
 	
 This will build the **platform designer** (formerly called *qsys*) and **quartus** projects and then generate and compile them. This approach guarantees quality of results for anyone initially working with these designs.
 
