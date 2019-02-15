@@ -30,7 +30,7 @@ This makefile includes a generic project-altera.mk which will perform builds for
 The following files must be present for a successful build flow in these **specific** folders  
   
 
-1. __project/<board_design>/base_design>__  
+1. project/<board_design>/base_design>  
     - system_top.v -top level verilog hdl file  
     - system_qsys -top level qsys tcl file.  Qsys system is subdivided into three main sections  
     - projects/common/<base_design>/<base_design>_system_qsys.tcl -common system peripherals such as hps component, hps ddr4, gpio, spi master, gpio etc  
