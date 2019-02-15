@@ -86,7 +86,7 @@ The ADRV9371-W/PRBZ FMC radio card features the [AD9371] highly integrated RF Tr
  
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/ADRV9371_TB_n.PNG" width="1000" />
 
-1. [AD9371 Integrated, Dual RF Transceiver](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/ad9371_full_bd.PNG)
+1. [AD9371 Integrated, Dual RF Transceiver](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/AD9371-Device-Architecture)
     - 2x Differential Transmit outputs
     - 2x Differential Receive Inputs
     - 2x Observation Receiver Inputs
