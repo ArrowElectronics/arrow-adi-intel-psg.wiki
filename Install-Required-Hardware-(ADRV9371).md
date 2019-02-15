@@ -31,7 +31,7 @@ The ADRV9371 Evaluation Platform is comprised of three (3) components:
 
 * #### Connect the 12VDC power source (#2) to P700 of the Critical Link Carrier board.
 
-* #### Connect the Ethernet cable (#3) between J400 and a router on the same network as the PC.
+* #### Connect the Ethernet cable (#3) between J400 and a PC.
 
 * #### Connect an RG316 SMA RF Cable between J306 (#6) and J201 (#7) of the ADRV9371 board.
 
