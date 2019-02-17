@@ -16,7 +16,7 @@ This will build the **platform designer** (formerly called *qsys*) and **quartus
 
   
 ### 1 - Launch a Shell  
-- Open a Nios II command shell for Quartus Prime 18.0 from your install area:  
+- Open a Nios II command shell for Quartus Prime&trade; 18.0 from your install area:  
 <br>    
   
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/Nios_II_command_shell_select.png" width="700" />  
@@ -53,7 +53,7 @@ The shell will look something like this:
   
 The build can take a significant period of time to complete. Open and regularly refresh the adrv9371x_mitysom_a10s_quartus.txt file in a text editor to monitor progress. This is located in the hdl/projects/adrv9371x/mitysom_a10s subdirectory.
 
-When this has completed use Quartus and Platform Designer to view the project.
+When this has completed use Quartus&trade; and Platform Designer&trade; to view the project.
   
 <br>  
 
