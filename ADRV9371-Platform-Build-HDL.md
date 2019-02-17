@@ -1,10 +1,10 @@
 # Introduction
 
-This section describes how to download the HDL design from the ADI github repository. The designs can be built by using *make* in a *shell* (**Nios II command shell** is preferred). The following steps describe how to do this.  A specific example would be
+This section describes how to download the HDL design from the ADI github repository. The designs can be built by using *make* in a *shell* (**Nios II&trade; command shell** is preferred. as it is native to the Quartus&trade; env). The following steps describe how to do this.  A specific example would be
 
 	$ make adrv9371.mitySOM_a10s
 	
-This will build the **platform designer** (formerly called *qsys*) and **quartus** projects and then generate and compile them. This approach guarantees quality of results for anyone initially working with these designs.
+This will build the **Platform Designer&trade;** (formerly called *QSys&trade;*) and **Quartus&trade;** projects, and then generate and compile them. This approach guarantees quality of results for anyone initially working with these designs.
 
 # Building A Cloned HDL Project
   
@@ -16,7 +16,7 @@ This will build the **platform designer** (formerly called *qsys*) and **quartus
 
   
 ### 1 - Launch a Shell  
-- Open a Nios II command shell for Quartus Prime&trade; 18.0 from your install area:  
+- Open a Nios II&trade; command shell for Quartus Prime&trade; 18.0 from your install area:  
 <br>    
   
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/Nios_II_command_shell_select.png" width="700" />  
