@@ -6,21 +6,21 @@ The ADRV9371 Platform uses 3 boards to implement a JESD204B interface between th
 
 
 # Table of Contents
-1. [Critical Link MitySOM-A10S Development Kit](#critical-link-mitysom-a10s-development-kit)
-2. [Critical Link MitySOM-A10S System On Module](#critical-link-mitysom-a10s-system-on-module)
-3. [Analog Devices ADRV9371-W/PCBZ Development Board](#analog-devices-adrv9371-wideband-pcbz-development-board)
+1. [Critical Link MitySOM-A10S&trade; Development Kit](#critical-link-mitysom-a10s-development-kit)
+2. [Critical Link MitySOM-A10S&trade; System On Module](#critical-link-mitysom-a10s-system-on-module)
+3. [Analog Devices ADRV9371-W/PCBZ&trade; Development Board](#analog-devices-adrv9371-wideband-pcbz-development-board)
 
 
 
 
-## [Critical Link MitySOM-A10S Development Kit](https://www.criticallink.com/product/mitysom-a10s-development-kit/)
+## [Critical Link MitySOM-A10S&trade; Development Kit](https://www.criticallink.com/product/mitysom-a10s-development-kit/)
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/A10S_DK_n.png" width="700" />
 
-The Critical Link MitySOM-A10S Development Kit is comprised of 2 boards, a SOM and a carrier board. The MitySOM-A10S SOM plugs into the carrier board via 2 connectors, a hirose 144-pin, and a VITA-57 HPC FMC connector.
+The Critical Link MitySOM-A10S&trade; Development Kit is comprised of 2 boards, a SOM and a carrier board. The MitySOM-A10S&trade; SOM plugs into the carrier board via 2 connectors, a hirose 144-pin, and a VITA-57 HPC FMC connector.
 
-The major components of the Critical Link MitySOM-A10S Development Kit are identified by numbers:
-1. [MitySOM-A10S](#critical-link-mitysom-a10s-system-on-module)
+The major components of the Critical Link MitySOM-A10S&trade; Development Kit are identified by numbers:
+1. [MitySOM-A10S&trade;](#critical-link-mitysom-a10s-system-on-module)
 2. Ethernet RJ-45 interface
 3. USB-OTG interface
 4. USB-serial interface
@@ -29,17 +29,17 @@ The major components of the Critical Link MitySOM-A10S Development Kit are ident
 7. Power management
 
 
-## [Critical Link MitySOM-A10S System On Module](https://www.CriticalLink.com/product/mitysom-a10s/)
+## [Critical Link MitySOM-A10S&trade; System On Module](https://www.CriticalLink.com/product/mitysom-a10s/)
 
-The Critical Link MitySOM-A10S system on a module featuring the Intel Arria10 SoC  (system on a chip) with dual core Arm Cortex A9 32-bit RISC processors is a highly-configurable, medium-form-factor module.  In addition to the processor, the module includes on-board power supplies, two DDR4 RAM memory subsystems, optional eMMC, micro SD card, a fan controller, RTC, a USB 2.0 on the go (OTG) port, and a temperature sensor. The MitySOM-A10S provides a complete and flexible CPU infrastructure for highly integrated embedded systems.
+The Critical Link MitySOM-A10S&trade; system on a module featuring the Intel Arria10 SoC&trade;  (system on a chip) with dual core Arm Cortex&trade; A9 32-bit RISC processors is a highly-configurable, medium-form-factor module.  In addition to the processor, the module includes on-board power supplies, two DDR4 RAM memory subsystems, optional eMMC, micro SD card, a fan controller, RTC, a USB 2.0 on the go (OTG) port, and a temperature sensor. The MitySOM-A10S&trade; provides a complete and flexible CPU infrastructure for highly integrated embedded systems.
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/A10S_SOM_n.PNG" width="500" />
 
-The major components of the Critical Link MitySOM-A10S are identified by numbers:
+The major components of the Critical Link MitySOM-A10S&trade; are identified by numbers:
 
-1. Intel Arria 10 
+1. Intel Arria 10&trade;  
     - SX Processor:
-      -	Dual ARM Cortex A9 MPU
+      -	Dual ARM Cortex&trade; A9 MPU
       -	Up to 1500 MHz max clock speed
       -	Dual NEON SIMD Coprocessors
       -	32KB L1 Program Cache (per core)
@@ -56,15 +56,15 @@ The major components of the Critical Link MitySOM-A10S are identified by numbers
       - Up To 1368 Floating Point Multipliers 
       - Up To 2736 Fixed Point Multipliers 
       - 32 Global Clock Networks 
-      - Twelve 8 Gbps Transceivers 
+      - Twelve 8Gbps Transceivers 
       - 1 x8 PCIe Hard IP Block (Up to Gen 3) 
       - 1 x4 Bonded Set 
-2. Bank 1: Up to 4 GB DDR4 
-      - 32 bits wide
-      - 8.5 GBps burst transfer rate shared with HPS
-3. Bank 2: Up to 2 GB DDR4
-      - 16 bits wide
-      - 4.24 GBps burst transfer rate
+2. Bank 1: Up to 4GB DDR4 
+      - 32-bits wide
+      - 8.5GBps burst transfer rate shared with HPS
+3. Bank 2: Up to 2GB DDR4
+      - 16-bits wide
+      - 4.24GBps burst transfer rate
 4. JTAG connector on-module
 5. On board MicroSD Card Interface (bottom side)
 6. Optional eMMC
@@ -74,7 +74,7 @@ The major components of the Critical Link MitySOM-A10S are identified by numbers
 * Integrated Power Management
 * On Board USB 2.0 PHY
 * On Board RTC
-* 2 On Board Temperature Sensors
+* 2 On-Board Temperature Sensors
 * Power, Reset and Clock Management
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/A10S_SOM_bd.PNG" width="700" />
@@ -82,7 +82,7 @@ The major components of the Critical Link MitySOM-A10S are identified by numbers
 
 ## [Analog Devices ADRV9371-Wideband PCBZ Development Board](https://www.analog.com/en/design-center/evaluation-hardware-and-software/evaluation-boards-kits/eval-adrv9371.html)
 
-The ADRV9371-W/PRBZ FMC radio card features the [AD9371] highly integrated RF Transceiver. 
+The ADRV9371-W/PRBZ&trade; FMC radio card features the [AD9371] highly integrated RF Transceiver. 
  
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/ADRV9371_TB_n.PNG" width="1000" />
 
