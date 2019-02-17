@@ -110,7 +110,7 @@ The block diagram of the ADRV9371-W/PCBZ&trade; Eval board (below) shows the maj
   
 <br><br>  
   
-[**Return to Board Architecture Table of Contents**](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9371-Platform-Board-Architecture)  
+[**Return to Board Architecture Table of Contents**](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9371-Platform-Board-Architecture#table-of-contents)  
   
 
 [**Return to Platform Architecture Table of Contents**](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9371-Platform-Architecture)
