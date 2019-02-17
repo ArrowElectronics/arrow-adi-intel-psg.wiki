@@ -2,7 +2,7 @@ Several tool installations are required to build the example. &nbsp;You will nee
 - ___Quartus Prime Standard&trade;___ to build the project (this project uses ___version 18.0.0___)  _(see below)_
 - [A linux virtual machine](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/Install-Required-Software-(ADRV9371)#virtual-machine) or a standalone linux host
 
-### Install the Intel PSG development tools  
+### Install the Intel PSG&trade; development tools  
 An installation of ___Quartus Prime Standard&trade;___ is required to build the hw reference design (this project uses ___version 18.0.0___)  
 - Download the tools from the [Download Center for FPGAs](http://fpgasoftware.intel.com/18.0/?edition=standard&platform=windows&download_manager=dlm3)  
 - Make sure to select ___standard edition___ and ___release 18.0___ in the pulldowns
