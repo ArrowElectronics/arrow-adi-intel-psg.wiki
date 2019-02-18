@@ -35,7 +35,7 @@ As a prerequisite the [hdl must be built](https://github.com/ArrowElectronics/ar
 ## Build with user Linux Host  
 ### a - Setting up the tool chain  
   
-1. Download the [Linaro toolchain](https://releases.linaro.org/components/toolchain/binaries/latest-5/arm-linux-gnueabi/gcc-linaro-5.5.0-2017.10-x86_64_arm-linux-gnueabi.tar.xz)  
+1. Download the [Intel SoC FPGA Embedded Development Suite](http://fpgasoftware.intel.com/soceds/18.0/?edition=standard&platform=linux&download_manager=dlm3)  
   
 
 2. Create a directory where the toolchain will be extracted  
