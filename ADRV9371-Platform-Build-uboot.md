@@ -27,7 +27,7 @@ As a prerequisite the [hdl must be built](https://github.com/ArrowElectronics/ar
   
 5. Build uboot
 
-        $ cd <hdl repository>/hdl/project/adrv9371x/mitysom_a10s/software/uboot
+        $ cd <hdl repository>/hdl/project/adrv9371x/mitysom_a10s/software/uboot_bsp
         $ make  
   
 6. uboot_w_dtb-mkpimage.bin is located in the uboot_bsp directory 
