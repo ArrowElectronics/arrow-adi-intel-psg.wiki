@@ -22,5 +22,21 @@ Physical layer peripherals are responsible for interfacing and configuring the h
 
 - [UTIL_ADXCVR](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/util_adxcvr): JESD204B Gigabit Transceiver Interface Peripheral for Intel PSG FPGAs
 
+#### Link Layer
+
+Link layer peripherals are responsible for JESD204B protocol handling, including scrambling/descrambling, lane alignment, character replacement and alignment monitoring.
+
+  * [JESD204B Transmit Peripheral](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/axi_esd204_tx): JESD204B Link Layer Transmit Peripheral
+  * [JESD204B Receive Peripheral](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/axi_esd204_rx): JESD204B Link Layer Receive Peripheral
+
+==== Transport Layer ====
+
+Transport layer peripherals are responsible for converter specific data framing and de-framing.
+
+  * [[resources:fpga:peripherals:jesd204:jesd204_tpl_adc|ADC JESD204B Transport Peripheral]] : JESD204B Transport Layer Receive Peripheral 
+  * [[resources:fpga:peripherals:jesd204:jesd204_tpl_dac|DAC JESD204B Transport Peripheral]] : JESD204B Transport Layer Transmit Peripheral 
+
+
+
 
 __[Return to Arrow High-Speed Converter Platforms](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki)__
