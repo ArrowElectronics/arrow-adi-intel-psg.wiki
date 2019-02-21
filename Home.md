@@ -6,7 +6,8 @@
 1. [Introduction](#introduction)
 2. [Platforms](#platforms)
 3. [JESD204B IP stack](#jesd204b-ip-stack)
-3. [IIO Oscilloscope](#iio-oscilloscope)
+3. [IIO Oscilloscope](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/iio-oscilloscope)
+
 4. [IIO](#iio)
 5. [LibIIO](#libiio)
 6. [Terms of Use](#terms-of-use)
@@ -45,7 +46,6 @@ The following platforms are available
 
 
 ## JESD204B IP Stack
-## [IIO Oscilloscope](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/iio-oscilloscope)
 
 ## IIO
 ## LibIIO
