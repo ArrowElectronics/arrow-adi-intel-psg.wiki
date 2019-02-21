@@ -1,0 +1,277 @@
+## JESD204B Link Transmit Peripheral
+
+The Analog Devices JESD204B Link Transmit Peripheral implements the link layer handling of a JESD204B transmit logic device. This includes handling of the SYSREF and SYNC~ and controlling the [[#link_state_machine|link state machine]] accordingly as well as performing per lane scrambling and character replacement. It has been designed for interoperability with [[#supported_devices|Analog Devices JESD204B DAC converter products]].
+
+To form a complete JESD204B transmit logic device it has to be combined with a [[.:#physical_layer|PHY layer]] and [[.:#transport_layer|transport layer]] peripheral.
+
+### Features
+
+  * Subclass 0 and Subclass 1 support
+  * Deterministic Latency (for Subclass 1 operation)
+  * Runtime re-configurability through memory-mapped register interface (AXI4)
+  * Interrupts for event notification
+  * Diagnostics
+  * Max Lanerate: 15 Gbps
+  * Low Latency
+  * Independent per lane enable/disable
+
+### Block Diagram
+
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/axi_jesd204_tx.png" width="700" />
+
+
+### Theory of Operation
+
+The JESD204B transmit peripheral consists of two main components. The register map and the link processor. Both components are fully asynchronous and are clocked by independent clocks. The register map is in the ___s_axi_aclk___ clock domain, while the link processor is in the ___device_clk___ clock domain.
+
+The register map is used to configure the operational parameters of the link processor as well as to query the current state of the link processor. The link processor itself is responsible for handling the JESD204B link layer protocol.
+
+### Interfaces and Signals
+
+#### Register Map Configuration Interface
+
+The register map configuration interface can be accessed through the [[AXI4-Lite]] ''S_AXI'' interface. The interface is synchronous to the ___s_axi_aclk___. The ___s_axi_aresetn___ signal is used to reset the peripheral and should be asserted during system startup until the ___s_axi_aclk___ is active and stable. De-assertion of the reset signal should by synchronous to ___s_axi_aclk___.
+
+#### JESD204B Control Signals
+
+The ___sync___ and ___sysref___ signals corresponds to the SYNC~ and SYSREF signals of the JESD204B specification. These are signals generated externally and need to be connected to the peripheral for correct operation.
+
+The ___sysref___ signal is optional and only required to achieve deterministic latency in subclass 1 mode operation. If the ___sysref___ signal is not connected software needs to configure the peripheral accordingly to indicate this.
+
+When the ___sysref___ signal is used, in order to ensure correct operation, it is important that setup and hold of the external signal relative to the ___device_clk___ signal are met. Otherwise deterministic latency can not be guaranteed.
+
+#### Transceiver Interface (TX_PHYn)
+
+For each lane the peripheral has one corresponding ''TX_PHY'' interface. These interfaces provide the pre-processed physical layer data. The TX_PHY interfaces should be connected to the down-stream physical layer transceiver peripheral.
+
+The physical layer peripheral receiving data from these interfaces are responsible for performing the final 8b10b mapping as well as serializing the data and transmitting it on the physical CML differential high-speed serial lane.
+
+=== User Data Interface (TX_DATA) ===
+
+User data is accepted on the the [[AXI4-Stream]] ''TX_DATA'' interface. The interface is a reduced AXI4-Stream interface and only features the TREADY flow control signal, but not the TVALID flow control signal. The behavior of the interface is as if the TVALID signal was always asserted. This means as soon as tx_ready is asserted a continuous stream of user data must be provided on tx_data.
+
+{{ :resources:fpga:peripherals:jesd204:jesd204_tx_tx_data_timing.png |TX_DATA timing}}
+
+After reset and during link initialization the ''tx_ready'' signal is de-asserted. As soon as the [[#user_data_phase_data|User Data Phase]] is entered the ''tx_ready'' will be asserted to indicate that the peripheral is now accepting and processing the data from the ''tx_data'' signal. The ''tx_ready'' signal stays asserted until the link is either deactivated or re-initialized.
+
+{{ :resources:fpga:peripherals:jesd204:octets_mapping.png|}}
+
+Typically the ''TX_DATA'' interface is connected to a JESD204B transport layer peripheral that provides framed and lane mapped data. The internal data path width of the peripheral is four, this means that four octets per lane are processed in parallel. When in the user data phase the peripheral expects to receive data for four octets for each lane in each beat.
+
+This means that ''TX_DATA'' interface is 32 * ''NUM_LANES'' bits wide. With each block of consecutive 32 bits corresponding to one lane. The lowest 32 bits correspond to the first lane, while the highest 32 bits correspond to the last lane. Each lane specific 32 bit block corresponds to four octets each 8 bits wide. The temporal ordering of the octets is from LSB to MSB, this means the octet placed in the lowest 8 bits is transmitted first, the octet placed in the highest 8 bits is transmitted last.
+
+Data corresponding to lanes that have been disabled are ignored and their value is don't care.
+
+<WRAP clear></WRAP>
+
+==== Configuration Interface ====
+
+The peripheral features a register map configuration interface that can be accessed through the AXI4-Lite ''S_AXI'' port. The register map can be used to configure the peripherals operational parameters, query the current status of the device and query the features supported by the device.
+
+=== Peripheral Identification and HDL Synthesis Settings ===
+
+The peripheral contains multiple registers that allow the identification of the peripheral as well as the discovery of features that were configured at HDL synthesis time. Apart from the ''SCRATCH'' register all registers in this section are read-only and write to them will be ignored.
+
+The ''VERSION'' (''0x000'') register contains the version of the peripheral. The version determines the register map layout and general features supported by the peripheral. The version number follows [[http://semver.org/|semantic versioning]]. Increments in the major number indicate backward incompatible changes, increments in the minor number indicate backward compatible changes, patch letter increments indicate a bug fix.
+
+The ''PERIPHERAL_ID'' (''0x004'') register contains the value of the ''ID'' HDL configuration parameter that was set during synthesis. Its primary function is to allow to distinguish between multiple instances of the peripheral in the same design. 
+
+The ''SCRATCH'' (''0x008'') register is a general purpose 32-bit register that can be set to an arbitrary values. Reading the register will yield the value previously written (The value will be cleared when the peripheral is reset). Its content does not affect the operation of the peripheral. It can be used by software to test whether the register map is accessible or store custom peripheral associated data.
+
+The ''IDENTIFICATION'' (''0x00c'') register contains the value of ''"204T"''. This value is unique to this type of peripheral and can be used to ensure that the peripheral exists at the expected location in the memory mapped IO register space.
+
+The ''SYNTH_NUM_LANES'' (''0x010'') register contains the value of the ''NUM_LANES'' HDL configuration parameter that was set during synthesis. It corresponds to the maximum of lanes supported by the peripheral. Possible values are between ''1'' and ''32''.
+
+The ''SYNTH_DATA_PATH_WIDTH'' (''0x014'') register contains the value of the internal data path width per lane in octets. This is how many octets are processed in parallel on each lane and affects the restrictions of possible values for certain runtime configuration registers. The value is encoded as the log2() of the data path width. Possible values are:
+
+  * 1: Internal data path width is 2
+  * 2: Internal data path width is 4
+  * 3: Internal data path width is 8
+
+=== Interrupt Handling ===
+
+Interrupt processing is handled by three closely related registers. All three registers follow the same layout, each bit in the register corresponds to one particular interrupt.
+
+When an interrupt event occurs it is recorded in the ''IRQ_SOURCE'' (''0x088'') register. For a recorded interrupt event the corresponding bit is set to 1. If an interrupt event occurs while the bit is already set to 1 it will stay set to 1.
+
+The ''IRQ_ENABLE'' (''0x080'') register controls how recorded interrupt events propagate. An interrupt is considered to be enabled if the corresponding bit in the ''IRQ_ENABLE'' register is set to 1, it is considered to be disabled if the bit is set to 0.
+
+Disabling an interrupt will not prevent it from being recorded, but only its propagation. This means if an interrupt event was previously recorded while the interrupt was disabled and the interrupt is being enabled the interrupt event will then propagate.
+
+An interrupt event that has been recorded and is enabled propagates to the ''IRQ_PENDING'' (''0x084'') register. The corresponding bit for such an interrupt will read as 1. Disabled or interrupts for which no events have been recorded will read as 0. Also if at least one interrupt has been recorded and is enabled the external ''irq'' signal will be asserted to signal the IRQ event to the upstream IRQ controller.
+
+A recorded interrupt event can be cleared (or acknowledged) by writing a 1 to the corresponding bit to either the ''IRQ_SOURCE'' or ''IRQ_PENDING'' register. It is possible to clear multiple interrupt events at the same time by setting multiple bits in a single write operation.
+
+For more details regarding interrupt operation see the [[#interrupts|interrupts section]] of this document.
+
+=== Link Control ===
+
+The ''LINK_DISABLE'' (''0x0c0'') register is used to control the link state and switch between enabled and disabled. While the link is disabled its state machine will remain in reset and it will not react to any external event like the ''SYSREF'' or ''SYNC~'' signals.
+
+Writing a 0 to the ''LINK_DISABLE'' register will enable the link. While the link state is changing from disabled to enabled it will go through a short initialization procedure, which will take a few clock cycles. To check whether the initialization procedure has completed and the link is fully operational the ''LINK_STATE'' (''0x0c4'') register can be checked. This register will contain a 1 when the link is fully enabled and will contain a 0 while it is disabled or going through the initialization procedure.
+
+Writing a 1 to the ''LINK_DISABLE'' register will immediately disable the link.
+
+The ''EXTERNAL_RESET'' (''[1]'') bit in the ''LINK_STATE'' register indicates whether the external link reset signal is asserted (''1'') or de-asserted (''0''). When the external link reset is asserted the link is disabled regardless of the setting of ''LINK_DISABLE''. The external link reset is controlled by the fabric and might be asserted if the link clock is not stable yet.
+
+=== Multi-link Control ===
+
+A multi-link is a link where multiple converter devices are connected to a single logic device (FPGA). All links involved in a multi-link are synchronous and established at the same time. For a TX link, this means that the FPGA receives multiple SYNC signals, one for each link. 
+
+The ''MULTI_LINK_DISABLE'' register allows activating or deactivating each ''SYNC~'' lines independently. This is useful when depending on the use case profile some converter devices are supposed to be disabled.
+
+=== Link Configuration ===
+
+The link configuration registers control certain aspects of the runtime behavior of the peripheral. Since the JESD204B standard does now allow changes to link configuration while the link is active the link configuration registers can only be modified while the link is disabled. As soon as it is enabled the configuration registers turn read-only and any writes to them will be ignored.
+
+The ''LANES_DISABLE'' (''0x200'') register allows to disable individual lanes. Each bit in the register corresponds to a particular lane and indicates whether that lane is enabled or disabled. Bit 0 corresponds to the first lane, bit 1 to the second lane and so on. A value of 0 for a specific bit means the corresponding lane is enabled, a value of 1 means the lane is disabled. A disabled lane will not transmit any data when the link is otherwise active. By default, all lanes are enabled.
+
+The ''LINK_CONF0'' register configures the octets-per-frame and frames-per-multi-frame settings of the link. The ''OCTETS_PER_FRAME'' (''[18:16]'') field should be set to the number of octets-per-frame minus 1 (F - 1). The ''OCTETS_PER_MULTIFRAME'' (''[7:0]'') field should be set to the number of octets-per-frame multiplied by the number of frames-per-multi-frame minus 1 (FxK - 1). For correct operation FxK must be a multiple of 4.
+
+The ''LINK_CONF1'' register controls the optional link level processing stages. The ''SCRAMBLER_DISABLE'' (''[0]'') bit controls whether scrambling of the transmitted user data is enabled or disabled. A value of 0 enables scrambling and a value of 1 disables it. The ''CHAR_REPLACEMENT_DISABLE'' (''[1]'') bit controls whether alignment character replacement is performed or not. A value of 0 enables character replacement and a value of 1 disables it. For correct operation, character replacement must be disabled when scrambling is disabled otherwise undefined behavior might occur.
+
+Both the transmitter as well as receiver device on the JESD204B link need to be configured with the same settings for scrambling/descrambling and character replacement for correct operation.
+
+It is recommended to leave both scrambling as well as alignment character replacement enabled during normal operation and only disable it for debugging or testing purposes.
+
+The ''LINK_CONF2'' (''0x240'') register contains configuration data that affects the transitions of the [[#link_state_machine|link state machine]]. If the ''CONTINUOUS_CGS'' (''[0]'') bit is set the state machine will remain in the CGS phase indefinitely and send repeated [[.:jesd204_glossary#control_characters|/K/ characters]]. If the ''CONTINUOUS_ILAS'' (''[1]'') bit is set the state machine will remain in the ILAS phase indefinitely and send repeated ILAS sequences. If the ''SKIP_ILAS'' (''[2]'') bit is set the state machine will directly transition to the DATA phase from the CGS phase without going through the ILAS phase.
+
+The ''LINK_CONF3'' (''0x244'') register configures the duration of the ILAS sequence in number of multi-frames. Its value is equal to the number of multi-frames minus one. In the current iteration of the peripheral, this register is read-only and the ILAS will always last for four multi-frames.
+
+=== ILAS Configuration Data ===
+
+The ILAS configuration data registers contain the configuration data that is sent during the ILAS phase. Similar to the link configuration registers, the ILAS configuration data registers can only be modified while the link is disabled and turn read-only as soon as it is enabled.
+
+For each lane there is a set of four registers (''LANEn_ILAS0'', ''LANEn_ILAS1'', ''LANEn_ILAS2'', ''LANEn_ILAS3'') that allow access to the 14 configuration data octets. Aside from the ''LID'' and ''FCHK'' fields all fields for each of the lanes map to the same internal storage. This means only the ''LID'' and ''FCHK'' fields can be configured with per-lane configuration data, all other fields must be set to the same value for all lanes.
+
+=== SYSREF Handling ===
+
+The external SYSREF signal is used to align the internal local multiframe clocks (LMFC) between multiple devices on the same link.
+
+The ''SYSREF_CONF'' (''0x100'') register controls the behavior of the SYSREF capture circuitry. Setting the ''SYSREF_DISABLE'' (''[0]'') bit to 1 disables the SYSREF handling. All external SYSREF events are ignored and the LMFC is generated internally. For Subclass 1 operation SYSREF handling should be enabled and for Subclass 0 operation it should be disabled.
+
+The ''SYSREF_LMFC_OFFSET'' (''0x104'') register allows modifying the offset between the SYSREF rising edge and the rising edge of the LMFC.
+
+For optimal operation, it is recommended that all device on a JESD204 link should be configured in a way so that the total offset between 
+
+The value of the ''SYSREF_LMFC_OFFSET'' register must be set to a value smaller than the configured number of octets-per-multiframe (''OCTETS_PER_MULTIFRAME''), otherwise undefined behavior might occur.
+
+The ''SYSREF_STATUS'' (''0x108'') register allows monitoring the status of the SYSREF signals. ''SYSREF_DETECTED'' (''[0]'') bit indicates that the peripheral as observed a SYSREF event. The ''SYSREF_ALIGNMENT_ERROR'' (''[1]'') bit indicates that a SYSREF event has been observed which was unaligned, in regards to the LMFC period, to a previously recorded SYSREF event.
+
+All bits in the ''SYSREF_STATUS'' register are write-to-clear. All bits will also be cleared when the link is disabled.
+
+Note that the ''SYSREF_STATUS'' register will not record any events if SYSREF operation is disabled or the JESD204 link is disabled.
+
+=== Link Status ===
+
+All link status registers are read-only. While the link is disabled some of the link status registers might contain bogus values. Their content should be ignored until the link is fully enabled.
+
+The ''STATUS_STATE'' (''[1:0]'') field of the ''LINK_STATUS'' (''0x280'') register indicates the state of the [[#link_state_machine|link state machine]]. Possible values are:
+
+  * 0: WAIT phase
+  * 1: CGS phase
+  * 2: ILAS phase
+  * 3: DATA phase
+
+The ''STATUS_SYNC'' (''[4]'') field represents the raw state of the external SYNC~ and can be used to monitor whether the JESD204B converter device has requested link synchronization.
+
+=== Manual Synchronization Request ===
+
+The ''MANUAL_SYNC_REQUEST'' (''0x248'') register can be used to transition the link state from the WAIT phase to the CGS phase in the absence of an external synchronization request. This is can be useful during testing when the peripheral is not connected to a JESD204B receiver device, but for example to a signal analyzer.
+
+Writing a 1 to this register will trigger a manual synchronization request. Writing the register while the link is disabled or writing a 0 to the register has no effect. The register is self-clearing and reading it will always return 0.
+
+=== Clock Monitor ===
+
+The ''LINK_CLK_FREQ'' (''0x0c8'') register allows to determine the clock rate of the device clock (''device_clk'') relative to the AXI interface clock (''s_axi_aclk''). This can be used to verify that the device clock is running at the expected rate. 
+
+The number is represented as unsigned 16.16 format. Assuming a 100MHz processor clock this corresponds to a resolution of 1.523kHz per LSB. A raw value of 0 indicates that the link clock is currently not active.
+
+==== Interrupts ====
+
+==== Link State Machine ====
+
+{{ :resources:fpga:peripherals:jesd204:jesd204_tx_state_machine.png|}}
+
+The peripheral can be in one of four main operating phases: WAIT, CGS, ILAS or DATA. Upon reset the peripheral starts in the WAIT phase. The CGS and ILAS phases are used during the initialization of the JESD204B link. The DATA phase is used during normal operation when user data is transmitted across the JESD204B link.
+
+=== Wait Phase (WAIT) ===
+
+The WAIT phase is the default state entered during reset. While disabled the peripheral will stay in the WAIT phase. When enabled the peripheral will stay in the WAIT phase until a synchronization request is received.
+
+A synchronization request can either be generated manually through the register map configuration interface or by one of the JESD204B receivers by asserting the ''SYNC~'' signal. Once a synchronization request is received the peripheral transitions to the CGS phase.
+
+During the WAIT phase the peripheral will continuously transmit [[.:jesd204_glossary#control_characters|/K/ control character]] on each of the ''TX_PHYn'' interfaces.
+
+If at any point the peripheral is disabled it will automatically transition back to the WAIT state.
+
+Lanes that have been disabled in the register map configuration interface will behave as if the link was in the WAIT state regardless of the actual state.
+
+=== Code Group Synchronization Phase (CGS) ===
+
+During the CGS phase the peripheral will continuously transmit [[.:jesd204_glossary#control_characters|/K/ control character]] on each of the ''TX_PHYn'' interfaces.
+
+The peripheral will stay in the CGS phase until all of following conditions are satisfied:
+  * The synchronization request is de-asserted
+  * The CGS phase has lasted for at least the configured minimum CGS duration (1 frame + 9 octets by default).
+  * The end of a multi-frame is reached (This means the next phase will start at the beginning of a multi-frame).
+  * The SYSREF signal has been captured and the LMFC is properly aligned.
+
+If the peripheral is configured for continuous CGS operation it will stay in the CGS phase indefinitely regardless of whether the above conditions are met or not.
+
+By default the peripheral will transition to the ILAS phase at the end of the CGS phase. If the core is configured to skip the ILAS phase it will instead directly transition to the DATA phase.
+
+=== Initial Lane Alignment Sequence Phase (ILAS) ===
+
+During the ILAS phase the peripheral transmits the initial lane alignment sequence. The transmitted ILAS consists of four multi-frames. The first octet of each multi-frame is the [[.:jesd204_glossary#control_characters|/R/ character]] and the last octet of each multi-frame is the [[.:jesd204_glossary#control_characters|/A/ character]].
+
+During the second multi-frame the link configuration data is transmitted from the 3rd to 16th octet. The second octet of the second multi-frame is the [[.:jesd204_glossary#control_characters|/Q/ character]] to indicate that this multi-frame carries configuration data. The ILAS configuration data sequence can be programmed through the register map configuration interface.
+
+All other octets of the ILAS sequence will contain the numerical value corresponding to the position of the octet in the ILAS sequence (E.g. the fifth octet of the first multi-frame contains the value 4).
+
+{{ :resources:fpga:peripherals:jesd204:jesd204_ilas_sequence.png |}}
+
+By default the ILAS is transmitted for a duration of 4 multi-frames. After the last ILAS multi-frame the peripheral switches to the DATA phase.
+
+If the peripheral is configured for continuous ILAS operation it will instead remain in the ILAS phase indefinitely. In continuous ILAS mode the peripheral will transition back to the first multi-frame of the ILAS sequence after the last multi-frame has been transmitted.
+
+In accordance with the JESD204B standard the data transmitted during the ILAS phase is not scrambled regardless of whether scrambling is enabled or not.
+
+=== User Data Phase (DATA) ===
+
+The DATA phase is the main operating mode of the peripheral. In this phase it will receive transport layer data at the ''TX_DATA'' port, split it onto the corresponding lanes and perform per-lane processing of the data according to the peripherals configuration. When the peripheral enters the DATA phase the ''ready'' signal of the ''TX_DATA'' will be asserted to indicate that transport layer data is now accepted.
+
+By default the data transmitted on each lane will be scrambled. Scrambling can optionally be disabled via the register map configuration interface. Scrambling is enabled or disabled for all lanes equally.
+
+Scrambling reduces data-dependent effects, which can affect both the analog performance of the data converter as well as the bit-error rate of JESD204B serial link, therefore it is highly recommended to enable scrambling.
+
+The peripheral also performs per-lane alignment character replacement. Alignment character replacement will replace under certain predictable conditions (i.e. the receiver can recover the replaced character) the last octet in a frame or multi-frame. Replaced characters at the end of a frame, that is also the end of a multi-frame, are replaced by the [[.:jesd204_glossary#control_characters|/A/ character]]. Replaced characters at the end of a frame, that is not the end of a multi-frame, are replaced by the [[.:jesd204_glossary#control_characters|/F/ character]]. Alignment characters can be used by the receiver to ensure proper frame and lane alignment.
+
+Alignment character replacement can optionally be disabled via the register map configuration interface. Alignment character replacement is enabled or disabled for all lanes equally. Alignment character replacement is only available when scrambling is enabled and must be disabled when scrambling is disabled, otherwise undefined behavior might occur.
+
+Data on the ''TX_DATA'' port corresponding to a disabled lane is ignored.
+
+==== Diagnostics ====
+
+===== Software Support =====
+
+<note important>To ensure correct operation it is highly recommended to use the Analog Devices provided JESD204B software packages for interfacing the peripheral. Analog Devices is not able to provide support in case issues arise from using custom low-level software for interfacing the peripheral.</note>
+
+  * [[:resources:tools-software:linux-drivers:jesd204:axi_jesd204_tx|JESD204B Transmit Linux Driver Support]]
+===== Restrictions =====
+
+During the design of the peripheral the deliberate decision was made to support only a subset of the features mandated by the JESD204B standard for transmitter logic devices. The reasoning here is that the peripheral has been designed to interface to Analog Devices JESD204B DAC converter devices and features that are either not required or not supported by those converter devices would otherwise lie dormant in peripheral and never be used. Instead the decision was made to not implement those unneeded features even when the JESD204B standard requires them for general purpose JESD204B transmitter logic devices. As Analog Devices DAC converter devices with new requirements are released the peripheral will be adjusted accordingly.
+
+This approach allows for a leaner design using less resources, allowing for lower pipeline latency and a higher maximum device clock frequency.
+
+The following lists where the peripheral deviates from the standard:
+
+  * No subclass 2 support. JESD204B subclass 2 has due to its implementation details restricted applicability and is seldom a viable option for a modern high-speed data converter system. To achieve deterministic latency it is recommend to use subclass 1 mode.
+  * Reduced number of octets-per-frame settings. The JESD204B standard allows for any value between 1 and 256 to be used for the number of octets-per-frame. The following values are supported by the peripheral: 1, 2, 4 and 8.
+  * Reduced number of frames-per-multi-frame settings. The following values are supported by the peripheral: 1-32, with the additional requirement that F*K is a multiple of 4. In addition F*K needs to be in the range of 4-256.
+  * No support for alignment character replacement when scrambling is disabled.
+
+
+__[Return to JESD204B Stack IP](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/jesd201b-ip-stack)__
+
+__[Return to Arrow High-Speed Converter Platforms](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki)__
