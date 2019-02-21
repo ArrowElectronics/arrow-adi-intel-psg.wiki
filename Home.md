@@ -45,7 +45,8 @@ The following platforms are available
 
 
 ## JESD204B IP Stack
-## IIO Oscilloscope
+## [IIO Oscilloscope](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/iio-oscilloscope)
+
 ## IIO
 ## LibIIO
 ## Terms of Use
