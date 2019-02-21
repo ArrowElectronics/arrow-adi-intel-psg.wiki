@@ -18,11 +18,9 @@ The application layer is user defined and can be used to implement application s
 
 Physical layer peripherals are responsible for interfacing and configuring the high-speed serial transceivers.
 
-- [AXI_ADXCVR]: JESD204B Gigabit Transceiver Register Configuration Peripheral
-- [UTIL_ADXCVR]: JESD204B Gigabit Transceiver Interface Peripheral for Intel PSG FPGAs
+- [AXI_ADXCVR](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/axi_adxcvr): JESD204B Gigabit Transceiver Register Configuration Peripheral
 
-[AXI_ADXCVR](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/axi_adxcvr)
-[UTIL_ADXCVR](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/util_adxcvr)
+- [UTIL_ADXCVR](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/util_adxcvr): JESD204B Gigabit Transceiver Interface Peripheral for Intel PSG FPGAs
 
 
 __[Return to Arrow High-Speed Converter Platforms](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki)__
