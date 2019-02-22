@@ -6,17 +6,78 @@ A wired point to point connection between the host PC and the embedded target is
 
 ### Open the VM and Launch IIO Oscilloscope
 
-Locate the IIO Oscilloscope icon on the toolbar to launch the application     <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/raw/master/images/iioscope_icon.png" width="50" />
+Locate the IIO Oscilloscope icon <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/raw/master/images/iioscope_icon.png" width="50" /> on the toolbar to launch the application 
 
+### Connect to the target
+
+* Select the Remote Devices option and enter the IP address.
+* A successful connection results in discovery of the IIO devices. Press OK to continue. 
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/settings.png" width="400" />
+
+### Load a demonstration profile
+
+The AD9371 is a highly programmable device. The local oscillator, low noise amplifier gain and bandwidth are among some of the available parameters that can be preset. A predefined profile is recommended for the demo.
+
+* Load the adrv9371_demo.ini profile
+
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/profile.png" width="400" />
+
+### Transmit DDS Waveforms
+
+The IIO Oscilloscope includes Transmit / Direct Digital Synthesis (DDS) waveform controls. Users specify, through the GUI, a selection of waveforms to be transmitted. Simpler waveforms are created and sent from the AD9371 device, while more complex waveforms are sent via the JESD interface from the FPGA to the AD9371.
+
+## Transmit a One CW tone
+
+* Select the One CW Tone option in the DDS mode pulldown menu
+* Select an appropriate frequency in MHz. 5-20 MHz is suitable for the demo profile.
+* Select a Scale of -12 dB (default)
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/one_cw_tone.png" width="400" />
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/one_cw_tone_capture.png" width="400" />
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/one_cw_tone_fft_capture.png" width="400" />
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/two_cw_tones.png" width="400" />
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/two_cw_tones_capture.png" width="400" />
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/two_cw_tones_fft_capture.png" width="400" />
+
+## View the waveform
+
+View the wave in the time domain:
+
+* Switch to the Plot window. Add a Plot window if necessary. File --> New Plot
+* In the Plot Channels section select voltage0_i and voltage_q
+* In the Plot Type section select the Time Domain mode and 64 Samples
+* Press the Capture / Stop button for a continuous waveform. Press the Single Shot capture to obtain a snapshot.
+
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/one_cw_tone_capture.png" width="600" />
+
+View the wave in the frequency domain:
+
+* In the Plot Type section select the Frequency Domain mode and set Average to 10.
+* Press the Capture / Stop button for a continuous display of the spectrum.
+* Right click in the display plot and select Peak Markers
+
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/one_cw_tone_fft_capture.png" width="600" />
+
+## Transmit Two CW tones
+
+* Select the Two CW Tones option in the DDS mode pulldown menu
+* Select appropriate frequencies in MHz. 5 and 10 MHz are suitable oices.
+* Select a Scale of -12 dB (default)
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/two_cw_tone.png" width="400" />
+
+## View the waveform
+
+View the wave in the time domain:
+
+* Switch to the Plot window. Add a Plot window if necessary. File --> New Plot
+* In the Plot Channels section select voltage0_i and voltage_q
+* In the Plot Type section select the Time Domain mode and 64 Samples
+* Press the Capture / Stop button for a continuous waveform. Press the Single Shot capture to obtain a snapshot.
+
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/two_cw_tone_capture.png" width="600" />
+
+View the wave in the frequency domain:
+
+* In the Plot Type section select the Frequency Domain mode and set Average to 10.
+* Press the Capture / Stop button for a continuous display of the spectrum.
+* Right click in the display plot and select Peak Markers
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/two_cw_tones_fft_capture.png" width="600" />
+
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dac_buffer_output.png" width="400" />
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/qam16_20M_fft_capture.png" width="400" />
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/lte20_fft_capture.png" width="400" />
