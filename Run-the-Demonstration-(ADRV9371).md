@@ -1,12 +1,13 @@
 ## Run the Demonstration
 
-### Determine the Platforms Network IP address
-* Run the Network Scanner
+### Define the host PC IP address
 
-                 (Image Place Holder)
-
+A wired point to point connection between the host PC and the embedded target is required. The target boots with a fixed address at 192.168.0.2. Fix the IP address of the host to 192.168.0.1
 
 ### Open the VM and Launch IIO Oscilloscope
+
+Locate the IIO Oscilloscope icon on the toolbar to launch the application     <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/raw/master/images/iioscope_icon.png" width="50" />
+
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/settings.png" width="400" />
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/profile.png" width="400" />
