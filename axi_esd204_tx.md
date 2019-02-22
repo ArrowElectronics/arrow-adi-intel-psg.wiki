@@ -114,7 +114,7 @@ Writing a 0 to the ___LINK_DISABLE___ register will enable the link. While the l
 
 Writing a 1 to the ___LINK_DISABLE___ register will immediately disable the link.
 
-The ___EXTERNAL_RESET___ (___[1]___) bit in the ___LINK_STATE___ register indicates whether the external link reset signal is asserted (___1___) or de-asserted (___0___). When the external link reset is asserted the link is disabled regardless of the setting of ___LINK_DISABLE___. The external link reset is controlled by the fabric and might be asserted if the link clock is not stable yet.
+The ___EXTERNAL_RESET___ ( ___[1]___ ) bit in the ___LINK_STATE___ register indicates whether the external link reset signal is asserted (___1___) or de-asserted (___0___). When the external link reset is asserted the link is disabled regardless of the setting of ___LINK_DISABLE___. The external link reset is controlled by the fabric and might be asserted if the link clock is not stable yet.
 
 ### Multi-link Control
 
@@ -128,17 +128,17 @@ The link configuration registers control certain aspects of the runtime behavior
 
 The ___LANES_DISABLE___ (___0x200___) register allows to disable individual lanes. Each bit in the register corresponds to a particular lane and indicates whether that lane is enabled or disabled. Bit 0 corresponds to the first lane, bit 1 to the second lane and so on. A value of 0 for a specific bit means the corresponding lane is enabled, a value of 1 means the lane is disabled. A disabled lane will not transmit any data when the link is otherwise active. By default, all lanes are enabled.
 
-The ___LINK_CONF0___ register configures the octets-per-frame and frames-per-multi-frame settings of the link. The ___OCTETS_PER_FRAME___ (___[18:16]___) field should be set to the number of octets-per-frame minus 1 (F - 1). The ___OCTETS_PER_MULTIFRAME___ (___[7:0]___) field should be set to the number of octets-per-frame multiplied by the number of frames-per-multi-frame minus 1 (FxK - 1). For correct operation FxK must be a multiple of 4.
+The ___LINK_CONF0___ register configures the octets-per-frame and frames-per-multi-frame settings of the link. The ___OCTETS_PER_FRAME___ ( ___[18:16]___ ) field should be set to the number of octets-per-frame minus 1 (F - 1). The ___OCTETS_PER_MULTIFRAME___ ( ___[7:0]___ ) field should be set to the number of octets-per-frame multiplied by the number of frames-per-multi-frame minus 1 (FxK - 1). For correct operation FxK must be a multiple of 4.
 
-The ___LINK_CONF1___ register controls the optional link level processing stages. The ___SCRAMBLER_DISABLE___ (___[0]___) bit controls whether scrambling of the transmitted user data is enabled or disabled. A value of 0 enables scrambling and a value of 1 disables it. The ___CHAR_REPLACEMENT_DISABLE___ (___[1]___) bit controls whether alignment character replacement is performed or not. A value of 0 enables character replacement and a value of 1 disables it. For correct operation, character replacement must be disabled when scrambling is disabled otherwise undefined behavior might occur.
+The ___LINK_CONF1___ register controls the optional link level processing stages. The ___SCRAMBLER_DISABLE___ ( ___[0]___ ) bit controls whether scrambling of the transmitted user data is enabled or disabled. A value of 0 enables scrambling and a value of 1 disables it. The ___CHAR_REPLACEMENT_DISABLE___ ( ___[1]___ ) bit controls whether alignment character replacement is performed or not. A value of 0 enables character replacement and a value of 1 disables it. For correct operation, character replacement must be disabled when scrambling is disabled otherwise undefined behavior might occur.
 
 Both the transmitter as well as receiver device on the JESD204B link need to be configured with the same settings for scrambling/descrambling and character replacement for correct operation.
 
 It is recommended to leave both scrambling as well as alignment character replacement enabled during normal operation and only disable it for debugging or testing purposes.
 
-The ___LINK_CONF2___ (___0x240___) register contains configuration data that affects the transitions of the [[#link_state_machine|link state machine]]. If the ___CONTINUOUS_CGS___ (___[0]___) bit is set the state machine will remain in the CGS phase indefinitely and send repeated [[.:jesd204_glossary#control_characters|/K/ characters]]. If the ___CONTINUOUS_ILAS___ (___[1]___) bit is set the state machine will remain in the ILAS phase indefinitely and send repeated ILAS sequences. If the ___SKIP_ILAS___ (___[2]___) bit is set the state machine will directly transition to the DATA phase from the CGS phase without going through the ILAS phase.
+The ___LINK_CONF2___ ( ___0x240___ ) register contains configuration data that affects the transitions of the [link state machine](#link-state-machine). If the ___CONTINUOUS_CGS___ ( ___[0]___ ) bit is set the state machine will remain in the CGS phase indefinitely and send repeated [[.:jesd204_glossary#control_characters|/K/ characters]]. If the ___CONTINUOUS_ILAS___ ( ___[1]___ ) bit is set the state machine will remain in the ILAS phase indefinitely and send repeated ILAS sequences. If the ___SKIP_ILAS___ ( ___[2]___ ) bit is set the state machine will directly transition to the DATA phase from the CGS phase without going through the ILAS phase.
 
-The ___LINK_CONF3___ (___0x244___) register configures the duration of the ILAS sequence in number of multi-frames. Its value is equal to the number of multi-frames minus one. In the current iteration of the peripheral, this register is read-only and the ILAS will always last for four multi-frames.
+The ___LINK_CONF3___ ( ___0x244___ ) register configures the duration of the ILAS sequence in number of multi-frames. Its value is equal to the number of multi-frames minus one. In the current iteration of the peripheral, this register is read-only and the ILAS will always last for four multi-frames.
 
 ### ILAS Configuration Data
 
@@ -150,7 +150,7 @@ For each lane there is a set of four registers (___LANEn_ILAS0___, ___LANEn_ILAS
 
 The external SYSREF signal is used to align the internal local multiframe clocks (LMFC) between multiple devices on the same link.
 
-The ___SYSREF_CONF___ (___0x100___) register controls the behavior of the SYSREF capture circuitry. Setting the ___SYSREF_DISABLE___ (___[0]___) bit to 1 disables the SYSREF handling. All external SYSREF events are ignored and the LMFC is generated internally. For Subclass 1 operation SYSREF handling should be enabled and for Subclass 0 operation it should be disabled.
+The ___SYSREF_CONF___ (___0x100___) register controls the behavior of the SYSREF capture circuitry. Setting the ___SYSREF_DISABLE___ ( ___[0]___ ) bit to 1 disables the SYSREF handling. All external SYSREF events are ignored and the LMFC is generated internally. For Subclass 1 operation SYSREF handling should be enabled and for Subclass 0 operation it should be disabled.
 
 The ___SYSREF_LMFC_OFFSET___ (___0x104___) register allows modifying the offset between the SYSREF rising edge and the rising edge of the LMFC.
 
@@ -158,7 +158,7 @@ For optimal operation, it is recommended that all device on a JESD204 link shoul
 
 The value of the ___SYSREF_LMFC_OFFSET___ register must be set to a value smaller than the configured number of octets-per-multiframe (___OCTETS_PER_MULTIFRAME___), otherwise undefined behavior might occur.
 
-The ___SYSREF_STATUS___ (___0x108___) register allows monitoring the status of the SYSREF signals. ___SYSREF_DETECTED___ (___[0]___) bit indicates that the peripheral as observed a SYSREF event. The ___SYSREF_ALIGNMENT_ERROR___ (___[1]___) bit indicates that a SYSREF event has been observed which was unaligned, in regards to the LMFC period, to a previously recorded SYSREF event.
+The ___SYSREF_STATUS___ (___0x108___) register allows monitoring the status of the SYSREF signals. ___SYSREF_DETECTED___ ( ___[0]___ ) bit indicates that the peripheral as observed a SYSREF event. The ___SYSREF_ALIGNMENT_ERROR___ ( ___[1]___ ) bit indicates that a SYSREF event has been observed which was unaligned, in regards to the LMFC period, to a previously recorded SYSREF event.
 
 All bits in the ___SYSREF_STATUS___ register are write-to-clear. All bits will also be cleared when the link is disabled.
 
@@ -168,14 +168,14 @@ Note that the ___SYSREF_STATUS___ register will not record any events if SYSREF 
 
 All link status registers are read-only. While the link is disabled some of the link status registers might contain bogus values. Their content should be ignored until the link is fully enabled.
 
-The ___STATUS_STATE___ (___[1:0]___) field of the ___LINK_STATUS___ (___0x280___) register indicates the state of the [Link State Machine](#link-state-machine). Possible values are:
+The ___STATUS_STATE___ ( ___[1:0]___ ) field of the ___LINK_STATUS___ (___0x280___) register indicates the state of the [link state machine](#link-state-machine). Possible values are:
 
   * 0: WAIT phase
   * 1: CGS phase
   * 2: ILAS phase
   * 3: DATA phase
 
-The ___STATUS_SYNC___ (___[4]___) field represents the raw state of the external SYNC~ and can be used to monitor whether the JESD204B converter device has requested link synchronization.
+The ___STATUS_SYNC___ ( ___[4]___ ) field represents the raw state of the external SYNC~ and can be used to monitor whether the JESD204B converter device has requested link synchronization.
 
 ### Manual Synchronization Request
 
