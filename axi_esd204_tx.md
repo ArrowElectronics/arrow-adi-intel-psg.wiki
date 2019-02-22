@@ -176,6 +176,139 @@ The register map of the core contains instances of several generic register maps
  </tr>
 </table>
 
+#### Base (common to all cores)
+
+<table>
+ <tr>
+   <th>Address</th>
+   <th>Bits</th>
+   <th>Name</th>
+   <th>Type</th>
+   <th>Default</th>
+   <th>Description</th>
+ </tr>
+ <tr>
+   <td>DWORD</td>
+   <td>BYTE</td>
+   <td></td>
+   <td></td>
+   <td></td>
+   <td></td>
+ </tr>
+ <tr>
+   <td><strong>0x0000</strong></td>
+   <td><strong>0x0000</strong></td>
+   <td><strong>REG_VERSION</strong></td>
+   <td></td>
+   <td></td>
+   <td><strong>Version and Scratch Registers</td></strong>
+ </tr>
+ <tr>
+   <td></td>
+   <td>[31:0]</td>
+   <td>VERSION[31:0]</td>
+   <td>RO</td>
+   <td>0x00000000</td>
+   <td>Version number. Unique to all cores.</td>
+ </tr>
+ <tr>
+   <td><strong>0x0001</strong></td>
+   <td><strong>0x0004</strong></td>
+   <td><strong>REG_ID</strong></td>
+   <td></td>
+   <td></td>
+   <td><strong>Version and Scratch Registers</strong></td>
+ </tr>
+ <tr>
+   <td></td>
+   <td>[31:0]</td>
+   <td>ID[31:0]</td>
+   <td>RO</td>
+   <td>0x00000000</td>
+   <td>Instance identifier number.</td>
+ </tr>
+ <tr>
+   <td><strong>0x0002</strong></td>
+   <td><strong>0x0008</strong></td>
+   <td><strong>REG_SCRATCH</strong></td>
+   <td></td>
+   <td></td>
+   <td><strong>Version and Scratch Registers</strong></td>
+ </tr>
+ <tr>
+   <td></td>
+   <td>[31:0]</td>
+   <td>SCRATCH[31:0]</td>
+   <td>RW</td>
+   <td>0x00000000</td>
+   <td>Scratch register.</td>
+ </tr>
+ <tr>
+   <td><strong>0x0003</strong></td>
+   <td><strong>0x000c</strong></td>
+   <td><strong>REG_CONFIG</strong></td>
+   <td></td>
+   <td></td>
+   <td><strong>Version and Scratch Registers</strong></td>
+ </tr>
+ <tr>
+   <td></td>
+   <td>[0]</td>
+   <td>IQCORRECTION_DISABLE</td>
+   <td>RO</td>
+   <td>0x0</td>
+   <td>Ifset, indicates tdat tde IQ Correction module was not implemented. (as a result of a configuration of tde IP instance)</td>
+ </tr>
+ <tr>
+   <td></td>
+   <td>[1]</td>
+   <td>DCFILTER_DISABLE</td>
+   <td>RO</td>
+   <td>0x0</td>
+   <td>If set, indicates tdat tde DC Filter module was not implemented. (as a result of a configuration of tde IP instance)</td>
+ </tr>
+ <tr>
+   <td></td>
+   <td>[2]</td>
+   <td>DATAFORMAT_DISABLE</td>
+   <td>RO</td>
+   <td>0x0</td>
+   <td>If set, indicates tdat tde Data Format module was not implemented. (as a result of a configuration of tde IP instance)</td>
+ </tr>
+ <tr>
+   <td></td>
+   <td>[3]</td>
+   <td>USERPORTS_DISABLE</td>
+   <td>RO</td>
+   <td>0x0</td>
+   <td>If set, indicates tdat tde logic related to tde User Data Format (e.g. decimation) was not implemented. (as a result of a configuration of tde IP instance)</td>
+ </tr>
+ <tr>
+   <td></td>
+   <td>[4]</td>
+   <td>MODE_1R1T</td>
+   <td>RO</td>	
+   td>0x0</td>
+   <td>If set, indicates tdat tde core was implemented in 1 channel mode. (e.g. refer to AD9361 data sheet)</td>
+ </tr>
+ <tr>
+   <td></td>
+   <td></td>
+   <td></td>
+   <td></td>
+   <td></td>
+   <td></td>
+ </tr>
+ <tr>
+   <td></td>
+   <td></td>
+   <td></td>
+   <td></td>
+   <td></td>
+   <td></td>
+ </tr>
+</table>
+
 
 ## Theory of Operation
 
