@@ -12,7 +12,7 @@ The ADI _IIO Oscilloscope&trade;_ is an example application, which demonstrates 
 
 Downloaded IIO-Oscilloscope for windows or Linux versions from this web site: https://github.com/analogdevicesinc/iio-oscilloscope/releases
 
-***Note 1:  It is recommended to use the 0.8 release.***
+***Note 1:  It is recommended to use the 0.7 release.***
 
 ***Note 2:  IIO Oscilloscope&trade; is already pre-installed in the VM.***  
 
