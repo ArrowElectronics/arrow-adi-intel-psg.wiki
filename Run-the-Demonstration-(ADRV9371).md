@@ -58,7 +58,7 @@ View the wave in the frequency domain:
 * Select the Two CW Tones option in the DDS mode pulldown menu
 * Select appropriate frequencies in MHz. 5 and 10 MHz are suitable oices.
 * Select a Scale of -12 dB (default)
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/two_cw_tone.png" width="400" />
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/two_cw_tones.png" width="400" />
 
 ## View the waveform
 
@@ -69,7 +69,7 @@ View the wave in the time domain:
 * In the Plot Type section select the Time Domain mode and 64 Samples
 * Press the Capture / Stop button for a continuous waveform. Press the Single Shot capture to obtain a snapshot.
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/two_cw_tone_capture.png" width="600" />
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/two_cw_tones_capture.png" width="600" />
 
 View the wave in the frequency domain:
 
