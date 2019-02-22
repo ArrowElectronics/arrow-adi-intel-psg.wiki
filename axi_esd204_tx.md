@@ -175,17 +175,17 @@ The ___STATUS_STATE___ (___[1:0]___) field of the ___LINK_STATUS___ (___0x280___
   * 2: ILAS phase
   * 3: DATA phase
 
-The ''STATUS_SYNC'' (''[4]'') field represents the raw state of the external SYNC~ and can be used to monitor whether the JESD204B converter device has requested link synchronization.
+The ___STATUS_SYNC___ (___[4]___) field represents the raw state of the external SYNC~ and can be used to monitor whether the JESD204B converter device has requested link synchronization.
 
-=== Manual Synchronization Request ===
+### Manual Synchronization Request
 
-The ''MANUAL_SYNC_REQUEST'' (''0x248'') register can be used to transition the link state from the WAIT phase to the CGS phase in the absence of an external synchronization request. This is can be useful during testing when the peripheral is not connected to a JESD204B receiver device, but for example to a signal analyzer.
+The ___MANUAL_SYNC_REQUEST___ (___0x248___) register can be used to transition the link state from the WAIT phase to the CGS phase in the absence of an external synchronization request. This is can be useful during testing when the peripheral is not connected to a JESD204B receiver device, but for example to a signal analyzer.
 
 Writing a 1 to this register will trigger a manual synchronization request. Writing the register while the link is disabled or writing a 0 to the register has no effect. The register is self-clearing and reading it will always return 0.
 
-=== Clock Monitor ===
+### Clock Monitor
 
-The ''LINK_CLK_FREQ'' (''0x0c8'') register allows to determine the clock rate of the device clock (''device_clk'') relative to the AXI interface clock (''s_axi_aclk''). This can be used to verify that the device clock is running at the expected rate. 
+The ___LINK_CLK_FREQ___ (___0x0c8___) register allows to determine the clock rate of the device clock (___device_clk___) relative to the AXI interface clock (___s_axi_aclk___). This can be used to verify that the device clock is running at the expected rate. 
 
 The number is represented as unsigned 16.16 format. Assuming a 100MHz processor clock this corresponds to a resolution of 1.523kHz per LSB. A raw value of 0 indicates that the link clock is currently not active.
 
@@ -193,25 +193,25 @@ The number is represented as unsigned 16.16 format. Assuming a 100MHz processor 
 
 #### Link State Machine
 
-{{ :resources:fpga:peripherals:jesd204:jesd204_tx_state_machine.png|}}
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/jesd204_tx_state_machine.png" height="500" align="right"/>
 
 The peripheral can be in one of four main operating phases: WAIT, CGS, ILAS or DATA. Upon reset the peripheral starts in the WAIT phase. The CGS and ILAS phases are used during the initialization of the JESD204B link. The DATA phase is used during normal operation when user data is transmitted across the JESD204B link.
 
-=== Wait Phase (WAIT) ===
+### Wait Phase (WAIT)
 
 The WAIT phase is the default state entered during reset. While disabled the peripheral will stay in the WAIT phase. When enabled the peripheral will stay in the WAIT phase until a synchronization request is received.
 
-A synchronization request can either be generated manually through the register map configuration interface or by one of the JESD204B receivers by asserting the ''SYNC~'' signal. Once a synchronization request is received the peripheral transitions to the CGS phase.
+A synchronization request can either be generated manually through the register map configuration interface or by one of the JESD204B receivers by asserting the ___SYNC~___ signal. Once a synchronization request is received the peripheral transitions to the CGS phase.
 
-During the WAIT phase the peripheral will continuously transmit [[.:jesd204_glossary#control_characters|/K/ control character]] on each of the ''TX_PHYn'' interfaces.
+During the WAIT phase the peripheral will continuously transmit [[.:jesd204_glossary#control_characters|/K/ control character]] on each of the ___TX_PHYn___ interfaces.
 
 If at any point the peripheral is disabled it will automatically transition back to the WAIT state.
 
 Lanes that have been disabled in the register map configuration interface will behave as if the link was in the WAIT state regardless of the actual state.
 
-=== Code Group Synchronization Phase (CGS) ===
+### Code Group Synchronization Phase (CGS)
 
-During the CGS phase the peripheral will continuously transmit [[.:jesd204_glossary#control_characters|/K/ control character]] on each of the ''TX_PHYn'' interfaces.
+During the CGS phase the peripheral will continuously transmit [[.:jesd204_glossary#control_characters|/K/ control character]] on each of the ___TX_PHYn___ interfaces.
 
 The peripheral will stay in the CGS phase until all of following conditions are satisfied:
   * The synchronization request is de-asserted
@@ -223,7 +223,7 @@ If the peripheral is configured for continuous CGS operation it will stay in the
 
 By default the peripheral will transition to the ILAS phase at the end of the CGS phase. If the core is configured to skip the ILAS phase it will instead directly transition to the DATA phase.
 
-=== Initial Lane Alignment Sequence Phase (ILAS) ===
+### Initial Lane Alignment Sequence Phase (ILAS)
 
 During the ILAS phase the peripheral transmits the initial lane alignment sequence. The transmitted ILAS consists of four multi-frames. The first octet of each multi-frame is the [[.:jesd204_glossary#control_characters|/R/ character]] and the last octet of each multi-frame is the [[.:jesd204_glossary#control_characters|/A/ character]].
 
@@ -231,7 +231,7 @@ During the second multi-frame the link configuration data is transmitted from th
 
 All other octets of the ILAS sequence will contain the numerical value corresponding to the position of the octet in the ILAS sequence (E.g. the fifth octet of the first multi-frame contains the value 4).
 
-{{ :resources:fpga:peripherals:jesd204:jesd204_ilas_sequence.png |}}
+<center><img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/jesd204_ilas_sequence.png" width="700" ></center>
 
 By default the ILAS is transmitted for a duration of 4 multi-frames. After the last ILAS multi-frame the peripheral switches to the DATA phase.
 
@@ -239,9 +239,9 @@ If the peripheral is configured for continuous ILAS operation it will instead re
 
 In accordance with the JESD204B standard the data transmitted during the ILAS phase is not scrambled regardless of whether scrambling is enabled or not.
 
-=== User Data Phase (DATA) ===
+### User Data Phase (DATA)
 
-The DATA phase is the main operating mode of the peripheral. In this phase it will receive transport layer data at the ''TX_DATA'' port, split it onto the corresponding lanes and perform per-lane processing of the data according to the peripherals configuration. When the peripheral enters the DATA phase the ''ready'' signal of the ''TX_DATA'' will be asserted to indicate that transport layer data is now accepted.
+The DATA phase is the main operating mode of the peripheral. In this phase it will receive transport layer data at the ___TX_DATA___ port, split it onto the corresponding lanes and perform per-lane processing of the data according to the peripherals configuration. When the peripheral enters the DATA phase the ___ready___ signal of the ___TX_DATA___ will be asserted to indicate that transport layer data is now accepted.
 
 By default the data transmitted on each lane will be scrambled. Scrambling can optionally be disabled via the register map configuration interface. Scrambling is enabled or disabled for all lanes equally.
 
@@ -251,16 +251,17 @@ The peripheral also performs per-lane alignment character replacement. Alignment
 
 Alignment character replacement can optionally be disabled via the register map configuration interface. Alignment character replacement is enabled or disabled for all lanes equally. Alignment character replacement is only available when scrambling is enabled and must be disabled when scrambling is disabled, otherwise undefined behavior might occur.
 
-Data on the ''TX_DATA'' port corresponding to a disabled lane is ignored.
+Data on the ___TX_DATA___ port corresponding to a disabled lane is ignored.
 
-==== Diagnostics ====
+#### Diagnostics
 
-===== Software Support =====
+#### Software Support
 
 <note important>To ensure correct operation it is highly recommended to use the Analog Devices provided JESD204B software packages for interfacing the peripheral. Analog Devices is not able to provide support in case issues arise from using custom low-level software for interfacing the peripheral.</note>
 
   * [[:resources:tools-software:linux-drivers:jesd204:axi_jesd204_tx|JESD204B Transmit Linux Driver Support]]
-===== Restrictions =====
+
+#### Restrictions
 
 During the design of the peripheral the deliberate decision was made to support only a subset of the features mandated by the JESD204B standard for transmitter logic devices. The reasoning here is that the peripheral has been designed to interface to Analog Devices JESD204B DAC converter devices and features that are either not required or not supported by those converter devices would otherwise lie dormant in peripheral and never be used. Instead the decision was made to not implement those unneeded features even when the JESD204B standard requires them for general purpose JESD204B transmitter logic devices. As Analog Devices DAC converter devices with new requirements are released the peripheral will be adjusted accordingly.
 
