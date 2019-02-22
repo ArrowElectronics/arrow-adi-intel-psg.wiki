@@ -8,7 +8,7 @@
 3. [JESD204B IP stack](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/jesd201b-ip-stack)
 3. [IIO Oscilloscope](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/iio-oscilloscope)
 
-4. [IIO](#iio)
+4. [IIO](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/iio)
 5. [LibIIO](#libiio)
 6. [Terms of Use](#terms-of-use)
 7. Interesting generic ADI stuff (Engineerzone, wiki etc)
