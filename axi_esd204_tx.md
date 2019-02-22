@@ -257,7 +257,7 @@ The register map of the core contains instances of several generic register maps
    <td>IQCORRECTION_DISABLE</td>
    <td>RO</td>
    <td>0x0</td>
-   <td>Ifset, indicates tdat tde IQ Correction module was not implemented. (as a result of a configuration of tde IP instance)</td>
+   <td>Ifset, indicates tdat tde IQ Correction module was not implemented.<br />(as a result of a configuration of tde IP instance)</td>
  </tr>
  <tr>
    <td></td>
@@ -265,7 +265,7 @@ The register map of the core contains instances of several generic register maps
    <td>DCFILTER_DISABLE</td>
    <td>RO</td>
    <td>0x0</td>
-   <td>If set, indicates tdat tde DC Filter module was not implemented. (as a result of a configuration of tde IP instance)</td>
+   <td>If set, indicates tdat tde DC Filter module was not implemented.<br />(as a result of a configuration of tde IP instance)</td>
  </tr>
  <tr>
    <td></td>
@@ -273,7 +273,7 @@ The register map of the core contains instances of several generic register maps
    <td>DATAFORMAT_DISABLE</td>
    <td>RO</td>
    <td>0x0</td>
-   <td>If set, indicates tdat tde Data Format module was not implemented. (as a result of a configuration of tde IP instance)</td>
+   <td>If set, indicates tdat tde Data Format module was not implemented.<br />(as a result of a configuration of tde IP instance)</td>
  </tr>
  <tr>
    <td></td>
@@ -281,15 +281,15 @@ The register map of the core contains instances of several generic register maps
    <td>USERPORTS_DISABLE</td>
    <td>RO</td>
    <td>0x0</td>
-   <td>If set, indicates tdat tde logic related to tde User Data Format (e.g. decimation) was not implemented. (as a result of a configuration of tde IP instance)</td>
+   <td>If set, indicates tdat tde logic related to tde User Data Format<br />(e.g. decimation) was not implemented.<br />(as a result of a configuration of tde IP instance)</td>
  </tr>
  <tr>
    <td></td>
    <td>[4]</td>
    <td>MODE_1R1T</td>
    <td>RO</td>	
-   td>0x0</td>
-   <td>If set, indicates tdat tde core was implemented in 1 channel mode. (e.g. refer to AD9361 data sheet)</td>
+   <td>0x0</td>
+   <td>If set, indicates tdat tde core was implemented in 1 channel mode.<br />(e.g. refer to AD9361 data sheet)</td>
  </tr>
  <tr>
    <td></td>
