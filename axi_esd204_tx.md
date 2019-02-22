@@ -172,13 +172,13 @@ The register map of the core contains instances of several generic register maps
    <td>0x0100</td>
    <td>0x0400</td>
    <td>ADC CHANNELS</td>
-   <td>See the [[#adc_channel_axi_ad|ADC Channel]] table for more detail</td>
+   <td>See the <a href="#adc-channel-axi_ad">ADC Channel</a> table for more detail</td>
  </tr>
 </table>
 
 #### Base (common to all cores)
 
-<table>
+<table width="900">
  <tr>
    <th>Address</th>
    <th>Bits</th>
@@ -351,7 +351,7 @@ The register map of the core contains instances of several generic register maps
 
 #### ADC Common (axi_ad*)
 
-<table>
+<table width="900">
  <tr>
    <th>Address</th>
    <th>Bits</th>
