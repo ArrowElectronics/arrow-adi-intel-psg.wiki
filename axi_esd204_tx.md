@@ -166,7 +166,7 @@ The register map of the core contains instances of several generic register maps
    <td>0x0080</td>
    <td>0x0200</td>
    <td>ADC TPL</td>
-   <td>See the [[#jesd_tpl_up_tpl_common|JESD TPL]] table for more detail</td>
+   <td>See the <a href="#jesd-tpl-up_tpl_common">JESD TPL</a> table for more detail</td>
  </tr>
  <tr>
    <td>0x0100</td>
@@ -728,23 +728,104 @@ The register map of the core contains instances of several generic register maps
    <td>0x0</td>
    <td>Reserved for backward compatibility.</td>
  </tr>
-
+ <tr>
+   <td><strong>0x0028</strong></td>
+   <td><strong>0x00A0</strong></td>
+   <td><strong>REG_USR_CNTRL_1</strong></td>
+   <td></td>
+   <td></td>
+   <td><strong>ADC Interface Control & Status</td>
+ </tr>
+ <tr>
+   <td></td>
+   <td>[7:0]</td>
+   <td>USR_CHANMAX[7:0]</td>
+   <td>RW</td>
+   <td>0x00</td>
+   <td>This indicates the maximum number of inputs for the channel data multiplexers. User may add different processing modules post data capture as another input to this common multiplexer. NOT-APPLICABLE if USERPORTS_DISABLE is set (0x1).</td>
+ </tr>
+ <tr>
+   <td><strong>0x0029</strong></td>
+   <td><strong>0x00A4</strong></td>
+   <td><strong>REG_ADC_START_CODE</strong></td>
+   <td></td>
+   <td></td>
+   <td><strong>ADC Synchronization start word</td>
+ </tr>
+ <tr>
+   <td></td>
+   <td>[31:0]</td>
+   <td>ADC_START_CODE[31:0]</td>
+   <td>RW</td>
+   <td>0x00000000</td>
+   <td>This sets the startcode that is used by the ADCs for synchronization NOT-APPLICABLE if START_CODE_DISABLE is set (0x1).</td>
+ </tr>
+ <tr>
+   <td><strong>0x002E</strong></td>
+   <td><strong>0x00B8</strong></td>
+   <td><strong>REG_ADC_GPIO_IN</strong></td>
+   <td></td>
+   <td></td>
+   <td><strong>ADC GPIO inputs</strong></td>
+ </tr>
+ <tr>
+   <td></td>
+   <td>[31:0]</td>
+   <td>ADC_GPIO_IN[31:0]</td>
+   <td>RO</td>
+   <td>0x00000000</td>
+   <td>This reads auxiliary GPI pins of the ADC core</td>
+ </tr>
+ <tr>
+   <td><strong>0x002F</strong></td>
+   <td><strong>0x00BC</strong></td>
+   <td><strong>REG_ADC_GPIO_OUT</strong></td>
+   <td></td>
+   <td></td>
+   <td><strong>ADC GPIO inputs</strong></td>
+ </tr>
+ <tr>
+   <td></td>
+   <td>[31:0]</td>
+   <td>ADC_GPIO_IN[31:0]</td>
+   <td>RW</td>
+   <td>0x00000000</td>
+   <td>This controls auxiliary GPO pins of the ADC core NOT-APPLICABLE if GPIO_DISABLE is set (0x1).</td>
+ </tr>
+ <tr>
+   <td><strong>0x0030</strong></td>
+   <td><strong>0x00C0</strong></td>
+   <td><strong>REG_PPS_COUNTER</strong></td>
+   <td></td>
+   <td></td>
+   <td><strong>PPS Counter register</strong></td>
+ </tr>
+ <tr>
+   <td></td>
+   <td>[31:0]</td>
+   <td>PPS_COUNTER[31:0]</td>
+   <td>RO</td>
+   <td>0x00000000</td>
+   <td>Counts the core clock cycles (can be a device clock or interface clock) between two 1PPS pulse.</td>
+ </tr>
+ <tr>
+   <td><strong>0x0031</strong></td>
+   <td><strong>0x00C4</strong></td>
+   <td><strong>REG_PPS_STATUS</strong></td>
+   <td></td>
+   <td></td>
+   <td><strong>PPS Status register</strong></td>
+ </tr>
+ <tr>
+   <td></td>
+   <td>[0]</td>
+   <td>PPS_STATUS</td>
+   <td>RO</td>
+   <td>0x0</td>
+   <td>If this bit is asserted there is no incoming 1PPS signal. Maybe the source is out of sync or it's not active.</td>
+ </tr>
 </table>
 
-
-
-0x0028	0x00a0	REG_USR_CNTRL_1	ADC Interface Control & Status
-[7:0]	USR_CHANMAX[7:0]	RW	0x00	This indicates the maximum number of inputs for the channel data multiplexers. User may add different processing modules post data capture as another input to this common multiplexer. NOT-APPLICABLE if USERPORTS_DISABLE is set (0x1).
-0x0029	0x00a4	REG_ADC_START_CODE	ADC Synchronization start word
-[31:0]	ADC_START_CODE[31:0]	RW	0x00000000	This sets the startcode that is used by the ADCs for synchronization NOT-APPLICABLE if START_CODE_DISABLE is set (0x1).
-0x002E	0x00b8	REG_ADC_GPIO_IN	ADC GPIO inputs
-[31:0]	ADC_GPIO_IN[31:0]	RO	0x00000000	This reads auxiliary GPI pins of the ADC core
-0x002F	0x00bc	REG_ADC_GPIO_OUT	ADC GPIO outputs
-[31:0]	ADC_GPIO_OUT[31:0]	RW	0x00000000	This controls auxiliary GPO pins of the ADC core NOT-APPLICABLE if GPIO_DISABLE is set (0x1).
-0x0030	0x00c0	REG_PPS_COUNTER	PPS Counter register
-[31:0]	PPS_COUNTER[31:0]	RO	0x00000000	Counts the core clock cycles (can be a device clock or interface clock) between two 1PPS pulse.
-0x0031	0x00c4	REG_PPS_STATUS	PPS Status register
-[0]	PPS_STATUS	RO	0x0	If this bit is asserted there is no incomming 1PPS signal. Maybe the source is out of sync or it's not active.
 
 #### JESD TPL (up_tpl_common)
 
