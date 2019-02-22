@@ -368,55 +368,371 @@ The register map of the core contains instances of several generic register maps
    <td></td>
    <td></td>
  </tr>
+ <tr>
+   <td><strong>0x0010</strong></td>
+   <td><strong>0x0040</strong></td>
+   <td><strong>REG_RSTN</strong></td>
+   <td></td>
+   <td></td>
+   <td><strong>ADC Interface Control & Status</strong></td>
+ </tr>
+ <tr>
+   <td></td>
+   <td>[2]</td>
+   <td>CE_N</td>
+   <td>RW</td>
+   <td>0x0</td>
+   <td>Clock enable, default is enabled(0x0). An inverse version of the signal is exported out of the module to control clock enables</td>
+ </tr>
+ <tr>
+   <td></td>
+   <td>[1]</td>
+   <td>MMCM_RSTN</td>
+   <td>RW</td>
+   <td>0x0</td>
+   <td>MMCM reset only (required for DRP access). Reset, default is IN-RESET (0x0), software must write 0x1 to bring up the core.</td>
+ </tr>
+ <tr>
+   <td></td>
+   <td>[0]</td>
+   <td>RSTN</td>
+   <td>RW</td>
+   <td>0x0</td>
+   <td>Reset, default is IN-RESET (0x0), software must write 0x1 to bring up the core.</td>
+ </tr>
+ <tr>
+   <td><strong>0x0011</strong></td>
+   <td><strong>0x0044</strong></td>
+   <td><strong>REG_CNTRL</strong></td>
+   <td></td>
+   <td></td>
+   <td><strong>ADC Interface Control & Status</strong></td>
+ </tr>
+ <tr>
+   <td></td>
+   <td>[3]</td>
+   <td>SYNC</td>
+   <td>RW</td>
+   <td>0x0</td>
+   <td>Initialize synchronization between multiple ADCs</td>
+ </tr>
+ <tr>
+   <td></td>
+   <td>[2]</td>
+   <td>R1_MODE</td>
+   <td>RW</td>
+   <td>0x0</td>
+   <td>Select number of RF channels 1 (0x1) or 2 (0x0).</td>
+ </tr>
+ <tr>
+   <td></td>
+   <td>[1]</td>
+   <td>DDR_EDGESEL</td>
+   <td>RW</td>
+   <td>0x0</td>
+   <td>Select rising edge (0x0) or falling edge (0x1) for the first part of a sample (if applicable) followed by the successive edges for the remaining parts. This only controls how the sample is delineated from the incoming data post DDR registers.</td>
+ </tr>
+ <tr>
+   <td></td>
+   <td>[0]</td>
+   <td>PIN_MODE</td>
+   <td>RW</td>
+   <td>0x0</td>
+   <td>Select interface pin mode to be clock multiplexed (0x1) or pin multiplexed (0x0). In clock multiplexed mode, samples are received on alternative clock edges. In pin multiplexed mode, samples are interleaved or grouped on the pins at the same clock edge.</td>
+ </tr>
+ <tr>
+   <td><strong>0x0015</strong></td>
+   <td><strong>0x0054</strong></td>
+   <td><strong>REG_CLK_FREQ</strong></td>
+   <td></td>
+   <td></td>
+   <td><strong>ADC Interface Control & Status</strong></td>
+ </tr>
+ <tr>
+   <td></td>
+   <td>[31:0]</td>
+   <td>CLK_FREQ[31:0]</td>
+   <td>RO</td>
+   <td>0x0000</td>
+   <td>Interface clock frequency. This is relative to the processor clock and in many cases is 100MHz. The number is represented as unsigned 16.16 format. Assuming a 100MHz processor clock the minimum is 1.523kHz and maximum is 6.554THz. The actual interface clock is CLK_FREQ * CLK_RATIO (see below). Note that the actual sampling clock may not be the same as the interface clock- software must consider device specific implementation parameters to calculate the final sampling clock.</td>
+ </tr>
+ <tr>
+   <td><strong>0x0016</strong></td>
+   <td><strong>0x0058</strong></td>
+   <td><strong>REG_CLK_RATIO</strong></td>
+   <td></td>
+   <td></td>
+   <td><strong>ADC Interface Control & Status</strong></td>
+ </tr>
+ <tr>
+   <td></td>
+   <td>[31:0]</td>
+   <td>CLK_RATIO[31:0]</td>
+   <td>RO</td>
+   <td>0x0000</td>
+   <td>Interface clock ratio - as a factor actual received clock. This is implementation specific and depends on any serial to parallel conversion and interface type (ddr/sdr/qdr).</td>
+ </tr>
+ <tr>
+   <td><strong>0x0017</strong></td>
+   <td><strong>0x005C</strong></td>
+   <td><strong>REG_CLK_RATIO</strong></td>
+   <td></td>
+   <td></td>
+   <td><strong>ADC Interface Control & Status</strong></td>
+ </tr>
+ <tr>
+   <td></td>
+   <td>[3]</td>
+   <td>PN_ERR</td>
+   <td>RO</td>
+   <td>0x0</td>
+   <td>If set, indicates pn error in one or more channels.</td>
+ </tr>
+ <tr>
+   <td></td>
+   <td>[2]</td>
+   <td>PN_OOS</td>
+   <td>RO</td>
+   <td>0x0</td>
+   <td>If set, indicates pn oos in one or more channels.</td>
+ </tr>
+ <tr>
+   <td></td>
+   <td>[1]</td>
+   <td>OVER_RANGE</td>
+   <td>RO</td>
+   <td>0x0</td>
+   <td>If set, indicates over range in one or more channels.</td>
+ </tr>
+ <tr>
+   <td></td>
+   <td>[0]</td>
+   <td>STATUS</td>
+   <td>RO</td>
+   <td>0x0</td>
+   <td>Interface status, if set indicates no errors. If not set, there are errors, software may try resetting the cores.</td>
+ </tr>
+ <tr>
+   <td><strong>0x0018</strong></td>
+   <td><strong>0x0060</strong></td>
+   <td><strong>REG_DELAY_CNTRL</strong></td>
+   <td>(Deprecated from version 9)</td>
+   <td></td>
+   <td><strong>ADC Interface Control & Status</strong></td>
+ </tr>
+ <tr>
+   <td></td>
+   <td>[17]</td>
+   <td>DELAY_SEL</td>
+   <td>RW</td>
+   <td>0x0</td>
+   <td>Delay select, a 0x0 to 0x1 transition in this register initiates a delay access controlled by the registers below.</td>
+ </tr>
+ <tr>
+   <td></td>
+   <td>[16]</td>
+   <td>DELAY_RWN</td>
+   <td>RW</td>
+   <td>0x0</td>
+   <td>Delay read (0x1) or write (0x0), the delay is accessed directly (no increment or decrement) with an address corresponding to each pin, and data corresponding to the total delay.</td>
+ </tr>
+ <tr>
+   <td></td>
+   <td>[15:8]</td>
+   <td>DELAY_ADDRESS[7:0]</td>
+   <td>RW</td>
+   <td>0x00</td>
+   <td>Delay address, the range depends on the interface pins, data pins are usually at the lower range.</td>
+ </tr>
+ <tr>
+   <td></td>
+   <td>[4:0]</td>
+   <td>DELAY_WDATA[4:0]</td>
+   <td>RW</td>
+   <td>0x0</td>
+   <td>Delay write data, a value of 1 corresponds to (1/200)ns for most devices.</td>
+ </tr>
+ <tr>
+   <td><strong>0x0019</strong></td>
+   <td><strong>0x0064</strong></td>
+   <td><strong>REG_DELAY_STATUS</strong></td>
+   <td>(Deprecated from version 9)</td>
+   <td></td>
+   <td><strong>ADC Interface Control & Status</strong></td>
+ </tr>
+ <tr>
+   <td></td>
+   <td>[9]</td>
+   <td>DELAY_LOCKED</td>
+   <td>RO</td>
+   <td>0x0</td>
+   <td>Indicates delay locked (0x1) state. If this bit is read 0x0, delay control has failed to calibrate the elements.</td>
+ </tr>
+ <tr>
+   <td></td>
+   <td>[8]</td>
+   <td>DELAY_STATUS</td>
+   <td>RO</td>
+   <td>0x0</td>
+   <td>If set, indicates busy status (access pending). The read data may not be valid if this bit is set.</td>
+ </tr>
+ <tr>
+   <td></td>
+   <td>[4:0]</td>
+   <td>DELAY_RDATA[4:0]</td>
+   <td>RO</td>
+   <td>0x0</td>
+   <td>Delay read data, current delay value in the elements</td>
+ </tr>
+ <tr>
+   <td><strong>0x001A</strong></td>
+   <td><strong>0x0068</strong></td>
+   <td><strong>REG_SYNC_STATUS</strong></td>
+   <td>(Deprecated from version 9)</td>
+   <td></td>
+   <td><strong>ADC Interface Control & Status</strong></td>
+ </tr>
+ <tr>
+   <td></td>
+   <td>[0]</td>
+   <td>ADC_SYNC</td>
+   <td>RO</td>
+   <td>0x0</td>
+   <td>ADC synchronization status. Will be set to 1 after the synchronization has been successfully completed</td>
+ </tr>
+ <tr>
+   <td><strong>0x001C</strong></td>
+   <td><strong>0x0070</strong></td>
+   <td><strong>REG_DRP_CNTRL</strong></td>
+   <td>(Deprecated from version 9)</td>
+   <td></td>
+   <td><strong>ADC Interface Control & Status</strong></td>
+ </tr>
+ <tr>
+   <td></td>
+   <td>[28]</td>
+   <td>DRP_RWN</td>
+   <td>RW</td>
+   <td>0x0</td>
+   <td>DRP read (0x1) or write (0x0) select (does not include GTX lanes). NOT-APPLICABLE if DRP_DISABLE is set (0x1).</td>
+ </tr>
+ <tr>
+   <td></td>
+   <td>[27:16]</td>
+   <td>DRP_ADDRESS[11:0]</td>
+   <td>RW</td>
+   <td>0x00</td>
+   <td>DRP address, designs that contain more than one DRP accessible primitives have selects based on the most significant bits (does not include GTX lanes). NOT-APPLICABLE if DRP_DISABLE is set (0x1).</td>
+ </tr>
+ <tr>
+   <td></td>
+   <td>[15:0]</td>
+   <td>RESERVED[15:0]</td>
+   <td>RO</td>
+   <td>0x0000</td>
+   <td>Reserved for backward compatibility.</td>
+ </tr>
+ <tr>
+   <td><strong>0x001D</strong></td>
+   <td><strong>0x0074</strong></td>
+   <td><strong>REG_DRP_STATUS</strong></td>
+   <td>(Deprecated from version 9)</td>
+   <td></td>
+   <td><strong>ADC Interface Control & Status</strong></td>
+ </tr>
+ <tr>
+   <td></td>
+   <td>[17]</td>
+   <td>DRP_LOCKED</td>
+   <td>RO</td>
+   <td>0x0</td>
+   <td>If set indicates that the DRP has been locked.</td>
+ </tr>
+ <tr>
+   <td></td>
+   <td>[16]</td>
+   <td>DRP_STATUS</td>
+   <td>RO</td>
+   <td>0x0</td>
+   <td>If set indicates busy (access pending). The read data may not be valid if this bit is set (does not include GTX lanes). NOT-APPLICABLE if DRP_DISABLE is set (0x1).</td>
+ </tr>
+ <tr>
+   <td></td>
+   <td>[15:0]</td>
+   <td>RESERVED[15:0]</td>
+   <td>RO</td>
+   <td>0x00</td>
+   <td>Reserved for backward compatibility.</td>
+ </tr>
+ <tr>
+   <td><strong>0x001E</strong></td>
+   <td><strong>0x0078</strong></td>
+   <td><strong>REG_DRP_WDATA</strong></td>
+   <td></td>
+   <td></td>
+   <td><strong>ADC DRP Write Data</td>
+ </tr>
+ <tr>
+   <td></td>
+   <td>[15:0]</td>
+   <td>DRP_WDATA[15:0]</td>
+   <td>RW</td>
+   <td>0x00</td>
+   <td>DRP write data (does not include GTX lanes). NOT-APPLICABLE if DRP_DISABLE is set (0x1).</td>
+ </tr>
+ <tr>
+   <td><strong>0x001F</strong></td>
+   <td><strong>0x007C</strong></td>
+   <td><strong>REG_DRP_RDATA</strong></td>
+   <td></td>
+   <td></td>
+   <td><strong>ADC DRP Read Data</td>
+ </tr>
+ <tr>
+   <td></td>
+   <td>[15:0]</td>
+   <td>DRP_RDATA[15:0]</td>
+   <td>RO</td>
+   <td>0x00</td>
+   <td>DRP read data (does not include GTX lanes).</td>
+ </tr>
+ <tr>
+   <td><strong>0x0022</strong></td>
+   <td><strong>0x0088</strong></td>
+   <td><strong>REG_UI_STATUS</strong></td>
+   <td></td>
+   <td></td>
+   <td><strong>User Interface Status</td>
+ </tr>
+ <tr>
+   <td></td>
+   <td>[2]</td>
+   <td>UI_OVF</td>
+   <td>RW1C</td>
+   <td>0x0</td>
+   <td>User Interface overflow. If set, indicates an overflow occurred during data transfer at the user interface (FIFO interface). Software must write a 0x1 to clear this register bit.</td>
+ </tr>
+ <tr>
+   <td></td>
+   <td>[1]</td>
+   <td>UI_UNF</td>
+   <td>RW1C</td>
+   <td>0x0</td>
+   <td>User Interface underflow. If set, indicates an underflow occurred during data transfer at the user interface (FIFO interface). Software must write a 0x1 to clear this register bit.</td>
+ </tr>
+ <tr>
+   <td></td>
+   <td>[0]</td>
+   <td>UI_RESERVED</td>
+   <td>RW1C</td>
+   <td>0x0</td>
+   <td>Reserved for backward compatibility.</td>
+ </tr>
+
 </table>
 
-Address	Bits	Name	Type	Default	Description
-DWORD	BYTE
-0x0010	0x0040	REG_RSTN	ADC Interface Control & Status
-[2]	CE_N	RW	0x0	Clock enable, default is enabled(0x0). An inverse version of the signal is exported out of the module to control clock enables
-[1]	MMCM_RSTN	RW	0x0	MMCM reset only (required for DRP access). Reset, default is IN-RESET (0x0), software must write 0x1 to bring up the core.
-[0]	RSTN	RW	0x0	Reset, default is IN-RESET (0x0), software must write 0x1 to bring up the core.
-0x0011	0x0044	REG_CNTRL	ADC Interface Control & Status
-[3]	SYNC	RW	0x0	Initialize synchronization between multiple ADCs
-[2]	R1_MODE	RW	0x0	Select number of RF channels 1 (0x1) or 2 (0x0).
-[1]	DDR_EDGESEL	RW	0x0	Select rising edge (0x0) or falling edge (0x1) for the first part of a sample (if applicable) followed by the successive edges for the remaining parts. This only controls how the sample is delineated from the incoming data post DDR registers.
-[0]	PIN_MODE	RW	0x0	Select interface pin mode to be clock multiplexed (0x1) or pin multiplexed (0x0). In clock multiplexed mode, samples are received on alternative clock edges. In pin multiplexed mode, samples are interleaved or grouped on the pins at the same clock edge.
-0x0015	0x0054	REG_CLK_FREQ	ADC Interface Control & Status
-[31:0]	CLK_FREQ[31:0]	RO	0x0000	Interface clock frequency. This is relative to the processor clock and in many cases is 100MHz. The number is represented as unsigned 16.16 format. Assuming a 100MHz processor clock the minimum is 1.523kHz and maximum is 6.554THz. The actual interface clock is CLK_FREQ * CLK_RATIO (see below). Note that the actual sampling clock may not be the same as the interface clock- software must consider device specific implementation parameters to calculate the final sampling clock.
-0x0016	0x0058	REG_CLK_RATIO	ADC Interface Control & Status
-[31:0]	CLK_RATIO[31:0]	RO	0x0000	Interface clock ratio - as a factor actual received clock. This is implementation specific and depends on any serial to parallel conversion and interface type (ddr/sdr/qdr).
-0x0017	0x005c	REG_STATUS	ADC Interface Control & Status
-[3]	PN_ERR	RO	0x0	If set, indicates pn error in one or more channels.
-[2]	PN_OOS	RO	0x0	If set, indicates pn oos in one or more channels.
-[1]	OVER_RANGE	RO	0x0	If set, indicates over range in one or more channels.
-[0]	STATUS	RO	0x0	Interface status, if set indicates no errors. If not set, there are errors, software may try resetting the cores.
-0x0018	0x0060	REG_DELAY_CNTRL (Deprecated from version 9)	ADC Interface Control & Status
-[17]	DELAY_SEL	RW	0x0	Delay select, a 0x0 to 0x1 transition in this register initiates a delay access controlled by the registers below.
-[16]	DELAY_RWN	RW	0x0	Delay read (0x1) or write (0x0), the delay is accessed directly (no increment or decrement) with an address corresponding to each pin, and data corresponding to the total delay.
-[15:8]	DELAY_ADDRESS[7:0]	RW	0x00	Delay address, the range depends on the interface pins, data pins are usually at the lower range.
-[4:0]	DELAY_WDATA[4:0]	RW	0x0	Delay write data, a value of 1 corresponds to (1/200)ns for most devices.
-0x0019	0x0064	REG_DELAY_STATUS (Deprecated from version 9)	ADC Interface Control & Status
-[9]	DELAY_LOCKED	RO	0x0	Indicates delay locked (0x1) state. If this bit is read 0x0, delay control has failed to calibrate the elements.
-[8]	DELAY_STATUS	RO	0x0	If set, indicates busy status (access pending). The read data may not be valid if this bit is set.
-[4:0]	DELAY_RDATA[4:0]	RO	0x0	Delay read data, current delay value in the elements
-0x001A	0x0068	REG_SYNC_STATUS	ADC Synchronization Status register
-[0]	ADC_SYNC	RO	0x0	ADC synchronization status. Will be set to 1 after the synchronization has been successfully completed
-0x001C	0x0070	REG_DRP_CNTRL	ADC Interface Control & Status
-[28]	DRP_RWN	RW	0x0	DRP read (0x1) or write (0x0) select (does not include GTX lanes). NOT-APPLICABLE if DRP_DISABLE is set (0x1).
-[27:16]	DRP_ADDRESS[11:0]	RW	0x00	DRP address, designs that contain more than one DRP accessible primitives have selects based on the most significant bits (does not include GTX lanes). NOT-APPLICABLE if DRP_DISABLE is set (0x1).
-[15:0]	RESERVED[15:0]	RO	0x0000	Reserved for backward compatibility.
-0x001D	0x0074	REG_DRP_STATUS	ADC Interface Control & Status
-[17]	DRP_LOCKED	RO	0x0	If set indicates that the DRP has been locked.
-[16]	DRP_STATUS	RO	0x0	If set indicates busy (access pending). The read data may not be valid if this bit is set (does not include GTX lanes). NOT-APPLICABLE if DRP_DISABLE is set (0x1).
-[15:0]	RESERVED[15:0]	RO	0x00	Reserved for backward compatibility.
-0x001E	0x0078	REG_DRP_WDATA	ADC DRP Write Data
-[15:0]	DRP_WDATA[15:0]	RW	0x00	DRP write data (does not include GTX lanes). NOT-APPLICABLE if DRP_DISABLE is set (0x1).
-0x001F	0x007c	REG_DRP_RDATA	ADC DRP Read Data
-[15:0]	DRP_RDATA[15:0]	RO	0x00	DRP read data (does not include GTX lanes).
-0x0022	0x0088	REG_UI_STATUS	User Interface Status
-[2]	UI_OVF	RW1C	0x0	User Interface overflow. If set, indicates an overflow occurred during data transfer at the user interface (FIFO interface). Software must write a 0x1 to clear this register bit.
-[1]	UI_UNF	RW1C	0x0	User Interface underflow. If set, indicates an underflow occurred during data transfer at the user interface (FIFO interface). Software must write a 0x1 to clear this register bit.
-[0]	UI_RESERVED	RW1C	0x0	Reserved for backward compatibility.
+
+
 0x0028	0x00a0	REG_USR_CNTRL_1	ADC Interface Control & Status
 [7:0]	USR_CHANMAX[7:0]	RW	0x00	This indicates the maximum number of inputs for the channel data multiplexers. User may add different processing modules post data capture as another input to this common multiplexer. NOT-APPLICABLE if USERPORTS_DISABLE is set (0x1).
 0x0029	0x00a4	REG_ADC_START_CODE	ADC Synchronization start word
