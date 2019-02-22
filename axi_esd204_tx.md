@@ -137,7 +137,7 @@ The register map of the core contains instances of several generic register maps
 
 ### Register Map base addresses
 
-<table width="800">
+<table style="width:900px">
  <tr>
    <th>Address</th>
    <th></th>
