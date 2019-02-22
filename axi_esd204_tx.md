@@ -129,6 +129,54 @@ To form a complete JESD204B transmit logic device it has to be combined with a [
  </tr>
 </table>
 
+The S_AXI interface is synchronous to the s_axi_aclk clock. All other signals and interfaces are synchronous to the device_clk clock.
+
+## Register Map
+
+The register map of the core contains instances of several generic register maps like ADC common, ADC channel, DAC common, DAC channel etc. The following table presents the base addresses of each instance, after that can be found the detailed description of each generic register map. The absolute address of a register should be calculated by adding the instance base address to the registers relative address.
+
+### Register Map base addresses
+
+<table>
+ <tr>
+   <th>Address</th>
+   <th></th>
+   <th>Name</th>
+   <th>Description</th>
+ </tr>
+ <tr>
+   <td>DWORD</td>
+   <td>BYTE</td>
+   <td></td>
+   <td></td>
+ </tr>
+ <tr>
+   <td>0x0000</td>
+   <td>0x0000 </td>
+   <td>BASE</td>
+   <td>See the [[#base_common_to_all_cores|Base (common to all cores)]] table for more detail</td>
+ </tr>
+ <tr>
+   <td>0x0010</td>
+   <td>0x0040</td>
+   <td>ADC COMMON</td>
+   <td>See the [[#adc_common_axi_ad|ADC Common]] table for more detail</td>
+ </tr>
+ <tr>
+   <td>0x0080</td>
+   <td>0x0200</td>
+   <td>ADC TPL</td>
+   <td>See the [[#jesd_tpl_up_tpl_common|JESD TPL]] table for more detail</td>
+ </tr>
+ <tr>
+   <td>0x0100</td>
+   <td>0x0400</td>
+   <td>ADC CHANNELS</td>
+   <td>See the [[#adc_channel_axi_ad|ADC Channel]] table for more detail</td>
+ </tr>
+</table>
+
+
 ## Theory of Operation
 
 The JESD204B transmit peripheral consists of two main components. The register map and the link processor. Both components are fully asynchronous and are clocked by independent clocks. The register map is in the ___s_axi_aclk___ clock domain, while the link processor is in the ___device_clk___ clock domain.
