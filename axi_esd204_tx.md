@@ -1,8 +1,8 @@
 # JESD204B Link Transmit Peripheral
 
-The Analog Devices JESD204B Link Transmit Peripheral implements the link layer handling of a JESD204B transmit logic device. This includes handling of the SYSREF and SYNC~ and controlling the [[#link_state_machine|link state machine]] accordingly as well as performing per lane scrambling and character replacement. It has been designed for interoperability with [[#supported_devices|Analog Devices JESD204B DAC converter products]].
+The Analog Devices JESD204B Link Transmit Peripheral implements the link layer handling of a JESD204B transmit logic device. This includes handling of the SYSREF and SYNC~ and controlling the [link state machine](#link-state-machine) accordingly as well as performing per lane scrambling and character replacement.
 
-To form a complete JESD204B transmit logic device it has to be combined with a [[.:#physical_layer|PHY layer]] and [[.:#transport_layer|transport layer]] peripheral.
+To form a complete JESD204B transmit logic device it has to be combined with a [PHY layer](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/jesd201b-ip-stack#physical-layer) and [transport layer](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/jesd201b-ip-stack#transport-layer) peripheral.
 
 ## Features
 
