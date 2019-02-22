@@ -19,9 +19,10 @@ Downloaded IIO-Oscilloscope for windows or Linux versions from this web site: ht
 #### Linux  
 
 To build on a host, you **must**:
-- make sure the following libraries are installed. This list is maintained in the _adi_update_tools.sh_ shell script, and can be copied/pasted to most Debian based distributions. For others - make sure they are installed, or the below steps will not work. If you are not sure how to do this - consult your distribution documentation. file: [[https://github.com/analogdevicesinc/linux_image_ADI-scripts/blob/master/adi_update_tools.sh|adi_update_tools.sh]] <xterm>
-> **apt-get -y install libglib2.0-dev libgtk2.0-dev libgtkdatabox-dev libmatio-dev libfftw3-dev libxml2 libxml2-dev bison flex libavahi-common-dev libavahi-client-dev libcurl4-openssl-dev libjansson-dev cmake libaio-dev**
-</xterm>  
+- make sure the following libraries are installed. This list is maintained in the _adi_update_tools.sh_ shell script, and can be copied/pasted to most Debian based distributions. For others - make sure they are installed, or the below steps will not work. If you are not sure how to do this - consult your distribution documentation. file: [[https://github.com/analogdevicesinc/linux_image_ADI-scripts/blob/master/adi_update_tools.sh|adi_update_tools.sh]]  
+
+    $ **apt-get -y install libglib2.0-dev libgtk2.0-dev libgtkdatabox-dev libmatio-dev libfftw3-dev libxml2 libxml2-dev bison flex libavahi-common-dev libavahi-client-dev libcurl4-openssl-dev libjansson-dev cmake libaio-dev**  
+  
  
 - build __and install__ the libiio library, by following these [[libiio#how_to_build_it|instructions]]. Make sure you do the final ''make install''.
   - build **and install** the libad9361-iio library, by following these [[:resources:eval:user-guides:ad-fmcomms5-ebz:multi-chip-sync#linux|instructions]].
