@@ -160,7 +160,7 @@ The register map of the core contains instances of several generic register maps
    <td>0x0010</td>
    <td>0x0040</td>
    <td>ADC COMMON</td>
-   <td>See the [[#adc_common_axi_ad|ADC Common]] table for more detail</td>
+   <td>See the <a href="#adc-common-axi_ad">ADC Common (axi_ad*)</a> table for more detail</td>
  </tr>
  <tr>
    <td>0x0080</td>
@@ -347,6 +347,188 @@ The register map of the core contains instances of several generic register maps
    <td>0x1</td>
    <td>Mask bit for tde 1PPS receiver interrupt</tr>
 </table>
+
+
+#### ADC Common (axi_ad*)
+
+<table>
+ <tr>
+   <th>Address</th>
+   <th>Bits</th>
+   <th>Name</th>
+   <th>Type</th>
+   <th>Default</th>
+   <th>Description</th>
+ </tr>
+ <tr>
+   <td>DWORD</td>
+   <td>BYTE</td>
+   <td></td>
+   <td></td>
+   <td></td>
+   <td></td>
+ </tr>
+</table>
+
+Address	Bits	Name	Type	Default	Description
+DWORD	BYTE
+0x0010	0x0040	REG_RSTN	ADC Interface Control & Status
+[2]	CE_N	RW	0x0	Clock enable, default is enabled(0x0). An inverse version of the signal is exported out of the module to control clock enables
+[1]	MMCM_RSTN	RW	0x0	MMCM reset only (required for DRP access). Reset, default is IN-RESET (0x0), software must write 0x1 to bring up the core.
+[0]	RSTN	RW	0x0	Reset, default is IN-RESET (0x0), software must write 0x1 to bring up the core.
+0x0011	0x0044	REG_CNTRL	ADC Interface Control & Status
+[3]	SYNC	RW	0x0	Initialize synchronization between multiple ADCs
+[2]	R1_MODE	RW	0x0	Select number of RF channels 1 (0x1) or 2 (0x0).
+[1]	DDR_EDGESEL	RW	0x0	Select rising edge (0x0) or falling edge (0x1) for the first part of a sample (if applicable) followed by the successive edges for the remaining parts. This only controls how the sample is delineated from the incoming data post DDR registers.
+[0]	PIN_MODE	RW	0x0	Select interface pin mode to be clock multiplexed (0x1) or pin multiplexed (0x0). In clock multiplexed mode, samples are received on alternative clock edges. In pin multiplexed mode, samples are interleaved or grouped on the pins at the same clock edge.
+0x0015	0x0054	REG_CLK_FREQ	ADC Interface Control & Status
+[31:0]	CLK_FREQ[31:0]	RO	0x0000	Interface clock frequency. This is relative to the processor clock and in many cases is 100MHz. The number is represented as unsigned 16.16 format. Assuming a 100MHz processor clock the minimum is 1.523kHz and maximum is 6.554THz. The actual interface clock is CLK_FREQ * CLK_RATIO (see below). Note that the actual sampling clock may not be the same as the interface clock- software must consider device specific implementation parameters to calculate the final sampling clock.
+0x0016	0x0058	REG_CLK_RATIO	ADC Interface Control & Status
+[31:0]	CLK_RATIO[31:0]	RO	0x0000	Interface clock ratio - as a factor actual received clock. This is implementation specific and depends on any serial to parallel conversion and interface type (ddr/sdr/qdr).
+0x0017	0x005c	REG_STATUS	ADC Interface Control & Status
+[3]	PN_ERR	RO	0x0	If set, indicates pn error in one or more channels.
+[2]	PN_OOS	RO	0x0	If set, indicates pn oos in one or more channels.
+[1]	OVER_RANGE	RO	0x0	If set, indicates over range in one or more channels.
+[0]	STATUS	RO	0x0	Interface status, if set indicates no errors. If not set, there are errors, software may try resetting the cores.
+0x0018	0x0060	REG_DELAY_CNTRL (Deprecated from version 9)	ADC Interface Control & Status
+[17]	DELAY_SEL	RW	0x0	Delay select, a 0x0 to 0x1 transition in this register initiates a delay access controlled by the registers below.
+[16]	DELAY_RWN	RW	0x0	Delay read (0x1) or write (0x0), the delay is accessed directly (no increment or decrement) with an address corresponding to each pin, and data corresponding to the total delay.
+[15:8]	DELAY_ADDRESS[7:0]	RW	0x00	Delay address, the range depends on the interface pins, data pins are usually at the lower range.
+[4:0]	DELAY_WDATA[4:0]	RW	0x0	Delay write data, a value of 1 corresponds to (1/200)ns for most devices.
+0x0019	0x0064	REG_DELAY_STATUS (Deprecated from version 9)	ADC Interface Control & Status
+[9]	DELAY_LOCKED	RO	0x0	Indicates delay locked (0x1) state. If this bit is read 0x0, delay control has failed to calibrate the elements.
+[8]	DELAY_STATUS	RO	0x0	If set, indicates busy status (access pending). The read data may not be valid if this bit is set.
+[4:0]	DELAY_RDATA[4:0]	RO	0x0	Delay read data, current delay value in the elements
+0x001A	0x0068	REG_SYNC_STATUS	ADC Synchronization Status register
+[0]	ADC_SYNC	RO	0x0	ADC synchronization status. Will be set to 1 after the synchronization has been successfully completed
+0x001C	0x0070	REG_DRP_CNTRL	ADC Interface Control & Status
+[28]	DRP_RWN	RW	0x0	DRP read (0x1) or write (0x0) select (does not include GTX lanes). NOT-APPLICABLE if DRP_DISABLE is set (0x1).
+[27:16]	DRP_ADDRESS[11:0]	RW	0x00	DRP address, designs that contain more than one DRP accessible primitives have selects based on the most significant bits (does not include GTX lanes). NOT-APPLICABLE if DRP_DISABLE is set (0x1).
+[15:0]	RESERVED[15:0]	RO	0x0000	Reserved for backward compatibility.
+0x001D	0x0074	REG_DRP_STATUS	ADC Interface Control & Status
+[17]	DRP_LOCKED	RO	0x0	If set indicates that the DRP has been locked.
+[16]	DRP_STATUS	RO	0x0	If set indicates busy (access pending). The read data may not be valid if this bit is set (does not include GTX lanes). NOT-APPLICABLE if DRP_DISABLE is set (0x1).
+[15:0]	RESERVED[15:0]	RO	0x00	Reserved for backward compatibility.
+0x001E	0x0078	REG_DRP_WDATA	ADC DRP Write Data
+[15:0]	DRP_WDATA[15:0]	RW	0x00	DRP write data (does not include GTX lanes). NOT-APPLICABLE if DRP_DISABLE is set (0x1).
+0x001F	0x007c	REG_DRP_RDATA	ADC DRP Read Data
+[15:0]	DRP_RDATA[15:0]	RO	0x00	DRP read data (does not include GTX lanes).
+0x0022	0x0088	REG_UI_STATUS	User Interface Status
+[2]	UI_OVF	RW1C	0x0	User Interface overflow. If set, indicates an overflow occurred during data transfer at the user interface (FIFO interface). Software must write a 0x1 to clear this register bit.
+[1]	UI_UNF	RW1C	0x0	User Interface underflow. If set, indicates an underflow occurred during data transfer at the user interface (FIFO interface). Software must write a 0x1 to clear this register bit.
+[0]	UI_RESERVED	RW1C	0x0	Reserved for backward compatibility.
+0x0028	0x00a0	REG_USR_CNTRL_1	ADC Interface Control & Status
+[7:0]	USR_CHANMAX[7:0]	RW	0x00	This indicates the maximum number of inputs for the channel data multiplexers. User may add different processing modules post data capture as another input to this common multiplexer. NOT-APPLICABLE if USERPORTS_DISABLE is set (0x1).
+0x0029	0x00a4	REG_ADC_START_CODE	ADC Synchronization start word
+[31:0]	ADC_START_CODE[31:0]	RW	0x00000000	This sets the startcode that is used by the ADCs for synchronization NOT-APPLICABLE if START_CODE_DISABLE is set (0x1).
+0x002E	0x00b8	REG_ADC_GPIO_IN	ADC GPIO inputs
+[31:0]	ADC_GPIO_IN[31:0]	RO	0x00000000	This reads auxiliary GPI pins of the ADC core
+0x002F	0x00bc	REG_ADC_GPIO_OUT	ADC GPIO outputs
+[31:0]	ADC_GPIO_OUT[31:0]	RW	0x00000000	This controls auxiliary GPO pins of the ADC core NOT-APPLICABLE if GPIO_DISABLE is set (0x1).
+0x0030	0x00c0	REG_PPS_COUNTER	PPS Counter register
+[31:0]	PPS_COUNTER[31:0]	RO	0x00000000	Counts the core clock cycles (can be a device clock or interface clock) between two 1PPS pulse.
+0x0031	0x00c4	REG_PPS_STATUS	PPS Status register
+[0]	PPS_STATUS	RO	0x0	If this bit is asserted there is no incomming 1PPS signal. Maybe the source is out of sync or it's not active.
+
+#### JESD TPL (up_tpl_common)
+
+<table>
+ <tr>
+   <th>Address</th>
+   <th>Bits</th>
+   <th>Name</th>
+   <th>Type</th>
+   <th>Default</th>
+   <th>Description</th>
+ </tr>
+ <tr>
+   <td>DWORD</td>
+   <td>BYTE</td>
+   <td></td>
+   <td></td>
+   <td></td>
+   <td></td>
+ </tr>
+</table>
+
+Address	Bits	Name	Type	Default	Description
+DWORD	BYTE
+0x00000	0x0000	REG_TPL_CNTRL	JESD, TPL Control
+[3:0]	PROFILE_SEL	RW	0x00	Selects one of the available deframer/framers from the transport layer. Valid only if PROFILE_NUM > 1.
+0x00001	0x0004	REG_TPL_STATUS	JESD, TPL Status
+[3:0]	PROFILE_NUM	RO	0x00	Number of supported framer/deframer profiles.
+0x00010	0x0040	REG_TPL_DESCRIPTOR_1	JESD, TPL descriptor for profile
+[7:0]	JESD_M	RO	0x00	Converter Count.
+[15:8]	JESD_L	RO	0x00	Lane Count.
+[23:16]	JESD_S	RO	0x00	Samples per Converter per Frame.
+[7:0]	JESD_F	RO	0x00	Octets per Frame per Lane.
+0x00011	0x0044	REG_TPL_DESCRIPTOR_2	JESD, TPL descriptor for profile
+[7:0]	JESD_N	RO	0x00	Converter Resolution.
+[15:8]	JESD_NP	RO	0x00	Total Number of Bits per Sample.
+0x00012	0x0048	REG_*	Profile 1, similar to registers 0x00010 to 0x00011.
+0x00014	0x0050	REG_*	Profile 2, similar to registers 0x00010 to 0x00011.
+
+#### ADC Channel (axi_ad*)
+
+<table>
+ <tr>
+   <th>Address</th>
+   <th>Bits</th>
+   <th>Name</th>
+   <th>Type</th>
+   <th>Default</th>
+   <th>Description</th>
+ </tr>
+ <tr>
+   <td>DWORD</td>
+   <td>BYTE</td>
+   <td></td>
+   <td></td>
+   <td></td>
+   <td></td>
+ </tr>
+</table>
+
+Address	Bits	Name	Type	Default	Description
+DWORD	BYTE
+0x0000	0x0000	REG_CHAN_CNTRL	ADC Interface Control & Status
+[11]	ADC_LB_OWR	RW	0x0	If set, forces ADC_DATA_SEL to 1, enabling data loopback
+[10]	ADC_PN_SEL_OWR	RW	0x0	If set, forces ADC_PN_SEL to 0x9, device specific pn (e.g. ad9361) If both ADC_PN_TYPE_OWR and ADC_PN_SEL_OWR are set, they are ignored
+[9]	IQCOR_ENB	RW	0x0	if set, enables IQ correction or scale correction. NOT-APPLICABLE if IQCORRECTION_DISABLE is set (0x1).
+[8]	DCFILT_ENB	RW	0x0	if set, enables DC filter (to disable DC offset, set offset value to 0x0). NOT-APPLICABLE if DCFILTER_DISABLE is set (0x1).
+[6]	FORMAT_SIGNEXT	RW	0x0	if set, enables sign extension (applicable only in 2's complement mode). The data is always sign extended to the nearest byte boundary. NOT-APPLICABLE if DATAFORMAT_DISABLE is set (0x1).
+[5]	FORMAT_TYPE	RW	0x0	Select offset binary (0x1) or 2's complement (0x0) data type. This sets the incoming data type and is required by the post processing modules for any data conversion. NOT-APPLICABLE if DATAFORMAT_DISABLE is set (0x1).
+[4]	FORMAT_ENABLE	RW	0x0	Enable data format conversion (see register bits above). NOT-APPLICABLE if DATAFORMAT_DISABLE is set (0x1).
+[3]	RESERVED	RO	0x0	Reserved for backward compatibility.
+[2]	RESERVED	RO	0x0	Reserved for backward compatibility.
+[1]	ADC_PN_TYPE_OWR	RW	0x0	If set, forces ADC_PN_SEL to 0x1, modified pn23 If both ADC_PN_TYPE_OWR and ADC_PN_SEL_OWR are set, they are ignored
+[0]	ENABLE	RW	0x0	If set, enables channel. A 0x0 to 0x1 transition transfers all the control signals to the respective channel processing module. If a channel is part of a complex signal (I/Q), even channel is the master and the odd channel is the slave. Though a single control is used, both must be individually selected.
+0x0001	0x0004	REG_CHAN_STATUS	ADC Interface Control & Status
+[2]	PN_ERR	RW1C	0x0	PN errors. If set, indicates spurious mismatches in sync state. This bit is cleared if OOS is set and is only indicates errors when OOS is cleared.
+[1]	PN_OOS	RW1C	0x0	PN Out Of Sync. If set, indicates an OOS status. OOS is set, if 64 consecutive patterns mismatch from the expected pattern. It is cleared, when 16 consecutive patterns match the expected pattern.
+[0]	OVER_RANGE	RW1C	0x0	If set, indicates over range. Note that over range is independent of the data path, it indicates an over range over a data transfer period. Software must first clear this bit before initiating a transfer and monitor afterwards.
+0x0004	0x0010	REG_CHAN_CNTRL_1	ADC Interface Control & Status
+[31:16]	DCFILT_OFFSET[15:0]	RW	0x0000	DC removal (if equipped) offset. This is a 2's complement number added to the incoming data to remove a known DC offset. NOT-APPLICABLE if DCFILTER_DISABLE is set (0x1).
+[15:0]	DCFILT_COEFF[15:0]	RW	0x0000	DC removal filter (if equipped) coefficient. The format is 1.1.14 (sign, integer and fractional bits). NOT-APPLICABLE if DCFILTER_DISABLE is set (0x1).
+0x0005	0x0014	REG_CHAN_CNTRL_2	ADC Interface Control & Status
+[31:16]	IQCOR_COEFF_1[15:0]	RW	0x0000	IQ correction (if equipped) coefficient. If scale & offset is implemented, this is the scale value and the format is 1.1.14 (sign, integer and fractional bits). If matrix multiplication is used, this is the channel I coefficient and the format is 1.1.14 (sign, integer and fractional bits). If SCALECORRECTION_ONLY is set, this implements the scale value correction for the current channel with the format 1.1.14 (sign, integer and fractional bits). NOT-APPLICABLE if IQCORRECTION_DISABLE is set (0x1).
+[15:0]	IQCOR_COEFF_2[15:0]	RW	0x0000	IQ correction (if equipped) coefficient. If scale & offset is implemented, this is the offset value and the format is 2's complement. If matrix multiplication is used, this is the channel Q coefficient and the format is 1.1.14 (sign, integer and fractional bits). NOT-APPLICABLE if IQCORRECTION_DISABLE is set (0x1).
+0x0006	0x0018	REG_CHAN_CNTRL_3	ADC Interface Control & Status
+[19:16]	ADC_PN_SEL[3:0]	RW	0x0	Selects the PN monitor sequence type (available only if ADC supports it). 0x0: pn9a (device specific, modified pn9) 0x1: pn23a (device specific, modified pn23) 0x4: pn7 (standard O.150) 0x5: pn15 (standard O.150) 0x6: pn23 (standard O.150) 0x7: pn31 (standard O.150) 0x9: pnX (device specific, e.g. ad9361)
+[3:0]	ADC_DATA_SEL[3:0]	RW	0x0	Selects the data source to DMA. 0x0: input data (ADC) 0x1: loopback data (DAC)
+0x0008	0x0020	REG_CHAN_USR_CNTRL_1	ADC Interface Control & Status
+[25]	USR_DATATYPE_BE	RO	0x0	The user data type format- if set, indicates big endian (default is little endian). NOT-APPLICABLE if USERPORTS_DISABLE is set (0x1).
+[24]	USR_DATATYPE_SIGNED	RO	0x0	The user data type format- if set, indicates signed (2's complement) data (default is unsigned). NOT-APPLICABLE if USERPORTS_DISABLE is set (0x1).
+[23:16]	USR_DATATYPE_SHIFT[7:0]	RO	0x00	The user data type format- the amount of right shift for actual samples within the total number of bits. NOT-APPLICABLE if USERPORTS_DISABLE is set (0x1).
+[15:8]	USR_DATATYPE_TOTAL_BITS[7:0]	RO	0x00	The user data type format- number of total bits used for a sample. The total number of bits must be an integer multiple of 8 (byte aligned). NOT-APPLICABLE if USERPORTS_DISABLE is set (0x1).
+[7:0]	USR_DATATYPE_BITS[7:0]	RO	0x00	The user data type format- number of bits in a sample. This indicates the actual sample data bits. NOT-APPLICABLE if USERPORTS_DISABLE is set (0x1).
+0x0009	0x0024	REG_CHAN_USR_CNTRL_2	ADC Interface Control & Status
+[31:16]	USR_DECIMATION_M[15:0]	RW	0x0000	This holds the user decimation M value of the channel that is currently being selected on the multiplexer above. The total decimation factor is of the form M/N. NOT-APPLICABLE if USERPORTS_DISABLE is set (0x1).
+[15:0]	USR_DECIMATION_N[15:0]	RW	0x0000	This holds the user decimation N value of the channel that is currently being selected on the multiplexer above. The total decimation factor is of the form M/N. NOT-APPLICABLE if USERPORTS_DISABLE is set (0x1).
+0x0010	0x0040	REG_*	Channel 1, similar to register 0x100 to 0x10f.
+0x0020	0x0080	REG_*	Channel 2, similar to register 0x100 to 0x10f.
+0x00F0	0x03c0	REG_*	Channel 15, similar to register 0x100 to 0x10f.
+
 
 
 ## Theory of Operation
