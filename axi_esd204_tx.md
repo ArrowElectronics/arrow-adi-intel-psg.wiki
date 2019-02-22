@@ -48,13 +48,13 @@ The physical layer peripheral receiving data from these interfaces are responsib
 
 ### User Data Interface (TX_DATA)
 
-User data is accepted on the the [[AXI4-Stream]] ___TX_DATA___ interface. The interface is a reduced AXI4-Stream interface and only features the TREADY flow control signal, but not the TVALID flow control signal. The behavior of the interface is as if the TVALID signal was always asserted. This means as soon as tx_ready is asserted a continuous stream of user data must be provided on tx_data.
+User data is accepted on the the AXI4-Stream ___TX_DATA___ interface. The interface is a reduced AXI4-Stream interface and only features the TREADY flow control signal, but not the TVALID flow control signal. The behavior of the interface is as if the TVALID signal was always asserted. This means as soon as tx_ready is asserted a continuous stream of user data must be provided on tx_data.
 
 <center><img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/jesd204_tx_tx_data_timing.png" width="500"></center>
 
 <br></br>
 
-After reset and during link initialization the ___tx_ready___ signal is de-asserted. As soon as the [[#user_data_phase_data|User Data Phase]] is entered the ___tx_ready___ will be asserted to indicate that the peripheral is now accepting and processing the data from the ___tx_data___ signal. The ___tx_ready___ signal stays asserted until the link is either deactivated or re-initialized.
+After reset and during link initialization the ___tx_ready___ signal is de-asserted. As soon as the [User Data Phase](#user-data-phase-data) is entered the ___tx_ready___ will be asserted to indicate that the peripheral is now accepting and processing the data from the ___tx_data___ signal. The ___tx_ready___ signal stays asserted until the link is either deactivated or re-initialized.
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/octets_mapping.png" align="right"/>
 
@@ -80,7 +80,7 @@ The ___PERIPHERAL_ID___ (___0x004___) register contains the value of the ___ID__
 
 The ___SCRATCH___ (___0x008___) register is a general purpose 32-bit register that can be set to an arbitrary values. Reading the register will yield the value previously written (The value will be cleared when the peripheral is reset). Its content does not affect the operation of the peripheral. It can be used by software to test whether the register map is accessible or store custom peripheral associated data.
 
-The ___IDENTIFICATION___ (___0x00c___) register contains the value of ___"204T"___. This value is unique to this type of peripheral and can be used to ensure that the peripheral exists at the expected location in the memory mapped IO register space.
+The ___IDENTIFICATION___ (___0x00c___) register contains the value of ___"204T"___ . This value is unique to this type of peripheral and can be used to ensure that the peripheral exists at the expected location in the memory mapped IO register space.
 
 The ___SYNTH_NUM_LANES___ (___0x010___) register contains the value of the ___NUM_LANES___ HDL configuration parameter that was set during synthesis. It corresponds to the maximum of lanes supported by the peripheral. Possible values are between ___1___ and ___32___.
 
@@ -104,7 +104,7 @@ An interrupt event that has been recorded and is enabled propagates to the ___IR
 
 A recorded interrupt event can be cleared (or acknowledged) by writing a 1 to the corresponding bit to either the ___IRQ_SOURCE___ or ___IRQ_PENDING___ register. It is possible to clear multiple interrupt events at the same time by setting multiple bits in a single write operation.
 
-For more details regarding interrupt operation see the [[#interrupts|interrupts section]] of this document.
+For more details regarding interrupt operation see the [interrupts section](#interrupts) of this document.
 
 ### Link Control
 
@@ -189,7 +189,7 @@ The ___LINK_CLK_FREQ___ (___0x0c8___) register allows to determine the clock rat
 
 The number is represented as unsigned 16.16 format. Assuming a 100MHz processor clock this corresponds to a resolution of 1.523kHz per LSB. A raw value of 0 indicates that the link clock is currently not active.
 
-#### Interrupts
+### Interrupts
 
 #### Link State Machine
 
