@@ -1,10 +1,10 @@
 ## IIO OSCILLOSCOPE
 
-***This is Work In Progress***
+**work in progress**  
 
 ### About
 
-The ADI IIO Oscilloscope is a example application, which demonstrates how to interface different evaluation boards from within a Linux system. The application supports plotting of the captured data in four different modes (time domain, frequency domain, constellation and cross-correlation). The application also allows to view and modify several settings of the evaluation board's devices.
+The ADI _IIO Oscilloscope&trade;_ is an example application, which demonstrates how to interface different evaluation boards from within a Linux system.  The application supports plotting the captured data in four different modes: _time domain_, _frequency domain_, _constellation_ and _cross-correlation_. The application also allows to view and modify several settings of the evaluation board's devices.
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/iioscope_icon.png" />
 
@@ -12,15 +12,18 @@ The ADI IIO Oscilloscope is a example application, which demonstrates how to int
 
 Downloaded for windows or Linux versions from this web site: https://github.com/analogdevicesinc/iio-oscilloscope/releases
 
-***Note 1:*** It is recommended to use the 0.8 release.
+***Note 1:  It is recommended to use the 0.8 release.***
 
-***Note 2:*** IIO Oscilloscope is already pre-installed in the VM.
+***Note 2:  IIO Oscilloscope&trade; is already pre-installed in the VM.***
 
 ### Launching the application
 
-To start the IIO Oscilloscope, open up the start menu of your system and search for “IIO Oscilloscope”. E.g. if you are using a Ubuntu Linux system move your mouse cursor to the left side of your screen and “Dash home” button and type “IIO Oscilloscope” into the search box.
+To start the IIO Oscilloscope&trade;, open up the start menu of your system and search for ___IIO Oscilloscope___. E.g. if you are using a Ubuntu Linux system move your mouse cursor to the left side of your screen and _Dash home_ button and in the search box type
 
-  - Settings -> Connect and enter the IP address in the popup window, and click "OK" or "Refresh".  
+    IIO Oscilloscope  
+
+
+  - Settings -> Connect and enter the IP address in the popup window, and click _OK_ or _Refresh_.  
 
 ### Using the application
 
