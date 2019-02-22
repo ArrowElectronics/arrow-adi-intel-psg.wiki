@@ -137,7 +137,7 @@ The register map of the core contains instances of several generic register maps
 
 ### Register Map base addresses
 
-<table>
+<table width="800">
  <tr>
    <th>Address</th>
    <th></th>
@@ -178,7 +178,7 @@ The register map of the core contains instances of several generic register maps
 
 #### Base (common to all cores)
 
-<table width="900">
+<table width="850">
  <tr>
    <th>Address</th>
    <th>Bits</th>
@@ -351,7 +351,7 @@ The register map of the core contains instances of several generic register maps
 
 #### ADC Common (axi_ad*)
 
-<table width="900">
+<table width="850">
  <tr>
    <th>Address</th>
    <th>Bits</th>
@@ -829,7 +829,7 @@ The register map of the core contains instances of several generic register maps
 
 #### JESD TPL (up_tpl_common)
 
-<table>
+<table width="850">
  <tr>
    <th>Address</th>
    <th>Bits</th>
