@@ -1,10 +1,10 @@
-## JESD204B Link Transmit Peripheral
+# JESD204B Link Transmit Peripheral
 
 The Analog Devices JESD204B Link Transmit Peripheral implements the link layer handling of a JESD204B transmit logic device. This includes handling of the SYSREF and SYNC~ and controlling the [[#link_state_machine|link state machine]] accordingly as well as performing per lane scrambling and character replacement. It has been designed for interoperability with [[#supported_devices|Analog Devices JESD204B DAC converter products]].
 
 To form a complete JESD204B transmit logic device it has to be combined with a [[.:#physical_layer|PHY layer]] and [[.:#transport_layer|transport layer]] peripheral.
 
-### Features
+## Features
 
   * Subclass 0 and Subclass 1 support
   * Deterministic Latency (for Subclass 1 operation)
@@ -15,24 +15,24 @@ To form a complete JESD204B transmit logic device it has to be combined with a [
   * Low Latency
   * Independent per lane enable/disable
 
-### Block Diagram
+## Block Diagram
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/axi_jesd204_tx.png" width="700" />
 
 
-### Theory of Operation
+## Theory of Operation
 
 The JESD204B transmit peripheral consists of two main components. The register map and the link processor. Both components are fully asynchronous and are clocked by independent clocks. The register map is in the ___s_axi_aclk___ clock domain, while the link processor is in the ___device_clk___ clock domain.
 
 The register map is used to configure the operational parameters of the link processor as well as to query the current state of the link processor. The link processor itself is responsible for handling the JESD204B link layer protocol.
 
-### Interfaces and Signals
+## Interfaces and Signals
 
-#### Register Map Configuration Interface
+### Register Map Configuration Interface
 
-The register map configuration interface can be accessed through the [[AXI4-Lite]] ''S_AXI'' interface. The interface is synchronous to the ___s_axi_aclk___. The ___s_axi_aresetn___ signal is used to reset the peripheral and should be asserted during system startup until the ___s_axi_aclk___ is active and stable. De-assertion of the reset signal should by synchronous to ___s_axi_aclk___.
+The register map configuration interface can be accessed through the [[AXI4-Lite]] ___S_AXI___ interface. The interface is synchronous to the ___s_axi_aclk___. The ___s_axi_aresetn___ signal is used to reset the peripheral and should be asserted during system startup until the ___s_axi_aclk___ is active and stable. De-assertion of the reset signal should by synchronous to ___s_axi_aclk___.
 
-#### JESD204B Control Signals
+### JESD204B Control Signals
 
 The ___sync___ and ___sysref___ signals corresponds to the SYNC~ and SYSREF signals of the JESD204B specification. These are signals generated externally and need to be connected to the peripheral for correct operation.
 
@@ -40,61 +40,62 @@ The ___sysref___ signal is optional and only required to achieve deterministic l
 
 When the ___sysref___ signal is used, in order to ensure correct operation, it is important that setup and hold of the external signal relative to the ___device_clk___ signal are met. Otherwise deterministic latency can not be guaranteed.
 
-#### Transceiver Interface (TX_PHYn)
+### Transceiver Interface (TX_PHYn)
 
-For each lane the peripheral has one corresponding ''TX_PHY'' interface. These interfaces provide the pre-processed physical layer data. The TX_PHY interfaces should be connected to the down-stream physical layer transceiver peripheral.
+For each lane the peripheral has one corresponding ___TX_PHY___ interface. These interfaces provide the pre-processed physical layer data. The TX_PHY interfaces should be connected to the down-stream physical layer transceiver peripheral.
 
 The physical layer peripheral receiving data from these interfaces are responsible for performing the final 8b10b mapping as well as serializing the data and transmitting it on the physical CML differential high-speed serial lane.
 
-=== User Data Interface (TX_DATA) ===
+### User Data Interface (TX_DATA)
 
-User data is accepted on the the [[AXI4-Stream]] ''TX_DATA'' interface. The interface is a reduced AXI4-Stream interface and only features the TREADY flow control signal, but not the TVALID flow control signal. The behavior of the interface is as if the TVALID signal was always asserted. This means as soon as tx_ready is asserted a continuous stream of user data must be provided on tx_data.
+User data is accepted on the the [[AXI4-Stream]] ___TX_DATA___ interface. The interface is a reduced AXI4-Stream interface and only features the TREADY flow control signal, but not the TVALID flow control signal. The behavior of the interface is as if the TVALID signal was always asserted. This means as soon as tx_ready is asserted a continuous stream of user data must be provided on tx_data.
 
-{{ :resources:fpga:peripherals:jesd204:jesd204_tx_tx_data_timing.png |TX_DATA timing}}
+<center><img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/jesd204_tx_tx_data_timing.png" width="500"></center>
 
-After reset and during link initialization the ''tx_ready'' signal is de-asserted. As soon as the [[#user_data_phase_data|User Data Phase]] is entered the ''tx_ready'' will be asserted to indicate that the peripheral is now accepting and processing the data from the ''tx_data'' signal. The ''tx_ready'' signal stays asserted until the link is either deactivated or re-initialized.
+<br></br>
 
-{{ :resources:fpga:peripherals:jesd204:octets_mapping.png|}}
+After reset and during link initialization the ___tx_ready___ signal is de-asserted. As soon as the [[#user_data_phase_data|User Data Phase]] is entered the ___tx_ready___ will be asserted to indicate that the peripheral is now accepting and processing the data from the ___tx_data___ signal. The ___tx_ready___ signal stays asserted until the link is either deactivated or re-initialized.
 
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/octets_mapping.png" align="right"/>
 Typically the ''TX_DATA'' interface is connected to a JESD204B transport layer peripheral that provides framed and lane mapped data. The internal data path width of the peripheral is four, this means that four octets per lane are processed in parallel. When in the user data phase the peripheral expects to receive data for four octets for each lane in each beat.
 
 This means that ''TX_DATA'' interface is 32 * ''NUM_LANES'' bits wide. With each block of consecutive 32 bits corresponding to one lane. The lowest 32 bits correspond to the first lane, while the highest 32 bits correspond to the last lane. Each lane specific 32 bit block corresponds to four octets each 8 bits wide. The temporal ordering of the octets is from LSB to MSB, this means the octet placed in the lowest 8 bits is transmitted first, the octet placed in the highest 8 bits is transmitted last.
 
 Data corresponding to lanes that have been disabled are ignored and their value is don't care.
+<br></br>
 
-<WRAP clear></WRAP>
 
-==== Configuration Interface ====
+## Configuration Interface
 
-The peripheral features a register map configuration interface that can be accessed through the AXI4-Lite ''S_AXI'' port. The register map can be used to configure the peripherals operational parameters, query the current status of the device and query the features supported by the device.
+The peripheral features a register map configuration interface that can be accessed through the AXI4-Lite __S_AXI__ port. The register map can be used to configure the peripherals operational parameters, query the current status of the device and query the features supported by the device.
 
-=== Peripheral Identification and HDL Synthesis Settings ===
+### Peripheral Identification and HDL Synthesis Settings
 
-The peripheral contains multiple registers that allow the identification of the peripheral as well as the discovery of features that were configured at HDL synthesis time. Apart from the ''SCRATCH'' register all registers in this section are read-only and write to them will be ignored.
+The peripheral contains multiple registers that allow the identification of the peripheral as well as the discovery of features that were configured at HDL synthesis time. Apart from the ___SCRATCH___ register all registers in this section are read-only and write to them will be ignored.
 
-The ''VERSION'' (''0x000'') register contains the version of the peripheral. The version determines the register map layout and general features supported by the peripheral. The version number follows [[http://semver.org/|semantic versioning]]. Increments in the major number indicate backward incompatible changes, increments in the minor number indicate backward compatible changes, patch letter increments indicate a bug fix.
+The ___VERSION___ (___0x000___) register contains the version of the peripheral. The version determines the register map layout and general features supported by the peripheral. The version number follows [[http://semver.org/|semantic versioning]]. Increments in the major number indicate backward incompatible changes, increments in the minor number indicate backward compatible changes, patch letter increments indicate a bug fix.
 
-The ''PERIPHERAL_ID'' (''0x004'') register contains the value of the ''ID'' HDL configuration parameter that was set during synthesis. Its primary function is to allow to distinguish between multiple instances of the peripheral in the same design. 
+The ___PERIPHERAL_ID___ (___0x004___) register contains the value of the ___ID___ HDL configuration parameter that was set during synthesis. Its primary function is to allow to distinguish between multiple instances of the peripheral in the same design. 
 
-The ''SCRATCH'' (''0x008'') register is a general purpose 32-bit register that can be set to an arbitrary values. Reading the register will yield the value previously written (The value will be cleared when the peripheral is reset). Its content does not affect the operation of the peripheral. It can be used by software to test whether the register map is accessible or store custom peripheral associated data.
+The ___SCRATCH___ (___0x008___) register is a general purpose 32-bit register that can be set to an arbitrary values. Reading the register will yield the value previously written (The value will be cleared when the peripheral is reset). Its content does not affect the operation of the peripheral. It can be used by software to test whether the register map is accessible or store custom peripheral associated data.
 
-The ''IDENTIFICATION'' (''0x00c'') register contains the value of ''"204T"''. This value is unique to this type of peripheral and can be used to ensure that the peripheral exists at the expected location in the memory mapped IO register space.
+The ___IDENTIFICATION___ (___0x00c___) register contains the value of ___"204T"___. This value is unique to this type of peripheral and can be used to ensure that the peripheral exists at the expected location in the memory mapped IO register space.
 
-The ''SYNTH_NUM_LANES'' (''0x010'') register contains the value of the ''NUM_LANES'' HDL configuration parameter that was set during synthesis. It corresponds to the maximum of lanes supported by the peripheral. Possible values are between ''1'' and ''32''.
+The ___SYNTH_NUM_LANES___ (___0x010___) register contains the value of the ___NUM_LANES___ HDL configuration parameter that was set during synthesis. It corresponds to the maximum of lanes supported by the peripheral. Possible values are between ___1___ and ___32___.
 
-The ''SYNTH_DATA_PATH_WIDTH'' (''0x014'') register contains the value of the internal data path width per lane in octets. This is how many octets are processed in parallel on each lane and affects the restrictions of possible values for certain runtime configuration registers. The value is encoded as the log2() of the data path width. Possible values are:
+The ___SYNTH_DATA_PATH_WIDTH___ (___0x014___) register contains the value of the internal data path width per lane in octets. This is how many octets are processed in parallel on each lane and affects the restrictions of possible values for certain runtime configuration registers. The value is encoded as the log2() of the data path width. Possible values are:
 
   * 1: Internal data path width is 2
   * 2: Internal data path width is 4
   * 3: Internal data path width is 8
 
-=== Interrupt Handling ===
+### Interrupt Handling
 
 Interrupt processing is handled by three closely related registers. All three registers follow the same layout, each bit in the register corresponds to one particular interrupt.
 
-When an interrupt event occurs it is recorded in the ''IRQ_SOURCE'' (''0x088'') register. For a recorded interrupt event the corresponding bit is set to 1. If an interrupt event occurs while the bit is already set to 1 it will stay set to 1.
+When an interrupt event occurs it is recorded in the ___IRQ_SOURCE___ (___0x088___) register. For a recorded interrupt event the corresponding bit is set to 1. If an interrupt event occurs while the bit is already set to 1 it will stay set to 1.
 
-The ''IRQ_ENABLE'' (''0x080'') register controls how recorded interrupt events propagate. An interrupt is considered to be enabled if the corresponding bit in the ''IRQ_ENABLE'' register is set to 1, it is considered to be disabled if the bit is set to 0.
+The ___IRQ_ENABLE___ (___0x080___) register controls how recorded interrupt events propagate. An interrupt is considered to be enabled if the corresponding bit in the ''IRQ_ENABLE'' register is set to 1, it is considered to be disabled if the bit is set to 0.
 
 Disabling an interrupt will not prevent it from being recorded, but only its propagation. This means if an interrupt event was previously recorded while the interrupt was disabled and the interrupt is being enabled the interrupt event will then propagate.
 
