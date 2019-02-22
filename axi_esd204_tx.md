@@ -57,6 +57,7 @@ User data is accepted on the the [[AXI4-Stream]] ___TX_DATA___ interface. The in
 After reset and during link initialization the ___tx_ready___ signal is de-asserted. As soon as the [[#user_data_phase_data|User Data Phase]] is entered the ___tx_ready___ will be asserted to indicate that the peripheral is now accepting and processing the data from the ___tx_data___ signal. The ___tx_ready___ signal stays asserted until the link is either deactivated or re-initialized.
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/octets_mapping.png" align="right"/>
+
 Typically the ___TX_DATA___ interface is connected to a JESD204B transport layer peripheral that provides framed and lane mapped data. The internal data path width of the peripheral is four, this means that four octets per lane are processed in parallel. When in the user data phase the peripheral expects to receive data for four octets for each lane in each beat.
 
 This means that ___TX_DATA___ interface is 32 * ___NUM_LANES___ bits wide. With each block of consecutive 32 bits corresponding to one lane. The lowest 32 bits correspond to the first lane, while the highest 32 bits correspond to the last lane. Each lane specific 32 bit block corresponds to four octets each 8 bits wide. The temporal ordering of the octets is from LSB to MSB, this means the octet placed in the lowest 8 bits is transmitted first, the octet placed in the highest 8 bits is transmitted last.
@@ -149,25 +150,25 @@ For each lane there is a set of four registers (___LANEn_ILAS0___, ___LANEn_ILAS
 
 The external SYSREF signal is used to align the internal local multiframe clocks (LMFC) between multiple devices on the same link.
 
-The ''SYSREF_CONF'' (''0x100'') register controls the behavior of the SYSREF capture circuitry. Setting the ''SYSREF_DISABLE'' (''[0]'') bit to 1 disables the SYSREF handling. All external SYSREF events are ignored and the LMFC is generated internally. For Subclass 1 operation SYSREF handling should be enabled and for Subclass 0 operation it should be disabled.
+The ___SYSREF_CONF___ (___0x100___) register controls the behavior of the SYSREF capture circuitry. Setting the ___SYSREF_DISABLE___ (___[0]___) bit to 1 disables the SYSREF handling. All external SYSREF events are ignored and the LMFC is generated internally. For Subclass 1 operation SYSREF handling should be enabled and for Subclass 0 operation it should be disabled.
 
-The ''SYSREF_LMFC_OFFSET'' (''0x104'') register allows modifying the offset between the SYSREF rising edge and the rising edge of the LMFC.
+The ___SYSREF_LMFC_OFFSET___ (___0x104___) register allows modifying the offset between the SYSREF rising edge and the rising edge of the LMFC.
 
 For optimal operation, it is recommended that all device on a JESD204 link should be configured in a way so that the total offset between 
 
-The value of the ''SYSREF_LMFC_OFFSET'' register must be set to a value smaller than the configured number of octets-per-multiframe (''OCTETS_PER_MULTIFRAME''), otherwise undefined behavior might occur.
+The value of the ___SYSREF_LMFC_OFFSET___ register must be set to a value smaller than the configured number of octets-per-multiframe (___OCTETS_PER_MULTIFRAME___), otherwise undefined behavior might occur.
 
-The ''SYSREF_STATUS'' (''0x108'') register allows monitoring the status of the SYSREF signals. ''SYSREF_DETECTED'' (''[0]'') bit indicates that the peripheral as observed a SYSREF event. The ''SYSREF_ALIGNMENT_ERROR'' (''[1]'') bit indicates that a SYSREF event has been observed which was unaligned, in regards to the LMFC period, to a previously recorded SYSREF event.
+The ___SYSREF_STATUS___ (___0x108___) register allows monitoring the status of the SYSREF signals. ___SYSREF_DETECTED___ (___[0]___) bit indicates that the peripheral as observed a SYSREF event. The ___SYSREF_ALIGNMENT_ERROR___ (___[1]___) bit indicates that a SYSREF event has been observed which was unaligned, in regards to the LMFC period, to a previously recorded SYSREF event.
 
-All bits in the ''SYSREF_STATUS'' register are write-to-clear. All bits will also be cleared when the link is disabled.
+All bits in the ___SYSREF_STATUS___ register are write-to-clear. All bits will also be cleared when the link is disabled.
 
-Note that the ''SYSREF_STATUS'' register will not record any events if SYSREF operation is disabled or the JESD204 link is disabled.
+Note that the ___SYSREF_STATUS___ register will not record any events if SYSREF operation is disabled or the JESD204 link is disabled.
 
-=== Link Status ===
+### Link Status
 
 All link status registers are read-only. While the link is disabled some of the link status registers might contain bogus values. Their content should be ignored until the link is fully enabled.
 
-The ''STATUS_STATE'' (''[1:0]'') field of the ''LINK_STATUS'' (''0x280'') register indicates the state of the [[#link_state_machine|link state machine]]. Possible values are:
+The ___STATUS_STATE___ (___[1:0]___) field of the ___LINK_STATUS___ (___0x280___) register indicates the state of the [Link State Machine](#link-state-machine). Possible values are:
 
   * 0: WAIT phase
   * 1: CGS phase
@@ -188,9 +189,9 @@ The ''LINK_CLK_FREQ'' (''0x0c8'') register allows to determine the clock rate of
 
 The number is represented as unsigned 16.16 format. Assuming a 100MHz processor clock this corresponds to a resolution of 1.523kHz per LSB. A raw value of 0 indicates that the link clock is currently not active.
 
-==== Interrupts ====
+#### Interrupts
 
-==== Link State Machine ====
+#### Link State Machine
 
 {{ :resources:fpga:peripherals:jesd204:jesd204_tx_state_machine.png|}}
 
