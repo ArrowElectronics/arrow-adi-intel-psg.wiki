@@ -9,7 +9,7 @@
 3. [IIO Oscilloscope](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/iio-oscilloscope)
 
 4. [IIO](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/iio)
-5. [LibIIO](#libiio)
+5. [LibIIO](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/libiio)
 6. [Terms of Use](#terms-of-use)
 7. Interesting generic ADI stuff (Engineerzone, wiki etc)
 8. Interesting generic Intel PSG stuff (Engineerzone, wiki etc)
