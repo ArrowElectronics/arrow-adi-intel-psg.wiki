@@ -30,7 +30,7 @@ The register map is used to configure the operational parameters of the link pro
 
 ### Register Map Configuration Interface
 
-The register map configuration interface can be accessed through the [[AXI4-Lite]] ___S_AXI___ interface. The interface is synchronous to the ___s_axi_aclk___. The ___s_axi_aresetn___ signal is used to reset the peripheral and should be asserted during system startup until the ___s_axi_aclk___ is active and stable. De-assertion of the reset signal should by synchronous to ___s_axi_aclk___.
+The register map configuration interface can be accessed through the AXI4-Lite ___S_AXI___ interface. The interface is synchronous to the ___s_axi_aclk___. The ___s_axi_aresetn___ signal is used to reset the peripheral and should be asserted during system startup until the ___s_axi_aclk___ is active and stable. De-assertion of the reset signal should by synchronous to ___s_axi_aclk___.
 
 ### JESD204B Control Signals
 
