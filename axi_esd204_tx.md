@@ -19,6 +19,115 @@ To form a complete JESD204B transmit logic device it has to be combined with a [
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/axi_jesd204_tx.png" width="700" />
 
+## Synthesis Configuration Parameters
+
+<table>
+ <tr>
+   <th>Name</th>
+   <th>Description</th>
+   <th>Default</th>
+ </tr>
+ <tr>
+   <td>ID</td>
+   <td>Instance identification number</td>
+   <td>0</td>
+ </tr>
+ <tr>
+   <td>NUM_LANES</td>
+   <td>Number of lanes supported by the peripheral.<br /> Equivalent to JESD204 <strong>L</strong> parameter.</td>
+   <td>4</td>
+ </tr>
+ <tr>
+   <td>NUM_CHANNELS</td>
+   <td>Number of converters supported by the peripheral.<br />Equivalent to JESD204 <strong>M</strong> parameter.</td>
+   <td>2</td>
+ </tr>
+ <tr>
+   <td>SAMPLES_PER_FRAME</td>
+   <td>Number of samples per frame.<br />Equivalent to JESD204 <strong>S</strong> parameter.</td>
+   <td>1</td>
+ </tr>
+ <tr>
+   <td>CONVERTER_RESOLUTION</td>
+   <td>Resolution of the converter.<br />Equivalent to JESD204 <strong>N</strong> parameter.</td>
+   <td>16</td>
+ </tr>
+ <tr>
+   <td>BITS_PER_SAMPLE</td>
+   <td>Number of bits per sample.<br />Equivalent to JESD204 <strong>NP</strong> parameter.</td>
+   <td>16</td>
+ </tr>
+ <tr>
+   <td>OCTETS_PER_BEAT</td>
+   <td>Number of bytes per beat for each link.</td>
+   <td>4</td>
+ </tr>
+</table>
+
+## Signal and Interface Pins
+
+<table>
+ <tr>
+   <th>Name</th>
+   <th>Type</th>
+   <th>Description</th>
+ </tr>
+ <tr>
+   <td>s_axi_aclk</td>
+   <td>Clock</td>
+   <td>All <strong>S_AXI</strong> signals are synchronous to this clock.</td>
+ </tr>
+ <tr>
+   <td>s_axi_aresetn</td>
+   <td>Synchronous active low reset</td>
+   <td>Resets the internal state of the peripheral.</td>
+ </tr>
+ <tr>
+   <td>S_AXI</td>
+   <td>AXI4-Lite bus slave</td>
+   <td>Memory mapped AXI-lite bus that provides access to modules register map.</td>
+ </tr>
+ <tr>
+   <td>Link layer interface</td>
+   <td></td>
+   <td></td>
+ </tr>
+ <tr>
+   <td>link_clk</td>
+   <td>Clock</td>
+   <td>Device clock for the JESD204B interface. <br />Must be line clock / 40 for correct operation.</td>
+ </tr>
+ <tr>
+   <td>LINK_DATA</td>
+   <td>AXI4-Streaming interface slave</td>
+   <td>JESD204 link data interface.</td>
+ </tr>
+ <tr>
+   <td>Application layer interface</td>
+   <td></td>
+   <td></td>
+ </tr>
+ <tr>
+   <td>enable</td>
+   <td>Output</td>
+   <td>Channel enable indicator.</td>
+ </tr>
+ <tr>
+   <td>adc_valid</td>
+   <td>Output</td>
+   <td>Qualifier signal for each channel.  Always '1'.</td>
+ </tr>
+ <tr>
+   <td>adc_data</td>
+   <td>Output</td>
+   <td>Raw application layer data, every channel concatenated.</td>
+ </tr>
+ <tr>
+   <td>adc_dovf</td>
+   <td>Input</td>
+   <td>Application layer overflow.</td>
+ </tr>
+</table>
 
 ## Theory of Operation
 
