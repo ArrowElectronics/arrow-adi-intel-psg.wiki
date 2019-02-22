@@ -154,7 +154,7 @@ The register map of the core contains instances of several generic register maps
    <td>0x0000</td>
    <td>0x0000 </td>
    <td>BASE</td>
-   <td>See the [[#base_common_to_all_cores|Base (common to all cores)]] table for more detail</td>
+   <td>See the <a href="#base-common-to-all-cores">Base (common to all cores)</a> table for more detail</td>
  </tr>
  <tr>
    <td>0x0010</td>
@@ -257,7 +257,7 @@ The register map of the core contains instances of several generic register maps
    <td>IQCORRECTION_DISABLE</td>
    <td>RO</td>
    <td>0x0</td>
-   <td>Ifset, indicates tdat tde IQ Correction module was not implemented.<br />(as a result of a configuration of tde IP instance)</td>
+   <td>Ifset, indicates tdat tde IQ Correction module was not implemented. (as a result of a configuration of tde IP instance)</td>
  </tr>
  <tr>
    <td></td>
@@ -265,7 +265,7 @@ The register map of the core contains instances of several generic register maps
    <td>DCFILTER_DISABLE</td>
    <td>RO</td>
    <td>0x0</td>
-   <td>If set, indicates tdat tde DC Filter module was not implemented.<br />(as a result of a configuration of tde IP instance)</td>
+   <td>If set, indicates tdat tde DC Filter module was not implemented. (as a result of a configuration of tde IP instance)</td>
  </tr>
  <tr>
    <td></td>
@@ -273,7 +273,7 @@ The register map of the core contains instances of several generic register maps
    <td>DATAFORMAT_DISABLE</td>
    <td>RO</td>
    <td>0x0</td>
-   <td>If set, indicates tdat tde Data Format module was not implemented.<br />(as a result of a configuration of tde IP instance)</td>
+   <td>If set, indicates tdat tde Data Format module was not implemented. (as a result of a configuration of tde IP instance)</td>
  </tr>
  <tr>
    <td></td>
@@ -281,7 +281,7 @@ The register map of the core contains instances of several generic register maps
    <td>USERPORTS_DISABLE</td>
    <td>RO</td>
    <td>0x0</td>
-   <td>If set, indicates tdat tde logic related to tde User Data Format<br />(e.g. decimation) was not implemented.<br />(as a result of a configuration of tde IP instance)</td>
+   <td>If set, indicates tdat tde logic related to tde User Data Format. (e.g. decimation) was not implemented. (as a result of a configuration of tde IP instance)</td>
  </tr>
  <tr>
    <td></td>
@@ -289,24 +289,63 @@ The register map of the core contains instances of several generic register maps
    <td>MODE_1R1T</td>
    <td>RO</td>	
    <td>0x0</td>
-   <td>If set, indicates tdat tde core was implemented in 1 channel mode.<br />(e.g. refer to AD9361 data sheet)</td>
+   <td>If set, indicates tdat tde core was implemented in 1 channel mode. (e.g. refer to AD9361 data sheet)</td>
  </tr>
  <tr>
    <td></td>
-   <td></td>
-   <td></td>
-   <td></td>
-   <td></td>
-   <td></td>
+   <td>[5]</td>
+   <td>DELAY_CONTROL_DISABLE</td>
+   <td>RO</td>
+   <td>0x0</td>  
+   <td>If set, indicates tdat tde delay control is disabled for tdis IP. (as a result of a configuration of tde IP instance)</td>
  </tr>
  <tr>
    <td></td>
-   <td></td>
-   <td></td>
-   <td></td>
-   <td></td>
-   <td></td>
+   <td>[6]</td>
+   <td>DDS_DISABLE</td>
+   <td>RO</td>
+   <td>0x0</td>
+   <td>If set, indicates tdat tde DDS is disabled for tdis IP. (as a result of a configuration of tde IP instance)</td>
  </tr>
+ <tr>
+   <td></td>
+   <td>[7]</td>
+   <td>CMOS_OR_LVDS_N</td>
+   <td>RO</td>
+   <td>0x0</td>
+   <td>CMOS or LVDS mode is used for tde interface. (as a result of a configuration of tde IP instance)</td>
+ </tr>
+ <tr>
+   <td></td>
+   <td>[8]</td>
+   <td>PPS_RECEIVER_ENABLE</td>
+   <td>RO</td>
+   <td>0x0</td>
+   <td>If set, indicates tde PPS receiver is enabled. (as a result of a configuration of tde IP instance)</td>
+ </tr>
+ <tr>
+   <td></td>
+   <td>[9]</td>
+   <td>SCALECORRECTION_ONLY</td>
+   <td>RO</td>
+   <td>0x0</td>
+   <td>If set, indicates tdat tde IQ Correction module implements only scale correction. IQ correction must be enabled. (as a result of a configuration of tde IP instance)</td>
+ </tr>
+ <tr>
+   <td><strong>0x0004</strong></td>
+   <td><strong>0x0010</strong></td>
+   <td><strong>REG_PPS_IR_MASK</strong></td>
+   <td></td>
+   <td></td>
+   <td><strong>PPS Interrupt mask</strong></td>
+ </tr>
+ <tr>
+   <td></td>
+   <td>[0]</td>
+   <td>PPS_IRQ_MASK</td>
+   <td>RW</td>
+   <td>0x1</td>
+   <td>Mask bit for tde 1PPS receiver interrupt</tr>
 </table>
 
 
