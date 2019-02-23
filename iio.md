@@ -49,7 +49,7 @@ ___In Progress___
 - Event _chrdevs_  
     * These are similar to _input_ in that they provide a route to _user space_ for hardware-triggered events. Such events include threshold detectors, free-fall detectors and more complex action detection.  The events themselves are currently very simple with merely an event code and a timestamp.  Any data associated with the event must be accessed via polling.  
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/blob/master/images/help_message1.png" width="800" />  
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/help_message1.PNG" width="900" />  
 
 
 
