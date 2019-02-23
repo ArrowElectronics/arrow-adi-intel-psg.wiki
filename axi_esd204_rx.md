@@ -158,50 +158,52 @@ To form a complete JESD204B receive logic device it has to be combined with a [[
 |  |    [6:5]| Reserved | RO | 0x0 | |
 |  |    [4:0]| CF | RO | 0x00 | CF (control words per frame) field of the ILAS config sequence. |
 
-|< 100% 10em 10em >|
-| Access Type | Name | Description ^
+
+| Access Type | Name | Description |
+| --- | --- | --- |
 | RO | Read-only | Reads will return the current register value. Writes have no effect. |
 | RW | Read-write | Reads will return the current register value. Writes will change the current register value. |
 | RW1C | Write-1-to-clear | Reads will return the current register value. Writing the register will clear those bits of the register which were set to 1 in the value written. |
 | V | Volatile | The V suffix indicates that the register is volatile and its content might change without software interaction. The value of a non-volatile register will not change without an explicit write done by software. |
 
-===== Theory of Operation =====
+### Theory of Operation
 
-The JESD204B receive peripheral consists of two main components. The register map and the link processor. Both components are fully asynchronous and are clocked by independent clocks. The register map is in the ''s_axi_aclk'' clock domain, while the link processor is in the ''device_clk'' clock domain.
+The JESD204B receive peripheral consists of two main components. The register map and the link processor. Both components are fully asynchronous and are clocked by independent clocks. The register map is in the __s_axi_aclk__ clock domain, while the link processor is in the __device_clk__ clock domain.
 
 The register map is used to configure the operational parameters of the link processor as well as to query the current state of the link processor. The link processor itself is responsible for handling the JESD204B link layer protocol.
 
-==== Interfaces and Signals ====
+### Interfaces and Signals
 
-=== Register Map Configuration Interface ===
+#### Register Map Configuration Interface
 
-The register map configuration interface can be accessed through the [[AXI4-Lite]] ''S_AXI'' interface. The interface is synchronous to the ''s_axi_aclk''. The ''s_axi_aresetn'' signal is used to reset the peripheral and should be asserted during system startup until the ''s_axi_aclk'' is active and stable. De-assertion of the reset signal should be synchronous to ''s_axi_aclk''.
+The register map configuration interface can be accessed through the AXI4-Lite __S_AXI__ interface. The interface is synchronous to the __s_axi_aclk__. The __s_axi_aresetn__ signal is used to reset the peripheral and should be asserted during system startup until the __s_axi_aclk__ is active and stable. De-assertion of the reset signal should be synchronous to __s_axi_aclk__.
 
-=== JESD204B Control Signals ===
+#### JESD204B Control Signals
 
-The ''sync'' and ''sysref'' signals correspond to the SYNC~ and SYSREF signals of the JESD204B specification. 
+The __sync__ and __sysref__ signals correspond to the SYNC~ and SYSREF signals of the JESD204B specification. 
 
-The ''sync'' signal is asserted by the peripheral during link initialization and must be connected to the corresponding JESD204B ADC converter devices on the same link.
+The __sync__ signal is asserted by the peripheral during link initialization and must be connected to the corresponding JESD204B ADC converter devices on the same link.
 
-The ''sysref'' signal is generated externally and is optional. It is only required to achieve deterministic latency in subclass 1 mode operation. If the ''sysref'' signal is not connected software needs to configure the peripheral accordingly to indicate this.
+The __sysref__ signal is generated externally and is optional. It is only required to achieve deterministic latency in subclass 1 mode operation. If the __sysref__ signal is not connected software needs to configure the peripheral accordingly to indicate this.
 
-When the ''sysref'' signal is used, in order to ensure correct operation, it is important that setup and hold of the external signal relative to the ''device_clk'' signal are met. Otherwise, deterministic latency cannot be guaranteed.
+When the __sysref__ signal is used, in order to ensure correct operation, it is important that setup and hold of the external signal relative to the __device_clk__ signal are met. Otherwise, deterministic latency cannot be guaranteed.
 
-=== Transceiver Interface (RX_PHYn) ===
+#### Transceiver Interface (RX_PHYn)
 
 For each lane, the peripheral has one corresponding RX_PHY interface. These interfaces accept the physical layer data from the downstream physical layer transceiver peripheral.
 
 The physical layer is responsible for clock recovery, character alignment, de-serialization as well an 8b10b decoding.
 
-=== User Data Interface (RX_DATA) ===
+#### User Data Interface (RX_DATA)
 
-User data is provided on the [[AXI4-Stream]] ''RX_DATA'' interface. The interface is a reduced AXI4-Stream interface and only features the TVALID flow control signal, but not the TREADY flow control signal. The behavior of the interface is as if the TREADY signal was always asserted. This means as soon as ''rx_valid'' is asserted a continuous stream of user data must be accepted from ''rx_data''.
+User data is provided on the AXI4-Stream __RX_DATA__ interface. The interface is a reduced AXI4-Stream interface and only features the TVALID flow control signal, but not the TREADY flow control signal. The behavior of the interface is as if the TREADY signal was always asserted. This means as soon as ''rx_valid'' is asserted a continuous stream of user data must be accepted from ''rx_data''.
 
-{{ :resources:fpga:peripherals:jesd204:jesd204_rx_rx_data_timing.png |}}
+<p align="center"> <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/jesd204_rx_rx_data_timing.png" width="600" ></p>
 
-After reset and during link initialization the ''rx_valid'' signal is de-asserted. As soon as the User Data Phase is entered the ''rx_valid'' will be asserted to indicate that the peripheral is now providing and the processed data at the ''rx_data'' signal. The ''rx_valid'' signal stays asserted until the link is either deactivated or re-initialized.
 
-{{ :resources:fpga:peripherals:jesd204:rx_octets_mapping.png|}}
+After reset and during link initialization the __rx_valid__ signal is de-asserted. As soon as the User Data Phase is entered the __rx_valid__ will be asserted to indicate that the peripheral is now providing and the processed data at the __rx_data__ signal. The __rx_valid__ signal stays asserted until the link is either deactivated or re-initialized.
+
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/rx_octets_mapping.png" align="right" />
 
 Typically the ''RX_DATA'' interface is connected to a JESD204B transport layer peripheral that de-frames the data and passes it to the application layer. The internal data path width of the peripheral is four, this means that four octets per lane are processed in parallel. When in the user data phase the peripheral provides four octets for each lane in each beat.
 
@@ -209,91 +211,92 @@ This means that ''RX_DATA'' interface is 32 * ''NUM_LANES'' bits wide. With each
 
 Data corresponding to lanes that have been disabled should be ignored and their value is undefined.
 
-<WRAP clear></WRAP>
+<br></br>
 
-==== Configuration Interface ====
+### Configuration Interface
 
 The peripheral features a register map configuration interface that can be accessed through the AXI4-Lite ''S_AXI'' port. The register map can be used to configure the peripherals operational parameters, query the current status of the device and query the features supported by the device.
 
-=== Peripheral Identification and HDL Synthesis Settings ===
+#### Peripheral Identification and HDL Synthesis Settings
 
-The peripheral contains multiple registers that allow the identification of the peripheral as well as the discovery of features that were configured at HDL synthesis time. Apart from the ''SCRATCH'' register all registers in this section are read-only and write access to them will be ignored.
+The peripheral contains multiple registers that allow the identification of the peripheral as well as the discovery of features that were configured at HDL synthesis time. Apart from the __SCRATCH__ register all registers in this section are read-only and write access to them will be ignored.
 
-The ''VERSION'' (''0x000'') register contains the version of the peripheral. The version determines the register map layout and general features supported by the peripheral. The version number follows [[http://semver.org/|semantic versioning]]. Increments in the major number indicate backward incompatible changes, increments in the minor number indicate backward compatible changes, patch letter increments indicate bug fix.
+The __VERSION__ (__0x000__) register contains the version of the peripheral. The version determines the register map layout and general features supported by the peripheral. The version number follows [semantic versioning]([http://semver.org/). Increments in the major number indicate backward incompatible changes, increments in the minor number indicate backward compatible changes, patch letter increments indicate bug fix.
 
-The ''PERIPHERAL_ID'' (''0x004'') register contains the value of the ''ID'' HDL configuration parameter that was set during synthesis. Its primary function is to allow to distinguish between multiple instances of the peripheral in the same design. 
+The __PERIPHERAL_ID__ (__0x004__) register contains the value of the __ID__ HDL configuration parameter that was set during synthesis. Its primary function is to allow to distinguish between multiple instances of the peripheral in the same design. 
 
-The ''SCRATCH'' (''0x008'') register is a general purpose 32-bit register that can be set to an arbitrary values. Reading the register will yield the value previously written (The value will be cleared when the peripheral is reset). Its content does not affect the operation of the peripheral. It can be used by software to test whether the register map is accessible or store custom peripheral associated data.
+The __SCRATCH__ (__0x008__) register is a general purpose 32-bit register that can be set to an arbitrary values. Reading the register will yield the value previously written (The value will be cleared when the peripheral is reset). Its content does not affect the operation of the peripheral. It can be used by software to test whether the register map is accessible or store custom peripheral associated data.
 
-The ''IDENTIFICATION'' (''0x00c'') register contains the value of ''"204R"''. This value is unique to this type of peripheral and can be used to ensure that the peripheral exists at the expected location in the memory mapped IO register space.
+The __IDENTIFICATION__ (__0x00c__) register contains the value of __"204R"__. This value is unique to this type of peripheral and can be used to ensure that the peripheral exists at the expected location in the memory mapped IO register space.
 
-The ''SYNTH_NUM_LANES'' (''0x010'') register contains the value of the ''NUM_LANES'' HDL configuration parameter that was set during synthesis. It corresponds to the maximum of lanes supported by the peripheral. Possible values are between ''1'' and ''32''.
+The __SYNTH_NUM_LANES__ (__0x010__) register contains the value of the __NUM_LANES__ HDL configuration parameter that was set during synthesis. It corresponds to the maximum of lanes supported by the peripheral. Possible values are between __1__ and __32__.
 
-The ''SYNTH_DATA_PATH_WIDTH'' (''0x014'') register contains the value of the internal data path width per lane in octets. This is how many octets are processed in parallel on each lane and affects the restrictions of possible values for certain runtime configuration registers. The value is encoded as the log2() of the data path width. Possible values are:
+The __SYNTH_DATA_PATH_WIDTH__ (__0x014__) register contains the value of the internal data path width per lane in octets. This is how many octets are processed in parallel on each lane and affects the restrictions of possible values for certain runtime configuration registers. The value is encoded as the log2() of the data path width. Possible values are:
 
   * 1: Internal data path width is 2
   * 2: Internal data path width is 4
   * 3: Internal data path width is 8
 
-The ''SYNTH_ELASTIC_BUFFER_SIZE'' (''0x040'') register describes the maximum amount of octets that the elastic buffer can hold. This puts a limit on the maximum local-multi-frame-clock (LMFC) period (subclass 1) as well as the maximum skew between individual lanes (subclass 0). Both must be less than the elastic buffer size.
+The __SYNTH_ELASTIC_BUFFER_SIZE__ (__0x040__) register describes the maximum amount of octets that the elastic buffer can hold. This puts a limit on the maximum local-multi-frame-clock (LMFC) period (subclass 1) as well as the maximum skew between individual lanes (subclass 0). Both must be less than the elastic buffer size.
 
-=== Interrupt Handling ===
+#### Interrupt Handling
 
 Interrupt processing is handled by three closely related registers. All three registers follow the same layout, each bit in the register corresponds to one particular interrupt.
 
-When an interrupt event occurs it is recorded in the ''IRQ_SOURCE'' (''0x088'') register. For a recorded interrupt event the corresponding bit is set to 1. If an interrupt event occurs while the bit is already set to 1 it will stay set to 1.
+When an interrupt event occurs it is recorded in the __IRQ_SOURCE__ (__0x088__) register. For a recorded interrupt event the corresponding bit is set to 1. If an interrupt event occurs while the bit is already set to 1 it will stay set to 1.
 
-The ''IRQ_ENABLE'' (''0x080'') register controls how recorded interrupt events propagate. An interrupt is considered to be enabled if the corresponding bit in the ''IRQ_ENABLE'' register is set to 1, it is considered to be disabled if the bit is set to 0.
+The __IRQ_ENABLE__ (__0x080__) register controls how recorded interrupt events propagate. An interrupt is considered to be enabled if the corresponding bit in the __IRQ_ENABLE__ register is set to 1, it is considered to be disabled if the bit is set to 0.
 
 Disabling an interrupt will not prevent it from being recorded, but only its propagation. This means if an interrupt event was previously recorded while the interrupt was disabled and the interrupt is being enabled the interrupt event will then propagate.
 
-An interrupt event that has been recorded and is enabled propagates to the ''IRQ_PENDING'' (''0x084'') register. The corresponding bit for such an interrupt will read as 1. Disabled or interrupts for which no events have been recorded will read as 0. Also if at least one interrupt has been recorded and is enabled the external ''irq'' signal will be asserted to signal the IRQ event to the upstream IRQ controller.
+An interrupt event that has been recorded and is enabled propagates to the __IRQ_PENDING__ (__0x084__) register. The corresponding bit for such an interrupt will read as 1. Disabled or interrupts for which no events have been recorded will read as 0. Also if at least one interrupt has been recorded and is enabled the external __irq__ signal will be asserted to signal the IRQ event to the upstream IRQ controller.
 
-A recorded interrupt event can be cleared (or acknowledged) by writing a 1 to the corresponding bit to either the ''IRQ_SOURCE'' or ''IRQ_PENDING'' register. It is possible to clear multiple interrupt events at the same time by setting multiple bits in a single write operation.
+A recorded interrupt event can be cleared (or acknowledged) by writing a 1 to the corresponding bit to either the __IRQ_SOURCE__ or __IRQ_PENDING__ register. It is possible to clear multiple interrupt events at the same time by setting multiple bits in a single write operation.
 
 For more details regarding interrupt operation see the [[#interrupts|interrupts section]] of this document.
 
-=== Link Control ===
+#### Link Control ===
 
-The ''LINK_DISABLE'' (''0x0c0'') register is used to control the link state and switch between enabled and disabled. While the link is disabled its state machine will remain in reset and it will not react to any external event like the ''SYSREF'' or ''SYNC~'' signals.
+The __LINK_DISABLE__ (__0x0c0__) register is used to control the link state and switch between enabled and disabled. While the link is disabled its state machine will remain in reset and it will not react to any external event like the __SYSREF__ or __SYNC~__ signals.
 
-Writing a 0 to the ''LINK_DISABLE'' register will enable the link. While the link state is changing from disabled to enabled it will go through a short initialization procedure, which will take a few clock cycles. To check whether the initialization procedure has completed and the link is fully operational the ''LINK_STATE'' (''0x0c4'') register can be checked. The LINK_STATE (''[0]'') bit will contain a 1 when the link is fully enabled and will contain a 0 while it is disabled or going through the initialization procedure.
+Writing a 0 to the __LINK_DISABLE__ register will enable the link. While the link state is changing from disabled to enabled it will go through a short initialization procedure, which will take a few clock cycles. To check whether the initialization procedure has completed and the link is fully operational the __LINK_STATE__ (__0x0c4__) register can be checked. The LINK_STATE (__[0]__) bit will contain a 1 when the link is fully enabled and will contain a 0 while it is disabled or going through the initialization procedure.
 
-Writing a 1 to the ''LINK_DISABLE'' register will immediately disable the link.
+Writing a 1 to the __LINK_DISABLE__ register will immediately disable the link.
 
-The ''EXTERNAL_RESET'' (''[1]'') bit in the ''LINK_STATE'' register indicates whether the external link reset signal is asserted (''1'') or de-asserted (''0''). When the external link reset is asserted the link is disabled regardless of the setting of ''LINK_DISABLE''. The external link reset is controlled by the fabric and might be asserted if the link clock is not stable yet.
+The __EXTERNAL_RESET__ (__[1]__) bit in the __LINK_STATE__ register indicates whether the external link reset signal is asserted (__1__) or de-asserted (__0__). When the external link reset is asserted the link is disabled regardless of the setting of __LINK_DISABLE__. The external link reset is controlled by the fabric and might be asserted if the link clock is not stable yet.
 
-=== Multi-link Control ===
+#### Multi-link Control
 
-A multi-link is a link where multiple converter devices are connected to a single logic device (FPGA). All links involved in a multi-link are synchronous and established at the same time. For an RX link, this means that the ''SYNC~'' signal needs to be propagated from the FPGA to each converter.
+A multi-link is a link where multiple converter devices are connected to a single logic device (FPGA). All links involved in a multi-link are synchronous and established at the same time. For an RX link, this means that the __SYNC~__ signal needs to be propagated from the FPGA to each converter.
 
-The ''MULTI_LINK_DISABLE'' register allows activating or deactivating each ''SYNC~'' lines independently. This is useful when depending on the use case profile some converter devices are supposed to be disabled.
+The __MULTI_LINK_DISABLE__ register allows activating or deactivating each __SYNC~__ lines independently. This is useful when depending on the use case profile some converter devices are supposed to be disabled.
 
-=== Link Configuration ===
+#### Link Configuration
 
 The link configuration registers control certain aspects of the runtime behavior of the peripheral. Since the JESD204B standard does now allow changes to link configuration while the link is active the link configuration registers can only be modified while the link is disabled. As soon as it is enabled the configuration registers turn read-only and any writes to them will be ignored.
 
-The ''LANES_DISABLE'' (''0x200'') register allows to disable individual lanes. Each bit in the register corresponds to a particular lane and indicates whether that lane is enabled or disabled. Bit 0 corresponds to the first lane, bit 1 to the second lane and so on. A value of 0 for a specific bit means the corresponding lane is enabled, a value of 1 means the lane is disabled. A disabled lane will not receive any data when the link is otherwise active. By default, all lanes are enabled.
+The __LANES_DISABLE__ (__0x200__) register allows to disable individual lanes. Each bit in the register corresponds to a particular lane and indicates whether that lane is enabled or disabled. Bit 0 corresponds to the first lane, bit 1 to the second lane and so on. A value of 0 for a specific bit means the corresponding lane is enabled, a value of 1 means the lane is disabled. A disabled lane will not receive any data when the link is otherwise active. By default, all lanes are enabled.
 
-The ''LINK_CONF0'' register configures the octets-per-frame and frames-per-multi-frame settings of the link. The ''OCTETS_PER_FRAME'' (''[18:16]'') field should be set to the number of octets-per-frame minus 1 (F - 1). The ''OCTETS_PER_MULTIFRAME'' (''[7:0]'') field should be set to the number of octets-per-frame multiplied by the number of frames-per-multi-frame minus 1 (FxK - 1). For correct operation FxK must be a multiple of 4.
+The __LINK_CONF0__ register configures the octets-per-frame and frames-per-multi-frame settings of the link. The __OCTETS_PER_FRAME__ (__[18:16]__) field should be set to the number of octets-per-frame minus 1 (F - 1). The __OCTETS_PER_MULTIFRAME__ (__[7:0]__) field should be set to the number of octets-per-frame multiplied by the number of frames-per-multi-frame minus 1 (FxK - 1). For correct operation FxK must be a multiple of 4.
 
-The ''LINK_CONF1'' register allows disabling optional link level processing stages. The ''DESCRAMBLER_DISABLE'' (''[0]'') bit controls whether descrambling of the received user data is enabled or disabled. A value of 0 enables descrambling and a value of 1 disables it. The ''CHAR_REPLACEMENT_DISABLE'' (''[1]'') bit controls whether alignment character replacement is performed or not. A value of 0 enables character replacement and a value of 1 disables it. If character replacement is disabled and an alignment character is received ([[.:jesd204_glossary#control_characters|/F/]] or [[.:jesd204_glossary#control_characters|/A/]]) a unexpected K-character error is raised.
+The __LINK_CONF1__ register allows disabling optional link level processing stages. The __DESCRAMBLER_DISABLE__ (__[0]__) bit controls whether descrambling of the received user data is enabled or disabled. A value of 0 enables descrambling and a value of 1 disables it. The __CHAR_REPLACEMENT_DISABLE__ (__[1]__) bit controls whether alignment character replacement is performed or not. A value of 0 enables character replacement and a value of 1 disables it. If character replacement is disabled and an alignment character is received ([[.:jesd204_glossary#control_characters|/F/]] or [[.:jesd204_glossary#control_characters|/A/]]) a unexpected K-character error is raised.
 
 For correct operation, character replacement must be disabled when descrambling is disabled otherwise undefined behavior might occur.
 
 Both the transmitter as well as receiver device on the JESD204B link need to be configured with the same settings for scrambling/descrambling and character replacement for correct operation.
 
-The ''LINK_CONF2'' register controls the behavior of elastic buffer. The ''BUFFER_EARLY_RELEASE'' (''[16]'') bit configures when the data is released from the elastic buffer to the RX_DATA port. If the bit is set to 0 the data will be released at the earliest configured release point after all lanes are ready. When the bit is set to 1 the data will be released as soon as all lanes are ready. The former gives deterministic latency and is required for subclass 1 operation, the later gives minimum latency.
+The __LINK_CONF2__ register controls the behavior of elastic buffer. The __BUFFER_EARLY_RELEASE__ (__[16]__) bit configures when the data is released from the elastic buffer to the RX_DATA port. If the bit is set to 0 the data will be released at the earliest configured release point after all lanes are ready. When the bit is set to 1 the data will be released as soon as all lanes are ready. The former gives deterministic latency and is required for subclass 1 operation, the later gives minimum latency.
 
-The ''BUFFER_DELAY'' (''[11:0]'') field allows to configure the buffer release opportunity point relative to the local-multi frame-clock (LMFC). A setting of 0 indicates that the release opportunity is aligned to the LMFC edge. A setting of X indicates that it trails the LMFC edge by X octets.
+The __BUFFER_DELAY__ (__[11:0]__) field allows to configure the buffer release opportunity point relative to the local-multi frame-clock (LMFC). A setting of 0 indicates that the release opportunity is aligned to the LMFC edge. A setting of X indicates that it trails the LMFC edge by X octets.
 
-{{ :resources:fpga:peripherals:jesd204:jesd204_rx_buffer_delay_timing.png |BUFFER_DEALY timing}}
+<p align="center"><img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/jesd204_rx_buffer_delay_timing.png" ></p>
 
- The ''BUFFER_DELAY'' field must be set to a multiple of 4. Writing a value that is not a multiple of 4 will be rounded down to the next multiple of 4. For correct operation, the ''BUFFER_DELAY'' field must also be set to a value smaller than the number of octets per multi-frame (''F''x''K'').
+
+ The __BUFFER_DELAY__ field must be set to a multiple of 4. Writing a value that is not a multiple of 4 will be rounded down to the next multiple of 4. For correct operation, the __BUFFER_DELAY__ field must also be set to a value smaller than the number of octets per multi-frame (__F__x__K__).
 
 This mechanism can be used to reduce overall latency while still maintaining deterministic latency if the maximum link latency (overall valid PVT settings) is known.
 
-=== SYSREF Handling ===
+#### SYSREF Handling
 
 The external SYSREF signal is used to align the internal local multiframe clocks (LMFC) between multiple devices on the same link.
 
