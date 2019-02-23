@@ -1,6 +1,6 @@
 # ADC JESD204B Transport Peripheral
 
-The ADC JESD204B Transport Peripheral implements the transport level handling of a JESD204B transmitter device. It is compatible with a [[#supported_devices|wide range of Analog Devices high-speed analog-to-digital converters]].
+The ADC JESD204B Transport Peripheral implements the transport level handling of a JESD204B transmitter device. It is compatible with a [wide range of Analog Devices high-speed analog-to-digital converters](#supported-devices).
 
 The core handles the JESD204B de-framing of the payload data.
 
