@@ -350,7 +350,13 @@ The register map of the core contains instances of several generic register maps
 
 #### ADC Common (axi_ad*)
 
-<table>
+<table width="100%">
+ <col style="width:15%">
+ <col style="width:10%">
+ <col style="width:15%">
+ <col style="width:15%">
+ <col style="width:15%">
+ <col style="width:30%">
  <tr>
    <th>Address</th>
    <th>Bits</th>
