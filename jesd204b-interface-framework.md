@@ -51,8 +51,8 @@ Link layer peripherals are responsible for JESD204B protocol handling, including
 
 Transport layer peripherals are responsible for converter specific data framing and de-framing.
 
-  * [ADC JESD204B Transport Peripheral] : JESD204B Transport Layer Receive Peripheral 
-  * [DAC JESD204B Transport Peripheral] : JESD204B Transport Layer Transmit Peripheral 
+  * [ADC JESD204B Transport Peripheral](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/adc-transport-peripheral) : JESD204B Transport Layer Receive Peripheral 
+  * [DAC JESD204B Transport Peripheral](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/dac-transport-peripheral) : JESD204B Transport Layer Transmit Peripheral 
 
 
 
