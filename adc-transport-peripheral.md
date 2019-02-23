@@ -254,7 +254,7 @@ The register map of the core contains instances of several generic register maps
 The peripheral features a register map configuration interface that can be accessed through the AXI4-Lite ''S_AXI'' port. The register map can be used to configure the peripherals operational parameters, query the current status of the device and query the features supported by the device. 
 
 #### Link layer interface
-The link layer interface description can be found in the [[:resources:fpga:peripherals:jesd204:axi_jesd204_rx#user_data_interface_rx_data|User Data Interface]] section of the [[:resources:fpga:peripherals:jesd204:axi_jesd204_rx | JESD204B Link Receive Peripheral]] IP.
+The link layer interface description can be found in the [User Data Interface](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/axi_esd204_rx#user-data-interface-rx_data) section of the [JESD204B Link Receive Peripheral](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/axi_esd204_rx) IP.
 
 #### Application layer interface
 
