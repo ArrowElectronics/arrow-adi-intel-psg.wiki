@@ -106,7 +106,22 @@ The _IIO subsystem_ can act as a layer under other elements of the kernel provid
 
 ## Pointers  
 
-{{page>software:linux:docs:iio:iio_snippets#iio pointers&noheader&firstseconly&noeditbtn}}  
+- [IIO mailing list](mailto:linux%20%5Bdash%5D%20iio%20%5Bat%5D%20vger%20%5Bdot%5D%20kernel%20%5Bdot%5D%20org)  
+- [IIO Linux Kernel Documentation sysfs-bus-iio-*](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/Documentation/ABI/testing)  
+  
+- [IIO Documentation](https://git.kernel.org/pub/scm/linux/kernel/git/gregkh/staging.git/tree/drivers/staging/iio/Documentation?id=refs/heads/staging-next)
+- [IIO test and visualization application](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/iio-oscilloscope)  
+- [libiio - IIO system library](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/libiio)  
+- [Pointers and good books](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/references-and-pointers)  
+- [IIO High Speed](http://events.linuxfoundation.org/sites/events/files/slides/iio_high_speed.pdf)
+- [Video from FOSDEM of how IIO is used in SDR applications](http://ftp.heanet.ie/mirrors/fosdem-video/2015/devroom-software_defined_radio/iiosdr.mp4)  
+- [libiio API introduction presentation video](https://www.youtube.com/watch?v=CS9NuRBzN5Y)  
+  
+  
+<b><u>Need Help?</u></b>  
+- Analog Devices Linux Device Drivers Help Forum  
+- Ask a question  
+
 
 <br>  
   
