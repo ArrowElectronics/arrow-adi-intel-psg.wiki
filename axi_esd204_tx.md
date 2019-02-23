@@ -178,7 +178,7 @@ The register map of the core contains instances of several generic register maps
 
 #### Base (common to all cores)
 
-<table style="max-width:200px;">
+<table style="max-width:300px;">
  <tr>
    <th>Address</th>
    <th>Bits</th>
@@ -351,7 +351,7 @@ The register map of the core contains instances of several generic register maps
 
 #### ADC Common (axi_ad*)
 
-<table width="850">
+<table style="max-width:300px;">
  <tr>
    <th>Address</th>
    <th>Bits</th>
