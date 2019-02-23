@@ -186,7 +186,7 @@ The register map of the core contains instances of several generic register maps
    <th>Name</th>
    <th>Type</th>
    <th>Default</th>
-   <th>Description</th>
+   <th>Description width="300"</th>
  </tr>
  <tr>
    <td>DWORD</td>
