@@ -1,5 +1,3 @@
-___in progress___  
-
 # References and Pointers  
 
 Various references found throughout this document are collected in this section.
