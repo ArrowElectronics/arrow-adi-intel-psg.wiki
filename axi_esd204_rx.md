@@ -399,12 +399,12 @@ Data on the __RX_DATA__ port corresponding to a disabled lanes are undefined and
 
 ## Diagnostics
 
-## Software Support =====
+## Software Support
 
 <note important>To ensure correct operation it is highly recommended to use the Analog Devices provided JESD204B software packages for interfacing the peripheral. Analog Devices is not able to provide support in case issues arise from using custom low-level software for interfacing the peripheral.</note>
 
   * [[:resources:tools-software:linux-drivers:jesd204:axi_jesd204_rx|JESD204B Receive Linux Driver Support]]
-## Restrictions =====
+## Restrictions
 
 During the design of the peripheral the deliberate decision was made to support only a subset of the features mandated by the JESD204B standard for receiver logic devices. The reasoning here is that the peripheral has been designed to interface to Analog Devices JESD204B ADC converter devices and features that are either not required or not supported by those converter devices would otherwise lie dormant in peripheral and never be used. Instead the decision was made to not implement those unneeded features even when the JESD204B standard requires them for general purpose JESD204B receiver logic devices. As Analog Devices ADC converter devices with new requirements are released the peripheral will be adjusted accordingly.
 
