@@ -1,3 +1,5 @@
+___in progress___  
+
 # References and Pointers  
 
 Various references found throughout this document are collected in this section.
@@ -46,70 +48,73 @@ O'Reilly publishers offer several excellent books on Linux systems.  Many of the
 
   * [The Art of Debugging with GDB, DDD, and Eclipse](http://www.nostarch.com/download/debugging_samplechapter.pdf) (Free Chapter) 
 
-==== Free Software Foundation ====
+### Free Software Foundation  
 
-The Free Software Foundation (GNU) has a large selection of documentation.  Here we point out the gcc, gdb, and make manuals see [[http://www.fsf.org/]]. There are more recent on-line versions available at, which can normally be found on the project pages.
+The Free Software Foundation (GNU) has a large selection of documentation.  Here we point out the gcc, gdb, and make manuals see http://www.fsf.org/.  There are more recent on-line versions available at, which can normally be found on the project pages.
 
-  * Debugging with GDB, {{amazon>0595149197}}
 
-  * Using GNU CC {{amazon>1882114396}}
-
-  * GNU Make {{amazon>1882114809}}
-
-==== Others ====
+### Others  
 
 There are many other publishers/authors who have some excellent books on Linux and embedded Linux. Here are a few which we have found useful, and a good addition to anyone's desk reference.
 
-  * [[http://elinuxdd.com/|Essential Linux Device Drivers]] {{amazon>0132396556}}
+  * [Essential Linux Device Drivers](http://elinuxdd.com/)  
 
-  * [[http://www.embeddedlinuxprimer.com/|Embedded Linux Primer: A Practical Real-World Approach]] {{amazon>0131679848}}
+  * [Embedded Linux Primer: A Practical Real-World Approach](http://www.embeddedlinuxprimer.com/)  
 
-  * [[http://perens.com/|Bruce Perens]] also has quite a [[http://www.informit.com/promotions/promotion.aspx?promo=135563&redir=1|good series]] on Linux topics. The one I use is{{amazon>013147751X}}
+  * [Bruce Perens](http://perens.com/) also has quite a [good series](http://www.informit.com/promotions/promotion.aspx?promo=135563&redir=1) on Linux topics  
 
-  * [[http://linker.iecc.com/|Linkers and Loader]] is good for people interested in low level ELF/ldso details.  It's available for free, or you can buy it via Amazon.  {{amazon>1558604960}}
-===== Linux Guides =====
+  * [Linkers and Loader](http://linker.iecc.com/) is good for people interested in low level ELF/ldso details.  It's available for free, or you can buy it via Amazon  
 
-  * [[http://linux-newbie.sunsite.dk/|A guide for Linux Newbies]]
-  * [[http://www.tldp.org/HOWTO/Networking-Overview-HOWTO.html|Linux networking]]
-  * [[http://tldp.org/guides.html|The Linux Documentation Project Guides]]
+## Linux Guides  
 
-===== The Linux Documentation Project =====
 
-The [[http://tldp.org|Linux Documentation Project]] (LDP) create and distribute the canonical set of free GNU/Linux documentation. While GNU/Linux applications and utilities may come with their own documentation, LDP documentation fills in the numerous gaps.
+  * [A guide for Linux Newbies](http://linux-newbie.sunsite.dk/)
+  * [Linux networking](http://www.tldp.org/HOWTO/Networking-Overview-HOWTO.html)  
+  * [The Linux Documentation Project Guides](http://tldp.org/guides.html)  
+
+### The Linux Documentation Project  
+
+
+The [Linux Documentation Project](http://tldp.org) (LDP) create and distribute the canonical set of free GNU/Linux documentation. While GNU/Linux applications and utilities may come with their own documentation, LDP documentation fills in the numerous gaps.
 
 The hundreds of existing LDP documents present both overviews and details of: the GNU/Linux Operating System, System Administration, Hardware, Networks, Servers, GUIs, Programming, Language Support, etc. Not every important topic is currently covered so LDP is always seeking new authors to fill in the gaps.
 
 The LDP publishes various types of documentation:
-  * [[http://tldp.org/docs.html#howto|HOWTOs]] - subject-specific help
-  * [[http://tldp.org/guides.html|Guides]] - longer, in-depth books
-  * [[http://tldp.org/docs.html#faq|FAQs]] - Frequently Asked Questions
-  * [[http://tldp.org/docs.html#man|man pages]] - help on individual commands
-  * [[http://tldp.org/docs.html#lg|Linux Gazette]] - online magazine
+  * [HOWTOs](http://tldp.org/docs.html#howto) - subject-specific help
+  * [Guides](http://tldp.org/guides.html) - longer, in-depth books
+  * [FAQs](http://tldp.org/docs.html#faq) - Frequently Asked Questions
+  * [man pages](http://tldp.org/docs.html#man) - help on individual commands
+  * [Linux Gazette](http://tldp.org/docs.html#lg) - online magazine
 
-===== Man Pages =====
+### Man Pages  
+  
 Another important source of information is the man (for manual) page system which is an online documentation system that comes with the typical Linux distribution. For example, let's say you want to find out about shell scripting with the bash shell. Then you merely enter at the command line:  man bash  and you'll get a a document about bash displayed on the console. The typical Linux distribution also comes with documentation in other directories such as:
 
-  *''/usr/doc''
-  *''/usr/src/linux/Documentation''
-  *''/usr/X11R6/lib/X11/doc''
+    $ /usr/doc
+    $ /usr/src/linux/Documentation
+    $ /usr/X11R6/lib/X11/doc
 
 
 An embedded Linux system must save space so some or all of this documentation may be unavailable on the embedded system itself, but some may be available elsewhere e.g. On a CD that came with the embedded version. 
 
-===== Journals and Magazines =====
+### Journals and Magazines   
 
 There are also paper-based and web-based journals. Here we mention two that come in both media and are very good:
 
-  * [[http://www.linuxjournal.com/|The Linux Journal]]
-  * [[http://www.linux-mag.com/|Linux Magazine]]
+  * [The Linux Journal](http://www.linuxjournal.com/)
+  * [Linux Magazine](http://www.linux-mag.com/)  
 
 
-===== Other Links/Websites =====
+### Other Links/Websites  
 
-  * [[http://www.linuxdevices.com/]] - Information on various embedded devices which run Linux
-  * [[http://www.weird-solutions.com/]] - Free DHCP and TFTP server programs for Windows
-  * [[adi>blackfin|http://www.analog.com/blackfin]] - information on Analog Devices' Blackfin processor device family
-  * [[http://www.linuxquestions.org/]] - a friendly and active Linux Community, which can help you out with your basic questions
-  * [[http://kernelnewbies.org/]] - answers to your basic questions
-  * [[http://www.linuxforums.org/forum/]] - Linux forums - another places to try for basic help and understanding
-  * [[http://www.linuxhelp.net/]] - Linux help - yet another place to try
+  * http://www.linuxdevices.com/ - Information on various embedded devices which run Linux
+  * http://www.weird-solutions.com/ - Free DHCP and TFTP server programs for Windows
+  * [adi>blackfin](http://www.analog.com/blackfin) - information on Analog Devices' Blackfin processor device family
+  * http://www.linuxquestions.org/ - a friendly and active Linux Community, which can help you out with your basic questions
+  * http://kernelnewbies.org/ - answers to your basic questions
+  * http://www.linuxforums.org/forum/ - Linux forums - another places to try for basic help and understanding
+  * http://www.linuxhelp.net/ - Linux help - yet another place to try  
+  
+<br>
+
+[__Return to IIO__](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/iio/)  
