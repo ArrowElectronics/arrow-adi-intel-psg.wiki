@@ -96,7 +96,7 @@ Interfaces are a well-defined collection of wires that are used to communicate b
 
 ===== Additional Information =====
 
-  * [JESD204B Glossary]
+  * [JESD204B Glossary](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/jesd204b-glossary)
 
 ==== Technical Articles ====
 
