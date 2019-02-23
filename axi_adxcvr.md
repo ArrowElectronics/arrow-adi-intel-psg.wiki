@@ -106,6 +106,6 @@ The DRP access is identical for common and channel interfaces. The SEL bits may 
 
 The eye-scan feature also allows a SEL option and a broadcast has the effect of a combined mask. That is, the error counter will be zero ONLY if all the transceiver error counters are zero. To start eye-scan, set ES_REQ to 0x1 and wait for the same bit to self-clear. If eye-scan needs to be stopped, set the ES_REQ bit to 0x0.
 
-__[Return to JESD204B Stack IP](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/jesd201b-ip-stack)__
+__[Return to JESD204B Interface Framework](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/jesd204b-interface-framework)__
 
 __[Return to Arrow High-Speed Converter Platforms](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki)__
