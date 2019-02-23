@@ -178,8 +178,8 @@ The register map of the core contains instances of several generic register maps
 
 #### Base (common to all cores)
 
+<div style="overflow-x:auto;">
 <table>
- <col width="200">
  <tr>
    <th>Address</th>
    <th>Bits</th>
@@ -348,7 +348,7 @@ The register map of the core contains instances of several generic register maps
    <td>0x1</td>
    <td>Mask bit for tde 1PPS receiver interrupt</tr>
 </table>
-
+</div>
 
 #### ADC Common (axi_ad*)
 
