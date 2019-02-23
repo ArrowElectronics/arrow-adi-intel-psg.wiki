@@ -245,3 +245,80 @@ The register map of the core contains instances of several generic register maps
 |__0x0020__	|__0x0080__	|__REG_*__	|||__Channel 2, similar to register 0x100 to 0x10f.__|
 |__0x00F0__	|__0x03c0__	|__REG_*__	|||__Channel 15, similar to register 0x100 to 0x10f.__|
 
+## Theory of Operation
+
+### Interfaces and Signals
+
+#### Configuration Interface
+
+The peripheral features a register map configuration interface that can be accessed through the AXI4-Lite ''S_AXI'' port. The register map can be used to configure the peripherals operational parameters, query the current status of the device and query the features supported by the device. 
+
+#### Link layer interface
+The link layer interface description can be found in the [[:resources:fpga:peripherals:jesd204:axi_jesd204_rx#user_data_interface_rx_data|User Data Interface]] section of the [[:resources:fpga:peripherals:jesd204:axi_jesd204_rx | JESD204B Link Receive Peripheral]] IP.
+
+#### Application layer interface
+
+The application layer is connected to the deframer block output. The deframer module creates sample data from the lane mapped and formatted JESD204 link data based on the specified deframer configuration.
+
+The data in the application layer interface __adc_data__ has the following layout: 
+     MSB                                                                  LSB 
+    [ MmSn, ..., MmS1, MnS0, ..., M1Sn, ... M1S1, M1S0, M0Sn, ... M0S1, M0S0 ] 
+ 
+Where MjSi refers to the i-th sample of the j-th converter. With m being the number of converters and n the number 
+of samples per converter per beat.
+
+The core asserts the __enable__ signal for each channel that is enabled by the software. 
+
+#### Clock Monitor
+
+The __REG_STATUS__ (__0x054__) register __CLK_FREQ__ field allows to determine the clock rate of the device clock (__link_clk__) relative to the AXI interface clock (__s_axi_aclk__). This can be used to verify that the device clock is running at the expected rate. 
+
+The number is represented as unsigned 16.16 format. Assuming a 100MHz processor clock this corresponds to a resolution of 1.523kHz per LSB. A raw value of 0 indicates that the link clock is currently not active.
+
+#### Data Formatter
+The component is configured by the __REG_CHAN_CNTRL__ register __FORMAT_SIGNEXT,FORMAT_TYPE,FORMAT_ENABLE__ fields. 
+The block introduces one clock cycle latency. 
+
+#### PRBS Check
+The block can monitor and compare the incoming deframed raw data against PN9 or PN23 patterns selected by the __ADC_PN_SEL__ field of __REG_CHAN_CNTRL_3__ register.
+
+| ADC_PN_SEL | PN   |
+| --- | ---|
+|0          |PN9  |
+|others     |PN23 |
+
+For each channel mismatches are reported in __PN_ERR__ and __PN_OOS__ fields of the __REG_CHAN_STATUS__ register.
+
+### Software Support
+
+<note important>To ensure correct operation it is highly recommended to use the Analog Devices provided JESD204B software packages for interfacing the peripheral. Analog Devices is not able to provide support in case issues arise from using custom low-level software for interfacing the peripheral.</note>
+
+### Restrictions
+Reduced number of octets-per-frame (__F__) settings. The following values are supported by the peripheral: 1, 2, 4 
+
+### Supported Devices
+
+  * [AD6673](http://www.analog.com/AD6673)
+  * [AD6674](http://www.analog.com/AD6673)
+  * [AD6676](http://www.analog.com/AD6676)
+  * [AD6677](http://www.analog.com/AD6677)
+  * [AD6684](http://www.analog.com/AD6684)
+  * [AD6688](http://www.analog.com/AD6688)
+  * [AD9208](http://www.analog.com/AD9208)
+  * [AD9234](http://www.analog.com/AD9234)
+  * [AD9250](http://www.analog.com/AD9250)
+  * [AD9625](http://www.analog.com/AD9625)
+  * [AD9656](http://www.analog.com/AD9656)
+  * [AD9680](http://www.analog.com/AD9680)
+  * [AD9683](http://www.analog.com/AD9683)
+  * [AD9690](http://www.analog.com/AD9690)
+  * [AD9691](http://www.analog.com/AD9691)
+  * [AD9694](http://www.analog.com/AD9694)
+
+### Technical Support
+
+Analog Devices will provide limited online support for anyone using the core with Analog Devices components (ADC, DAC, Video, Audio, etc) via the [EngineerZone](https://ez.analog.com/community/fpga).
+
+__[Return to JESD204B Interface Framework](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/jesd204b-interface-framework)__
+
+__[Return to Arrow High-Speed Converter Platforms](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki)__
