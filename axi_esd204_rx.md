@@ -1,8 +1,8 @@
 # JESD204B Link Receive Peripheral
 
-The Analog Devices JESD204B Link Receive Peripheral implements the link layer handling of a JESD204B receive logic device. This includes handling of the SYSREF and SYNC~ and controlling the [[#link_state_machine|link state machine]] accordingly as well as performing per lane descrambling and character replacement. It has been designed for interoperability with [[#supported_devices|Analog Devices JESD204B ADC converter products]].
+The Analog Devices JESD204B Link Receive Peripheral implements the link layer handling of a JESD204B receive logic device. This includes handling of the SYSREF and SYNC~ and controlling the [link state machine](#link-state-machine) accordingly as well as performing per lane descrambling and character replacement. It has been designed for interoperability with [Analog Devices JESD204B ADC converter products](#supported-devices).
 
-To form a complete JESD204B receive logic device it has to be combined with a [[.:#physical_layer|PHY layer]] and [[.:#transport_layer|transport layer]] peripheral.
+To form a complete JESD204B receive logic device it has to be combined with a [[.:#physical_layer|PHY layer]] and [transport layer](#transport-layer) peripheral.
 
 ## Features
 
