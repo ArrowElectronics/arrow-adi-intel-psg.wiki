@@ -8,76 +8,14 @@ The ADI _IIO Oscilloscope&trade;_ is an example application, which demonstrates 
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/iioscope_icon.png" />
 
-<h2>Responsive Table</h2>
-<p>If you have a table that is too wide, you can add a container element with overflow-x:auto around the table, and it will display a horizontal scroll bar when needed.</p>
-<p>Resize the browser window to see the effect. Try to remove the div element and see what happens to the table.</p>
 
-<div style="overflow-x:auto;">
-  <table>
-    <tr>
-      <th>First Name</th>
-      <th>Last Name</th>
-      <th>Points</th>
-      <th>Points</th>
-      <th>Points</th>
-      <th>Points</th>
-      <th>Points</th>
-      <th>Points</th>
-      <th>Points</th>
-      <th>Points</th>
-      <th>Points</th>
-      <th>Points</th>
-    </tr>
-    <tr>
-      <td>Jill</td>
-      <td>Smith</td>
-      <td>50</td>
-      <td>50</td>
-      <td>50</td>
-      <td>50</td>
-      <td>50</td>
-      <td>50</td>
-      <td>50</td>
-      <td>50</td>
-      <td>50</td>
-      <td>50</td>
-    </tr>
-    <tr>
-      <td>Eve</td>
-      <td>Jackson</td>
-      <td>94</td>
-      <td>94</td>
-      <td>94</td>
-      <td>94</td>
-      <td>94</td>
-      <td>94</td>
-      <td>94</td>
-      <td>94</td>
-      <td>94</td>
-      <td>94</td>
-    </tr>
-    <tr>
-      <td>Adam</td>
-      <td>Johnson</td>
-      <td>67</td>
-      <td>67</td>
-      <td>67</td>
-      <td>67</td>
-      <td>67</td>
-      <td>67</td>
-      <td>67</td>
-      <td>67</td>
-      <td>67</td>
-      <td>67</td>
-    </tr>
-  </table>
-</div>
 
 
 
 ### Installation
 
-Download IIO-Oscilloscope for windows or Linux versions from this web site: https://github.com/analogdevicesinc/iio-oscilloscope/releases
+Download _IIO Oscilloscope&trade;_ for _Windows_ or _Linux_ versions from this web site: 
+ https://github.com/analogdevicesinc/iio-oscilloscope/releases  
 
 ***Note 1:  It is recommended to use the 0.7 release.***
 
@@ -87,26 +25,35 @@ Download IIO-Oscilloscope for windows or Linux versions from this web site: http
 
 To build on a host, you **must**:
 - make sure the following libraries are installed. This list is maintained in the [adi_update_tools.sh] shell script, and can be copied/pasted to most Debian based distributions. For others - make sure they are installed, or the below steps will not work. If you are not sure how to do this - consult your distribution documentation.  
- 
-    $ apt-get -y install libglib2.0-dev libgtk2.0-dev libgtkdatabox-dev libmatio-dev libfftw3-dev libxml2 libxml2-dev bison flex libavahi-common-dev libavahi-client-dev libcurl4-openssl-dev libjansson-dev cmake libaio-dev  
+  
+        $ apt-get -y install libglib2.0-dev libgtk2.0-dev libgtkdatabox-dev libmatio-dev libfftw3-dev libxml2 libxml2-dev bison flex libavahi-common-dev libavahi-client-dev libcurl4-openssl-dev libjansson-dev cmake libaio-dev  
   
  
-- build __and install__ the libiio library, by following these [how_to_build_it_instructions](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/how-to-build-and-install-libiio). Make sure you do the final __make install__.
-  - build **and install** the [libad9361-iio](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/libad9361iio-fmcomms5-ebz-multichip-sync) library [[:resources:eval:user-guides:ad-fmcomms5-ebz:multi-chip-sync#linux|instructions].
-  - download the source <xterm>
-> **git clone https://github.com/analogdevicesinc/iio-oscilloscope.git**
-> **cd iio-oscilloscope**
-> **git checkout origin/master**
-</xterm>Or, [[https://github.com/analogdevicesinc/iio-oscilloscope/archive/master.zip|download a zip]], and uncompress it:<xterm>
-rgetz@pinky:~$ **wget https://github.com/analogdevicesinc/iio-oscilloscope/archive/master.zip**
-rgetz@pinky:~$ **unzip master.zip**
-rgetz@pinky:~/iio-oscilloscope$ **cd iio-oscilloscope**
-</xterm>
-   - and run `make` and `make install`. If you did not do a ''make install'' of the libiio, the libiio install location needs to be set in your path ie: (PATH=/usr/lib:$PATH") or else an error "Package libiio not found.." will occur.<xterm>
-rgetz@pinky:~/iio-oscilloscope$ **make -j 4**
-rgetz@pinky:~/iio-oscilloscope$ **sudo make install**
-</xterm>
-   - if you don't want to do a ''make install'' (sometimes I don't), you will need to make sure that the most recently built shared libraries can be found, by setting the [[http://tldp.org/HOWTO/Program-Library-HOWTO/shared-libraries.html#AEN77|LD_LIBRARY_PATH]] environmental variable.<xterm>rgetz@pinky:~/iio-oscilloscope$ **export LD_LIBRARY_PATH=./**</xterm>otherwise you may get an error like this:<xterm>rgetz@pinky:~/iio-oscilloscope$ **./osc** 
+- ___build___ and ___install___ the _libiio_ library, by following these [how_to_build_it_instructions](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/how-to-build-and-install-libiio). Make sure to do the final ___make install___  
+- ___build___ and ___install___ the [libad9361-iio](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/libad9361iio-fmcomms5-ebz-multichip-sync) library [[:resources:eval:user-guides:ad-fmcomms5-ebz:multi-chip-sync#linux|instructions].  
+- download the source  
+  
+    $ git clone https://github.com/analogdevicesinc/iio-oscilloscope.git  
+    $ cd iio-oscilloscope  
+    $ git checkout origin/master  
+  
+Or, [[https://github.com/analogdevicesinc/iio-oscilloscope/archive/master.zip|download a zip]], and uncompress it  
+  
+    $ wget https://github.com/analogdevicesinc/iio-oscilloscope/archive/master.zip  
+    $ unzip master.zip    
+    $ cd iio-oscilloscope  
+  
+- and run ___make___ and ___make install___.   If you did not do a ___make install___ of the _libiio_, the _libiio_ install location needs to be set in your path ie:  
+  
+    PATH=/usr/lib:$PATH  
+  
+or else an error  <pre> Package libiio not found..</pre> will occur.  
+  
+    $ make -j 4  
+    $ sudo make install  
+  
+
+- if you don't want to do a _make install_ (sometimes I don't), you will need to make sure that the most recently built shared libraries can be found, by setting the [[http://tldp.org/HOWTO/Program-Library-HOWTO/shared-libraries.html#AEN77|LD_LIBRARY_PATH]] environmental variable.<xterm>rgetz@pinky:~/iio-oscilloscope$ **export LD_LIBRARY_PATH=./**</xterm>otherwise you may get an error like this:<xterm>rgetz@pinky:~/iio-oscilloscope$ **./osc** 
 ./osc: error while loading shared libraries: libosc.so: cannot open shared object file: 
 No such file or directory
 </xterm>Or, worse case, when you are debugging things, you will see your modified source code, but it will be running/executing the older shared shared object which was loaded (since it didn't find things in the library path). 
