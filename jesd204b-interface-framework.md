@@ -61,28 +61,28 @@ Transport layer peripherals are responsible for converter specific data framing 
 
 
 
-==== Interfaces ====
+### Interfaces
 
 Interfaces are a well-defined collection of wires that are used to communicate between components. The following interfaces are used to connect components of the HDL JESD204B processing stack.
-===== Software Support =====
 
-==== Linux ====
+## Software Support
+
+### Linux
 
   * [[resources:tools-software:linux-drivers:jesd204:axi_jesd204_tx|JESD204B Transmit Linux Driver]]: Linux driver for the JESD204B transmit core.
   * [[resources:tools-software:linux-drivers:jesd204:axi_jesd204_rx|JESD204B Receive Linux Driver]]: Linux driver for the JESD204B receive core.
   * [[resources:tools-software:linux-software:jesd_eye_scan|JESD204B Statistical Eyescan Application]]
 
-==== No-OS ====
+### No-OS
 
-===== Tutorial =====
+## Tutorial
 
   - [[.:jesd204:tutorial:introduction|Introduction]] 
   - [[.:jesd204:tutorial:system_architecture|System Architecture]] 
-  - [[.:jesd204:tutorial:hdl_xilinx|HDL Xilinx]]
   - [[.:jesd204:tutorial:hdl_altera|HDL Altera]] 
   - [[.:jesd204:tutorial:linux|Linux]] 
 
-===== Example Projects =====
+## Example Projects
 
   * [[:resources:fpga:xilinx:fmc:ad-fmcjesdadc1-ebz|AD-FMCJESDADC1-EBZ HDL Reference Design]]
     * [[https://github.com/analogdevicesinc/hdl/tree/hdl_2017_r1/projects/fmcjesdadc1/a10gx| Intel A10GX]] 
@@ -94,15 +94,16 @@ Interfaces are a well-defined collection of wires that are used to communicate b
     * [[https://github.com/analogdevicesinc/hdl/tree/hdl_2017_r1/projects/adrv9371x/a10gx| Intel A10GX]]
     * [[https://github.com/analogdevicesinc/hdl/tree/hdl_2017_r1/projects/adrv9371x/a10soc| Intel A10SOC]]
 
-===== Additional Information =====
+## Additional Information
 
   * [JESD204B Glossary](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/jesd204b-glossary)
 
-==== Technical Articles ====
+## Technical Articles
 
-  * [[http://www.analog.com/media/en/technical-documentation/technical-articles/JESD204B-Survival-Guide.pdf|JESD204B Survival Guide]]
-  * [[http://www.analog.com/media/en/technical-documentation/technical-articles/Synchronizing-Sample-Clocks-of-a-Data-Converter-Array-Web.pdf|Synchronizing Sample Clocks of a Data Converter Array]]
-==== JESD204B Rapid Prototyping Platforms ====
+  * [JESD204B Survival Guide]([http://www.analog.com/media/en/technical-documentation/technical-articles/JESD204B-Survival-Guide.pdf)
+  * [Synchronizing Sample Clocks of a Data Converter Array](http://www.analog.com/media/en/technical-documentation/technical-articles/Synchronizing-Sample-Clocks-of-a-Data-Converter-Array-Web.pdf)
+
+## JESD204B Rapid Prototyping Platforms
 
   * [[adi>EVAL-ADRV9371|ADRV9371]] ([[:resources:eval:user-guides:mykonos|User Guide]])
   * [[adi>EVAL-ADRV9008-9009|ADRV9009]] ([[:resources:eval:user-guides:adrv9009|User Guide]])
@@ -112,7 +113,7 @@ Interfaces are a well-defined collection of wires that are used to communicate b
   * [[adi>EVAL-AD-FMCADC4-EBZ|AD-FMCADC4-EBZ]]
   * [[adi>AD-FMCDAQ2-EBZ|AD-FMCDAQ2-EBZ]] ([[:resources:eval:user-guides:ad-fmcdaq2-ebz|User Guide]])
 
-==== JESD204B Analog-to-Digital Converters ====
+## JESD204B Analog-to-Digital Converters
 
   * [[adi>AD6673]]: 80 MHz Bandwidth, Dual IF Receiver
   * [[adi>AD6674]]: 385 MHz BW IF Diversity Receiver
@@ -144,12 +145,12 @@ Interfaces are a well-defined collection of wires that are used to communicate b
   * [[adi>AD9164]]: 16-Bit, 12 GSPS, RF DAC and Direct Digital Synthesizer
   * [[adi>AD9172]]: Dual, 16-Bit, 12 GSPS RF DAC with Channelizers
 
-==== JESD204B RF Transceivers ====
+## JESD204B RF Transceivers
 
   * [[adi>AD9371]]: SDR Integrated, Dual RF Transceiver with Observation Path
   * [[adi>ADRV9009]]: SDR Integrated, Dual RF Transceiver with Observation Path
 
-==== JESD204B Clocking Solutions ====
+## JESD204B Clocking Solutions
 
   * [[adi>AD9528]]: JESD204B Clock Generator with 14 LVDS/HSTL Outputs
   * [[adi>HMC7043]]: High Performance, 3.2 GHz, 14-Output Fanout Buffer
