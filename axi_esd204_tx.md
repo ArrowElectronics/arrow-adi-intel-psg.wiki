@@ -1182,6 +1182,6 @@ The following lists where the peripheral deviates from the standard:
   * No support for alignment character replacement when scrambling is disabled.
 
 
-__[Return to JESD204B Stack IP](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/jesd201b-ip-stack)__
+__[Return to JESD204B Interface Framework](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/jesd201b-interface-framework)__
 
 __[Return to Arrow High-Speed Converter Platforms](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki)__
