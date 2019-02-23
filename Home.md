@@ -5,7 +5,7 @@
 # Table of Contents
 1. [Introduction](#introduction)
 2. [Platforms](#platforms)
-3. [JESD204B IP stack](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/jesd201b-ip-stack)
+3. [JESD204B IP stack](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/jesd204b-ip-stack)
 3. [IIO Oscilloscope](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/iio-oscilloscope)
 
 4. [IIO](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/iio)
