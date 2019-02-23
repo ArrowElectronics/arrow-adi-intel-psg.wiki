@@ -1,4 +1,4 @@
-## JESD204B IP STACK
+## JESD204B Interface Framework
 
 ### FPGA HDL Support
 
