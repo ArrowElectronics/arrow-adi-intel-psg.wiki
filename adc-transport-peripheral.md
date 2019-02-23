@@ -144,5 +144,24 @@ The register map of the core contains instances of several generic register maps
 
 #### JESD TPL (up_tpl_common)
 
+|Address|Bits|Name|Type|Default|Description|
+| --- | --- | --- | --- | --- | --- |
+|DWORD|BYTE|
+|__0x00000__|__0x0000__	|__REG_TPL_CNTRL__	|||__JESD, TPL Control__|
+||[3:0]	|PROFILE_SEL	|RW	|0x00	|Selects one of the available deframer/framers from the transport layer. Valid only if PROFILE_NUM > 1.|
+|__0x00001__|__0x0004__	|__REG_TPL_STATUS__	|||__JESD, TPL Status__|
+||[3:0]	|PROFILE_NUM	|RO	|0x00	|Number of supported framer/deframer profiles.|
+|__0x00010__|__0x0040__	|__REG_TPL_DESCRIPTOR_1__	|||__JESD, TPL descriptor for profile__|
+||[7:0]	|JESD_M	|RO	|0x00	|Converter Count.|
+||[15:8]|JESD_L	|RO	|0x00	|Lane Count.|
+||[23:16]|JESD_S	|RO	|0x00	|Samples per Converter per Frame.|
+||[7:0]	|JESD_F	|RO	|0x00	|Octets per Frame per Lane.|
+|__0x00011__|__0x0044__	|__REG_TPL_DESCRIPTOR_2__	|||__JESD, TPL descriptor for profile__|
+||[7:0]	|JESD_N	|RO	|0x00	|Converter Resolution.|
+||[15:8]|JESD_NP	|RO	|0x00	|Total Number of Bits per Sample.|
+|__0x00012__|__0x0048__	|__REG_*__	|||__Profile 1, similar to registers 0x00010 to 0x00011.__|
+|__0x00014__|__0x0050__	|__REG_*__	|||__Profile 2, similar to registers 0x00010 to 0x00011.__|
+
+
 #### ADC Channel (axi_ad*)
 
