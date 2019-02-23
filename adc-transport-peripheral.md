@@ -13,6 +13,12 @@ The peripheral can be configured at runtime through a AXI4-Lite memory mapped re
   * Per-channel data formating (sign-extension, two's complement to offset binary)
   * Runtime re-configurability through memory-mapped register interface (AXI4-Lite)
 
+## Block Diagram
+
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/ad_ip_jesd204_transport_adc.png" width="700" />
+
+## Synthesis Configuration Parameters
+
 | Name | Description | Default |
 | --- | --- | --- |
 | ___ID___ | Instance identification number. | 0 |
@@ -261,6 +267,7 @@ The link layer interface description can be found in the [User Data Interface](h
 The application layer is connected to the deframer block output. The deframer module creates sample data from the lane mapped and formatted JESD204 link data based on the specified deframer configuration.
 
 The data in the application layer interface __adc_data__ has the following layout: 
+
      MSB                                                                  LSB 
     [ MmSn, ..., MmS1, MnS0, ..., M1Sn, ... M1S1, M1S0, M0Sn, ... M0S1, M0S0 ] 
  
