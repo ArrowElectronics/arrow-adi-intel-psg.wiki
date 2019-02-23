@@ -2,7 +2,7 @@
 
 The Analog Devices JESD204B Link Transmit Peripheral implements the link layer handling of a JESD204B transmit logic device. This includes handling of the SYSREF and SYNC~ and controlling the [link state machine](#link-state-machine) accordingly as well as performing per lane scrambling and character replacement.
 
-To form a complete JESD204B transmit logic device it has to be combined with a [PHY layer](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/jesd201b-ip-stack#physical-layer) and [transport layer](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/jesd201b-ip-stack#transport-layer) peripheral.
+To form a complete JESD204B transmit logic device it has to be combined with a [PHY layer](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/jesd204b-interface-framework#physical-layer) and [transport layer](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/jesd204b-interface-framework#transport-layer) peripheral.
 
 ## Features
 
@@ -19,910 +19,134 @@ To form a complete JESD204B transmit logic device it has to be combined with a [
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/axi_jesd204_tx.png" width="700" />
 
-## Synthesis Configuration Parameters
+| Name | Description | Default |
+| __ID__ | Instance identification number. | 0 |
+| __NUM_LANES__ | Maximum number of lanes supported by the peripheral. | 1 |
+| __NUM_LINKS__ | Maximum number of links supported by the peripheral. | 1 |
+===== Signal and Interface Pins =====
 
-<table>
- <tr>
-   <th>Name</th>
-   <th>Description</th>
-   <th>Default</th>
- </tr>
- <tr>
-   <td>ID</td>
-   <td>Instance identification number</td>
-   <td>0</td>
- </tr>
- <tr>
-   <td>NUM_LANES</td>
-   <td>Number of lanes supported by the peripheral.<br /> Equivalent to JESD204 <strong>L</strong> parameter.</td>
-   <td>4</td>
- </tr>
- <tr>
-   <td>NUM_CHANNELS</td>
-   <td>Number of converters supported by the peripheral.<br />Equivalent to JESD204 <strong>M</strong> parameter.</td>
-   <td>2</td>
- </tr>
- <tr>
-   <td>SAMPLES_PER_FRAME</td>
-   <td>Number of samples per frame.<br />Equivalent to JESD204 <strong>S</strong> parameter.</td>
-   <td>1</td>
- </tr>
- <tr>
-   <td>CONVERTER_RESOLUTION</td>
-   <td>Resolution of the converter.<br />Equivalent to JESD204 <strong>N</strong> parameter.</td>
-   <td>16</td>
- </tr>
- <tr>
-   <td>BITS_PER_SAMPLE</td>
-   <td>Number of bits per sample.<br />Equivalent to JESD204 <strong>NP</strong> parameter.</td>
-   <td>16</td>
- </tr>
- <tr>
-   <td>OCTETS_PER_BEAT</td>
-   <td>Number of bytes per beat for each link.</td>
-   <td>4</td>
- </tr>
-</table>
+| Name | Type | Description |
+| --- | --- | --- |
+| __s_axi_aclk__ | Clock | All __S_AXI__ signals and __irq__ are synchronous to this clock. |
+| __s_axi_aresetn__ | Synchronous active low reset | Resets the internal state of the peripheral. |
+| __S_AXI__ | AXI4-Lite bus slave | Memory mapped AXI-lite bus that provides access to modules register map. |
+| __irq__ | Level-High Interrupt | Interrupt output of the module. Is asserted when at least one of the modules interrupt is pending and enabled. |
+| __device_clk__ | Clock | [[.:jesd204_glossary#clocks|Device clock]] for the JESD204B interface. Must be line clock / 40 for correct operation. |
+| __TX_DATA__ | AXI4-Streaming interface | Transmit data. |
+| __sync[m-1:0]__ | Input | The m-th JESD204B SYNC~ (or SYNC_N) signal. (__0 %%<=%% n < NUM_LINKS__) |
+| __sysref__ | Input | JESD204B SYSREF signal. |
+| __TX_PHYn__ | JESD204B transmit PHY interface | n-th lane of the JESD204B interface (__0 %%<=%% n < NUM_LANES__). |
 
-## Signal and Interface Pins
 
-<table>
- <tr>
-   <th>Name</th>
-   <th>Type</th>
-   <th>Description</th>
- </tr>
- <tr>
-   <td>s_axi_aclk</td>
-   <td>Clock</td>
-   <td>All <strong>S_AXI</strong> signals are synchronous to this clock.</td>
- </tr>
- <tr>
-   <td>s_axi_aresetn</td>
-   <td>Synchronous active low reset</td>
-   <td>Resets the internal state of the peripheral.</td>
- </tr>
- <tr>
-   <td>S_AXI</td>
-   <td>AXI4-Lite bus slave</td>
-   <td>Memory mapped AXI-lite bus that provides access to modules register map.</td>
- </tr>
- <tr>
-   <td>Link layer interface</td>
-   <td></td>
-   <td></td>
- </tr>
- <tr>
-   <td>link_clk</td>
-   <td>Clock</td>
-   <td>Device clock for the JESD204B interface. <br />Must be line clock / 40 for correct operation.</td>
- </tr>
- <tr>
-   <td>LINK_DATA</td>
-   <td>AXI4-Streaming interface slave</td>
-   <td>JESD204 link data interface.</td>
- </tr>
- <tr>
-   <td>Application layer interface</td>
-   <td></td>
-   <td></td>
- </tr>
- <tr>
-   <td>enable</td>
-   <td>Output</td>
-   <td>Channel enable indicator.</td>
- </tr>
- <tr>
-   <td>adc_valid</td>
-   <td>Output</td>
-   <td>Qualifier signal for each channel.  Always '1'.</td>
- </tr>
- <tr>
-   <td>adc_data</td>
-   <td>Output</td>
-   <td>Raw application layer data, every channel concatenated.</td>
- </tr>
- <tr>
-   <td>adc_dovf</td>
-   <td>Input</td>
-   <td>Application layer overflow.</td>
- </tr>
-</table>
+===== Register Map =====
 
-The S_AXI interface is synchronous to the s_axi_aclk clock. All other signals and interfaces are synchronous to the device_clk clock.
+| Address | Name | Type | Reset Value | Description |
+| --- | --- | --- | --- | --- |
+| __0x000__ | __VERSION__ | __RO__ | __0x00010061 | __Version of the peripheral. Follows [semantic versioning](http://semver.org/). Current version 1.00.a.__ |
+|  |  [31:16]| VERSION_MAJOR | RO | 0x0001 |
+|  |   [15:8]| VERSION_MINOR | RO| 0x00 |
+|  |    [7:0]| VERSION_PATCH | RO | 0x61 |
+| __0x004__ | __PERIPHERAL_ID__ | __RO__ | __0x????????__ | __Value of the __ID__ configuration parameter.__ |
+| __0x008__ | __SCRATCH__ | __RW__ | __0x00000000__ | __Scratch register.__ |
+| __0x00c__ | __IDENTIFICATION__ | __RO__ | __0x32303454__ | __Peripheral identification ('2', '0', '4', 'T').__ |
+| __0x010__ | __SYNTH_NUM_LANES__ | __RO__ | __0x????????__ | __Number of supported lanes.__ |
+| __0x014__ | __SYNTH_DATA_PATH_WIDTH__ | __RO__ | __0x00000002__ | __Internal data path width in octets.__ |
+| __0x018__ | __SYNTH_REG_1__ | __RO__ | __0x????????__ | __Core description register.__ |
+|  |  [31:8]| Reserved | RO | 0x0000 |
+|  |  [ 7:0]| NUM_LINKS | RO | 0x?? | Maximum supported links |
+| __0x080__ | __IRQ_ENABLE__ | __RW__ | __0x00000000__ | __Interrupt enable.__ |
+| __0x084__ | __IRQ_PENDING__ | __RW1C-V__ | __0x00000000__ | __Pending and enabled interrupts.__ |
+| __0x088__ | __IRQ_SOURCE__ | __RW1C-V__ | __0x00000000__ | __Pending interrupts.__ |
+| __0x0c0__ | __LINK_DISABLE__ | __RW__ | __0x00000001__ | __JESD204B link disable.__ |
+|  |   [31:1]| Reserved | RO | 0x00 | |
+|  |      [0]| LINK_DISABLE | RW | 0x1 | 0 = Enable link, 1 = Disable link. |
+| __0x0c4__ | __LINK_STATE__ | __RW-V__ | __0x00000001__ | __JESD204B link state.__ |
+|  |   [31:2]| Reserved | RO | 0x00 | |
+|  |      [1]| EXTERNAL_RESET | RO | 0x? | 0 = External reset de-asserted, 1 = External reset asserted. |
+|  |      [0]| LINK_STATE | RW-V | 0x1 | 0 = Link enabled, 1 = Link disabled. |
+| __0x0c8__ | __LINK_CLK_FREQ__ | __RO-V__ | __0x????????__ | __Ratio of the __device_clk__ frequency relative to the _s_axi_aclk_. Format is 16.16.__ |
+| __0x100__ | __SYSREF_CONF__ | __RW__ | __0x00000000__ | __SYSREF configuration__ |
+|  |   [31:1]| Reserved | RO | 0x00 | |
+|  |      [0]| SYSREF_DISABLE | RW | 0x0 | Enable/Disable SYSREF handling. |
+| __0x104__ | __SYSREF_LMFC_OFFSET__ | __RW__ | __0x00000000__ | __SYSREF LMFC offset__ |
+|  |  [31:10]| Reserved | RO | 0x00 | |
+|  |    [9:0]| SYSREF_LMFC_OFFSET | RW | 0x00 | Offset between SYSREF event and internal LMFC event in octets. |
+| __0x108__ | __SYSREF_STATUS__ | __RW1C-V__ | __0x00000000__ | __SYSREF status__ |
+|  |   [31:2]| Reserved | RO | 0x00 | |
+|  |      [1]| SYSREF_ALIGNMENT_ERROR | RW1C-V| 0x0 | Indicates that an external SYSREF event has been observed that was unaligned to a previously observed event. |
+|  |      [0]| SYSREF_DETECTED | RW1C-V| 0x0 | Indicates that an external SYSREF event has been observed. |
+| __0x200__ | __LANES_DISABLE__ | __RW__ | __0x00000000__ | __Enabled/Disabled lanes.__ |
+|  |      [n]| LANE_DISABLEn | RW | 0x0 | Enable/Disable n-th lane (0 = enabled, 1 = disabled). |
+|  |      ...| | | | |
+|  |      [1]| LANE_DISABLE1 | RW | 0x0 | Enable/Disable second lane (0 = enabled, 1 = disabled). |
+|  |      [0]| LANE_DISABLE0 | RW | 0x0 | Enable/Disable first lane (0 = enabled, 1 = disabled). |
+| __0x210__ | __LINK_CONF0__ | __RW__ | __0x00000003__ | __JESD204B link configuration.__ |
+|  |  [31:19]| Reserved | RO | 0x00 | |
+|  |  [18:16]| OCTETS_PER_FRAME | RW | 0x00 | Number of octets per frame - 1 (__F__). |
+|  |   [15:8]| Reserved | RO | 0x00 | |
+|  |    [8:0]| OCTETS_PER_MULTIFRAME | RW | 0x03 | Number of octets per multi-frame - 1 (__K__ x __F__). |
+| __0x214__ | __LINK_CONF1__ | __RW__ | __0x00000000__ | __JESD204B link configuration.__ |
+|  |   [31:2]| Reserved | RO | 0x0 | |
+|  |      [1]| CHAR_REPLACEMENT_DISABLE | RW | 0x0 | Enable/Disable user data alignment character replacement (0 = enabled, 1 = disabled). |
+|  |      [0]| SCRAMBLER_DISABLE | RW | 0x0 | Enable/Disable user data scrambling (0 = enabled, 1 = disabled). |
+| __0x218__ | __MULTI_LINK_DISABLE__ | __RW__ | __0x00000000__ | __Enable/Disable links in case of a multi-link architecture.__ |
+|  |      [n]| LINK_DISABLEn | RW | 0x0 | Enable/Disable n-th link (0 = enabled, 1 = disabled). |
+|  |      ...| | | | |
+|  |      [1]| LINK_DISABLE1 | RW | 0x0 | Enable/Disable second link (0 = enabled, 1 = disabled). |
+|  |      [0]| LINK_DISABLE0 | RW | 0x0 | Enable/Disable first link (0 = enabled, 1 = disabled). |
+| __0x240__ | __LINK_CONF2__ | __RW__ | __0x00000000__ | __JESD204B link configuration.__ |
+|  |   [31:3]| Reserved | RO | 0x0 | |
+|  |      [2]| SKIP_ILAS | RW | 0x0 | Skip ILAS sequence during link startup. |
+|  |      [1]| CONTINUOUS_ILAS | RW | 0x0 | Continuously transmit ILAS sequence. |
+|  |      [0]| CONTINUOUS_CGS | RW | 0x0 | Continuously transmit CGS sequence. |
+| __0x244__ | __LINK_CONF3__ | __RO__ | __0x00000003__ | __JESD204B link configuration.__ |
+|  |   [31:8]| Reserved | RO | 0x0 | |
+|  |    [7:0]| MFRAMES_PER_ILAS | RO | 0x03 | Number of multi-frames in the ILAS sequence - 1. |
+| __0x248__ | __MANUAL_SYNC_REQUEST__ | __W1S__ | __0x00000000__ | __Manual synchronization request.__ |
+|  |   [31:1]| Reserved | RO | 0x0 | 
+|  |      [0]| MANUAL_SYNC_REQUEST | W1S | 0x0 | Trigger manual synchronization request. |
+| __0x280__ | __LINK_STATUS__ | __RO-V__ | __0x00000000__ | __JESD204B link status.__ |
+|  |   [31:12]| Reserved | RO | 0x00 | |
+|  |   [11:4]| STATUS_SYNC | RO-V | 0x?? | Raw state of the external SYNC~ signals. |
+|  |    [3:2]| Reserved | RO | 0x00 | | 
+|  |    [1:0]| STATUS_STATE | RO-V | 0x00 | State of the [link state machine](#link_state_machine). (0 = WAIT, 1 = CGS, 2 = ILAS, 3 = DATA) |
+| __0x310 + (0x20 * n)__ | __LANEn_ILAS0__ | __RW__ | __0x00000000__ | __ILAS config data for the n-th lane.__ |
+|  |  [31:28]| Reserved | RO | 0x0 | |
+|  |  [27:24]| BID | RW | 0x0 | BID (Bank ID) field of the ILAS config sequence.  |
+|  |  [23:16]| DID | RW | 0x00 | DID (Device ID) field of the ILAS config sequence. |
+|  |   [15:0]| Reserved | RO | 0x0000 | |
+| __0x314 + (0x20 * n)__ | __LANEn_ILAS1__ | __RW__ | __0x00000000__ | __ILAS config data for the n-th lane.__ |
+|  |  [31:29]| Reserved | RO | 0x00 | |
+|  |  [28:24]| K | RW | 0x00 | K (Frames per multi-frame) field of the ILAS config sequence. |
+|  |  [23:16]| F | RW | 0x00 | F (Octets per frame) field of the ILAS config sequence. |
+|  |     [15]| SCR | RW | 0x00 | SCR (Scrambling enabled) field of the ILAS config sequence. |
+|  |  [14:13]| Reserved | RO | 0x0 | |
+|  |   [12:8]| L | RW | 0x00 | L (Number of lanes) field of the ILAS config sequence. |
+|  |    [7:5]| Reserved | RO | 0x0 | |
+|  |    [4:0]| LID | RW | 0x00 | LID (Lane ID) field of the ILAS config sequence |
+| __0x318 + (0x20 * n)__ | __LANEn_ILAS2__ | __RW__ | __0x00000000__ | __ILAS config data for the n-th lane.__ |
+|  |  [31:29]| JESDV | RW | 0x0 | JESDV (JESD204 version) field of the ILAS config sequence. |
+|  |  [28:24]| S | RW | 0x00 | S (Samples per frame) field of the ILAS config sequence. |
+|  |  [23:21]| SUBCLASSV | RW | 0x0 | SUBCLASSV (JESD204B subclass) field of the ILAS config sequence. |
+|  |  [20:16]| NP | RW | 0x00 | N' (Total number of bits per sample) field of the ILAS config sequence. |
+|  |  [15:14]| CS | RW | 0x0 | CS (Control bits per sample) field of the ILAS config sequence. |
+|  |     [13]| Reserved | RO | 0x0 |
+|  |   [12:8]| N | RW | 0x00 | N (Converter resolution) field of the ILAS config sequence. |
+|  |    [7:0]| M | RW | 0x00 | M (Number of converters) field of the ILAS config sequence. |
+| __0x31C + (0x20 * n)__ | __LANEn_ILAS3__ | __RW__ | __0x00000000__ | __ILAS config data for the n-th lane.__ |
+|  |  [31:24]| FCHK | RW | 0x00 | FCHK (Checksum) field of the ILAS config sequence. |
+|  |   [23:8]| Reserved | RO | 0x0 | |
+|  |      [7]| HD | RW | 0x0 | HD (High-density) field of the ILAS config sequence. |
+|  |    [6:5]| Reserved | RO | 0x0 | |
+|  |    [4:0]| CF | RO | 0x00 | CF (control words per frame) field of the ILAS config sequence. |
 
-## Register Map
 
-The register map of the core contains instances of several generic register maps like ADC common, ADC channel, DAC common, DAC channel etc. The following table presents the base addresses of each instance, after that can be found the detailed description of each generic register map. The absolute address of a register should be calculated by adding the instance base address to the registers relative address.
-
-### Register Map base addresses
-
-<table>
- <tr>
-   <th>Address</th>
-   <th></th>
-   <th>Name</th>
-   <th>Description</th>
- </tr>
- <tr>
-   <td>DWORD</td>
-   <td>BYTE</td>
-   <td></td>
-   <td></td>
- </tr>
- <tr>
-   <td>0x0000</td>
-   <td>0x0000 </td>
-   <td>BASE</td>
-   <td>See the <a href="#base-common-to-all-cores">Base (common to all cores)</a> table for more detail</td>
- </tr>
- <tr>
-   <td>0x0010</td>
-   <td>0x0040</td>
-   <td>ADC COMMON</td>
-   <td>See the <a href="#adc-common-axi_ad">ADC Common (axi_ad*)</a> table for more detail</td>
- </tr>
- <tr>
-   <td>0x0080</td>
-   <td>0x0200</td>
-   <td>ADC TPL</td>
-   <td>See the <a href="#jesd-tpl-up_tpl_common">JESD TPL</a> table for more detail</td>
- </tr>
- <tr>
-   <td>0x0100</td>
-   <td>0x0400</td>
-   <td>ADC CHANNELS</td>
-   <td>See the <a href="#adc-channel-axi_ad">ADC Channel</a> table for more detail</td>
- </tr>
-</table>
-
-#### Base (common to all cores)
-
-<table width="1000">
- <tr>
-   <th>Address</th>
-   <th>Bits</th>
-   <th>Name</th>
-   <th>Type</th>
-   <th>Default</th>
-   <th>Description width="300"</th>
- </tr>
- <tr>
-   <td>DWORD</td>
-   <td>BYTE</td>
-   <td></td>
-   <td></td>
-   <td></td>
-   <td></td>
- </tr>
- <tr>
-   <td><strong>0x0000</strong></td>
-   <td><strong>0x0000</strong></td>
-   <td><strong>REG_VERSION</strong></td>
-   <td></td>
-   <td></td>
-   <td><strong>Version and Scratch Registers</td></strong>
- </tr>
- <tr>
-   <td></td>
-   <td>[31:0]</td>
-   <td>VERSION[31:0]</td>
-   <td>RO</td>
-   <td>0x00000000</td>
-   <td>Version number. Unique to all cores.</td>
- </tr>
- <tr>
-   <td><strong>0x0001</strong></td>
-   <td><strong>0x0004</strong></td>
-   <td><strong>REG_ID</strong></td>
-   <td></td>
-   <td></td>
-   <td><strong>Version and Scratch Registers</strong></td>
- </tr>
- <tr>
-   <td></td>
-   <td>[31:0]</td>
-   <td>ID[31:0]</td>
-   <td>RO</td>
-   <td>0x00000000</td>
-   <td>Instance identifier number.</td>
- </tr>
- <tr>
-   <td><strong>0x0002</strong></td>
-   <td><strong>0x0008</strong></td>
-   <td><strong>REG_SCRATCH</strong></td>
-   <td></td>
-   <td></td>
-   <td><strong>Version and Scratch Registers</strong></td>
- </tr>
- <tr>
-   <td></td>
-   <td>[31:0]</td>
-   <td>SCRATCH[31:0]</td>
-   <td>RW</td>
-   <td>0x00000000</td>
-   <td>Scratch register.</td>
- </tr>
- <tr>
-   <td><strong>0x0003</strong></td>
-   <td><strong>0x000c</strong></td>
-   <td><strong>REG_CONFIG</strong></td>
-   <td></td>
-   <td></td>
-   <td><strong>Version and Scratch Registers</strong></td>
- </tr>
- <tr>
-   <td></td>
-   <td>[0]</td>
-   <td>IQCORRECTION_DISABLE</td>
-   <td>RO</td>
-   <td>0x0</td>
-   <td>Ifset, indicates tdat tde IQ Correction module was not implemented. (as a result of a configuration of tde IP instance)</td>
- </tr>
- <tr>
-   <td></td>
-   <td>[1]</td>
-   <td>DCFILTER_DISABLE</td>
-   <td>RO</td>
-   <td>0x0</td>
-   <td>If set, indicates tdat tde DC Filter module was not implemented. (as a result of a configuration of tde IP instance)</td>
- </tr>
- <tr>
-   <td></td>
-   <td>[2]</td>
-   <td>DATAFORMAT_DISABLE</td>
-   <td>RO</td>
-   <td>0x0</td>
-   <td>If set, indicates tdat tde Data Format module was not implemented. (as a result of a configuration of tde IP instance)</td>
- </tr>
- <tr>
-   <td></td>
-   <td>[3]</td>
-   <td>USERPORTS_DISABLE</td>
-   <td>RO</td>
-   <td>0x0</td>
-   <td>If set, indicates tdat tde logic related to tde User Data Format. (e.g. decimation) was not implemented. (as a result of a configuration of tde IP instance)</td>
- </tr>
- <tr>
-   <td></td>
-   <td>[4]</td>
-   <td>MODE_1R1T</td>
-   <td>RO</td>	
-   <td>0x0</td>
-   <td>If set, indicates tdat tde core was implemented in 1 channel mode. (e.g. refer to AD9361 data sheet)</td>
- </tr>
- <tr>
-   <td></td>
-   <td>[5]</td>
-   <td>DELAY_CONTROL_DISABLE</td>
-   <td>RO</td>
-   <td>0x0</td>  
-   <td>If set, indicates tdat tde delay control is disabled for tdis IP. (as a result of a configuration of tde IP instance)</td>
- </tr>
- <tr>
-   <td></td>
-   <td>[6]</td>
-   <td>DDS_DISABLE</td>
-   <td>RO</td>
-   <td>0x0</td>
-   <td>If set, indicates tdat tde DDS is disabled for tdis IP. (as a result of a configuration of tde IP instance)</td>
- </tr>
- <tr>
-   <td></td>
-   <td>[7]</td>
-   <td>CMOS_OR_LVDS_N</td>
-   <td>RO</td>
-   <td>0x0</td>
-   <td>CMOS or LVDS mode is used for tde interface. (as a result of a configuration of tde IP instance)</td>
- </tr>
- <tr>
-   <td></td>
-   <td>[8]</td>
-   <td>PPS_RECEIVER_ENABLE</td>
-   <td>RO</td>
-   <td>0x0</td>
-   <td>If set, indicates tde PPS receiver is enabled. (as a result of a configuration of tde IP instance)</td>
- </tr>
- <tr>
-   <td></td>
-   <td>[9]</td>
-   <td>SCALECORRECTION_ONLY</td>
-   <td>RO</td>
-   <td>0x0</td>
-   <td>If set, indicates tdat tde IQ Correction module implements only scale correction. IQ correction must be enabled. (as a result of a configuration of tde IP instance)</td>
- </tr>
- <tr>
-   <td><strong>0x0004</strong></td>
-   <td><strong>0x0010</strong></td>
-   <td><strong>REG_PPS_IR_MASK</strong></td>
-   <td></td>
-   <td></td>
-   <td><strong>PPS Interrupt mask</strong></td>
- </tr>
- <tr>
-   <td></td>
-   <td>[0]</td>
-   <td>PPS_IRQ_MASK</td>
-   <td>RW</td>
-   <td>0x1</td>
-   <td>Mask bit for tde 1PPS receiver interrupt</tr>
-</table>
-
-#### ADC Common (axi_ad*)
-
-<table>
- <tr>
-   <th>Address</th>
-   <th>Bits</th>
-   <th>Name</th>
-   <th>Type</th>
-   <th>Default</th>
-   <th>Description</th>
- </tr>
- <tr>
-   <td>DWORD</td>
-   <td>BYTE</td>
-   <td></td>
-   <td></td>
-   <td></td>
-   <td></td>
- </tr>
- <tr>
-   <td><strong>0x0010</strong></td>
-   <td><strong>0x0040</strong></td>
-   <td><strong>REG_RSTN</strong></td>
-   <td></td>
-   <td></td>
-   <td><strong>ADC Interface Control & Status</strong></td>
- </tr>
- <tr>
-   <td></td>
-   <td>[2]</td>
-   <td>CE_N</td>
-   <td>RW</td>
-   <td>0x0</td>
-   <td>Clock enable, default is enabled(0x0). An inverse version of the signal is exported out of the module to control clock enables</td>
- </tr>
- <tr>
-   <td></td>
-   <td>[1]</td>
-   <td>MMCM_RSTN</td>
-   <td>RW</td>
-   <td>0x0</td>
-   <td>MMCM reset only (required for DRP access). Reset, default is IN-RESET (0x0), software must write 0x1 to bring up the core.</td>
- </tr>
- <tr>
-   <td></td>
-   <td>[0]</td>
-   <td>RSTN</td>
-   <td>RW</td>
-   <td>0x0</td>
-   <td>Reset, default is IN-RESET (0x0), software must write 0x1 to bring up the core.</td>
- </tr>
- <tr>
-   <td><strong>0x0011</strong></td>
-   <td><strong>0x0044</strong></td>
-   <td><strong>REG_CNTRL</strong></td>
-   <td></td>
-   <td></td>
-   <td><strong>ADC Interface Control & Status</strong></td>
- </tr>
- <tr>
-   <td></td>
-   <td>[3]</td>
-   <td>SYNC</td>
-   <td>RW</td>
-   <td>0x0</td>
-   <td>Initialize synchronization between multiple ADCs</td>
- </tr>
- <tr>
-   <td></td>
-   <td>[2]</td>
-   <td>R1_MODE</td>
-   <td>RW</td>
-   <td>0x0</td>
-   <td>Select number of RF channels 1 (0x1) or 2 (0x0).</td>
- </tr>
- <tr>
-   <td></td>
-   <td>[1]</td>
-   <td>DDR_EDGESEL</td>
-   <td>RW</td>
-   <td>0x0</td>
-   <td>Select rising edge (0x0) or falling edge (0x1) for the first part of a sample (if applicable) followed by the successive edges for the remaining parts. This only controls how the sample is delineated from the incoming data post DDR registers.</td>
- </tr>
- <tr>
-   <td></td>
-   <td>[0]</td>
-   <td>PIN_MODE</td>
-   <td>RW</td>
-   <td>0x0</td>
-   <td>Select interface pin mode to be clock multiplexed (0x1) or pin multiplexed (0x0). In clock multiplexed mode, samples are received on alternative clock edges. In pin multiplexed mode, samples are interleaved or grouped on the pins at the same clock edge.</td>
- </tr>
- <tr>
-   <td><strong>0x0015</strong></td>
-   <td><strong>0x0054</strong></td>
-   <td><strong>REG_CLK_FREQ</strong></td>
-   <td></td>
-   <td></td>
-   <td><strong>ADC Interface Control & Status</strong></td>
- </tr>
- <tr>
-   <td></td>
-   <td>[31:0]</td>
-   <td>CLK_FREQ[31:0]</td>
-   <td>RO</td>
-   <td>0x0000</td>
-   <td>Interface clock frequency. This is relative to the processor clock and in many cases is 100MHz. The number is represented as unsigned 16.16 format. Assuming a 100MHz processor clock the minimum is 1.523kHz and maximum is 6.554THz. The actual interface clock is CLK_FREQ * CLK_RATIO (see below). Note that the actual sampling clock may not be the same as the interface clock- software must consider device specific implementation parameters to calculate the final sampling clock.</td>
- </tr>
- <tr>
-   <td><strong>0x0016</strong></td>
-   <td><strong>0x0058</strong></td>
-   <td><strong>REG_CLK_RATIO</strong></td>
-   <td></td>
-   <td></td>
-   <td><strong>ADC Interface Control & Status</strong></td>
- </tr>
- <tr>
-   <td></td>
-   <td>[31:0]</td>
-   <td>CLK_RATIO[31:0]</td>
-   <td>RO</td>
-   <td>0x0000</td>
-   <td>Interface clock ratio - as a factor actual received clock. This is implementation specific and depends on any serial to parallel conversion and interface type (ddr/sdr/qdr).</td>
- </tr>
- <tr>
-   <td><strong>0x0017</strong></td>
-   <td><strong>0x005C</strong></td>
-   <td><strong>REG_CLK_RATIO</strong></td>
-   <td></td>
-   <td></td>
-   <td><strong>ADC Interface Control & Status</strong></td>
- </tr>
- <tr>
-   <td></td>
-   <td>[3]</td>
-   <td>PN_ERR</td>
-   <td>RO</td>
-   <td>0x0</td>
-   <td>If set, indicates pn error in one or more channels.</td>
- </tr>
- <tr>
-   <td></td>
-   <td>[2]</td>
-   <td>PN_OOS</td>
-   <td>RO</td>
-   <td>0x0</td>
-   <td>If set, indicates pn oos in one or more channels.</td>
- </tr>
- <tr>
-   <td></td>
-   <td>[1]</td>
-   <td>OVER_RANGE</td>
-   <td>RO</td>
-   <td>0x0</td>
-   <td>If set, indicates over range in one or more channels.</td>
- </tr>
- <tr>
-   <td></td>
-   <td>[0]</td>
-   <td>STATUS</td>
-   <td>RO</td>
-   <td>0x0</td>
-   <td>Interface status, if set indicates no errors. If not set, there are errors, software may try resetting the cores.</td>
- </tr>
- <tr>
-   <td><strong>0x0018</strong></td>
-   <td><strong>0x0060</strong></td>
-   <td><strong>REG_DELAY_CNTRL</strong></td>
-   <td>(Deprecated from version 9)</td>
-   <td></td>
-   <td><strong>ADC Interface Control & Status</strong></td>
- </tr>
- <tr>
-   <td></td>
-   <td>[17]</td>
-   <td>DELAY_SEL</td>
-   <td>RW</td>
-   <td>0x0</td>
-   <td>Delay select, a 0x0 to 0x1 transition in this register initiates a delay access controlled by the registers below.</td>
- </tr>
- <tr>
-   <td></td>
-   <td>[16]</td>
-   <td>DELAY_RWN</td>
-   <td>RW</td>
-   <td>0x0</td>
-   <td>Delay read (0x1) or write (0x0), the delay is accessed directly (no increment or decrement) with an address corresponding to each pin, and data corresponding to the total delay.</td>
- </tr>
- <tr>
-   <td></td>
-   <td>[15:8]</td>
-   <td>DELAY_ADDRESS[7:0]</td>
-   <td>RW</td>
-   <td>0x00</td>
-   <td>Delay address, the range depends on the interface pins, data pins are usually at the lower range.</td>
- </tr>
- <tr>
-   <td></td>
-   <td>[4:0]</td>
-   <td>DELAY_WDATA[4:0]</td>
-   <td>RW</td>
-   <td>0x0</td>
-   <td>Delay write data, a value of 1 corresponds to (1/200)ns for most devices.</td>
- </tr>
- <tr>
-   <td><strong>0x0019</strong></td>
-   <td><strong>0x0064</strong></td>
-   <td><strong>REG_DELAY_STATUS</strong></td>
-   <td>(Deprecated from version 9)</td>
-   <td></td>
-   <td><strong>ADC Interface Control & Status</strong></td>
- </tr>
- <tr>
-   <td></td>
-   <td>[9]</td>
-   <td>DELAY_LOCKED</td>
-   <td>RO</td>
-   <td>0x0</td>
-   <td>Indicates delay locked (0x1) state. If this bit is read 0x0, delay control has failed to calibrate the elements.</td>
- </tr>
- <tr>
-   <td></td>
-   <td>[8]</td>
-   <td>DELAY_STATUS</td>
-   <td>RO</td>
-   <td>0x0</td>
-   <td>If set, indicates busy status (access pending). The read data may not be valid if this bit is set.</td>
- </tr>
- <tr>
-   <td></td>
-   <td>[4:0]</td>
-   <td>DELAY_RDATA[4:0]</td>
-   <td>RO</td>
-   <td>0x0</td>
-   <td>Delay read data, current delay value in the elements</td>
- </tr>
- <tr>
-   <td><strong>0x001A</strong></td>
-   <td><strong>0x0068</strong></td>
-   <td><strong>REG_SYNC_STATUS</strong></td>
-   <td>(Deprecated from version 9)</td>
-   <td></td>
-   <td><strong>ADC Interface Control & Status</strong></td>
- </tr>
- <tr>
-   <td></td>
-   <td>[0]</td>
-   <td>ADC_SYNC</td>
-   <td>RO</td>
-   <td>0x0</td>
-   <td>ADC synchronization status. Will be set to 1 after the synchronization has been successfully completed</td>
- </tr>
- <tr>
-   <td><strong>0x001C</strong></td>
-   <td><strong>0x0070</strong></td>
-   <td><strong>REG_DRP_CNTRL</strong></td>
-   <td>(Deprecated from version 9)</td>
-   <td></td>
-   <td><strong>ADC Interface Control & Status</strong></td>
- </tr>
- <tr>
-   <td></td>
-   <td>[28]</td>
-   <td>DRP_RWN</td>
-   <td>RW</td>
-   <td>0x0</td>
-   <td>DRP read (0x1) or write (0x0) select (does not include GTX lanes). NOT-APPLICABLE if DRP_DISABLE is set (0x1).</td>
- </tr>
- <tr>
-   <td></td>
-   <td>[27:16]</td>
-   <td>DRP_ADDRESS[11:0]</td>
-   <td>RW</td>
-   <td>0x00</td>
-   <td>DRP address, designs that contain more than one DRP accessible primitives have selects based on the most significant bits (does not include GTX lanes). NOT-APPLICABLE if DRP_DISABLE is set (0x1).</td>
- </tr>
- <tr>
-   <td></td>
-   <td>[15:0]</td>
-   <td>RESERVED[15:0]</td>
-   <td>RO</td>
-   <td>0x0000</td>
-   <td>Reserved for backward compatibility.</td>
- </tr>
- <tr>
-   <td><strong>0x001D</strong></td>
-   <td><strong>0x0074</strong></td>
-   <td><strong>REG_DRP_STATUS</strong></td>
-   <td>(Deprecated from version 9)</td>
-   <td></td>
-   <td><strong>ADC Interface Control & Status</strong></td>
- </tr>
- <tr>
-   <td></td>
-   <td>[17]</td>
-   <td>DRP_LOCKED</td>
-   <td>RO</td>
-   <td>0x0</td>
-   <td>If set indicates that the DRP has been locked.</td>
- </tr>
- <tr>
-   <td></td>
-   <td>[16]</td>
-   <td>DRP_STATUS</td>
-   <td>RO</td>
-   <td>0x0</td>
-   <td>If set indicates busy (access pending). The read data may not be valid if this bit is set (does not include GTX lanes). NOT-APPLICABLE if DRP_DISABLE is set (0x1).</td>
- </tr>
- <tr>
-   <td></td>
-   <td>[15:0]</td>
-   <td>RESERVED[15:0]</td>
-   <td>RO</td>
-   <td>0x00</td>
-   <td>Reserved for backward compatibility.</td>
- </tr>
- <tr>
-   <td><strong>0x001E</strong></td>
-   <td><strong>0x0078</strong></td>
-   <td><strong>REG_DRP_WDATA</strong></td>
-   <td></td>
-   <td></td>
-   <td><strong>ADC DRP Write Data</td>
- </tr>
- <tr>
-   <td></td>
-   <td>[15:0]</td>
-   <td>DRP_WDATA[15:0]</td>
-   <td>RW</td>
-   <td>0x00</td>
-   <td>DRP write data (does not include GTX lanes). NOT-APPLICABLE if DRP_DISABLE is set (0x1).</td>
- </tr>
- <tr>
-   <td><strong>0x001F</strong></td>
-   <td><strong>0x007C</strong></td>
-   <td><strong>REG_DRP_RDATA</strong></td>
-   <td></td>
-   <td></td>
-   <td><strong>ADC DRP Read Data</td>
- </tr>
- <tr>
-   <td></td>
-   <td>[15:0]</td>
-   <td>DRP_RDATA[15:0]</td>
-   <td>RO</td>
-   <td>0x00</td>
-   <td>DRP read data (does not include GTX lanes).</td>
- </tr>
- <tr>
-   <td><strong>0x0022</strong></td>
-   <td><strong>0x0088</strong></td>
-   <td><strong>REG_UI_STATUS</strong></td>
-   <td></td>
-   <td></td>
-   <td><strong>User Interface Status</td>
- </tr>
- <tr>
-   <td></td>
-   <td>[2]</td>
-   <td>UI_OVF</td>
-   <td>RW1C</td>
-   <td>0x0</td>
-   <td>User Interface overflow. If set, indicates an overflow occurred during data transfer at the user interface (FIFO interface). Software must write a 0x1 to clear this register bit.</td>
- </tr>
- <tr>
-   <td></td>
-   <td>[1]</td>
-   <td>UI_UNF</td>
-   <td>RW1C</td>
-   <td>0x0</td>
-   <td>User Interface underflow. If set, indicates an underflow occurred during data transfer at the user interface (FIFO interface). Software must write a 0x1 to clear this register bit.</td>
- </tr>
- <tr>
-   <td></td>
-   <td>[0]</td>
-   <td>UI_RESERVED</td>
-   <td>RW1C</td>
-   <td>0x0</td>
-   <td>Reserved for backward compatibility.</td>
- </tr>
- <tr>
-   <td><strong>0x0028</strong></td>
-   <td><strong>0x00A0</strong></td>
-   <td><strong>REG_USR_CNTRL_1</strong></td>
-   <td></td>
-   <td></td>
-   <td><strong>ADC Interface Control & Status</td>
- </tr>
- <tr>
-   <td></td>
-   <td>[7:0]</td>
-   <td>USR_CHANMAX[7:0]</td>
-   <td>RW</td>
-   <td>0x00</td>
-   <td>This indicates the maximum number of inputs for the channel data multiplexers. User may add different processing modules post data capture as another input to this common multiplexer. NOT-APPLICABLE if USERPORTS_DISABLE is set (0x1).</td>
- </tr>
- <tr>
-   <td><strong>0x0029</strong></td>
-   <td><strong>0x00A4</strong></td>
-   <td><strong>REG_ADC_START_CODE</strong></td>
-   <td></td>
-   <td></td>
-   <td><strong>ADC Synchronization start word</td>
- </tr>
- <tr>
-   <td></td>
-   <td>[31:0]</td>
-   <td>ADC_START_CODE[31:0]</td>
-   <td>RW</td>
-   <td>0x00000000</td>
-   <td>This sets the startcode that is used by the ADCs for synchronization NOT-APPLICABLE if START_CODE_DISABLE is set (0x1).</td>
- </tr>
- <tr>
-   <td><strong>0x002E</strong></td>
-   <td><strong>0x00B8</strong></td>
-   <td><strong>REG_ADC_GPIO_IN</strong></td>
-   <td></td>
-   <td></td>
-   <td><strong>ADC GPIO inputs</strong></td>
- </tr>
- <tr>
-   <td></td>
-   <td>[31:0]</td>
-   <td>ADC_GPIO_IN[31:0]</td>
-   <td>RO</td>
-   <td>0x00000000</td>
-   <td>This reads auxiliary GPI pins of the ADC core</td>
- </tr>
- <tr>
-   <td><strong>0x002F</strong></td>
-   <td><strong>0x00BC</strong></td>
-   <td><strong>REG_ADC_GPIO_OUT</strong></td>
-   <td></td>
-   <td></td>
-   <td><strong>ADC GPIO inputs</strong></td>
- </tr>
- <tr>
-   <td></td>
-   <td>[31:0]</td>
-   <td>ADC_GPIO_IN[31:0]</td>
-   <td>RW</td>
-   <td>0x00000000</td>
-   <td>This controls auxiliary GPO pins of the ADC core NOT-APPLICABLE if GPIO_DISABLE is set (0x1).</td>
- </tr>
- <tr>
-   <td><strong>0x0030</strong></td>
-   <td><strong>0x00C0</strong></td>
-   <td><strong>REG_PPS_COUNTER</strong></td>
-   <td></td>
-   <td></td>
-   <td><strong>PPS Counter register</strong></td>
- </tr>
- <tr>
-   <td></td>
-   <td>[31:0]</td>
-   <td>PPS_COUNTER[31:0]</td>
-   <td>RO</td>
-   <td>0x00000000</td>
-   <td>Counts the core clock cycles (can be a device clock or interface clock) between two 1PPS pulse.</td>
- </tr>
- <tr>
-   <td><strong>0x0031</strong></td>
-   <td><strong>0x00C4</strong></td>
-   <td><strong>REG_PPS_STATUS</strong></td>
-   <td></td>
-   <td></td>
-   <td><strong>PPS Status register</strong></td>
- </tr>
- <tr>
-   <td></td>
-   <td>[0]</td>
-   <td>PPS_STATUS</td>
-   <td>RO</td>
-   <td>0x0</td>
-   <td>If this bit is asserted there is no incoming 1PPS signal. Maybe the source is out of sync or it's not active.</td>
- </tr>
-</table>
-
-#### JESD TPL (up_tpl_common)
-
-<table width="1000">
- <tr>
-   <th>Address</th>
-   <th>Bits</th>
-   <th>Name</th>
-   <th>Type</th>
-   <th>Default</th>
-   <th>Description</th>
- </tr>
- <tr>
-   <td>DWORD</td>
-   <td>BYTE</td>
-   <td></td>
-   <td></td>
-   <td></td>
-   <td></td>
- </tr>
-</table>
-
-Address	Bits	Name	Type	Default	Description
-DWORD	BYTE
-0x00000	0x0000	REG_TPL_CNTRL	JESD, TPL Control
-[3:0]	PROFILE_SEL	RW	0x00	Selects one of the available deframer/framers from the transport layer. Valid only if PROFILE_NUM > 1.
-0x00001	0x0004	REG_TPL_STATUS	JESD, TPL Status
-[3:0]	PROFILE_NUM	RO	0x00	Number of supported framer/deframer profiles.
-0x00010	0x0040	REG_TPL_DESCRIPTOR_1	JESD, TPL descriptor for profile
-[7:0]	JESD_M	RO	0x00	Converter Count.
-[15:8]	JESD_L	RO	0x00	Lane Count.
-[23:16]	JESD_S	RO	0x00	Samples per Converter per Frame.
-[7:0]	JESD_F	RO	0x00	Octets per Frame per Lane.
-0x00011	0x0044	REG_TPL_DESCRIPTOR_2	JESD, TPL descriptor for profile
-[7:0]	JESD_N	RO	0x00	Converter Resolution.
-[15:8]	JESD_NP	RO	0x00	Total Number of Bits per Sample.
-0x00012	0x0048	REG_*	Profile 1, similar to registers 0x00010 to 0x00011.
-0x00014	0x0050	REG_*	Profile 2, similar to registers 0x00010 to 0x00011.
-
-#### ADC Channel (axi_ad*)
-
-<table>
- <tr>
-   <th>Address</th>
-   <th>Bits</th>
-   <th>Name</th>
-   <th>Type</th>
-   <th>Default</th>
-   <th>Description</th>
- </tr>
- <tr>
-   <td>DWORD</td>
-   <td>BYTE</td>
-   <td></td>
-   <td></td>
-   <td></td>
-   <td></td>
- </tr>
-</table>
-
-Address	Bits	Name	Type	Default	Description
-DWORD	BYTE
-0x0000	0x0000	REG_CHAN_CNTRL	ADC Interface Control & Status
-[11]	ADC_LB_OWR	RW	0x0	If set, forces ADC_DATA_SEL to 1, enabling data loopback
-[10]	ADC_PN_SEL_OWR	RW	0x0	If set, forces ADC_PN_SEL to 0x9, device specific pn (e.g. ad9361) If both ADC_PN_TYPE_OWR and ADC_PN_SEL_OWR are set, they are ignored
-[9]	IQCOR_ENB	RW	0x0	if set, enables IQ correction or scale correction. NOT-APPLICABLE if IQCORRECTION_DISABLE is set (0x1).
-[8]	DCFILT_ENB	RW	0x0	if set, enables DC filter (to disable DC offset, set offset value to 0x0). NOT-APPLICABLE if DCFILTER_DISABLE is set (0x1).
-[6]	FORMAT_SIGNEXT	RW	0x0	if set, enables sign extension (applicable only in 2's complement mode). The data is always sign extended to the nearest byte boundary. NOT-APPLICABLE if DATAFORMAT_DISABLE is set (0x1).
-[5]	FORMAT_TYPE	RW	0x0	Select offset binary (0x1) or 2's complement (0x0) data type. This sets the incoming data type and is required by the post processing modules for any data conversion. NOT-APPLICABLE if DATAFORMAT_DISABLE is set (0x1).
-[4]	FORMAT_ENABLE	RW	0x0	Enable data format conversion (see register bits above). NOT-APPLICABLE if DATAFORMAT_DISABLE is set (0x1).
-[3]	RESERVED	RO	0x0	Reserved for backward compatibility.
-[2]	RESERVED	RO	0x0	Reserved for backward compatibility.
-[1]	ADC_PN_TYPE_OWR	RW	0x0	If set, forces ADC_PN_SEL to 0x1, modified pn23 If both ADC_PN_TYPE_OWR and ADC_PN_SEL_OWR are set, they are ignored
-[0]	ENABLE	RW	0x0	If set, enables channel. A 0x0 to 0x1 transition transfers all the control signals to the respective channel processing module. If a channel is part of a complex signal (I/Q), even channel is the master and the odd channel is the slave. Though a single control is used, both must be individually selected.
-0x0001	0x0004	REG_CHAN_STATUS	ADC Interface Control & Status
-[2]	PN_ERR	RW1C	0x0	PN errors. If set, indicates spurious mismatches in sync state. This bit is cleared if OOS is set and is only indicates errors when OOS is cleared.
-[1]	PN_OOS	RW1C	0x0	PN Out Of Sync. If set, indicates an OOS status. OOS is set, if 64 consecutive patterns mismatch from the expected pattern. It is cleared, when 16 consecutive patterns match the expected pattern.
-[0]	OVER_RANGE	RW1C	0x0	If set, indicates over range. Note that over range is independent of the data path, it indicates an over range over a data transfer period. Software must first clear this bit before initiating a transfer and monitor afterwards.
-0x0004	0x0010	REG_CHAN_CNTRL_1	ADC Interface Control & Status
-[31:16]	DCFILT_OFFSET[15:0]	RW	0x0000	DC removal (if equipped) offset. This is a 2's complement number added to the incoming data to remove a known DC offset. NOT-APPLICABLE if DCFILTER_DISABLE is set (0x1).
-[15:0]	DCFILT_COEFF[15:0]	RW	0x0000	DC removal filter (if equipped) coefficient. The format is 1.1.14 (sign, integer and fractional bits). NOT-APPLICABLE if DCFILTER_DISABLE is set (0x1).
-0x0005	0x0014	REG_CHAN_CNTRL_2	ADC Interface Control & Status
-[31:16]	IQCOR_COEFF_1[15:0]	RW	0x0000	IQ correction (if equipped) coefficient. If scale & offset is implemented, this is the scale value and the format is 1.1.14 (sign, integer and fractional bits). If matrix multiplication is used, this is the channel I coefficient and the format is 1.1.14 (sign, integer and fractional bits). If SCALECORRECTION_ONLY is set, this implements the scale value correction for the current channel with the format 1.1.14 (sign, integer and fractional bits). NOT-APPLICABLE if IQCORRECTION_DISABLE is set (0x1).
-[15:0]	IQCOR_COEFF_2[15:0]	RW	0x0000	IQ correction (if equipped) coefficient. If scale & offset is implemented, this is the offset value and the format is 2's complement. If matrix multiplication is used, this is the channel Q coefficient and the format is 1.1.14 (sign, integer and fractional bits). NOT-APPLICABLE if IQCORRECTION_DISABLE is set (0x1).
-0x0006	0x0018	REG_CHAN_CNTRL_3	ADC Interface Control & Status
-[19:16]	ADC_PN_SEL[3:0]	RW	0x0	Selects the PN monitor sequence type (available only if ADC supports it). 0x0: pn9a (device specific, modified pn9) 0x1: pn23a (device specific, modified pn23) 0x4: pn7 (standard O.150) 0x5: pn15 (standard O.150) 0x6: pn23 (standard O.150) 0x7: pn31 (standard O.150) 0x9: pnX (device specific, e.g. ad9361)
-[3:0]	ADC_DATA_SEL[3:0]	RW	0x0	Selects the data source to DMA. 0x0: input data (ADC) 0x1: loopback data (DAC)
-0x0008	0x0020	REG_CHAN_USR_CNTRL_1	ADC Interface Control & Status
-[25]	USR_DATATYPE_BE	RO	0x0	The user data type format- if set, indicates big endian (default is little endian). NOT-APPLICABLE if USERPORTS_DISABLE is set (0x1).
-[24]	USR_DATATYPE_SIGNED	RO	0x0	The user data type format- if set, indicates signed (2's complement) data (default is unsigned). NOT-APPLICABLE if USERPORTS_DISABLE is set (0x1).
-[23:16]	USR_DATATYPE_SHIFT[7:0]	RO	0x00	The user data type format- the amount of right shift for actual samples within the total number of bits. NOT-APPLICABLE if USERPORTS_DISABLE is set (0x1).
-[15:8]	USR_DATATYPE_TOTAL_BITS[7:0]	RO	0x00	The user data type format- number of total bits used for a sample. The total number of bits must be an integer multiple of 8 (byte aligned). NOT-APPLICABLE if USERPORTS_DISABLE is set (0x1).
-[7:0]	USR_DATATYPE_BITS[7:0]	RO	0x00	The user data type format- number of bits in a sample. This indicates the actual sample data bits. NOT-APPLICABLE if USERPORTS_DISABLE is set (0x1).
-0x0009	0x0024	REG_CHAN_USR_CNTRL_2	ADC Interface Control & Status
-[31:16]	USR_DECIMATION_M[15:0]	RW	0x0000	This holds the user decimation M value of the channel that is currently being selected on the multiplexer above. The total decimation factor is of the form M/N. NOT-APPLICABLE if USERPORTS_DISABLE is set (0x1).
-[15:0]	USR_DECIMATION_N[15:0]	RW	0x0000	This holds the user decimation N value of the channel that is currently being selected on the multiplexer above. The total decimation factor is of the form M/N. NOT-APPLICABLE if USERPORTS_DISABLE is set (0x1).
-0x0010	0x0040	REG_*	Channel 1, similar to register 0x100 to 0x10f.
-0x0020	0x0080	REG_*	Channel 2, similar to register 0x100 to 0x10f.
-0x00F0	0x03c0	REG_*	Channel 15, similar to register 0x100 to 0x10f.
+| Access Type | Name | Description |
+| --- | --- | --- |
+| RO | Read-only | Reads will return the current register value. Writes have no effect. |
+| RW | Read-write | Reads will return the current register value. Writes will change the current register value. |
+| RW1C | Write-1-to-clear | Reads will return the current register value. Writing the register will clear those bits of the register which were set to 1 in the value written. |
+| V | Volatile | The V suffix indicates that the register is volatile and its content might change without software interaction. The value of registers without the volatile designation will change without an explicit write done by software. |
 
 
 
@@ -956,7 +180,7 @@ The physical layer peripheral receiving data from these interfaces are responsib
 
 User data is accepted on the the AXI4-Stream ___TX_DATA___ interface. The interface is a reduced AXI4-Stream interface and only features the TREADY flow control signal, but not the TVALID flow control signal. The behavior of the interface is as if the TVALID signal was always asserted. This means as soon as tx_ready is asserted a continuous stream of user data must be provided on tx_data.
 
-<center><img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/jesd204_tx_tx_data_timing.png" width="500"></center>
+<p align="center"><img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/jesd204_tx_tx_data_timing.png" width="500"></p>
 
 <br></br>
 
@@ -1137,7 +361,7 @@ During the second multi-frame the link configuration data is transmitted from th
 
 All other octets of the ILAS sequence will contain the numerical value corresponding to the position of the octet in the ILAS sequence (E.g. the fifth octet of the first multi-frame contains the value 4).
 
-<center><img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/jesd204_ilas_sequence.png" width="700" ></center>
+<p align="center"><img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/jesd204_ilas_sequence.png" width="700" ></p>
 
 By default the ILAS is transmitted for a duration of 4 multi-frames. After the last ILAS multi-frame the peripheral switches to the DATA phase.
 
@@ -1181,7 +405,25 @@ The following lists where the peripheral deviates from the standard:
   * Reduced number of frames-per-multi-frame settings. The following values are supported by the peripheral: 1-32, with the additional requirement that F*K is a multiple of 4. In addition F*K needs to be in the range of 4-256.
   * No support for alignment character replacement when scrambling is disabled.
 
+### Supported Devices
 
-__[Return to JESD204B Interface Framework](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/jesd201b-interface-framework)__
+  * [AD9135](http://www.analog.com/AD9135)
+  * [AD9136](http://www.analog.com/AD9136)
+  * [AD9144](http://www.analog.com/AD9144)
+  * [AD9152](http://www.analog.com/AD9152)
+  * [AD9154](http://www.analog.com/AD9154)
+  * [AD9161](http://www.analog.com/AD9161)
+  * [AD9162](http://www.analog.com/AD9162)
+  * [AD9163](http://www.analog.com/AD9163)
+  * [AD9164](http://www.analog.com/AD9164)
+  * [AD9172](http://www.analog.com/AD9172)
+  * [AD9371](http://www.analog.com/AD9371)
+
+### Technical Support
+
+Analog Devices will provide limited online support for anyone using the core with Analog Devices components (ADC, DAC, Clock, etc) via the [EngineerZone](https://ez.analog.com/community/fpga) under the GPL license. If you would like deterministic support when using this core with an ADI component, please investigate a commercial license. Using a non-ADI JESD204 device with this core is possible under the GPL, but Analog Devices will not help with issues you may
+encounter.
+
+__[Return to JESD204B Interface Framework](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/jesd204b-interface-framework)__
 
 __[Return to Arrow High-Speed Converter Platforms](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki)__
