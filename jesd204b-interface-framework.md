@@ -30,7 +30,7 @@ The link layer component is selected based on the direction of the JESD204B link
 
 The application layer is user defined and can be used to implement application specific signal processing.
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/jesd204_chain.png" width = "600" align="center" />
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/jesd204_chain.png" width = "800" align="center" />
 
 ### Physical Layer
 
