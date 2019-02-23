@@ -323,7 +323,7 @@ The number is represented as unsigned 16.16 format. Assuming a 100MHz processor 
 
 #### Link State Machine
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/jesd204_tx_state_machine.png" height="500" align="right"/>
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/jesd204_tx_state_machine.png" width="250" align="right"/>
 
 The peripheral can be in one of four main operating phases: WAIT, CGS, ILAS or DATA. Upon reset the peripheral starts in the WAIT phase. The CGS and ILAS phases are used during the initialization of the JESD204B link. The DATA phase is used during normal operation when user data is transmitted across the JESD204B link.
 
