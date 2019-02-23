@@ -178,7 +178,6 @@ The register map of the core contains instances of several generic register maps
 
 #### Base (common to all cores)
 
-<div style="overflow-x:auto;">
 <table>
  <tr>
    <th>Address</th>
@@ -348,11 +347,9 @@ The register map of the core contains instances of several generic register maps
    <td>0x1</td>
    <td>Mask bit for tde 1PPS receiver interrupt</tr>
 </table>
-</div>
 
 #### ADC Common (axi_ad*)
 
-<div style="overflow-x:auto;">
 <table>
  <tr>
    <th>Address</th>
@@ -827,11 +824,10 @@ The register map of the core contains instances of several generic register maps
    <td>If this bit is asserted there is no incoming 1PPS signal. Maybe the source is out of sync or it's not active.</td>
  </tr>
 </table>
-</div>
 
 #### JESD TPL (up_tpl_common)
 
-<table width="850">
+<table width="1000">
  <tr>
    <th>Address</th>
    <th>Bits</th>
