@@ -178,7 +178,7 @@ The register map of the core contains instances of several generic register maps
 
 #### Base (common to all cores)
 
-<table width="80%">
+<table style="max-width:200px;">
  <tr>
    <th>Address</th>
    <th>Bits</th>
