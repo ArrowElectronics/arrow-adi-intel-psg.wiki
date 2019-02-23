@@ -1109,7 +1109,7 @@ The WAIT phase is the default state entered during reset. While disabled the per
 
 A synchronization request can either be generated manually through the register map configuration interface or by one of the JESD204B receivers by asserting the ___SYNC~___ signal. Once a synchronization request is received the peripheral transitions to the CGS phase.
 
-During the WAIT phase the peripheral will continuously transmit [[.:jesd204_glossary#control_characters|/K/ control character]] on each of the ___TX_PHYn___ interfaces.
+During the WAIT phase the peripheral will continuously transmit [K control character](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/jesd204b-glossary#control-characters) on each of the ___TX_PHYn___ interfaces.
 
 If at any point the peripheral is disabled it will automatically transition back to the WAIT state.
 
@@ -1117,7 +1117,7 @@ Lanes that have been disabled in the register map configuration interface will b
 
 ### Code Group Synchronization Phase (CGS)
 
-During the CGS phase the peripheral will continuously transmit [[.:jesd204_glossary#control_characters|/K/ control character]] on each of the ___TX_PHYn___ interfaces.
+During the CGS phase the peripheral will continuously transmit [K control character](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/jesd204b-glossary#control-characters) on each of the ___TX_PHYn___ interfaces.
 
 The peripheral will stay in the CGS phase until all of following conditions are satisfied:
   * The synchronization request is de-asserted
@@ -1131,9 +1131,9 @@ By default the peripheral will transition to the ILAS phase at the end of the CG
 
 ### Initial Lane Alignment Sequence Phase (ILAS)
 
-During the ILAS phase the peripheral transmits the initial lane alignment sequence. The transmitted ILAS consists of four multi-frames. The first octet of each multi-frame is the [[.:jesd204_glossary#control_characters|/R/ character]] and the last octet of each multi-frame is the [[.:jesd204_glossary#control_characters|/A/ character]].
+During the ILAS phase the peripheral transmits the initial lane alignment sequence. The transmitted ILAS consists of four multi-frames. The first octet of each multi-frame is the [R control character](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/jesd204b-glossary#control-characters) and the last octet of each multi-frame is the [A control character](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/jesd204b-glossary#control-characters).
 
-During the second multi-frame the link configuration data is transmitted from the 3rd to 16th octet. The second octet of the second multi-frame is the [[.:jesd204_glossary#control_characters|/Q/ character]] to indicate that this multi-frame carries configuration data. The ILAS configuration data sequence can be programmed through the register map configuration interface.
+During the second multi-frame the link configuration data is transmitted from the 3rd to 16th octet. The second octet of the second multi-frame is the [Q control character](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/jesd204b-glossary#control-characters) to indicate that this multi-frame carries configuration data. The ILAS configuration data sequence can be programmed through the register map configuration interface.
 
 All other octets of the ILAS sequence will contain the numerical value corresponding to the position of the octet in the ILAS sequence (E.g. the fifth octet of the first multi-frame contains the value 4).
 
@@ -1153,7 +1153,7 @@ By default the data transmitted on each lane will be scrambled. Scrambling can o
 
 Scrambling reduces data-dependent effects, which can affect both the analog performance of the data converter as well as the bit-error rate of JESD204B serial link, therefore it is highly recommended to enable scrambling.
 
-The peripheral also performs per-lane alignment character replacement. Alignment character replacement will replace under certain predictable conditions (i.e. the receiver can recover the replaced character) the last octet in a frame or multi-frame. Replaced characters at the end of a frame, that is also the end of a multi-frame, are replaced by the [[.:jesd204_glossary#control_characters|/A/ character]]. Replaced characters at the end of a frame, that is not the end of a multi-frame, are replaced by the [[.:jesd204_glossary#control_characters|/F/ character]]. Alignment characters can be used by the receiver to ensure proper frame and lane alignment.
+The peripheral also performs per-lane alignment character replacement. Alignment character replacement will replace under certain predictable conditions (i.e. the receiver can recover the replaced character) the last octet in a frame or multi-frame. Replaced characters at the end of a frame, that is also the end of a multi-frame, are replaced by the [A control character](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/jesd204b-glossary#control-characters). Replaced characters at the end of a frame, that is not the end of a multi-frame, are replaced by the [F control character](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/jesd204b-glossary#control-characters). Alignment characters can be used by the receiver to ensure proper frame and lane alignment.
 
 Alignment character replacement can optionally be disabled via the register map configuration interface. Alignment character replacement is enabled or disabled for all lanes equally. Alignment character replacement is only available when scrambling is enabled and must be disabled when scrambling is disabled, otherwise undefined behavior might occur.
 
