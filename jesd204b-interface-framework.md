@@ -51,8 +51,8 @@ Link layer peripherals are responsible for JESD204B protocol handling, including
 
 Transport layer peripherals are responsible for converter specific data framing and de-framing.
 
-  * [[resources:fpga:peripherals:jesd204:jesd204_tpl_adc|ADC JESD204B Transport Peripheral]] : JESD204B Transport Layer Receive Peripheral 
-  * [[resources:fpga:peripherals:jesd204:jesd204_tpl_dac|DAC JESD204B Transport Peripheral]] : JESD204B Transport Layer Transmit Peripheral 
+  * [ADC JESD204B Transport Peripheral] : JESD204B Transport Layer Receive Peripheral 
+  * [DAC JESD204B Transport Peripheral] : JESD204B Transport Layer Transmit Peripheral 
 
 
 
