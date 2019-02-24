@@ -64,7 +64,7 @@ Interfaces are a well-defined collection of wires that are used to communicate b
 
 ### Linux
 
-  * [[resources:tools-software:linux-drivers:jesd204:axi_jesd204_tx|JESD204B Transmit Linux Driver]]: Linux driver for the JESD204B transmit core.
+  * [JESD204B Transmit Linux Driver]: Linux driver for the JESD204B transmit core.
   * [[resources:tools-software:linux-drivers:jesd204:axi_jesd204_rx|JESD204B Receive Linux Driver]]: Linux driver for the JESD204B receive core.
   * [[resources:tools-software:linux-software:jesd_eye_scan|JESD204B Statistical Eyescan Application]]
 
@@ -105,8 +105,8 @@ Interfaces are a well-defined collection of wires that are used to communicate b
   * [AD-FMCJESDADC1-EBZ](https://www.analog.com/en/design-center/evaluation-hardware-and-software/evaluation-boards-kits/Eval-AD-FMCJESDADC1-EBZ.html)
   * [AD-FMCADC2-EBZ](https://www.analog.com/en/design-center/evaluation-hardware-and-software/evaluation-boards-kits/eval-ad-fmcadc2-ebz.html)
   * [EVAL-AD-FMCADC3-EBZ](https://www.analog.com/en/design-center/evaluation-hardware-and-software/evaluation-boards-kits/eval-ad-fmcadc3-ebz.html)
-  * [EVAL-AD-FMCADC4-EBZ|AD-FMCADC4-EBZ]
-  * [AD-FMCDAQ2-EBZ](https://www.analog.com/en/design-center/evaluation-hardware-and-software/evaluation-boards-kits/EVAL-AD-FMCADC4-EBZ.html)
+  * [EVAL-AD-FMCADC4-EBZ](https://www.analog.com/en/design-center/evaluation-hardware-and-software/evaluation-boards-kits/EVAL-AD-FMCADC4-EBZ.html)
+  * [AD-FMCDAQ2-EBZ](https://www.analog.com/en/design-center/evaluation-hardware-and-software/evaluation-boards-kits/eval-ad-fmcdaq2-ebz.html)
 
 ## JESD204B Analog-to-Digital Converters
 
@@ -153,3 +153,5 @@ Interfaces are a well-defined collection of wires that are used to communicate b
 
 
 __[Return to Arrow High-Speed Converter Platforms](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki)__
+
+[JESD204B Transmit Linux Driver]:(https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/linux_drivers_axi_jesd204_tx)
