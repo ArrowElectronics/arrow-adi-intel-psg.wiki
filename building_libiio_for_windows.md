@@ -13,13 +13,14 @@ Enable the __Grouped__ and __Advanced__ options (optional).
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/cmake-configure.png" width="600" />  
   
-
+  
 
   * Then click on **Configure**.  
 _CMake_ will ask you what generator to use for the project. Select **Use default native compilers** and the generator that matches your version of Visual Studio.  
   
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/cmake-generator.png" width="600" />   
   
+<br>  
 
   * _CMake_ will most likely throw an error, as the [libxml2](http://xmlsoft.org) library is not in the compiler's default search paths:  
   
