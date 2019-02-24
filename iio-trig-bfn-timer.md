@@ -1,5 +1,3 @@
-___In progress___
-
 # iio-trig-bfin-timer driver 
 
 
@@ -55,40 +53,39 @@ An example is shown below:
 ## Driver testing  
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/info1.PNG" width="400" />  
-<table><tr><td><pre>   
+<table><tr><td><pre>
 $ cd sys/bus/iio/devices/  
 $ ls  
 device0                  device0:buffer0:event0   device1:buffer0:access0  
 device0:buffer0          device1                  device1:buffer0:event0  
 device0:buffer0:access0  device1:buffer0          trigger0  
-
 </pre></td></tr></table>
 
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/info1.PNG" width="400" />  
- <table width="50%"><tr><td><pre> 
-    $ cd trigger0
-    $ ls
-    name         subsystem    frequency  uevent                            
+ <table><tr><td><pre>
+$ cd trigger0
+$ ls
+name         subsystem    frequency  uevent                                
 </pre></td></tr></table>
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/info1.PNG" width="400" />  
-<table width="50%"><tr><td><pre> 
+<table width="50%"><tr><td><pre>
 $ cat name  
 bfintmr3                                                                   
-</pre>
-</td></tr></table>
+</pre></td></tr></table>
 
-<WRAP box bggreen><wrap info>This specifies any shell prompt running on the target</wrap>
-<xterm>
-root:/sys/devices/trigger0> **echo 1000 > frequency**
-root:/sys/devices/trigger0> **echo 0 > frequency**
-</xterm></WRAP>
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/info1.PNG" width="400" />  
+<table width="50%"><tr><td><pre>
+$ echo 1000 > frequency  
+$ echo 0 > frequency                                                       
+</pre></td></tr></table>
 
 
-====== More Information ======
+## More Information  
 
- [[http://git.kernel.org/?p=linux/kernel/git/gregkh/staging-2.6.git;a=tree;f=drivers/staging/iio/Documentation;h=ff99af023edae354e50ca84812f6a6ae71de420c;hb=refs/heads/staging-next | IIO Documentation]]  
+[IIO Documentation](https://git.kernel.org/pub/scm/linux/kernel/git/gregkh/staging.git/tree/drivers/staging/iio/Documentation?id=refs/heads/staging-next)  
+
   
 <br>  
 <table><tr><td border="0"><i>Information from this site was obtained from</i></td><td>
