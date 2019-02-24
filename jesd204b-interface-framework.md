@@ -79,15 +79,15 @@ Interfaces are a well-defined collection of wires that are used to communicate b
 
 ## Example Projects
 
-  * [[:resources:fpga:xilinx:fmc:ad-fmcjesdadc1-ebz|AD-FMCJESDADC1-EBZ HDL Reference Design]]
-    * [[https://github.com/analogdevicesinc/hdl/tree/hdl_2017_r1/projects/fmcjesdadc1/a10gx| Intel A10GX]] 
-    * [[https://github.com/analogdevicesinc/hdl/tree/hdl_2017_r1/projects/fmcjesdadc1/a10soc| Intel A10SOC]] 
-  * [[:resources:eval:user-guides:ad-fmcdaq2-ebz:reference_hdl|AD-FMCDAQ2-EBZ HDL Reference Design]]
-    * [[https://github.com/analogdevicesinc/hdl/tree/hdl_2017_r1/projects/daq2/a10gx | Intel A10GX]]
-    * [[https://github.com/analogdevicesinc/hdl/tree/hdl_2017_r1/projects/daq2/a10soc | Intel A10SOC]]
-  * [[:resources:eval:user-guides:mykonos:reference_hdl|ADRV9371 HDL Reference Design]]
-    * [[https://github.com/analogdevicesinc/hdl/tree/hdl_2017_r1/projects/adrv9371x/a10gx| Intel A10GX]]
-    * [[https://github.com/analogdevicesinc/hdl/tree/hdl_2017_r1/projects/adrv9371x/a10soc| Intel A10SOC]]
+  * AD-FMCJESDADC1-EBZ HDL Reference Design
+    * [Intel A10GX](https://github.com/analogdevicesinc/hdl/tree/hdl_2017_r1/projects/fmcjesdadc1/a10gx)
+    * [Intel A10SOC](https://github.com/analogdevicesinc/hdl/tree/hdl_2017_r1/projects/fmcjesdadc1/a10soc)
+  * AD-FMCDAQ2-EBZ HDL Reference Design
+    * [Intel A10GX](https://github.com/analogdevicesinc/hdl/tree/hdl_2017_r1/projects/daq2/a10gx)
+    * [Intel A10SOC](https://github.com/analogdevicesinc/hdl/tree/hdl_2017_r1/projects/daq2/a10soc)
+  * ADRV9371 HDL Reference Design
+    * [Intel A10GX](https://github.com/analogdevicesinc/hdl/tree/hdl_2017_r1/projects/adrv9371x/a10gx)
+    * [Intel A10SOC](https://github.com/analogdevicesinc/hdl/tree/hdl_2017_r1/projects/adrv9371x/a10soc)
 
 ## Additional Information
 
