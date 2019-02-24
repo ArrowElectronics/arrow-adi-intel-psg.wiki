@@ -1,20 +1,17 @@
-___in progress___  
-
 # iio-trig-sysfs driver  
 
 
-## Description  
+### Description  
 
-This driver adds a trigger that can be invoked by writing the sysfs file: trigger_now.
-This approach can be valuable during automated testing or in situations, where other trigger methods are not applicable.
-For example no RTC or spare GPIOs.
-Last but not least it allows user space applications to produce triggers.
+This driver adds a trigger that can be invoked by writing the _sysfs_ file: _trigger_now_.
+This approach can be valuable during automated testing or in situations where other trigger methods are not applicable.
+For example no _RTC_ or spare _GPIOs_.  Last but not least, it allows user-space applications to produce triggers.
 
-====== Adding Linux driver support ======
+# Adding Linux driver support  
 
-Configure kernel with “make menuconfig” (alternatively use “make xconfig” or “make qconfig”) 
+Configure kernel with ___make menuconfig___ (alternatively use ___make xconfig___ or ___make qconfig___)   
 
-<code>
+<pre>
 Linux Kernel Configuration
 	Device Drivers  --->
 		[*] Staging drivers  --->
@@ -31,31 +28,51 @@ Linux Kernel Configuration
 			    < >   GPIO trigger
 			    <*>   SYSFS trigger
 			    < >   Blackfin TIMER trigger
-</code>
+</pre>  
 
-===== sysfs trigger creation and removal ======
 
-When sysfs trigger support is enabled in the kernel configuration there will be a /sys/bus/iio/devices/iio_sysfs_trigger/ folder which can be used for sysfs trigger management. The folder contains two files "add_trigger" and "remove_trigger". New sysfs triggers can be created by writing a ID to the "add_trigger" file. E.g. `echo 0 > add_trigger`. This will create a new sysfs trigger, which you can access at "/sys/bus/iio/devices/iio:triggerX", where X is a the trigger number. Typically it will be 0 for the first trigger, 1 for the second, etc. The name of the trigger will be "sysfstrigID" where ID is the value writting to the "add_trigger" file.
+## sysfs trigger creation and removal  
+
+When _sysfs_ trigger support is enabled in the kernel configuration, there will be a 
+_/sys/bus/iio/devices/iio_sysfs_trigger/_ folder which can be used for _sysfs_ trigger management. The folder contains two files _add_trigger_ and _remove_trigger_. New sysfs triggers can be created by writing an ID to the _add_trigger_ file. E.g.  
+  
+    $ echo 0 > add_trigger  
+  
+This will create a new sysfs trigger, which you can access at _/sys/bus/iio/devices/iio:triggerX_, where _X_ is the trigger number. Typically it will be 0 for the first trigger, 1 for the second, etc. The name of the trigger will be _sysfstrigID_ where _ID_ is the value written to the _add_trigger_ file.
  
-To remove a sysfs trigger write the same ID used when registering it to the "remove_trigger" file. E.g `echo 0 > remove_trigger`.
-====== Driver testing ======
+To remove a sysfs trigger, write the same ID used when registering it to the _remove_trigger_ file. E.g  
+  
+    $ echo 0 > remove_trigger  
+  
 
-<WRAP box bggreen><wrap info>This specifies any shell prompt running on the target</wrap>
-<xterm>
-root:/> **cd sys/bus/iio/devices/**
-root:/sys/bus/iio/devices> **ls**
-iio:device0
-iio:device1
-iio:trigger0
-root:/sys/bus/iio/devices> **cd iio:trigger0**
-root:/sys/devices/iio:trigger0> **ls**
-name         subsystem    trigger_now  uevent
-root:/sys/devices/iio:trigger0> **cat name**
-sysfstrig0
-root:/sys/devices/iio:trigger0> **echo 1 > trigger_now**
-root:/sys/devices/iio:trigger0> **echo 1 > trigger_now**
-</xterm></WRAP>
+# Driver testing  
 
-====== More Information ======
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/info1.PNG" width="400" />  
+  
+  
 
- [[http://git.kernel.org/?p=linux/kernel/git/gregkh/staging-2.6.git;a=tree;f=drivers/staging/iio/Documentation;h=ff99af023edae354e50ca84812f6a6ae71de420c;hb=refs/heads/staging-next | IIO Documentation]]
+    $ cd sys/bus/iio/devices/  
+    $ ls  
+    iio:device0   iio:device1   iio:trigger0  
+    $ cd iio:trigger0  
+    $ ls  
+    name   subsystem   trigger_now   uevent  
+    $ cat name  
+    sysfstrig0  
+    $ echo 1 > trigger_now  
+    $ echo 1 > trigger_now
+
+
+## More Information  
+  
+[IIO Documentation](https://git.kernel.org/pub/scm/linux/kernel/git/gregkh/staging.git/tree/drivers/staging/iio/Documentation?id=refs/heads/staging-next)  
+  
+<br><br>  
+  
+[__Return to IIO section__](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/iio)  
+  
+<br>  
+
+<table><tr><td>
+Information from this site was obtained from
+</td><td><img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/ADI_Wiki.PNG" width="200"/></td></tr></table>
