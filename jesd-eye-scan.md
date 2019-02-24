@@ -9,12 +9,13 @@ This poses a challenge in most designs to system bring-up and release to product
 How is anyone supposed to release a product to manufacturing when they don't know if the 10 prototypes that are working are accidentally successful or if they have plenty of design margin?
 
 
-===== FPGA Hardware =====
+## FPGA Hardware
 
 Luckily, the problem of verifying high speed transceiver performance was solved by the FPGA manufactures years ago, and we can take advantage of the functionality they have added to their chips to determine the overall design margin in a JESD204B solution without purchasing expensive test equipment.
 
-{{:resources:tools-software:linux-software:xilinx_transceiver.png?direct&500|}}
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/transceiver.png" width="600" />
 
+<br> </br>
 This illustrates the blocks dedicated to achieving signal integrity in the Xilinx 7-Series FPGA GTP transceivers. All the shaded blocks — PLL, TX pre-emphasis, RX automatic gain control ([[wp>Automatic_gain_control|AGC]]), RX linear equalization (EQ), RX clock data recovery ([[wp>Clock_recovery|CDR]]), and adaptation block all ensure as robust as link as possible. The 2-D Eye Scan block attached to the receive path provides the functionality of an on-chip scope to visualize post-equalization signal quality in a JESD204B receiver. 
 
 {{:resources:tools-software:linux-software:xilinx_2d_eye_scan.png?direct&400|}}
@@ -146,4 +147,4 @@ GTX/GTH Transceivers User Guide]], RX Margin Analysis section, Xilinx
   * [[http://www.xilinx.com/support/documentation/white_papers/wp428-7Series-Serial-Link-Signal-Analysis.pdf|Serial Link Signal Integrity Analysis with IBIS-AMI Simulation and On-Chip Eye Scan for Low-Cost, High-Volume FPGA Transceivers]], Xilinx
   * [[adi>jesd204|The JESD204B Survival Guide]], Analog Devices
 
-[^1]:Many would recommend an oscilloscope bandwidth of anywhere from 16 GHz to 32 GHz is appropriate for JESD204B testing. [[http://www.highfrequencyelectronics.com/Archives/Jul12/1207_HFE_layerCompTest.pdf|JESD204B PHY Layer Compliance Test, JULY 2012, Vol. 11 No. 7, High Frequency Electronics]], typically these scopes are over $150k
+[^1]: Many would recommend an oscilloscope bandwidth of anywhere from 16 GHz to 32 GHz is appropriate for JESD204B testing. [JESD204B PHY Layer Compliance Test, JULY 2012, Vol. 11 No. 7, High Frequency Electronics](http://www.highfrequencyelectronics.com/Archives/Jul12/1207_HFE_layerCompTest.pdf), typically these scopes are over $150k.
