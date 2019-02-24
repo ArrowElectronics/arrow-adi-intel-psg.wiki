@@ -47,7 +47,8 @@ View the wave in the time domain:
 
 View the wave in the frequency domain:
 
-* In the Plot Type section select the Frequency Domain mode and set Average to 10.
+* In the Plot Type section select the Frequency Domain mode.
+* Select a 4096 FFT Size and set Average to 10.
 * Press the Capture / Stop button for a continuous display of the spectrum.
 * Right click in the display plot and select Peak Markers
 
@@ -73,14 +74,33 @@ View the wave in the time domain:
 
 View the wave in the frequency domain:
 
-* In the Plot Type section select the Frequency Domain mode and set Average to 10.
+* In the Plot Type section select the Frequency Domain mode.
+* Select a 4096 FFT Size and set Average to 10.
 * Press the Capture / Stop button for a continuous display of the spectrum.
 * Right click in the display plot and select Peak Markers
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/two_cw_tones_fft_capture.png" width="600" />
 
+## Transmit Complex waveforms
+
+* Select the DAC Buffer Output option in the DDS mode pulldown menu
+* Select qam16_20M waveform
+* Select DAC Channels voltage0 and voltage1
+
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dac_buffer_output.png" width="400" />
+
+View the wave in the frequency domain:
+
+* In the Plot Type section select the Frequency Domain mode.
+* Select a 4096 FFT Size and set Average to 10.
+* Press the Capture / Stop button for a continuous display of the spectrum.
+
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/qam16_20M_fft_capture.png" width="400" />
+
+Change the file selection to LTE20
+
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/lte20_fft_capture.png" width="400" />
+
+Change the file selection to Tx_20MHz_245.76Msps_PeakScaling3.0dBFS_ETM1.1_PAR7.5db_Offset0MHz_4Carrier
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/4carrier_fft_capture.png" width="400" />
 
 
