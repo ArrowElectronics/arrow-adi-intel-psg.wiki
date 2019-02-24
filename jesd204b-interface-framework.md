@@ -142,14 +142,14 @@ Interfaces are a well-defined collection of wires that are used to communicate b
 
 ## JESD204B RF Transceivers
 
-  * [[adi>AD9371]]: SDR Integrated, Dual RF Transceiver with Observation Path
-  * [[adi>ADRV9009]]: SDR Integrated, Dual RF Transceiver with Observation Path
+  * [AD9371](https://www.analog.com/AD9371): SDR Integrated, Dual RF Transceiver with Observation Path
+  * [ADRV9009](https://www.analog.com/ADRV9009): SDR Integrated, Dual RF Transceiver with Observation Path
 
 ## JESD204B Clocking Solutions
 
-  * [[adi>AD9528]]: JESD204B Clock Generator with 14 LVDS/HSTL Outputs
-  * [[adi>HMC7043]]: High Performance, 3.2 GHz, 14-Output Fanout Buffer
-  * [[adi>HMC7044]]: High Performance, 3.2 GHz, 14-Output Jitter Attenuator with JESD204B
+  * [AD9528](https://www.analog.com/ad9528): JESD204B Clock Generator with 14 LVDS/HSTL Outputs
+  * [HMC7043](https://www.analog.com/HMC7043): High Performance, 3.2 GHz, 14-Output Fanout Buffer
+  * [HMC7044](https://www.analog.com/HMC7044): High Performance, 3.2 GHz, 14-Output Jitter Attenuator with JESD204B
 
 
 __[Return to Arrow High-Speed Converter Platforms](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki)__
