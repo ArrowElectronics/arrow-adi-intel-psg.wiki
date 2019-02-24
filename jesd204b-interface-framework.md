@@ -100,34 +100,34 @@ Interfaces are a well-defined collection of wires that are used to communicate b
 
 ## JESD204B Rapid Prototyping Platforms
 
-  * [[adi>EVAL-ADRV9371|ADRV9371]] ([[:resources:eval:user-guides:mykonos|User Guide]])
-  * [[adi>EVAL-ADRV9008-9009|ADRV9009]] ([[:resources:eval:user-guides:adrv9009|User Guide]])
-  * [[adi>AD-FMCJESDADC1-EBZ|AD-FMCJESDADC1-EBZ]]
-  * [[adi>AD-FMCADC2-EBZ|AD-FMCADC2-EBZ]]
-  * [[adi>EVAL-AD-FMCADC3-EBZ|AD-FMCADC3-EBZ]]
-  * [[adi>EVAL-AD-FMCADC4-EBZ|AD-FMCADC4-EBZ]]
-  * [[adi>AD-FMCDAQ2-EBZ|AD-FMCDAQ2-EBZ]] ([[:resources:eval:user-guides:ad-fmcdaq2-ebz|User Guide]])
+  * [EVAL-ADRV9371](https://www.analog.com/en/design-center/evaluation-hardware-and-software/evaluation-boards-kits/EVAL-ADRV9371.html)
+  * [EVAL-ADRV9008](https://www.analog.com/en/design-center/evaluation-hardware-and-software/evaluation-boards-kits/EVAL-ADRV9008-9009.html)
+  * [AD-FMCJESDADC1-EBZ](https://www.analog.com/en/design-center/evaluation-hardware-and-software/evaluation-boards-kits/Eval-AD-FMCJESDADC1-EBZ.html)
+  * [AD-FMCADC2-EBZ](https://www.analog.com/en/design-center/evaluation-hardware-and-software/evaluation-boards-kits/eval-ad-fmcadc2-ebz.html)
+  * [EVAL-AD-FMCADC3-EBZ](https://www.analog.com/en/design-center/evaluation-hardware-and-software/evaluation-boards-kits/eval-ad-fmcadc3-ebz.html)
+  * [EVAL-AD-FMCADC4-EBZ|AD-FMCADC4-EBZ]
+  * [AD-FMCDAQ2-EBZ](https://www.analog.com/en/design-center/evaluation-hardware-and-software/evaluation-boards-kits/EVAL-AD-FMCADC4-EBZ.html)
 
 ## JESD204B Analog-to-Digital Converters
 
-  * [[adi>AD6673]]: 80 MHz Bandwidth, Dual IF Receiver
-  * [[adi>AD6674]]: 385 MHz BW IF Diversity Receiver
-  * [[adi>AD6676]]: Wideband IF Receiver Subsystem
-  * [[adi>AD6677]]: 80 MHz Bandwidth, IF Receiver
-  * [[adi>AD6684]]: 135 MHz Quad IF Receiver
-  * [[adi>AD6688]]: RF Diversity and 1.2GHz BW Observation Receiver
-  * [[adi>AD9208]]: 14-Bit, 3GSPS, JESD204B, Dual Analog-to-Digital Converter
-  * [[adi>AD9234]]: 12-Bit, 1 GSPS/500 MSPS JESD204B, Dual Analog-to-Digital Converter
-  * [[adi>AD9250]]: 14-Bit, 170 MSPS/250 MSPS, JESD204B, Dual Analog-to-Digital Converter
-  * [[adi>AD9625]]: 12-Bit, 2.6 GSPS/2.5 GSPS/2.0 GSPS, 1.3 V/2.5 V Analog-to-Digital Converter
-  * [[adi>AD9656]]: Quad, 16-Bit, 125 MSPS JESD204B 1.8 V Analog-to-Digital Converter
-  * [[adi>AD9680]]: 14-Bit, 1.25 GSPS/1 GSPS/820 MSPS/500 MSPS JESD204B, Dual Analog-to-Digital Converter
-  * [[adi>AD9683]]: 14-Bit, 170 MSPS/250 MSPS, JESD204B, Analog-to-Digital Converter
-  * [[adi>AD9690]]: 14-Bit, 500 MSPS / 1 GSPS JESD204B, Analog-to-Digital Converter
-  * [[adi>AD9691]]: 14-Bit, 1.25 GSPS JESD204B, Dual Analog-to-Digital Converter
-  * [[adi>AD9694]]: 14-Bit, 500 MSPS JESD204B, Quad Analog-to-Digital Converter
+  * [AD6673](http://www.analog.com/AD6673): 80 MHz Bandwidth, Dual IF Receiver
+  * [AD6674](http://www.analog.com/AD6674): 385 MHz BW IF Diversity Receiver
+  * [AD6676](http://www.analog.com/AD6676): Wideband IF Receiver Subsystem
+  * [AD6677](http://www.analog.com/AD6677): 80 MHz Bandwidth, IF Receiver
+  * [AD6684](http://www.analog.com/AD6684): 135 MHz Quad IF Receiver
+  * [AD6688](http://www.analog.com/AD6688): RF Diversity and 1.2GHz BW Observation Receiver
+  * [AD9208](http://www.analog.com/AD9208): 14-Bit, 3GSPS, JESD204B, Dual Analog-to-Digital Converter
+  * [AD9234](http://www.analog.com/AD9234): 12-Bit, 1 GSPS/500 MSPS JESD204B, Dual Analog-to-Digital Converter
+  * [AD9250](http://www.analog.com/AD9250): 14-Bit, 170 MSPS/250 MSPS, JESD204B, Dual Analog-to-Digital Converter
+  * [AD9625](http://www.analog.com/AD9625): 12-Bit, 2.6 GSPS/2.5 GSPS/2.0 GSPS, 1.3 V/2.5 V Analog-to-Digital Converter
+  * [AD9656](http://www.analog.com/AD9656): Quad, 16-Bit, 125 MSPS JESD204B 1.8 V Analog-to-Digital Converter
+  * [AD9680](http://www.analog.com/AD9680): 14-Bit, 1.25 GSPS/1 GSPS/820 MSPS/500 MSPS JESD204B, Dual Analog-to-Digital Converter
+  * [AD9683](http://www.analog.com/AD9683): 14-Bit, 170 MSPS/250 MSPS, JESD204B, Analog-to-Digital Converter
+  * [AD9690](http://www.analog.com/AD9690): 14-Bit, 500 MSPS / 1 GSPS JESD204B, Analog-to-Digital Converter
+  * [AD9691](http://www.analog.com/AD9691): 14-Bit, 1.25 GSPS JESD204B, Dual Analog-to-Digital Converter
+  * [AD9694](http://www.analog.com/AD9694): 14-Bit, 500 MSPS JESD204B, Quad Analog-to-Digital Converter
 
-==== JESD204B Digital-to-Analog Converters ====
+## JESD204B Digital-to-Analog Converters
 
   * [AD9135](http://www.analog.com/AD9135): Dual, 11-Bit, high dynamic, 2.8 GSPS, TxDAC+® Digital-to-Analog Converter
   * [AD9136](http://www.analog.com/AD9136): Dual, 16-Bit, 2.8 GSPS, TxDAC+® Digital-to-Analog Converter
