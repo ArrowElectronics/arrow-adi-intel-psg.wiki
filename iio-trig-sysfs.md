@@ -10,8 +10,7 @@ For example no _RTC_ or spare _GPIOs_.  Last but not least, it allows user-space
 # Adding Linux driver support  
 
 Configure kernel with ___make menuconfig___ (alternatively use ___make xconfig___ or ___make qconfig___)   
-
-<pre>
+<table><tr><td><pre>
 Linux Kernel Configuration
 	Device Drivers  --->
 		[*] Staging drivers  --->
@@ -28,7 +27,7 @@ Linux Kernel Configuration
 			    < >   GPIO trigger
 			    <*>   SYSFS trigger
 			    < >   Blackfin TIMER trigger
-</pre>  
+</pre></td></tr></table>  
 
 
 ## sysfs trigger creation and removal  
