@@ -129,20 +129,20 @@ Interfaces are a well-defined collection of wires that are used to communicate b
 
 ==== JESD204B Digital-to-Analog Converters ====
 
-  * [[adi>AD9135]]: Dual, 11-Bit, high dynamic, 2.8 GSPS, TxDAC+® Digital-to-Analog Converter
-  * [[adi>AD9136]]: Dual, 16-Bit, 2.8 GSPS, TxDAC+® Digital-to-Analog Converter
-  * [[adi>AD9144]]: Quad, 16-Bit, 2.8 GSPS, TxDAC+® Digital-to-Analog Converter
-  * [[adi>AD9152]]: Dual, 16-Bit, 2.25 GSPS, TxDAC+ Digital-to-Analog Converter
-  * [[adi>AD9154]]: Quad, 16-Bit, 2.4 GSPS, TxDAC+® Digital-to-Analog Converter
-  * [[adi>AD9161]]: 11-Bit, 12 GSPS, RF Digital-to-Analog Converter
-  * [[adi>AD9162]]: 16-Bit, 12 GSPS, RF Digital-to-Analog Converter
-  * [[adi>AD9163]]: 16-Bit, 12 GSPS, RF DAC and Digital Upconverter
-  * [[adi>AD9164]]: 16-Bit, 12 GSPS, RF DAC and Direct Digital Synthesizer
-  * [[adi>AD9172]]: Dual, 16-Bit, 12 GSPS RF DAC with Channelizers
+  * [AD9135](http://www.analog.com/AD9135): Dual, 11-Bit, high dynamic, 2.8 GSPS, TxDAC+® Digital-to-Analog Converter
+  * [AD9136](http://www.analog.com/AD9136): Dual, 16-Bit, 2.8 GSPS, TxDAC+® Digital-to-Analog Converter
+  * [AD9144](http://www.analog.com/AD9144): Quad, 16-Bit, 2.8 GSPS, TxDAC+® Digital-to-Analog Converter
+  * [AD9152](http://www.analog.com/AD9152): Dual, 16-Bit, 2.25 GSPS, TxDAC+ Digital-to-Analog Converter
+  * [AD9154](http://www.analog.com/AD9154): Quad, 16-Bit, 2.4 GSPS, TxDAC+® Digital-to-Analog Converter
+  * [AD9161](http://www.analog.com/AD9161): 11-Bit, 12 GSPS, RF Digital-to-Analog Converter
+  * [AD9162](http://www.analog.com/AD9162): 16-Bit, 12 GSPS, RF Digital-to-Analog Converter
+  * [AD9163](http://www.analog.com/AD9163): 16-Bit, 12 GSPS, RF DAC and Digital Upconverter
+  * [AD9164](http://www.analog.com/AD9164): 16-Bit, 12 GSPS, RF DAC and Direct Digital Synthesizer
+  * [AD9172](http://www.analog.com/AD9172): Dual, 16-Bit, 12 GSPS RF DAC with Channelizers
 
 ## JESD204B RF Transceivers
 
-  * [AD9371](https://www.analog.com/AD9371): SDR Integrated, Dual RF Transceiver with Observation Path
+  * [AD9371](http://www.analog.com/AD9371): SDR Integrated, Dual RF Transceiver with Observation Path
   * [ADRV9009](https://www.analog.com/ADRV9009): SDR Integrated, Dual RF Transceiver with Observation Path
 
 ## JESD204B Clocking Solutions
