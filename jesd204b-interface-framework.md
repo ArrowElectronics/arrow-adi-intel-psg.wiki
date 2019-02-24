@@ -64,9 +64,9 @@ Interfaces are a well-defined collection of wires that are used to communicate b
 
 ### Linux
 
-  * [JESD204B Transmit Linux Driver]: Linux driver for the JESD204B transmit core.
-  * [[resources:tools-software:linux-drivers:jesd204:axi_jesd204_rx|JESD204B Receive Linux Driver]]: Linux driver for the JESD204B receive core.
-  * [[resources:tools-software:linux-software:jesd_eye_scan|JESD204B Statistical Eyescan Application]]
+  * [JESD204B Transmit Linux Driver](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/linux-drivers-axi_jesd204_tx): Linux driver for the JESD204B transmit core.
+  * [JESD204B Receive Linux Driver](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/linux-drivers-axi_jesd204_rx): Linux driver for the JESD204B receive core.
+  * [JESD204B Statistical Eyescan Application](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/jesd-eye-scan)
 
 ### No-OS
 
@@ -100,7 +100,7 @@ Interfaces are a well-defined collection of wires that are used to communicate b
 
 ## JESD204B Rapid Prototyping Platforms
 
-  * [EVAL-ADRV9371](https://www.analog.com/en/design-center/evaluation-hardware-and-software/evaluation-boards-kits/EVAL-ADRV9371.html)
+  * [EVAL-ADRV9371](https://www.analog.com/en/design-center/evaluation-hardware-and-software/evaluation-boards-kits/EVAL-ADRV9371.html)  [(User Guide)](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9371-Platform-User-Guide)
   * [EVAL-ADRV9008](https://www.analog.com/en/design-center/evaluation-hardware-and-software/evaluation-boards-kits/EVAL-ADRV9008-9009.html)
   * [AD-FMCJESDADC1-EBZ](https://www.analog.com/en/design-center/evaluation-hardware-and-software/evaluation-boards-kits/Eval-AD-FMCJESDADC1-EBZ.html)
   * [AD-FMCADC2-EBZ](https://www.analog.com/en/design-center/evaluation-hardware-and-software/evaluation-boards-kits/eval-ad-fmcadc2-ebz.html)
@@ -153,5 +153,3 @@ Interfaces are a well-defined collection of wires that are used to communicate b
 
 
 __[Return to Arrow High-Speed Converter Platforms](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki)__
-
-[JESD204B Transmit Linux Driver]:(https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/linux_drivers_axi_jesd204_tx)
