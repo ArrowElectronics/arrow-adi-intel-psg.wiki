@@ -72,10 +72,10 @@ Interfaces are a well-defined collection of wires that are used to communicate b
 
 ## Tutorial
 
-  - [[.:jesd204:tutorial:introduction|Introduction]] 
-  - [[.:jesd204:tutorial:system_architecture|System Architecture]] 
-  - [[.:jesd204:tutorial:hdl_altera|HDL Altera]] 
-  - [[.:jesd204:tutorial:linux|Linux]] 
+  - [Introduction](https://wiki.analog.com/resources/fpga/peripherals/jesd204/tutorial/introduction)
+  - [System Architecture](https://wiki.analog.com/resources/fpga/peripherals/jesd204/tutorial/system_architecture)
+  - [DAQ2 HDL Altera](https://wiki.analog.com/resources/fpga/peripherals/jesd204/tutorial/hdl_altera)
+  - [Linux](https://wiki.analog.com/resources/fpga/peripherals/jesd204/tutorial/linux) 
 
 ## Example Projects
 
