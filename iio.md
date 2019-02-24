@@ -1,5 +1,3 @@
-___In Progress___  
-
 # Linux Industrial I/O Subsystem:  IIO  
 
 
@@ -119,12 +117,17 @@ The _IIO subsystem_ can act as a layer under other elements of the kernel provid
   
   
 <b><u>Need Help?</u></b>  
-- Analog Devices Linux Device Drivers Help Forum  
-- Ask a question  
+- [Analog Devices Linux Device Drivers Help Forum]( http://ez.analog.com/community/linux-device-drivers/linux-software-drivers) 
+- [Ask a question](http://ez.analog.com/discussion/create!input.jspa?containerType=14&containerID=2076)  
 
 
 <br>  
   
-__[Return to Arrow Highspeed Converter Platforms Home](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki#arrow-high-speed-converter-platforms-featuring-technology-from-analog-devices--intel-psg)__
+__[Return to Arrow Highspeed Converter Platforms Home](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki#arrow-high-speed-converter-platforms-featuring-technology-from-analog-devices--intel-psg)__  
+  
+<br>  
+
+<table><tr><td border="0"><i>Information from this site was obtained from</i></td><td>
+<a href="https://wiki.analog.com/"><img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/ADI_Wiki.PNG" width="200" align="middle"/></a></td></tr></table>
 
 
