@@ -47,52 +47,37 @@ An example is shown below:
 <br><br>  
   
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/example_dev_init2.PNG" width="650" />  
+<br><br>  
+  
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/example_dev_init3.PNG" width="650" />  
+<br><br>  
+  
+## Driver testing  
 
-<code c>
-static struct platform_device *board_devices[] __initdata = {
-	&iio_bfin_trigger
-};
-</code>
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/info1.PNG" width="400" />  
+<table><tr><td><pre>   
+$ cd sys/bus/iio/devices/  
+$ ls  
+device0                  device0:buffer0:event0   device1:buffer0:access0  
+device0:buffer0          device1                  device1:buffer0:event0  
+device0:buffer0:access0  device1:buffer0          trigger0  
 
-
-<code c>
-static int __init board_init(void)
-{
-	[--snip--]
-	
-	platform_add_devices(board_devices, ARRAY_SIZE(board_devices));
-	
-	[--snip--]
-
-	return 0;
-}
-arch_initcall(board_init);
-</code>
-
-====== Driver testing ======
-
-<WRAP box bggreen><wrap info>This specifies any shell prompt running on the target</wrap>
-<xterm>
-root:/> **cd sys/bus/iio/devices/**
-root:/sys/bus/iio/devices> **ls**
-device0                  device0:buffer0:event0   device1:buffer0:access0
-device0:buffer0          device1                  device1:buffer0:event0
-device0:buffer0:access0  device1:buffer0          trigger0
-</xterm></WRAP>
+</pre></td></tr></table>
 
 
-<WRAP box bggreen><wrap info>This specifies any shell prompt running on the target</wrap>
-<xterm>
-root:/sys/bus/iio/devices> **cd trigger0**
-root:/sys/devices/trigger0> **ls**
-name         subsystem    frequency  uevent
-</xterm></WRAP>
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/info1.PNG" width="400" />  
+ <table width="50%"><tr><td><pre> 
+    $ cd trigger0
+    $ ls
+    name         subsystem    frequency  uevent                            
+</pre></td></tr></table>
 
-<WRAP box bggreen><wrap info>This specifies any shell prompt running on the target</wrap>
-<xterm>
-root:/sys/devices/trigger0> **cat name**
-bfintmr3
-</xterm></WRAP>
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/info1.PNG" width="400" />  
+<table width="50%"><tr><td><pre> 
+$ cat name  
+bfintmr3                                                                   
+</pre>
+</td></tr></table>
 
 <WRAP box bggreen><wrap info>This specifies any shell prompt running on the target</wrap>
 <xterm>
