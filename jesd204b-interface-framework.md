@@ -4,9 +4,9 @@ The JESD204, JESD204A and the JESD204B data converter serial interface standard 
 
 Analog Devices supplies a full-stack supporting JESD204B which provides a fully integrated system level experience. This solution includes
 
-  * [[#jesd204b_rapid_prototyping_platforms|Reference hardware platforms]] for rapid-prototyping
+  * [Reference hardware platforms](#jesd204b-rapid-prototyping-platforms) for rapid-prototyping
   * [FPGA HDL](#fpga-hdl-support) for interfacing JESD204B ADCs, DACs, and RF Transceivers 
-  * [[#software_support|Software]] to configure the converter devices and FPGA HDL peripherals 
+  * [Software](#software-support) to configure the converter devices and FPGA HDL peripherals 
 
 ## How to Obtain a License
 
