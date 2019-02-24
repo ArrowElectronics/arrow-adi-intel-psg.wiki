@@ -44,7 +44,9 @@ One or multiple instances of this driver can be declared by adding appropriate p
 An example is shown below:
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/example_dev_init1.PNG" width="650" />  
-
+<br><br>  
+  
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/example_dev_init2.PNG" width="650" />  
 
 <code c>
 static struct platform_device *board_devices[] __initdata = {
