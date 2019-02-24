@@ -8,6 +8,7 @@ Analog Devices supplies a full-stack supporting JESD204B which provides a fully 
   * [FPGA HDL](#fpga-hdl-support) for interfacing JESD204B ADCs, DACs, and RF Transceivers 
   * [Software](#software-support) to configure the converter devices and FPGA HDL peripherals 
 
+
 ## How to Obtain a License
 
 When customers and partners download software from github, or e-mail downloaded software to someone, they are obligated to comply to the terms and conditions of the [Software License Agreement](https://github.com/analogdevicesinc/hdl/blob/dev/library/jesd204/README.md). The core is released under two difference licenses. You may choose either:
