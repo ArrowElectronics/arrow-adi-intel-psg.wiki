@@ -153,3 +153,9 @@ Interfaces are a well-defined collection of wires that are used to communicate b
 
 
 __[Return to Arrow High-Speed Converter Platforms](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki)__
+
+<br>  
+
+<table><tr><td border="0"><i>Information from this site was obtained from</i></td><td>
+<a href="https://wiki.analog.com/resources/fpga/peripherals/jesd204"><img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/ADI_Wiki.PNG" width="200" align="middle"/></a></td></tr></table>
+
