@@ -73,6 +73,46 @@ The register map of the core contains instances of several generic register maps
 
 #### DAC Channel (axi_ad*)
 
+|Address|Bits|Name|Type|Default|Description|
+| --- | --- | --- | --- | --- | --- |
+|DWORD|BYTE|
+|__0x0000__|__0x0000__|__REG_CHAN_CNTRL_1__|||__DAC Channel Control & Status (channel - 0)__
+||[15:0]|DDS_SCALE_1[15:0]|RW|0x0000|The DDS scale for tone 1. Defines the amplitude of the tone. The format is 1.1.14 fixed point (signed, integer, fractional). The DDS in general runs on 16-bits, note that if you do use both channels and set both scale to 0x4000, it is over-range. The final output is (channel_1_fullscale * scale_1) + (channel_2 * scale_2). NOT-APPLICABLE if DDS_DISABLE is set (0x1).
+|__0x0001__|__0x0004__|__REG_CHAN_CNTRL_2__|||__DAC Channel Control & Status (channel - 0)__
+||[31:16]|DDS_INIT_1[15:0]|RW|0x0000|The DDS phase initialization for tone 1. Defines the initial phase offset of the tone. NOT-APPLICABLE if DDS_DISABLE is set (0x1).
+||[15:0]|DDS_INCR_1[15:0]|RW|0x0000|Defines the resolution of the phase accumulator. Its value can be defined by INCR = (f_out * 2^16) * clkratio / f_if; where f_out is the generated output frequency, and f_if is the frequency of the digital interface, and clock_ratio is the ratio between the sampling clock and the interface clock. NOT-APPLICABLE if DDS_DISABLE is set (0x1).
+|__0x0002__|__0x0008__|__REG_CHAN_CNTRL_3__|||__DAC Channel Control & Status (channel - 0)__
+||[15:0]|DDS_SCALE_2[15:0]|RW|0x0000|The DDS scale for tone 1. Defines the amplitude of the tone. The format is 1.1.14 fixed point (signed, integer, fractional). The DDS in general runs on 16-bits, note that if you do use both channels and set both scale to 0x4000, it is over-range. The final output is (channel_1_fullscale * scale_1) + (channel_2 * scale_2). NOT-APPLICABLE if DDS_DISABLE is set (0x1).
+|__0x0003__|__0x000c__|__REG_CHAN_CNTRL_4__|||__DAC Channel Control & Status (channel - 0)__
+||[31:16]|DDS_INIT_2[15:0]|RW|0x0000|The DDS phase initialization for tone 1. Defines the initial phase offset of the tone. NOT-APPLICABLE if DDS_DISABLE is set (0x1).
+||[15:0]|DDS_INCR_2[15:0]|RW|0x0000|Defines the resolution of the phase accumulator. Its value can be defined by INCR = (f_out * 2^16) * clkratio / f_if; where f_out is the generated output frequency, and f_if is the frequency of the digital interface, and clock_ratio is the ratio between the sampling clock and the interface clock. NOT-APPLICABLE if DDS_DISABLE is set (0x1).
+|__0x0004__|__0x0010__|__REG_CHAN_CNTRL_5__|||__DAC Channel Control & Status (channel - 0)__
+||[31:16]|DDS_PATT_2[15:0]|RW|0x0000|The DDS data pattern for this channel.
+||[15:0]|DDS_PATT_1[15:0]|RW|0x0000|The DDS data pattern for this channel.
+|__0x0005__|__0x0014__|__REG_CHAN_CNTRL_6__|||__DAC Channel Control & Status (channel - 0)__
+||[2]|IQCOR_ENB|RW|0x0|if set, enables IQ correction. NOT-APPLICABLE if DAC_DP_DISABLE is set (0x1).
+||[1]|DAC_LB_OWR|RW|0x0|If set, forces DAC_DDS_SEL to 0x8, loopback If DAC_LB_OWR and DAC_PN_OWR are both set, they are ignored
+||[0]|DAC_PN_OWR|RW|0x0|IF set, forces DAC_DDS_SEL to 0x09, device specific pnX If DAC_LB_OWR and DAC_PN_OWR are both set, they are ignored
+|__0x0006__|__0x0018__|__REG_CHAN_CNTRL_7__|||__DAC Channel Control & Status (channel - 0)__
+||[3:0]|DAC_DDS_SEL[3:0]|RW|0x00|Select internal data sources (available only if the DAC supports it). 0x00: internal tone (DDS) 0x01: pattern (SED) 0x02: input data (DMA) 0x03: 0x00 0x04: pn7 (standard O.150) 0x05: pn15 (standard O.150) 0x06: pn23 (standard O.150) 0x07: pn31 (standard O.150) 0x08: loopback data (ADC) 0x09: pnX (Device specific e.g. ad9361)
+|__0x0007__|__0x001c__|__REG_CHAN_CNTRL_8__|||__DAC Channel Control & Status (channel - 0)__
+||[31:16]|IQCOR_COEFF_1[15:0]|RW|0x0000|IQ correction (if equipped) coefficient. If scale & offset is implemented, this is the scale value and the format is 1.1.14 (sign, integer and fractional bits). If matrix multiplication is used, this is the channel I coefficient and the format is 1.1.14 (sign, integer and fractional bits). NOT-APPLICABLE if IQCORRECTION_DISABLE is set (0x1).
+||[15:0]|IQCOR_COEFF_2[15:0]|RW|0x0000|IQ correction (if equipped) coefficient. If scale & offset is implemented, this is the offset value and the format is 2's complement. If matrix multiplication is used, this is the channel Q coefficient and the format is 1.1.14 (sign, integer and fractional bits). NOT-APPLICABLE if IQCORRECTION_DISABLE is set (0x1).
+|__0x0008__|__0x0020__|__REG_USR_CNTRL_3__|||__DAC Channel Control & Status (channel - 0)__
+||[25]|USR_DATATYPE_BE|RW|0x0|The user data type format- if set, indicates big endian (default is little endian). NOT-APPLICABLE if USERPORTS_DISABLE is set (0x1).
+||[24]|USR_DATATYPE_SIGNED|RW|0x0|The user data type format- if set, indicates signed (2's complement) data (default is unsigned). NOT-APPLICABLE if USERPORTS_DISABLE is set (0x1).
+||[23:16]|USR_DATATYPE_SHIFT[7:0]|RW|0x00|The user data type format- the amount of right shift for actual samples within the total number of bits. NOT-APPLICABLE if USERPORTS_DISABLE is set (0x1).
+||[15:8]|USR_DATATYPE_TOTAL_BITS[7:0]|RW|0x00|The user data type format- number of total bits used for a sample. The total number of bits must be an integer multiple of 8 (byte aligned). NOT-APPLICABLE if USERPORTS_DISABLE is set (0x1).
+||[7:0]|USR_DATATYPE_BITS[7:0]|RW|0x00|The user data type format- number of bits in a sample. This indicates the actual sample data bits. NOT-APPLICABLE if USERPORTS_DISABLE is set (0x1).
+|__0x0009__|__0x0024__|__REG_USR_CNTRL_4__|||__DAC Channel Control & Status (channel - 0)__
+||[31:16]|USR_INTERPOLATION_M[15:0]|RW|0x0000|This holds the user interpolation M value of the channel that is currently being selected on the multiplexer above. The total interpolation factor is of the form M/N. NOT-APPLICABLE if USERPORTS_DISABLE is set (0x1).
+||[15:0]|USR_INTERPOLATION_N[15:0]|RW|0x0000|This holds the user interpolation N value of the channel that is currently being selected on the multiplexer above. The total interpolation factor is of the form M/N. NOT-APPLICABLE if USERPORTS_DISABLE is set (0x1).
+|__0x000A__|__0x0028__|__REG_USR_CNTRL_5__|||__DAC Channel Control & Status (channel - 0)__
+||[1:0]|DAC_IQ_MODE[1:0]|RW|0x0|Allows IQ swap
+|__0x0010__|__0x0040__|__REG\_\*__ |||__Channel 1, similar to registers 0x100 to 0x10f.__
+|__0x0020__|__0x0080__|__REG\_\*__ |||__Channel 2, similar to registers 0x100 to 0x10f.__
+|__0x00F0__|__0x03c0__| __REG\_\*__ |||__Channel 15, similar to registers 0x100 to 0x10f.__
+
 ## Theory of Operation
 
 ### Data paths
@@ -128,9 +168,10 @@ Reduced number of octets-per-frame (__F__) settings. The following values are su
   * [AD9163](http://www.analog.com/AD9163)
   * [AD9164](http://www.analog.com/AD9164)
   * [AD9172](http://www.analog.com/AD9172)
-  * [AD9371](http://www.analog.com/AD9371)
-
- 
+  * [AD9173](http://www.analog.com/AD9173)
+  * [AD9174](http://www.analog.com/AD9174)
+  * [AD9175](http://www.analog.com/AD9175)
+  * [AD9176](http://www.analog.com/AD9176)
 
 ## Technical Support
 
