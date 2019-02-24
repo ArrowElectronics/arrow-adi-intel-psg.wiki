@@ -100,7 +100,7 @@ The core asserts the __enable__ signal for each channel that is enabled by the s
 
 #### Link layer interface
 
-The link layer interface description can be found in the [User Data Interface](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/axi_jesd204_tx#user-data-interface-tx-data) section of the [[:resources:fpga:peripherals:jesd204:axi_jesd204_tx | JESD204B Link Transmit Peripheral]] IP.
+The link layer interface description can be found in the [User Data Interface](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/axi_esd204_tx#user-data-interface-tx_data) section of the [JESD204B Link Transmit Peripheral](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/axi_esd204_tx) IP.
 
 #### Clock Monitor
 
