@@ -1,4 +1,4 @@
-___In progress___  
+___In progress___
 
 # iio-trig-bfin-timer driver 
 
@@ -6,18 +6,18 @@ ___In progress___
 ## Description  
 
 
-This driver allows any Blackfin system timer to be used as IIO trigger.
-It supports trigger rates from 0 to 100kHz in Hz resolution.
+This driver allows any _Blackfin_ system timer to be used as _IIO trigger_.
+It supports trigger rates from 0Hz to 100kHz, in Hz resolution.
 
-<WRAP tip>
-This driver depends on BLACKFIN
-</WRAP>
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/info2.PNG"  width="700" />  
 
-====== Adding Linux driver support ======
+## Adding Linux driver support  
 
-Configure kernel with “make menuconfig” (alternatively use “make xconfig” or “make qconfig”) 
+Configure kernel with ___make menuconfig___ (alternatively use ___make xconfig___ or ___make qconfig___) 
 
-<code>
+<table>
+<tr><td>
+<pre>
 Linux Kernel Configuration
 	Device Drivers  --->
 		[*] Staging drivers  --->
@@ -34,29 +34,17 @@ Linux Kernel Configuration
 			    < >   GPIO trigger
 			    < >   SYSFS trigger
 			    <*>   Blackfin TIMER trigger
-</code>
+</pre>
+</td></tr></table>  
 
-====== Example platform device initialization ======
 
+## Example platform device initialization  
+  
 One or multiple instances of this driver can be declared by adding appropriate platform device data.
 An example is shown below:
 
-<code c>
-static struct resource iio_bfin_trigger_resources[] = {
-	{
-		.start = IRQ_TIMER3,
-		.end = IRQ_TIMER3,
-		.flags = IORESOURCE_IRQ,
-	},
-};
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/example_dev_init1.PNG" width="650" />  
 
-static struct platform_device iio_bfin_trigger = {
-	.name		= "iio_bfin_tmr_trigger",
-	.id		= 0,
-	.num_resources	= ARRAY_SIZE(iio_bfin_trigger_resources),
-	.resource	= iio_bfin_trigger_resources,
-};
-</code>
 
 <code c>
 static struct platform_device *board_devices[] __initdata = {
@@ -113,4 +101,8 @@ root:/sys/devices/trigger0> **echo 0 > frequency**
 
 ====== More Information ======
 
- [[http://git.kernel.org/?p=linux/kernel/git/gregkh/staging-2.6.git;a=tree;f=drivers/staging/iio/Documentation;h=ff99af023edae354e50ca84812f6a6ae71de420c;hb=refs/heads/staging-next | IIO Documentation]]
+ [[http://git.kernel.org/?p=linux/kernel/git/gregkh/staging-2.6.git;a=tree;f=drivers/staging/iio/Documentation;h=ff99af023edae354e50ca84812f6a6ae71de420c;hb=refs/heads/staging-next | IIO Documentation]]  
+  
+<br>  
+<table><tr><td border="0"><i>Information from this site was obtained from</i></td><td>
+<a href="https://wiki.analog.com/"><img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/ADI_Wiki.PNG" width="200" align="middle"/></a></td></tr></table>
