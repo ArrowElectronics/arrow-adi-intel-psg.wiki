@@ -15,6 +15,13 @@ To form a complete JESD204B transmit logic device it has to be combined with a [
   * Low Latency
   * Independent per lane enable/disable
 
+## Files
+
+| Name | Description |
+| --- | --- |
+| axi_jesd204_tx.v | Verilog dource for the peripheral |
+|axi_jesd204_tx_ip.tcl | TCL script to generate the Vivado IP-integrator project for the peripheral |
+
 ## Block Diagram
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/axi_jesd204_tx.png" width="900" />
