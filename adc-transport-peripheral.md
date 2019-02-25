@@ -24,7 +24,7 @@ The peripheral can be configured at runtime through a AXI4-Lite memory mapped re
 ## Synthesis Configuration Parameters
 
 | Name | Description | Default |
-| --- | --- | --- |
+| --- | --- |:---:|
 | ___ID___ | Instance identification number. | 0 |
 | ___NUM_LANES___ | Number of lanes supported by the peripheral.\\ Equivalent to JESD204 ___L___ parameter. | 4 |
 | ___NUM_CHANNELS___ | Number of converters supported by the peripheral.\\ Equivalent to JESD204 ___M___ parameter.| 2 |
@@ -41,7 +41,7 @@ The peripheral can be configured at runtime through a AXI4-Lite memory mapped re
 | ___s_axi_aresetn___ | Synchronous active low reset | Resets the internal state of the peripheral. |
 | ___S_AXI___ | AXI4-Lite bus slave | Memory mapped AXI-lite bus that provides access to modules register map. |
  __Link layer interface__
-| ___link_clk___ | Clock | [[:resources:fpga:peripherals:jesd204:jesd204_glossary#clocks|Device clock]] for the JESD204B interface. Must be line clock / 40 for correct operation. |
+| ___link_clk___ | Clock | [Device clock](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/jesd204b-glossary#clocks) for the JESD204B interface. Must be line clock / 40 for correct operation. |
 | ___LINK_DATA___ | AXI4-Streaming interface slave | JESD204 link data interface. |
 __Application layer interface__
 | ___enable___ | Output | Channel enable indicator. |
