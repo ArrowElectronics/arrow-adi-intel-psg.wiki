@@ -1,18 +1,13 @@
-## IIO OSCILLOSCOPE
+# IIO OSCILLOSCOPE
 
-***work in progress***  
+## About
 
-### About
-
-The ADI _IIO Oscilloscope&trade;_ is an example application, which demonstrates how to interface different evaluation boards from within a Linux system.  The application supports plotting the captured data in four different modes: _time domain_, _frequency domain_, _constellation_ and _cross-correlation_. The application also allows viewing and modifying several settings of the evaluation board's devices.
+The ADI _IIO Oscilloscope&trade;_ is an example application, which demonstrates how to interface different evaluation boards from within a Linux system.  The application supports plotting the captured data in four different modes: _time domain_, _frequency domain_, _constellation_ and _cross-correlation_. The application also allows viewing and modifying several settings of the evaluation board's devices.  
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/iioscope_icon.png" />
 
 
-
-
-
-### Installation
+## Installation
 
 Download _IIO Oscilloscope&trade;_ for _Windows_ or _Linux_ versions from this web site: 
  https://github.com/analogdevicesinc/iio-oscilloscope/releases  
@@ -21,7 +16,7 @@ Download _IIO Oscilloscope&trade;_ for _Windows_ or _Linux_ versions from this w
 
 ***Note 2:  IIO Oscilloscope&trade; is already pre-installed in the VM.***  
 
-#### Linux  
+### Linux  
 
 To build on a host, you **must**:
 - make sure the following libraries are installed. This list is maintained in the [adi_update_tools.sh] shell script, and can be copied/pasted to most Debian based distributions. For others - make sure they are installed, or the below steps will not work. If you are not sure how to do this - consult your distribution documentation.  
@@ -37,7 +32,7 @@ To build on a host, you **must**:
     $ cd iio-oscilloscope  
     $ git checkout origin/master  
   
-Or, [[https://github.com/analogdevicesinc/iio-oscilloscope/archive/master.zip|download a zip]], and uncompress it  
+Or, [download a zip](https://github.com/analogdevicesinc/iio-oscilloscope/archive/master.zip), and uncompress it:    
   
     $ wget https://github.com/analogdevicesinc/iio-oscilloscope/archive/master.zip  
     $ unzip master.zip    
@@ -47,44 +42,64 @@ Or, [[https://github.com/analogdevicesinc/iio-oscilloscope/archive/master.zip|do
   
     PATH=/usr/lib:$PATH  
   
-or else an error  <pre> Package libiio not found..</pre> will occur.  
+or else the error _Package libiio not found.._ will occur:  
   
     $ make -j 4  
     $ sudo make install  
   
 
-- if you don't want to do a _make install_ (sometimes I don't), you will need to make sure that the most recently built shared libraries can be found, by setting the [[http://tldp.org/HOWTO/Program-Library-HOWTO/shared-libraries.html#AEN77|LD_LIBRARY_PATH]] environmental variable.<xterm>rgetz@pinky:~/iio-oscilloscope$ **export LD_LIBRARY_PATH=./**</xterm>otherwise you may get an error like this:<xterm>rgetz@pinky:~/iio-oscilloscope$ **./osc** 
-./osc: error while loading shared libraries: libosc.so: cannot open shared object file: 
-No such file or directory
-</xterm>Or, worse case, when you are debugging things, you will see your modified source code, but it will be running/executing the older shared shared object which was loaded (since it didn't find things in the library path). 
+- if you don't want to do a _make install_ (sometimes I don't), you will need to make sure that the most recently built shared libraries can be found, by setting the [LD_LIBRARY_PATH](http://tldp.org/HOWTO/Program-Library-HOWTO/shared-libraries.html#AEN77) environmental variable.  
+  
+    $ export LD_LIBRARY_PATH=./  
+  
+otherwise you may get an error like this:  
+  
+    $ ./osc  
+    ./osc: error while loading shared libraries: libosc.so: cannot open shared object file:  
+    No such file or directory  
+  
+Or, worse case, when you are debugging things, you will see your modified source code, but it will be running/executing the older shared shared object which was loaded (since it didn't find things in the library path).  
+ 
+### macOS  
 
+For macOS install libiio and _libad9361_ from source or using pkg's on the associated release pages.
+
+[libad9361](https://github.com/analogdevicesinc/libad9361-iio/releases)  
+[libiio](https://github.com/analogdevicesinc/libiio/releases)  
+
+Then using brew install IIO-Scope:  
+  
+    brew install --HEAD tfcollins/homebrew-formulae/i-i-o-oscilloscope  
+  
+## User Guide
 ### Launching the application
 
-To start the IIO Oscilloscope&trade;, open up the start menu of your system and search for ___IIO Oscilloscope___. E.g. if you are using a Ubuntu Linux system move your mouse cursor to the left side of your screen and _Dash home_ button and in the search box type
+To start the _IIO Oscilloscope&trade;_, open up the start menu of your system and search for ___IIO Oscilloscope___. E.g. if you are using a Ubuntu Linux system move your mouse cursor to the left side of your screen and _Dash home_ button and in the search box type
 
     IIO Oscilloscope  
 
 
   - Settings -> Connect and enter the IP address in the popup window, and click _OK_ or _Refresh_.  
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/connect.png" width="300" hspace="40" vspace="20" />  
 
 ### Using the application
 
 #### Main Window
 
-Each plugin (or tab) can be detached from the main window simply by clicking on the button placed on the right side of the name of the plugin. Close the detached window to attach the plugin back to the main window.
+
+Each plugin (or tab) can be detached from the main window simply by clicking on the button placed on the right side of the name of the plugin. Close the detached window to attach the plugin back to the main window.  <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/plugin_disconnect_button.png" width="400" />
 
 The Main Window is designed to display a configuration panel (plugin) for each device recognized by the system. Additional plugins will be loaded for device debugging and monitoring purposes such as:
 
-##### DMM Tab/Plugin
+#### DMM Tab/Plugin  
 
 The **DMM** Plugin: The Digital Multimeter continuously displays device specific data once the start button is activated.
   * **Device** tab: Displays the list of all available devices.
   * **Active channels** tab:Displays the list of channels that belong to the enabled devices. All channels can be enabled simultaneously by using the //All Channels// button.
-  * **Right side** tab: Displays data readings of the enabled channels in Active channels tab.
+  * **Right side** tab: Displays data readings of the enabled channels in Active channels tab.  <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dmm_plugin.png" width="400" />
 
 
-
-##### Debug Tab/Plugin
+#### Debug Tab/Plugin
 
 **Debug** Plugin: Is a tool for device debugging. Since "normal" users should not be doing this, features on this tab may not work unless you have started the ''osc'' application as root (try ''sudo osc'' in a terminal).
 
@@ -94,19 +109,18 @@ The **DMM** Plugin: The Digital Multimeter continuously displays device specific
     * **Detailed Register Map:** When enabled it displays a graphical representation of a register and groups the bits by their functionality. When disabled the newly displayed option (//Register Map Type//) allows the selection of the register map to be used. SPI registers refer to the internal registers of the device while the AXI Core registers belong to the HDL core associated with the device.
     * **Enable AutoRead:** When enabled it allows the register to be read automatically as the register address changes.
     * **Address:** The address of the register.
-    * **Value:** The value of the register at the given address.
+    * **Value:** The value of the register at the given address.  <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/debug_plugin.png" width="400" />
 
 
-=== Hardware Specific Tab/Plugins ===
+#### Hardware Specific Tab/Plugins  
 
 There may be hardware specific plugins/tabs, specific to the platform you are running on. Here are a few:
 
 
-==== Capture Window ====
+## Capture Window  
 
-{{ :resources:tools-software:linux-software:osc_plot_window.png?direct&500|IIO Oscilloscope plot window}}
 The Capture Window is where device data is displayed.
-
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/osc_plot_window.png" width="400" />
   * **Capture Window Settings**
     * **Plot Title:** Click Edit->Plot Title to 
     * **Show Settings:** Click View->Show Settings to 
@@ -151,14 +165,13 @@ The Capture Window is where device data is displayed.
     * **Y Min :** Adjusts the lower limit of the vertical axis when **Auto scale** is disabled.
     * **New Plot :** Creates a new plot of the same type.
 
-=== Activating Markers ===
-
-{{ :resources:tools-software:linux-software:markers_menu.png?direct&250|IIO Oscilloscope markers menu}}
+### Activating Markers 
 
 Markers are used for plot data measurement in when looking in the frequency domain or cross correlations. To activate the markers right click on the plot and select from the marker menu the type of marker you want to enable. Make sure the capture process is running and the appropriate domain is selected in order to enable the markers properly. The following types of markers are available:
   * FFT domain (1 channel enabled): Peak, Fixed and Single Tone markers. 
   * FFT domain (2 channels enabled): Peak, Fixed, Single Tone and Image markers. 
   * Constellation: Peak marker.
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/markers_menu.png" width="250" />  
 
 The enabling of a marker will display a set of 5 markers by default. You can add more markers by selecting Add Marker from the marker menu and remove some by selection Remove Maker.
 
@@ -166,12 +179,11 @@ Fixed markers are designed to have their position moved by the user. Once the fi
 
 To disable the markers select Markers Off from the marker menu.
 
-\\
+<br><br>
 
-=== Saving Captured Data ===
-{{ :resources:tools-software:linux-software:osc_saveas_window.png?direct&400|IIO Oscilloscope saveas window}}
-
-\\ \\ \\ \\ \\
+### Saving Captured Data
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/osc_saveas_window.png" width="400" vspace="40"/>  
+ 
 
 Once the data is captured, it can be saved using one of the following formats: 
   * Agilent VSA
@@ -180,53 +192,56 @@ Once the data is captured, it can be saved using one of the following formats:
   * .png
 
 
-Click on File→Save As to open the dialog needed to save the data. 
+Click on __File→Save As__ to open the dialog needed to save the data. 
 
-\\ \\ \\ \\ 
-
-=== Channel Settings ===
-
-{{ :resources:tools-software:linux-software:channel_settings_menu.png?direct&250|IIO Oscilloscope channel settings}}
-
-  - Simple math operation can be applied to the channel data. Right click on the name of a channel listed in the Device list and select Math Settings to open the menu with the math operations.
-  - The graph color associated with the channel can be modified. Right click on the name of the channel and select Color Settings to open a color selection panel that will allow you to pick the desired color.
+<br><br>  
 
 
-The settings can be applied only in Time domain.
+### Channel Settings  
 
-\\ 
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/channel_settings_menu.png" width="250" />  
 
-=== Trigger settings ===
+  - Simple math operation can be applied to the channel data. Right click on the name of a channel listed in the __Device list__ and select __Math Settings__ to open the menu with the math operations.
+  - The graph color associated with the channel can be modified. Right click on the name of the channel and select __Color Settings__ to open a color selection panel that will allow you to pick the desired color.
 
-{{ :resources:tools-software:linux-software:trigger_settings.png?250|}}
+
+The settings can be applied only in _Time domain_.  
+<br><br>  
+ 
+### Trigger settings  
+
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/trigger_settings.png" width="250" />  
 
 In time domain, it is possible to select a capture channel as the trigger source of the oscilloscope.
 To do so, right-click on the name of the device used for capture, and select **Trigger settings**.
 The pop-up window that will open will allow you to configure the channel used for the trigger, as well as the trigger level and edge.
 
-====== Provided Waveforms ======
+## Provided Waveforms
 
-Several waveforms are provided with the application for demonstration purposes, which can be loaded into different devices.  However, these are generally not meant for transceiver characterization or demodulation.  If you want to do such tasks, we would recommend creation of your own waveforms from tools such as [[resources:eval:user-guides:ad-fmcomms2-ebz:software:basic_iq_datafiles|MATLAB]].
+Several waveforms are provided with the application for demonstration purposes, which can be loaded into different devices.  However, these are generally not meant for transceiver characterization or demodulation.  If you want to do such tasks, we would recommend creation of your own waveforms from tools such as [MATLAB](https://wiki.analog.com/resources/eval/user-guides/ad-fmcomms2-ebz/software/basic_iq_datafiles).
 
-====== Source code ======
+## Source code 
 
-===== Files =====
+### Files
 
-The source code for the entire application is at [[https://github.com/analogdevicesinc/iio-oscilloscope|github]]. You can ask questions about it on the [[ez>community/linux-device-drivers|EngineerZone]].
+The source code for the entire application is at [github](https://github.com/analogdevicesinc/iio-oscilloscope). You can ask questions about it on the [EngineerZone](http://ez.analog.com/community/linux-device-drivers).
 
+### Internals
 
-==== Internals ====
+If you want to make your own plugin, please refer to the [Internals](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/libiio-internals) page.
 
-If you want to make your own plugin, please refer to the [[./iio_scope/internals|Internals]] page.
+<!-- need intelpsg links.  adi provide xilinx links here #### More Information -->
 
-===== More information =====
-
-  * [[resources/fpga/xilinx/fmc/ad-fmcomms1-ebz|AD-FMCOMMS1-EBZ Reference Design]]
-  * [[resources/tools-software/linux-drivers/platforms/zynq|Linux with HDMI video output on the ZED and ZC702 boards]]
-
-{{page>resources/tools-software/linux-drivers/need_help#need help&noheader&firstseconly&noeditbtn}}
+<u><b>Need Help?</b></u>  
+- [Analog Devices Linux Device Drivers Help Forum](http://ez.analog.com/community/linux-device-drivers/linux-software-drivers)  
+- [Ask a Question](http://ez.analog.com/discussion/create!input.jspa?containerType=14&containerID=2076)  
 
 __[Return to Arrow High-Speed Converter Platforms](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki)__
+  
+<br>  
+
+<table><tr><td border="0"><i>Information from this site was obtained from</i></td><td>
+<a href="https://wiki.analog.com/"><img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/ADI_Wiki.PNG" width="200" align="middle"/></a></td></tr></table>
 
   
 [adi_update_tools.sh]: <https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/adi_update_tools.sh> 
