@@ -29,10 +29,10 @@ To form a complete JESD204B transmit logic device it has to be combined with a [
 <br></br>
 
 | Name | Description | Default |
-| --- | --- | --- |
-| __ID__ | Instance identification number. | 0 |
-| __NUM_LANES__ | Maximum number of lanes supported by the peripheral. | 1 |
-| __NUM_LINKS__ | Maximum number of links supported by the peripheral. | 1 |
+| --- | --- |:---:|
+| ___ID___ | Instance identification number. | 0 |
+| ___NUM_LANES___ | Maximum number of lanes supported by the peripheral. | 1 |
+| ___NUM_LINKS___ | Maximum number of links supported by the peripheral. | 1 |
 
 <br></br>
 
@@ -40,15 +40,15 @@ To form a complete JESD204B transmit logic device it has to be combined with a [
 
 | Name | Type | Description |
 | --- | --- | --- |
-| __s_axi_aclk__ | Clock | All __S_AXI__ signals and __irq__ are synchronous to this clock. |
-| __s_axi_aresetn__ | Synchronous active low reset | Resets the internal state of the peripheral. |
-| __S_AXI__ | AXI4-Lite bus slave | Memory mapped AXI-lite bus that provides access to modules register map. |
-| __irq__ | Level-High Interrupt | Interrupt output of the module. Is asserted when at least one of the modules interrupt is pending and enabled. |
-| __device_clk__ | Clock | [[.:jesd204_glossary#clocks|Device clock]] for the JESD204B interface. Must be line clock / 40 for correct operation. |
-| __TX_DATA__ | AXI4-Streaming interface | Transmit data. |
-| __sync[m-1:0]__ | Input | The m-th JESD204B SYNC~ (or SYNC_N) signal. (__0 %%<=%% n < NUM_LINKS__) |
-| __sysref__ | Input | JESD204B SYSREF signal. |
-| __TX_PHYn__ | JESD204B transmit PHY interface | n-th lane of the JESD204B interface (__0 %%<=%% n < NUM_LANES__). |
+| ___s_axi_aclk___ | Clock | All __S_AXI__ signals and __irq__ are synchronous to this clock. |
+| ___s_axi_aresetn___ | Synchronous active low reset | Resets the internal state of the peripheral. |
+| ___S_AXI___ | AXI4-Lite bus slave | Memory mapped AXI-lite bus that provides access to modules register map. |
+| ___irq___ | Level-High Interrupt | Interrupt output of the module. Is asserted when at least one of the modules interrupt is pending and enabled. |
+| ___device_clk___ | Clock | [[.:jesd204_glossary#clocks|Device clock]] for the JESD204B interface. Must be line clock / 40 for correct operation. |
+| ___TX_DATA___ | AXI4-Streaming interface | Transmit data. |
+| ___sync[m-1:0]___ | Input | The m-th JESD204B SYNC~ (or SYNC_N) signal. (__0 %%<=%% n < NUM_LINKS__) |
+| ___sysref___ | Input | JESD204B SYSREF signal. |
+| ___TX_PHYn___ | JESD204B transmit PHY interface | n-th lane of the JESD204B interface (__0 %%<=%% n < NUM_LANES__). |
 
 <br></br>
 
