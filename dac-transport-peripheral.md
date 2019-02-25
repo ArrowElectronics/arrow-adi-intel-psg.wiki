@@ -46,7 +46,7 @@ The peripheral can be configured at runtime through a AXI4-Lite memory mapped re
 | ___s_axi_aresetn___ | Synchronous active low reset | Resets the internal state of the peripheral. |
 | ___S_AXI___         | AXI4-Lite bus slave          | Memory mapped AXI-lite bus that provides access to modules register map. |
 | Link layer interface | | |
-| ___link_clk___  | Clock | [Device clock](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/jesd204_glossary#clocks) for the JESD204B interface. Must be line clock / 40 for correct operation. |
+| ___link_clk___  | Clock | [Device clock](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/jesd204b-glossary#clocks) for the JESD204B interface. Must be line clock / 40 for correct operation. |
 | ___LINK_DATA___ | AXI4-Streaming interface | Framed transmit data towards link layer. |
 | Application layer interface | | |
 | ___enable___    | Output | Request signal for each channel. |
