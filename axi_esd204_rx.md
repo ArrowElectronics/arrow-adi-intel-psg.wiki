@@ -317,7 +317,7 @@ Note that the __SYSREF_STATUS__ register will not record any events if SYSREF op
 
 All link status registers are read-only. While the link is disabled some of the link status registers might contain bogus values. Their content should be ignored until the link is fully enabled.
 
-The __STATUS_STATE__ (__[1:0]__) field of the __LINK_STATUS__ (__0x280__) register indicates the state of the [[#link_state_machine|link state machine]]. 
+The __STATUS_STATE__ (__[1:0]__) field of the __LINK_STATUS__ (__0x280__) register indicates the state of the [link state machine](#link-state-machine). 
 
 Possible values are:
   * RESET (0x0): The link is currently disabled
