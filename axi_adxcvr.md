@@ -12,7 +12,7 @@ The AXI_ADXCVR is a transceiver core used to implement a JESD204B device link. T
 ### Parameters
 
 | Name | Description | Default Value|
-| --- | --- | --- |
+| --- | --- |:---:|
 | ___ID___ | Instance identification number, if more than one instance is used. | 0 |
 | ___NUM_OF_LANES___ | The number of lanes (primitives) used in this link. | 8 |
 | ___XCVR_TYPE___ | Define the current GT type, GTXE2(0), GTHE3(1), GTHE4(2). | 0 |
