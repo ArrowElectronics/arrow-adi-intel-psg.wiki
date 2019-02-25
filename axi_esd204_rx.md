@@ -203,8 +203,7 @@ User data is provided on the AXI4-Stream __RX_DATA__ interface. The interface is
 
 After reset and during link initialization the __rx_valid__ signal is de-asserted. As soon as the User Data Phase is entered the __rx_valid__ will be asserted to indicate that the peripheral is now providing and the processed data at the __rx_data__ signal. The __rx_valid__ signal stays asserted until the link is either deactivated or re-initialized.
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/rx_octets_mapping.png" align="right" width="250"/>
-
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/rx_octets_mapping.png" align="right" width="250" />
 Typically the __RX_DATA__ interface is connected to a JESD204B transport layer peripheral that de-frames the data and passes it to the application layer. The internal data path width of the peripheral is four, this means that four octets per lane are processed in parallel. When in the user data phase the peripheral provides four octets for each lane in each beat.
 
 This means that __RX_DATA__ interface is 32 * __NUM_LANES__ bits wide. With each block of consecutive 32 bits corresponding to one lane. The lowest 32 bits correspond to the first lane, while the highest 32 bits correspond to the last lane. Each lane specific 32-bit block corresponds to four octets each 8 bits wide. The temporal ordering of the octets is from LSB to MSB, this means the octet placed in the lowest 8 bits was received first, the octet placed in the highest 8 bits was received last.
@@ -403,7 +402,8 @@ Data on the __RX_DATA__ port corresponding to a disabled lanes are undefined and
 
 <note important>To ensure correct operation it is highly recommended to use the Analog Devices provided JESD204B software packages for interfacing the peripheral. Analog Devices is not able to provide support in case issues arise from using custom low-level software for interfacing the peripheral.</note>
 
-  * [[:resources:tools-software:linux-drivers:jesd204:axi_jesd204_rx|JESD204B Receive Linux Driver Support]]
+  * [JESD204B Receive Linux Driver Support](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/linux-drivers-axi_jesd204_rx)
+
 ## Restrictions
 
 During the design of the peripheral the deliberate decision was made to support only a subset of the features mandated by the JESD204B standard for receiver logic devices. The reasoning here is that the peripheral has been designed to interface to Analog Devices JESD204B ADC converter devices and features that are either not required or not supported by those converter devices would otherwise lie dormant in peripheral and never be used. Instead the decision was made to not implement those unneeded features even when the JESD204B standard requires them for general purpose JESD204B receiver logic devices. As Analog Devices ADC converter devices with new requirements are released the peripheral will be adjusted accordingly.
