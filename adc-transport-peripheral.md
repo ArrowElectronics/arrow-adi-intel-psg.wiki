@@ -169,8 +169,8 @@ The register map of the core contains instances of several generic register maps
 |__0x00011__|__0x0044__	|__REG_TPL_DESCRIPTOR_2__	|||__JESD, TPL descriptor for profile__|
 ||[7:0]	|JESD_N	|RO	|0x00	|Converter Resolution.|
 ||[15:8]|JESD_NP	|RO	|0x00	|Total Number of Bits per Sample.|
-|__0x00012__|__0x0048__	|__REG_*__	|||__Profile 1, similar to registers 0x00010 to 0x00011.__|
-|__0x00014__|__0x0050__	|__REG_*__	|||__Profile 2, similar to registers 0x00010 to 0x00011.__|
+|__0x00012__|__0x0048__	|__REG\_\*__	|||__Profile 1, similar to registers 0x00010 to 0x00011.__|
+|__0x00014__|__0x0050__	|__REG\_\*__	|||__Profile 2, similar to registers 0x00010 to 0x00011.__|
 
 
 #### ADC Channel (axi_ad*)
@@ -212,9 +212,9 @@ The register map of the core contains instances of several generic register maps
 |__0x0009__	|__0x0024__	|__REG_CHAN_USR_CNTRL_2__	|||__ADC Interface Control & Statusv|
 ||[31:16]	|USR_DECIMATION_M[15:0]	|RW	|0x0000	|This holds the user decimation M value of the channel that is currently being selected on the multiplexer above. The total decimation factor is of the form M/N. NOT-APPLICABLE if USERPORTS_DISABLE is set (0x1).|
 ||[15:0]	|USR_DECIMATION_N[15:0]	|RW	|0x0000	|This holds the user decimation N value of the channel that is currently being selected on the multiplexer above. The total decimation factor is of the form M/N. NOT-APPLICABLE if USERPORTS_DISABLE is set (0x1).|
-|__0x0010__	|__0x0040__	|__REG_*__	|||__Channel 1, similar to register 0x100 to 0x10f.__|
-|__0x0020__	|__0x0080__	|__REG_*__	|||__Channel 2, similar to register 0x100 to 0x10f.__|
-|__0x00F0__	|__0x03c0__	|__REG_*__	|||__Channel 15, similar to register 0x100 to 0x10f.v|Address|Bits|Name|Type|Default|Description|
+|__0x0010__	|__0x0040__	|__REG\_\*__	|||__Channel 1, similar to register 0x100 to 0x10f.__|
+|__0x0020__	|__0x0080__	|__REG\_\*__	|||__Channel 2, similar to register 0x100 to 0x10f.__|
+|__0x00F0__	|__0x03c0__	|__REG\_\*__	|||__Channel 15, similar to register 0x100 to 0x10f.v|Address|Bits|Name|Type|Default|Description|
 | --- | --- | --- | --- | --- | --- |
 |DWORD|BYTE|
 |__0x0000__	|__0x0000__	|__REG_CHAN_CNTRL__	|||__ADC Interface Control & Status__|
@@ -251,9 +251,9 @@ The register map of the core contains instances of several generic register maps
 |__0x0009__	|__0x0024__	|__REG_CHAN_USR_CNTRL_2__	|||__ADC Interface Control & Statusv|
 ||[31:16]	|USR_DECIMATION_M[15:0]	|RW	|0x0000	|This holds the user decimation M value of the channel that is currently being selected on the multiplexer above. The total decimation factor is of the form M/N. NOT-APPLICABLE if USERPORTS_DISABLE is set (0x1).|
 ||[15:0]	|USR_DECIMATION_N[15:0]	|RW	|0x0000	|This holds the user decimation N value of the channel that is currently being selected on the multiplexer above. The total decimation factor is of the form M/N. NOT-APPLICABLE if USERPORTS_DISABLE is set (0x1).|
-|__0x0010__	|__0x0040__	|__REG_*__	|||__Channel 1, similar to register 0x100 to 0x10f.__|
-|__0x0020__	|__0x0080__	|__REG_*__	|||__Channel 2, similar to register 0x100 to 0x10f.__|
-|__0x00F0__	|__0x03c0__	|__REG_*__	|||__Channel 15, similar to register 0x100 to 0x10f.__|
+|__0x0010__	|__0x0040__	|__REG\_\*__	|||__Channel 1, similar to register 0x100 to 0x10f.__|
+|__0x0020__	|__0x0080__	|__REG\_\*__	|||__Channel 2, similar to register 0x100 to 0x10f.__|
+|__0x00F0__	|__0x03c0__	|__REG\_\*__	|||__Channel 15, similar to register 0x100 to 0x10f.__|
 
 ## Theory of Operation
 
