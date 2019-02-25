@@ -88,6 +88,8 @@ Interfaces are a well-defined collection of wires that are used to communicate b
   * ADRV9371 HDL Reference Design
     * [Intel A10GX](https://github.com/analogdevicesinc/hdl/tree/hdl_2017_r1/projects/adrv9371x/a10gx)
     * [Intel A10SOC](https://github.com/analogdevicesinc/hdl/tree/hdl_2017_r1/projects/adrv9371x/a10soc)
+    * [Critical Link A10SOC](https://github.com/skravats/hdl/tree/arrow_dev/projects/adrv9371x/a10soc)
+
 
 ## Additional Information
 
