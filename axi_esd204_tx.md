@@ -44,8 +44,7 @@ To form a complete JESD204B transmit logic device it has to be combined with a [
 
 | Address | Bits | Name | Type | Reset Value | Description |
 | --- | --- | --- | --- | --- | --- |
-| | | | | |<img width=400/> |
-| __0x000__ | | __VERSION__ | __RO__ | __0x00010061 | __Version of the peripheral. Follows [semantic versioning](http://semver.org/). Current version 1.00.a.__ |
+| __0x000__ | | __VERSION__ | __RO__ | __0x00010061__ | __Version of the peripheral. Follows [semantic versioning](http://semver.org/). Current version 1.00.a.__ |
 |  |  [31:16]| VERSION_MAJOR | RO | 0x0001 |
 |  |   [15:8]| VERSION_MINOR | RO| 0x00 |
 |  |    [7:0]| VERSION_PATCH | RO | 0x61 |
