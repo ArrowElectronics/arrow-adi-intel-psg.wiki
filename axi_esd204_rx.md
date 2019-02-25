@@ -203,7 +203,7 @@ User data is provided on the AXI4-Stream __RX_DATA__ interface. The interface is
 
 After reset and during link initialization the __rx_valid__ signal is de-asserted. As soon as the User Data Phase is entered the __rx_valid__ will be asserted to indicate that the peripheral is now providing and the processed data at the __rx_data__ signal. The __rx_valid__ signal stays asserted until the link is either deactivated or re-initialized.
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/rx_octets_mapping.png" align="right" />
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/rx_octets_mapping.png" align="right" width="250"/>
 
 Typically the __RX_DATA__ interface is connected to a JESD204B transport layer peripheral that de-frames the data and passes it to the application layer. The internal data path width of the peripheral is four, this means that four octets per lane are processed in parallel. When in the user data phase the peripheral provides four octets for each lane in each beat.
 
