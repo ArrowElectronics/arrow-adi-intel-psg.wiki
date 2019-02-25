@@ -3,7 +3,7 @@
 
 | Col 1 | Col 2 | Col 3 |
 | --- | --- | --- |
-|<img width=100/>|<img width=600/>|<img width=400/>|
+|<img width=100/>|<img width=800/>|<img width=400/>|
 | ABC | Description | GG |
 
 
