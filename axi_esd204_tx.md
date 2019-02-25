@@ -20,10 +20,12 @@ To form a complete JESD204B transmit logic device it has to be combined with a [
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/axi_jesd204_tx.png" width="700" />
 
 | Name | Description | Default |
+| --- | --- | --- |
 | __ID__ | Instance identification number. | 0 |
 | __NUM_LANES__ | Maximum number of lanes supported by the peripheral. | 1 |
 | __NUM_LINKS__ | Maximum number of links supported by the peripheral. | 1 |
-===== Signal and Interface Pins =====
+
+## Signal and Interface Pins
 
 | Name | Type | Description |
 | --- | --- | --- |
@@ -38,10 +40,11 @@ To form a complete JESD204B transmit logic device it has to be combined with a [
 | __TX_PHYn__ | JESD204B transmit PHY interface | n-th lane of the JESD204B interface (__0 %%<=%% n < NUM_LANES__). |
 
 
-===== Register Map =====
+## Register Map
 
 | Address | Name | Type | Reset Value | Description |
 | --- | --- | --- | --- | --- |
+|<img width=60/> |<img width=80/> |<img width=100/> |<img width=200/> |<img width=700/> |
 | __0x000__ | __VERSION__ | __RO__ | __0x00010061 | __Version of the peripheral. Follows [semantic versioning](http://semver.org/). Current version 1.00.a.__ |
 |  |  [31:16]| VERSION_MAJOR | RO | 0x0001 |
 |  |   [15:8]| VERSION_MINOR | RO| 0x00 |
