@@ -201,7 +201,7 @@ User data is accepted on the the AXI4-Stream ___TX_DATA___ interface. The interf
 
 After reset and during link initialization the ___tx_ready___ signal is de-asserted. As soon as the [User Data Phase](#user-data-phase-data) is entered the ___tx_ready___ will be asserted to indicate that the peripheral is now accepting and processing the data from the ___tx_data___ signal. The ___tx_ready___ signal stays asserted until the link is either deactivated or re-initialized.
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/octets_mapping.png" align="right"/>
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/octets_mapping.png" align="right" width="250"/>
 
 Typically the ___TX_DATA___ interface is connected to a JESD204B transport layer peripheral that provides framed and lane mapped data. The internal data path width of the peripheral is four, this means that four octets per lane are processed in parallel. When in the user data phase the peripheral expects to receive data for four octets for each lane in each beat.
 
