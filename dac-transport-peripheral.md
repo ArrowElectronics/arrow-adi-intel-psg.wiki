@@ -26,16 +26,16 @@ The peripheral can be configured at runtime through a AXI4-Lite memory mapped re
 | Name | Description | Default |
 | --- | --- |:---:|
 | ___ID___ | Instance identification number. | 0 |
-| ____NUM_LANES____ | Number of lanes supported by the peripheral.<br /> Equivalent to JESD204 __L__ parameter. | 4 |
-| ____NUM_CHANNELS____ | Number of converters supported by the peripheral.<br /> Equivalent to JESD204 __M__ parameter.| 2 |
-| ____SAMPLES_PER_FRAME____ | Number of samples per frame.<br /> Equivalent to JESD204 __S__ parameter.  | 1 |
-| ____CONVERTER_RESOLUTION____ | Resolution of the converter.<br /> Equivalent to JESD204 __N__ parameter.  | 16 |
-| ____BITS_PER_SAMPLE____ | Number of bits per sample.<br /> Equivalent to JESD204 __NP__ parameter.  | 16 |
-| ____OCTETS_PER_BEAT____ | Number of bytes per beat for each link.  | 4 |
-| ____DDS_TYPE____ | DDS Type. Set 1 for CORDIC or 2 for Polynomial | 1 |
-| ____DDS_CORDIC_DW____ | CORDIC DDS Data Width | 16 |
-| ____DDS_CORDIC_PHASE_DW____ | CORDIC DDS Phase Width | 16 |
-| ____DATAPATH_DISABLE____ | Disable instantiation of DDS core. | 0 |
+| ___NUM_LANES___ | Number of lanes supported by the peripheral.<br /> Equivalent to JESD204 __L__ parameter. | 4 |
+| ___NUM_CHANNELS___ | Number of converters supported by the peripheral.<br /> Equivalent to JESD204 __M__ parameter.| 2 |
+| ___SAMPLES_PER_FRAME___ | Number of samples per frame.<br /> Equivalent to JESD204 __S__ parameter.  | 1 |
+| ___CONVERTER_RESOLUTION___ | Resolution of the converter.<br /> Equivalent to JESD204 __N__ parameter.  | 16 |
+| ___BITS_PER_SAMPLE___ | Number of bits per sample.<br /> Equivalent to JESD204 __NP__ parameter.  | 16 |
+| ___OCTETS_PER_BEAT___ | Number of bytes per beat for each link.  | 4 |
+| ___DDS_TYPE___ | DDS Type. Set 1 for CORDIC or 2 for Polynomial | 1 |
+| ___DDS_CORDIC_DW___ | CORDIC DDS Data Width | 16 |
+| ___DDS_CORDIC_PHASE_DW___ | CORDIC DDS Phase Width | 16 |
+| ___DATAPATH_DISABLE___ | Disable instantiation of DDS core. | 0 |
 
 ## Signal and Interface Pins
 
