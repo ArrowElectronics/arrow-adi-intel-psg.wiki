@@ -329,7 +329,7 @@ The number is represented as unsigned 16.16 format. Assuming a 100MHz processor 
 
 ### Interrupts
 
-#### Link State Machine
+## Link State Machine
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/jesd204_tx_state_machine.png" width="250" align="right"/>
 
