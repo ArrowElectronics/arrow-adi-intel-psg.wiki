@@ -4,25 +4,25 @@
 
   * [ADI JESD204B Transmit Peripheral](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/axi_esd204_tx)
 
-### Description
+## Description
 
 The AXI JESD204B TX peripheral driver is a simple driver that supports the [ADI JESD204B Transmit Peripheral](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/axi_esd204_tx). The driver reads JESD204B link configuration data from the devicetree and configures the peripheral accordingly. After configuration has completed the JESD204B link is enabled. Link state can be monitored through sysfs files.
 
-## Source Code
+# Source Code
 
 ___ Where do we drop code files ? ___
 
 
-### Status
+## Status
 
 | Source | Mainlined? |
 | --- | --- |
-| [drivers/iio/jesd204/axi_jesd204_tx.c]] | No |
+| [drivers/iio/jesd204/axi_jesd204_tx.c](http://github.com/analogdevicesinc/linux/blob/master/drivers/iio/jesd204/axi_jesd204_tx.c) | No |
 
 ## Files
 | Function | File |
 | --- | --- |
-| driver  | [drivers/iio/jesd204/axi_jesd204_tx.c] |
+| driver  | [drivers/iio/jesd204/axi_jesd204_tx.c](http://github.com/analogdevicesinc/linux/blob/master/drivers/iio/jesd204/axi_jesd204_tx.c) |
 
 ## Example platform device initialization
 
