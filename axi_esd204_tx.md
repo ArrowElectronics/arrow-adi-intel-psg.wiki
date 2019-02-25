@@ -405,7 +405,7 @@ Data on the ___TX_DATA___ port corresponding to a disabled lane is ignored.
 <p style="background-color: orange;"> To ensure correct operation it is highly recommended to use the Analog Devices provided JESD204B software packages for interfacing the peripheral. Analog Devices is not able to provide support in case issues arise from using custom low-level software for interfacing the peripheral.
 </p>
 
-  * [[:resources:tools-software:linux-drivers:jesd204:axi_jesd204_tx|JESD204B Transmit Linux Driver Support]]
+  * [JESD204B Transmit Linux Driver Support](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/linux-drivers-axi_jesd204_tx)
 
 #### Restrictions
 
