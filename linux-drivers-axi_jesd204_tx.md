@@ -77,3 +77,9 @@ Linux Kernel Configuration
 ```
 
 __[Return to JESD204B Interface Framework](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/jesd204b-interface-framework)__
+
+<br>  
+
+|||
+| --- | --- |
+|Information from this site was obtained from |<a href="https://wiki.analog.com/resources/tools-software/linux-drivers/jesd204/axi_jesd204_tx"><img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/ADI_Wiki.PNG" width="200" align="middle"/>|
