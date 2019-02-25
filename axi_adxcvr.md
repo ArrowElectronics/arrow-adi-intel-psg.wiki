@@ -109,3 +109,9 @@ The eye-scan feature also allows a SEL option and a broadcast has the effect of 
 __[Return to JESD204B Interface Framework](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/jesd204b-interface-framework)__
 
 __[Return to Arrow High-Speed Converter Platforms](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki)__
+
+<br>  
+
+|||
+| --- | --- |
+|Information from this site was obtained from |<a href="https://wiki.analog.com/resources/fpga/docs/axi_adxcvr"><img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/ADI_Wiki.PNG" width="200" align="middle"/>|
