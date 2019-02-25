@@ -46,9 +46,9 @@ To form a complete JESD204B transmit logic device it has to be combined with a [
 | ___irq___ | Level-High Interrupt | Interrupt output of the module. Is asserted when at least one of the modules interrupt is pending and enabled. |
 | ___device_clk___ | Clock | [[.:jesd204_glossary#clocks|Device clock]] for the JESD204B interface. Must be line clock / 40 for correct operation. |
 | ___TX_DATA___ | AXI4-Streaming interface | Transmit data. |
-| ___sync[m-1:0]___ | Input | The m-th JESD204B SYNC~ (or SYNC_N) signal. (__0 %%<=%% n < NUM_LINKS__) |
+| ___sync[m-1:0]___ | Input | The m-th JESD204B SYNC~ (or SYNC_N) signal. (__0 \<\= n \< NUM_LINKS__) |
 | ___sysref___ | Input | JESD204B SYSREF signal. |
-| ___TX_PHYn___ | JESD204B transmit PHY interface | n-th lane of the JESD204B interface (__0 %%<=%% n < NUM_LANES__). |
+| ___TX_PHYn___ | JESD204B transmit PHY interface | n-th lane of the JESD204B interface (__0 \<\= n < NUM_LANES__). |
 
 <br></br>
 
@@ -78,7 +78,7 @@ To form a complete JESD204B transmit logic device it has to be combined with a [
 |  |   [31:2]| Reserved | RO | 0x00 | |
 |  |      [1]| EXTERNAL_RESET | RO | 0x? | 0 = External reset de-asserted, 1 = External reset asserted. |
 |  |      [0]| LINK_STATE | RW-V | 0x1 | 0 = Link enabled, 1 = Link disabled. |
-| __0x0c8__ | | __LINK_CLK_FREQ__ | __RO-V__ | __0x????????__ | __Ratio of the __device_clk__ frequency relative to the _s_axi_aclk_. Format is 16.16.__ |
+| __0x0c8__ | | __LINK_CLK_FREQ__ | __RO-V__ | __0x????????__ | __Ratio of the _device_clk_ frequency relative to the _s_axi_aclk_. Format is 16.16.__ |
 | __0x100__ | | __SYSREF_CONF__ | __RW__ | __0x00000000__ | __SYSREF configuration__ |
 |  |   [31:1]| Reserved | RO | 0x00 | |
 |  |      [0]| SYSREF_DISABLE | RW | 0x0 | Enable/Disable SYSREF handling. |
