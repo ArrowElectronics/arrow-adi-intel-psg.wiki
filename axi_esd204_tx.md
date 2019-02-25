@@ -44,7 +44,7 @@ To form a complete JESD204B transmit logic device it has to be combined with a [
 | ___s_axi_aresetn___ | Synchronous active low reset | Resets the internal state of the peripheral. |
 | ___S_AXI___ | AXI4-Lite bus slave | Memory mapped AXI-lite bus that provides access to modules register map. |
 | ___irq___ | Level-High Interrupt | Interrupt output of the module. Is asserted when at least one of the modules interrupt is pending and enabled. |
-| ___device_clk___ | Clock | [[.:jesd204_glossary#clocks|Device clock]] for the JESD204B interface. Must be line clock / 40 for correct operation. |
+| ___device_clk___ | Clock | [Device clock](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/jesd204b-glossary#clocks) for the JESD204B interface. Must be line clock / 40 for correct operation. |
 | ___TX_DATA___ | AXI4-Streaming interface | Transmit data. |
 | ___sync[m-1:0]___ | Input | The m-th JESD204B SYNC~ (or SYNC_N) signal. (__0 \<\= n \< NUM_LINKS__) |
 | ___sysref___ | Input | JESD204B SYSREF signal. |
