@@ -40,7 +40,7 @@
 ## IIO Subsystem Overview  
   
 <br>  
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/iio_block_view.png" width="600" />  
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/iio_block_view.png" width="550" vspace="20" hspace="20"/>  
   
 
 ### Functionality of IIO  
@@ -92,7 +92,7 @@ The _IIO subsystem_ can act as a layer under other elements of the kernel provid
 
 ### IIO Ring Buffer / kfifo  
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/ringbuffer.png" width="600" />  
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/ringbuffer.png" width="600" hspace="20" vspace="30" />  
   
 <br>  
 
