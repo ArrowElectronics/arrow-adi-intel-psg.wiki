@@ -11,7 +11,7 @@ The library is composed by one high-level API, and several backends:
 
 The _IIO Daemon_ (IIOD) server is a good example of an application that uses _libiio_. It creates a libiio context that uses the _local_ backend, and then shares it on the network to any client application using the _network_ backend of libiio and connected to the server.
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/libiio_diagram.png" width="400" />
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/libiio_diagram.png" width="400" hspace="20" vspace="20" />
   
   
 ## Network Backends  
