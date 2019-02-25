@@ -5,7 +5,7 @@
 
   * [ADI JESD204B Receive Peripheral](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/axi_esd204_rx)
 
-### Description
+## Description
 
 The AXI JESD204B RX peripheral driver is a simple driver that supports the [ADI JESD204B Receive Peripheral](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/axi_esd204_rx). The driver reads JESD204B link configuration data from the devicetree and configures the peripheral accordingly. After configuration has completed the JESD204B link is enabled. Link state can be monitored through sysfs files.
 
@@ -18,12 +18,12 @@ ___ Where do we drop code files ? ___
 
 | Source | Mainlined? |
 | --- | --- |
-| [drivers/iio/jesd204/axi_jesd204_rx.c]] | No |
+| [drivers/iio/jesd204/axi_jesd204_rx.c](http://github.com/analogdevicesinc/linux/blob/master/drivers/iio/jesd204/axi_jesd204_rx.c) | No |
 
 ## Files
 | Function | File |
 | --- | --- |
-| driver  | [drivers/iio/jesd204/axi_jesd204_rx.c] |
+| driver  | [drivers/iio/jesd204/axi_jesd204_rx.c](http://github.com/analogdevicesinc/linux/blob/master/drivers/iio/jesd204/axi_jesd204_rx.c) |
 
 
 ## Example platform device initialization
@@ -81,3 +81,9 @@ Linux Kernel Configuration
 
 
 __[Return to JESD204B Interface Framework](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/jesd204b-interface-framework)__
+
+<br>  
+
+|||
+| --- | --- |
+|Information from this site was obtained from |<a href="https://wiki.analog.com/resources/tools-software/linux-drivers/jesd204/axi_jesd204_rx"><img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/ADI_Wiki.PNG" width="200" align="middle"/>|
