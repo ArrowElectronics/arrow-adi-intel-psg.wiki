@@ -17,13 +17,17 @@ To form a complete JESD204B transmit logic device it has to be combined with a [
 
 ## Block Diagram
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/axi_jesd204_tx.png" width="700" />
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/axi_jesd204_tx.png" width="900" />
+
+<br></br>
 
 | Name | Description | Default |
 | --- | --- | --- |
 | __ID__ | Instance identification number. | 0 |
 | __NUM_LANES__ | Maximum number of lanes supported by the peripheral. | 1 |
 | __NUM_LINKS__ | Maximum number of links supported by the peripheral. | 1 |
+
+<br></br>
 
 ## Signal and Interface Pins
 
@@ -39,6 +43,7 @@ To form a complete JESD204B transmit logic device it has to be combined with a [
 | __sysref__ | Input | JESD204B SYSREF signal. |
 | __TX_PHYn__ | JESD204B transmit PHY interface | n-th lane of the JESD204B interface (__0 %%<=%% n < NUM_LANES__). |
 
+<br></br>
 
 ## Register Map
 
@@ -150,6 +155,7 @@ To form a complete JESD204B transmit logic device it has to be combined with a [
 | RW1C | Write-1-to-clear | Reads will return the current register value. Writing the register will clear those bits of the register which were set to 1 in the value written. |
 | V | Volatile | The V suffix indicates that the register is volatile and its content might change without software interaction. The value of registers without the volatile designation will change without an explicit write done by software. |
 
+<br></br>
 
 
 ## Theory of Operation
