@@ -17,11 +17,11 @@ To form a complete JESD204B receive logic device it has to be combined with a [P
 
 
 
-### Block Diagram
+## Block Diagram
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/axi_jesd204_rx.png" width="800" />
 
-### Synthesis Configuration Parameters
+## Synthesis Configuration Parameters
 
 | Name | Description | Default |
 | --- | --- |:---:|
@@ -29,7 +29,7 @@ To form a complete JESD204B receive logic device it has to be combined with a [P
 | ___NUM_LANES___ | Maximum number of lanes supported by the peripheral. | 1 |
 | ___NUM_LINKS___ | Maximum number of links supported by the peripheral. | 1 |
 
-### Signal and Interface Pins
+## Signal and Interface Pins
 
 | Name | Type | Description |
 | --- | --- | --- |
@@ -45,7 +45,7 @@ To form a complete JESD204B receive logic device it has to be combined with a [P
 | ___phy_en_char_align___ | Output | Enable transceiver character alignment. |
 | ___phy_ready___ | Input | Transceiver status. |
 
-### Register Map
+## Register Map
 
 | Address | Name | Type | Reset Value | Description |
 | --- | --- | --- | --- | --- |
@@ -166,19 +166,19 @@ To form a complete JESD204B receive logic device it has to be combined with a [P
 | RW1C | Write-1-to-clear | Reads will return the current register value. Writing the register will clear those bits of the register which were set to 1 in the value written. |
 | V | Volatile | The V suffix indicates that the register is volatile and its content might change without software interaction. The value of a non-volatile register will not change without an explicit write done by software. |
 
-### Theory of Operation
+## Theory of Operation
 
 The JESD204B receive peripheral consists of two main components. The register map and the link processor. Both components are fully asynchronous and are clocked by independent clocks. The register map is in the __s_axi_aclk__ clock domain, while the link processor is in the __device_clk__ clock domain.
 
 The register map is used to configure the operational parameters of the link processor as well as to query the current state of the link processor. The link processor itself is responsible for handling the JESD204B link layer protocol.
 
-### Interfaces and Signals
+## Interfaces and Signals
 
-#### Register Map Configuration Interface
+### Register Map Configuration Interface
 
 The register map configuration interface can be accessed through the AXI4-Lite __S_AXI__ interface. The interface is synchronous to the __s_axi_aclk__. The __s_axi_aresetn__ signal is used to reset the peripheral and should be asserted during system startup until the __s_axi_aclk__ is active and stable. De-assertion of the reset signal should be synchronous to __s_axi_aclk__.
 
-#### JESD204B Control Signals
+### JESD204B Control Signals
 
 The __sync__ and __sysref__ signals correspond to the SYNC~ and SYSREF signals of the JESD204B specification. 
 
@@ -188,13 +188,13 @@ The __sysref__ signal is generated externally and is optional. It is only requir
 
 When the __sysref__ signal is used, in order to ensure correct operation, it is important that setup and hold of the external signal relative to the __device_clk__ signal are met. Otherwise, deterministic latency cannot be guaranteed.
 
-#### Transceiver Interface (RX_PHYn)
+### Transceiver Interface (RX_PHYn)
 
 For each lane, the peripheral has one corresponding RX_PHY interface. These interfaces accept the physical layer data from the downstream physical layer transceiver peripheral.
 
 The physical layer is responsible for clock recovery, character alignment, de-serialization as well an 8b10b decoding.
 
-#### User Data Interface (RX_DATA)
+### User Data Interface (RX_DATA)
 
 User data is provided on the AXI4-Stream __RX_DATA__ interface. The interface is a reduced AXI4-Stream interface and only features the TVALID flow control signal, but not the TREADY flow control signal. The behavior of the interface is as if the TREADY signal was always asserted. This means as soon as __rx_valid__ is asserted a continuous stream of user data must be accepted from __rx_data__.
 
