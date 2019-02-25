@@ -13,6 +13,10 @@ The peripheral can be configured at runtime through a AXI4-Lite memory mapped re
   * Per-channel dual-tone DDS (optional)
   * Runtime re-configurability through memory-mapped register interface (AXI4-Lite)
 
+## Files
+
+[ad_ip_jesd204_tpl_dac.v](http://github.com/analogdevicesinc/hdl/blob/master/library/jesd204/ad_ip_jesd204_tpl_dac/ad_ip_jesd204_tpl_dac.v)
+
 ## Block Diagram
 
 <p align="center"><img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/ad_ip_jesd204_transport_dac.png" width="800" ></p>
