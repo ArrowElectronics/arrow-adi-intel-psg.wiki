@@ -1,6 +1,4 @@
-___In Progress___  
-
-## What is libiio?    
+# What is libiio?    
 
 
 _libiio_ is a library that has been developed by ___Analog Devices___ to ease the development of software interfacing Linux [Industrial I/O (IIO)](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/iio) devices.
