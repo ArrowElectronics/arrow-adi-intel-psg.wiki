@@ -159,5 +159,3 @@ __[Return to Arrow High-Speed Converter Platforms](https://github.com/ArrowElect
 |||
 | --- | --- |
 |Information from this site was obtained from |<a href="https://wiki.analog.com/resources/fpga/peripherals/jesd204"><img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/ADI_Wiki.PNG" width="200" align="middle"/>|
-
-> 
