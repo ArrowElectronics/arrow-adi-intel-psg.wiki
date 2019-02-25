@@ -21,8 +21,8 @@ The _IIO Daemon_ (IIOD) server is a good example of an application that uses _li
 If you just want to use _libiio_ and _iiod_, which may be on a pre-compiled image - there are many places to which you can stream data
   * [MATLAB and Simulink](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/matlab-simulink)
   * [Visual Analog](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/visual-analog)
-  * [IIO oscilloscope for Windows](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/iio-oscilloscope)
-  * [GNU Radio](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/gnu-radio)  
+  * [IIO oscilloscope for Windows](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/iio-oscilloscope)  
+  * <!--[-->GNU Radio<!--](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/gnu-radio)-->  
 
 ## Where to get libiio?  
 
