@@ -43,6 +43,8 @@ The ADRV9371 Evaluation Platform is comprised of three (3) components:
 
 * #### Ensure that the ***SOM POWER*** slide switch is in the ***5V*** position.
 
+* #### Ensure that the ***BOOT MEDIA*** slide switch ___S200___ (#XX) is in the ***uSD*** position.
+
 * #### [Prepare the microSD card](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/Prepare-and-Install-the-SD-Card-(ADRV9371)) containing the software image and plug it into the slot on the bottom side of the SOM board.
 
 * #### Slide the **POWER** switch (#5) to the **ON** position.  
