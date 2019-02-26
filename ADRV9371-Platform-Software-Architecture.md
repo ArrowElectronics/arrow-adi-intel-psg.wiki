@@ -1,4 +1,16 @@
-Software architecture 
+Software architecture
+
+system boot time discovery
+
+linux boot with device tree
+loaded drivers
+spi discovery  
+kernel space iio population
+
+user space app access
+
+libiio -- > iio api
+
   
 
 <br>  
