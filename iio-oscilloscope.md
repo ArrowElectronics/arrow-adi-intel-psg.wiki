@@ -79,8 +79,11 @@ To start the _IIO Oscilloscope&trade;_, open up the start menu of your system an
     IIO Oscilloscope  
 
 
-  - Settings -> Connect and enter the IP address in the popup window, and click _OK_ or _Refresh_.  
+  - Settings -> Connect and enter the IP address in the popup window, and _Refresh_.  
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/connect.png" width="300" hspace="40" vspace="20" />  
+
+This will populate the iio Devices available. Click _OK_.
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/iio_devices.png" width="300" hspace="40" vspace="20" /> 
 
 ### Using the application
 
