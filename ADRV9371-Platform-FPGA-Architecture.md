@@ -51,7 +51,7 @@ The _axi_tx_ module contains 4 copies of the _axi_tx_channel_ module. Each of th
 
 The _jesd204_tx_ inside of the _ad9371_tx_jesd204_ module handles data preparation before it goes to the SERDES transceivers in the link layer. This module contains 4 _lane_ submodules where each one handles one (1) 32-bit lane of data to a corresponding transceiver. The _lane_ submodule has optional features, under program control, to scramble the data in order to reduce EMI. If the scrambling is selected in the TX path, the descrambling should be selected in the RX path. It generates the lane alignment character along with 8B/10B encoding. It also creates and maintains link synchronization. See [JESD204B Tx Path figure](#jesd204b-tx-path).  
 
-Additional detailed information can be found at https://wiki.analog.com/resources/fpga/peripherals/jesd204/axi_jesd204_tx
+Additional detailed information can be found at https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/axi_jesd204_tx
 
 ##### TX JESD LINK
 This module contains the _PHY_ in the form of four (4) SERDES transceivers which convert the 32-bit parallel data into a 6.144Gbps serial stream which goes to the ADR9371&trade; DAC.
@@ -84,7 +84,7 @@ The _RX JESD IP_ has two (2) lanes for processing data from the Serdes transceiv
 
   
 Additional detailed information can be found at:
-https://wiki.analog.com/resources/fpga/peripherals/jesd204/axi_jesd204_rx
+https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/axi_jesd204_rx
 
 ##### RX CHANNEL
 
