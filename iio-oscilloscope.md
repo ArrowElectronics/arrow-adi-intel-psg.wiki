@@ -80,17 +80,19 @@ To start the _IIO Oscilloscope&trade;_, open up the start menu of your system an
 
 
   - Settings -> Connect and enter the IP address in the popup window, and _Refresh_.  
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/connect.png" width="300" hspace="40" vspace="20" />  
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/connect.png" width="250" hspace="40" vspace="20" />  
 
 This will populate the iio Devices available. Click _OK_.
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/iio_devices.png" width="300" hspace="40" vspace="20" /> 
+
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/iio_devices.png" width="400" hspace="40" vspace="20"/> 
 
 ### Using the application
 
 #### Main Window
 
 
-Each plugin (or tab) can be detached from the main window simply by clicking on the button placed on the right side of the name of the plugin. Close the detached window to attach the plugin back to the main window.  <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/plugin_disconnect_button.png" width="400" />
+Each plugin (or tab) can be detached from the main window simply by clicking on the button placed on the right side of the name of the plugin. Close the detached window to attach the plugin back to the main window.  
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/plugin_disconnect_button.png" width="400" />
 
 The Main Window is designed to display a configuration panel (plugin) for each device recognized by the system. Additional plugins will be loaded for device debugging and monitoring purposes such as:
 
