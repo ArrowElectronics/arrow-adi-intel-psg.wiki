@@ -33,7 +33,9 @@ The ADRV9371 Evaluation Platform is comprised of three (3) components:
 
 * #### Connect the Ethernet cable (#3) between J400 and a PC.
 
+<!--
 * #### Connect the microUSB cable (#X) between the J600 ___CONSOLE___  and a PC.
+-->
 
 * #### Connect an RG316 SMA RF Cable between J306 (#6) and J201 (#7) of the ADRV9371 board.
 
