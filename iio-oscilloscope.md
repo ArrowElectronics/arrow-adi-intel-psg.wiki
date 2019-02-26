@@ -101,7 +101,7 @@ The Main Window is designed to display a configuration panel (plugin) for each d
 The **DMM** Plugin: The Digital Multimeter continuously displays device specific data once the start button is activated.
   * **Device** tab: Displays the list of all available devices.
   * **Active channels** tab:Displays the list of channels that belong to the enabled devices. All channels can be enabled simultaneously by using the //All Channels// button.
-  * **Right side** tab: Displays data readings of the "enabled" channels in Active channels tab.  <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dmm_plugin.png" width="300" hspace="40" vspace="20"/>
+  * **Right side** tab: Displays data readings of the "enabled" channels in Active channels tab.  <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dmm_plugin.png" width="500" hspace="40" vspace="20"/>
 
 
 #### Debug Tab/Plugin
@@ -114,7 +114,8 @@ The **DMM** Plugin: The Digital Multimeter continuously displays device specific
     * **Detailed Register Map:** When enabled it displays a graphical representation of a register and groups the bits by their functionality. When disabled the newly displayed option (//Register Map Type//) allows the selection of the register map to be used. SPI registers refer to the internal registers of the device while the AXI Core registers belong to the HDL core associated with the device.
     * **Enable AutoRead:** When enabled it allows the register to be read automatically as the register address changes.
     * **Address:** The address of the register.
-    * **Value:** The value of the register at the given address.  <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/debug_plugin.png" width="400" />
+    * **Value:** The value of the register at the given address.  
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/debug_plugin.png" width="400" />
 
 
 #### Hardware Specific Tab/Plugins  
