@@ -115,7 +115,7 @@ The **DMM** Plugin: The Digital Multimeter continuously displays device specific
     * **Enable AutoRead:** When enabled it allows the register to be read automatically as the register address changes.
     * **Address:** The address of the register.
     * **Value:** The value of the register at the given address.  
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/debug_plugin.png" width="400" />
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/debug_plugin.png" width="400" hspace="40" vspace="20"/>
 
 
 #### Hardware Specific Tab/Plugins  
