@@ -92,7 +92,7 @@ This will populate the iio Devices available. Click _OK_.
 
 
 Each plugin (or tab) can be detached from the main window simply by clicking on the button placed on the right side of the name of the plugin. Close the detached window to attach the plugin back to the main window.  
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/plugin_disconnect_button.png" width="400" />
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/plugin_disconnect_button.png" width="300" hspace="40" vspace="20"/>
 
 The Main Window is designed to display a configuration panel (plugin) for each device recognized by the system. Additional plugins will be loaded for device debugging and monitoring purposes such as:
 
@@ -101,7 +101,7 @@ The Main Window is designed to display a configuration panel (plugin) for each d
 The **DMM** Plugin: The Digital Multimeter continuously displays device specific data once the start button is activated.
   * **Device** tab: Displays the list of all available devices.
   * **Active channels** tab:Displays the list of channels that belong to the enabled devices. All channels can be enabled simultaneously by using the //All Channels// button.
-  * **Right side** tab: Displays data readings of the enabled channels in Active channels tab.  <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dmm_plugin.png" width="400" />
+  * **Right side** tab: Displays data readings of the "enabled" channels in Active channels tab.  <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dmm_plugin.png" width="300" hspace="40" vspace="20"/>
 
 
 #### Debug Tab/Plugin
