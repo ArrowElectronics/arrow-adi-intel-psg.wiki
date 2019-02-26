@@ -126,7 +126,7 @@ There may be hardware specific plugins/tabs, specific to the platform you are ru
 ## Capture Window  
 
 The Capture Window is where device data is displayed.
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/osc_plot_window.png" width="400" />
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/osc_plot_window.png" width="500" hspace="40" vspace="20"/>
   * **Capture Window Settings**
     * **Plot Title:** Click Edit->Plot Title to 
     * **Show Settings:** Click View->Show Settings to 
