@@ -6,7 +6,6 @@ The AXI_ADXCVR is a transceiver core used to implement a JESD204B device link. T
 
   * A simple SW interface, software is only expected to bring the core out of reset and monitor the status. The transceiver initialization sequence walk through is fully handled by the HDL.
   * Transceiver sharing is supported with the Avalon Interface active.
-  * Statistical 2D EyeQ fully implemented in HDL.
   * Supports up to 16 transceiver lanes per link.
 
 ### Parameters
@@ -14,24 +13,20 @@ The AXI_ADXCVR is a transceiver core used to implement a JESD204B device link. T
 | Name | Description | Default Value|
 | --- | --- |:---:|
 | ___ID___ | Instance identification number, if more than one instance is used. | 0 |
-| ___NUM_OF_LANES___ | The number of lanes (primitives) used in this link. | 8 |
-| ___XCVR_TYPE___ | Define the current GT type, GTXE2(0), GTHE3(1), GTHE4(2). | 0 |
+| ___NUM_OF_LANES___ | The number of lanes (primitives) used in this link. | 4 |
 | ___TX_OR_RX_N___ | If set (0x1), configures the link in transmit mode, otherwise receive. | 0 |
-| ___QPLL_ENABLE___ | If set (0x1), configures the link to use QPLL on QUAD basis. If multiple links are sharing the same transceiver, only one of them may enable the QPLL. | 1 |
 
 ### Interface
 
 
 | Interface | Pin | Type | Description |
 | --- | --- | --- | --- |
-| ___axi_clk___ | ___axi_clk___ | Input | The CPU clock (assumed to be 100MHz), must be same as the DRP clock. | 
-| ___axi_aresetn___ | ___axi_aresetn___ | Input | The CPU reset (internally used asynchronous to the axi_clk). | 
-| ___up_status___ | ___up_status___ | Output | If set, indicates that the link is up and active. The same information is read on the register bit (see below). This signal may be connected to the JESD204B IP reset done input. | 
-| ___s_axi___ | Slave-AXI | IO | The programmable interface, must be connected to a CPU master. | 
-| ___m_axi___ | Master-AXI | IO | The Eye-Scan DMA interface, must be connected to a memory slave. This interface is available only if parameter TX_OR_RX_N is set to 0x0. | 
-| ___up_cm\_\*___ | Common-DRP | IO | The common DRP interface, must be connected to the equivalent DRP ports of UTIL_ADXCVR. This is a QUAD interface, shared by four transceiver lanes. This interface is available only if parameter QPLL_ENABLE is set to 0x1. | 
-| ___up_ch\_\*___ | Channel-DRP | IO | The channel DRP interface, must be connected to the equivalent DRP ports of UTIL_ADXCVR. This is a channel interface, one per each transceiver lane. | 
-| ___up_es\_\*___ | Eye-Scan-DRP | IO | The Eye-Scan DRP interface, must be connected to the equivalent DRP ports of UTIL_ADXCVR. This is a channel interface, one per each transceiver lane. This interface is available only if parameter TX_OR_RX_N is set to 0x0. | 
+| ___axi clk___ | ___s_axi_aclk___ | Input | The CPU clock. | 
+| ___axi resetn___ | ___s_axi_aresetn___ | Input | The CPU reset (internally used asynchronous to the axi_clk). | 
+| ___Slave-AXI___ | ___s_axi\_\*___ | IO | The link management interface, must be connected to a CPU master. | 
+| ___PHY___ | ___up_ready___ | Input | If set, indicates that the link is up and active. 1 for each lane. | 
+| ___PHY___ | ___up_pll_locked___ | Input | If set, indicates that the XCVR PLL is locked. | 
+| ___PHY___ | ___up_rst___ | Output | If set, indicates that the PHY is still in Reset. | 
 
 ### Register Map
 
