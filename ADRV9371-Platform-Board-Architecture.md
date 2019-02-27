@@ -6,9 +6,12 @@ The ADRV9371&trade; Platform uses 3 boards to implement a JESD204B interface bet
 
 
 # Table of Contents
-1. [Critical Link MitySOM-A10S&trade; Development Kit](#critical-link-mitysom-a10s-development-kit)
-2. [Critical Link MitySOM-A10S&trade; System On Module](#critical-link-mitysom-a10s-system-on-module)
-3. [Analog Devices ADRV9371-W/PCBZ&trade; Development Board](#analog-devices-adrv9371-wideband-pcbz-development-board)
+
+[1](<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_1.png" />). [Critical Link MitySOM-A10S&trade; Development Kit](#critical-link-mitysom-a10s-development-kit)
+
+[2]. [Critical Link MitySOM-A10S&trade; System On Module](#critical-link-mitysom-a10s-system-on-module)
+
+[3]. [Analog Devices ADRV9371-W/PCBZ&trade; Development Board](#analog-devices-adrv9371-wideband-pcbz-development-board)
 
 
 
@@ -119,3 +122,6 @@ The block diagram of the ADRV9371-W/PCBZ&trade; Eval board (below) shows the maj
 [AD7291]: <https://www.analog.com/en/products/ad7291.html>
 [AD9528]: <https://www.analog.com/en/products/ad9528.html>
 [ADP5054]: <https://www.analog.com/en/products/adp5054.html>
+[dot_1]: <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_1.png" >
+[dot_2]: <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_2.png" >
+[dot_3]: <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_3.png" >
