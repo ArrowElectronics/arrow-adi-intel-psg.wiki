@@ -2,7 +2,7 @@
 There are a few software components which need to be installed in order to run this demo successfully:
 
 1. [Virtual Machine](#virtual-machine)
-2. [Network IP Scanner](#network-ip-scanner)
+2. [DHCP Server](#dhcp-server)
 3. [IIO Oscilloscope](#iio-oscilloscope)
 
 
@@ -22,11 +22,14 @@ You should see the Ubuntu 64-bit VM in the image below:
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/Ubuntu.png" width="700" />
 
 
-### Network IP Scanner
+### DHCP Server
 
-The IP address of the Arria 10 dev board on your network needs to be determined using a Network IP Scanner tool.
+The IP address of the Arria 10 dev board is fixed to 192.168.0.2. In order to connect the development kit directly to the PC Ethernet port, a DHCP Server needs to be running on the PC.
 
-* Acquire and install [Angry IP Scanner](https://angryip.org/).
+* Acquire the [setup.7z](<! -- Still to be deposited -->).
+* Unzip the file and enter the "setup" folder it creates.
+* Right-click ___JESD204B_Demo.bat___ and "Run as Administrator".
+
 
 ### IIO Oscilloscope
 
