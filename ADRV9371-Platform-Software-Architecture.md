@@ -9,7 +9,7 @@ User space applications, typically do not directly access hardware. This is done
 
 ### IIO architecture
 
-The following [presentation] provides an overview of the IIO framework. An associated lecture can be viewed for more detail.
+The following [presentation] provides an overview of the IIO framework. An associated [video] can be viewed for more detail.
 
 The IIO framework 
 
@@ -57,4 +57,6 @@ libiio -- > iio api
 [**Return to Platform Architecture Table of Contents**](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9371-Platform-Architecture)
 
 [presentation]: https://archive.fosdem.org/2015/schedule/event/iiosdr/attachments/slides/708/export/events/attachments/iiosdr/slides/708/fosdem_2015_iio_sdr.pdf
+
+[video]: http://ftp.fau.de/fosdem/2015/devroom-software_defined_radio/iiosdr.mp4
 
