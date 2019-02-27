@@ -20,7 +20,14 @@ Devices are described by their attributes, channels and buffers. Channels and bu
 
 Libiio
 
-The libiio API provides a high level C interface to IIO. It abstracts away low level details of IIO kernel ABI. It transparently handles Low-Speed and HighSpeed devices (uses high speed interface when available)
+The libiio API provides a high level C interface to IIO. It abstracts away low level details of IIO kernel ABI. It transparently handles Low-Speed and HighSpeed devices (uses high speed interface when available).
+
+Libiio provides multiple backends
+– Local, directly using the IIO ABI
+– Network, uses network protocol to talk (remote) server (iiod)
+– Debug, fake devices for testing
+It has bindings for python, C#, (C++)
+It can support Windows and Linux platforms
 
 Linux User Space application
 
