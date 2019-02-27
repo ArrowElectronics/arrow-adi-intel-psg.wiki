@@ -7,11 +7,11 @@ The ADRV9371&trade; Platform uses 3 boards to implement a JESD204B interface bet
 
 # Table of Contents
 
-[1](<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_1.png" />). [Critical Link MitySOM-A10S&trade; Development Kit](#critical-link-mitysom-a10s-development-kit)
+![1](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_1.png) . [Critical Link MitySOM-A10S&trade; Development Kit](#critical-link-mitysom-a10s-development-kit)
 
-[2]. [Critical Link MitySOM-A10S&trade; System On Module](#critical-link-mitysom-a10s-system-on-module)
+![2](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_2.png) . [Critical Link MitySOM-A10S&trade; System On Module](#critical-link-mitysom-a10s-system-on-module)
 
-[3]. [Analog Devices ADRV9371-W/PCBZ&trade; Development Board](#analog-devices-adrv9371-wideband-pcbz-development-board)
+![3](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_3.png) . [Analog Devices ADRV9371-W/PCBZ&trade; Development Board](#analog-devices-adrv9371-wideband-pcbz-development-board)
 
 
 
@@ -23,13 +23,20 @@ The ADRV9371&trade; Platform uses 3 boards to implement a JESD204B interface bet
 The Critical Link MitySOM-A10S&trade; Development Kit is comprised of 2 boards, a SOM and a carrier board. The MitySOM-A10S&trade; SOM plugs into the carrier board via 2 connectors, a hirose 144-pin, and a VITA-57 HPC FMC connector.
 
 The major components of the Critical Link MitySOM-A10S&trade; Development Kit are identified by numbers:
-1. [MitySOM-A10S&trade;](#critical-link-mitysom-a10s-system-on-module)
-2. Ethernet RJ-45 interface
-3. USB-OTG interface
-4. USB-serial interface
-5. FMC loopback interfaces supporting gigabit transceivers, LVDS and single-ended I/Os
-6. PCIe x8 edge connector (optional)
-7. Power management
+
+![1](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_1.png) . [MitySOM-A10S&trade;](#critical-link-mitysom-a10s-system-on-module)
+
+![2](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_2.png) . Ethernet RJ-45 interface
+
+![3](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_3.png) . USB-OTG interface
+
+![4](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_4.png) . USB-serial interface
+
+![5](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_5.png) . FMC loopback interfaces supporting gigabit transceivers, LVDS and single-ended I/Os
+
+![6](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_6.png) . PCIe x8 edge connector (optional)
+
+![7](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_7.png) . Power management
 
 
 ## [Critical Link MitySOM-A10S&trade; System On Module](https://www.CriticalLink.com/product/mitysom-a10s/)
@@ -122,6 +129,4 @@ The block diagram of the ADRV9371-W/PCBZ&trade; Eval board (below) shows the maj
 [AD7291]: <https://www.analog.com/en/products/ad7291.html>
 [AD9528]: <https://www.analog.com/en/products/ad9528.html>
 [ADP5054]: <https://www.analog.com/en/products/adp5054.html>
-[dot_1]: <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_1.png" >
-[dot_2]: <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_2.png" >
-[dot_3]: <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_3.png" >
+
