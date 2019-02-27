@@ -47,7 +47,7 @@ The Critical Link MitySOM-A10S&trade; system on a module featuring the Intel Arr
 
 The major components of the Critical Link MitySOM-A10S&trade; are identified by numbers:
 
-![1](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_1.png)  Intel Arria 10&trade;
+![1](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_1.png)  [Intel Arria 10 SoC&trade;](https://www.intel.com/content/www/us/en/products/programmable/soc/arria-10.html)
   - SX Processor:
     -	Dual ARM Cortex&trade; A9 MPU
     -	Up to 1500 MHz max clock speed
