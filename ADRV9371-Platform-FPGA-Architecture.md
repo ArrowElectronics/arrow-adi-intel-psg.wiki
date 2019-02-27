@@ -6,7 +6,7 @@ The ADV9371-W/PCBZ&trade; EVB derives power from the MitySOM-A10S&trade; carrier
 
 The FPGA provides many capabilities in this kit.  The primary means of configuring the DAC outputs and receiving the ADC inputs happens via dedicated IP blocks in the FPGA fabric.  This also provides the gigabit transceivers necessary to communicate to the AD9371’s&trade; JESD204B-capable DAC and ADC.
 
-A wired Ethernet connection between the FPGA and the host PC is used to transfer the data to and from the host IIO Oscilloscope&trade; application and the Linux OS running on the NIOS-II&trade; processor in the FPGA. 
+A wired Ethernet connection between the FPGA and the host PC is used to transfer the data to and from the host IIO Oscilloscope&trade; application and the Linux OS running on the Arria-10 SoC&trade; HPS in the FPGA. 
  
 The data sent out from the FPGA to the DAC is supplied from one of two sources: the FPGA can either create a digital sine wave internally via its _Direct Digital Synthesizer block (DDS)_, or read in an externally supplied data file.  From here the digital data is packaged and sent to the JESD204B IP block inside the FPGA, where it is configured per the JESD204B standard. The serialized data is then transmitted to the DAC over an _FPGA Mezzanine Card_ (FMC) connection on two 6.144 Gbps channels. Once the data has been received and decoded by the JESD204B DAC, the analog signals are sent to a pair of RF SMA connectors; this is defined as the _transmit path_.
 
