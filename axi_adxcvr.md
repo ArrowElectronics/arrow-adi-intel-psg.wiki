@@ -55,7 +55,7 @@ The AXI_ADXCVR is a transceiver core used to implement a JESD204B device link. T
 
 ### Software Guidelines
 
-The system must have active DRP and reference clocks before any software access. The software is expected to write necessary control parameters to LPM_DFE_N, RATE, SYSCLK_SEL, OUTCLK_SEL register bits and then set RESETN bit to 0x1. After which monitor the STATUS bit to be set. There are no other requirements for initialization.
+The system must have active reference clocks before any software access. The software is expected to set RESETN bit to 0x1. After which monitor the UP_READY bit to be set. There are no other requirements for initialization.
 
 
 
