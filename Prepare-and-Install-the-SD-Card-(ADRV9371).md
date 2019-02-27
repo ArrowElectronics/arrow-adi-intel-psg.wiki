@@ -44,7 +44,7 @@ This can be done with a Linux or Windows host. Both sets of instructions are lis
 
 6. Press the _Write_ button
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/win32diskimager.jpg" />
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/win32diskimager.jpg" hspace="40"/>
 
 <br><br>  
   
