@@ -38,6 +38,7 @@ To form a complete JESD204B transmit logic device it has to be combined with a [
 
 <br></br>
 
+<!-- The following section does not match Verilog code 
 ## Signal and Interface Pins
 
 | Name | Type | Description |
@@ -53,6 +54,8 @@ To form a complete JESD204B transmit logic device it has to be combined with a [
 | ___TX_PHYn___ | JESD204B transmit PHY interface | n-th lane of the JESD204B interface (__0 \<\= n < NUM_LANES__). |
 
 <br></br>
+
+-->
 
 ## Register Map
 
