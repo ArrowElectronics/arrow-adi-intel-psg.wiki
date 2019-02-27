@@ -15,6 +15,15 @@ To form a complete JESD204B receive logic device it has to be combined with a [P
   * Low Latency
   * Independent per lane enable/disable
 
+## Files
+
+| Name | Description |
+| --- | --- |
+| axi_jesd204_rx.v | Verilog source for the peripheral |
+| jesd204_up_common.v | Verilog source for the peripheral |
+| jesd204_up_sysref.v | Verilog source for the peripheral |
+| jesd204_up_rx.v | Verilog source for the peripheral |
+| up_axi.v | Verilog source for the peripheral |
 
 
 ## Block Diagram
@@ -26,9 +35,9 @@ To form a complete JESD204B receive logic device it has to be combined with a [P
 | Name | Description | Default |
 | --- | --- |:---:|
 | ___ID___ | Instance identification number. | 0 |
-| ___NUM_LANES___ | Maximum number of lanes supported by the peripheral. | 1 |
-| ___NUM_LINKS___ | Maximum number of links supported by the peripheral. | 1 |
+| ___NUM_LANES___ | Maximum number of lanes supported by the peripheral. | 4 |
 
+<!--  The foloowing section does not match Verilog code
 ## Signal and Interface Pins
 
 | Name | Type | Description |
@@ -45,6 +54,8 @@ To form a complete JESD204B receive logic device it has to be combined with a [P
 | ___phy_en_char_align___ | Output | Enable transceiver character alignment. |
 | ___phy_ready___ | Input | Transceiver status. |
 
+-->
+
 ## Register Map
 
 | Address | Name | Type | Reset Value | Description |
@@ -55,16 +66,13 @@ To form a complete JESD204B receive logic device it has to be combined with a [P
 |  |    [7:0]| VERSION_PATCH | RO | 0x61 |
 | __0x004__ | __PERIPHERAL_ID__ | __RO__ | __0x????????__ | __Value of the ___ID___ configuration parameter.__ |
 | __0x008__ | __SCRATCH__ | __RW__ | __0x00000000__ | __Scratch register.__ |
-| __0x00c__ | __IDENTIFICATION__ | __RO__ | __0x32303454__ | __Peripheral identification ('2', '0', '4', 'T').__ |
+| __0x00c__ | __IDENTIFICATION__ | __RO__ | __0x32303452__ | __Peripheral identification ('2', '0', '4', 'R').__ |
 | __0x010__ | __SYNTH_NUM_LANES__ | __RO__ | __0x????????__ | __Number of supported lanes.__ |
 | __0x014__ | __SYNTH_DATA_PATH_WIDTH__ | __RO__ | __0x00000002__ | __Internal data path width in octets.__ |
-| __0x018__ | __SYNTH_REG_1__ | __RO__ | __0x????????__ | __Core description register.__ |
-|  |  [31:8]| Reserved | RO | 0x0000 |
-|  |  [ 7:0]| NUM_LINKS | RO | 0x?? | Maximum supported links |
 | __0x040__ | __SYNTH_ELASTIC_BUFFER_SIZE__ | __RO__ | __0x00000100__ | __Elastic buffer size in octets.__ |
 | __0x080__ | __IRQ_ENABLE__ | __RW__ | __0x00000000__ | __Interrupt enable.__ |
-| __0x084__ | __IRQ_PENDING__ | __RW1C-V__ | __0x00000000__ | __Pending and enabled interrupts.__ |
-| __0x088__ | __IRQ_SOURCE__ | __RW1C-V__ | __0x00000000__ | __Pending interrupts.__ |
+| __0x084__ | __IRQ_PENDING__ | __RW1C-V__ | __0x00000000__ | __Clear Pending interrupts.__ |
+| __0x088__ | __IRQ_SOURCE__ | __RO__ | __0x00000000__ | __Pending interrupts.__ |
 | __0x0c0__ | __LINK_DISABLE__ | __RW__ | __0x00000001__ | __JESD204B link disable.__ |
 |  |   [31:1]| Reserved | RO | 0x00 | |
 |  |      [0]| LINK_DISABLE | RW | 0x1 | 0 = Enable link, 1 = Disable link. |
@@ -78,42 +86,33 @@ To form a complete JESD204B receive logic device it has to be combined with a [P
 |  |      [0]| SYSREF_DISABLE | RW | 0x0 | Enable/Disable SYSREF handling. |
 | __0x104__ | __SYSREF_LMFC_OFFSET__ | __RW__ | __0x00000000__ | __SYSREF LMFC offset__ |
 |  |  [31:10]| Reserved | RO | 0x00 | |
-|  |    [9:0]| SYSREF_LMFC_OFFSET | RW | 0x00 | Offset between SYSREF event and internal LMFC event in octets. |
+|  |    [9:2]| SYSREF_LMFC_OFFSET | RW | 0x00 | Offset between SYSREF event and internal LMFC event in octets. |
+|  |    [1:0]| Reserved | RO | 0x00 | |
 | __0x108__ | __SYSREF_STATUS__ | __RW1C-V__ | __0x00000000__ | __SYSREF statu__s |
 |  |   [31:2]| Reserved | RO | 0x00 | |
 |  |      [1]| SYSREF_ALIGNMENT_ERROR | RW1C-V| 0x0 | Indicates that an external SYSREF event has been observed that was unaligned to a previously observed event. |
 |  |      [0]| SYSREF_DETECTED | RW1C-V| 0x0 | Indicates that an external SYSREF event has been observed. |
 | __0x200__ | __LANES_DISABLE__ | __RW__ | __0x00000000__ | __Enabled/Disabled lanes.__ |
-|  |      [n]| LANE_DISABLEn | RW | 0x0 | Enable/Disable n-th lane (0 = enabled, 1 = disabled). |
-|  |      ...| | | | |
+|  |      [3]| LANE_DISABLE3 | RW | 0x0 | Enable/Disable fourth lane (0 = enabled, 1 = disabled). |
+|  |      [2]| LANE_DISABLE2 | RW | 0x0 | Enable/Disable third lane (0 = enabled, 1 = disabled). |
 |  |      [1]| LANE_DISABLE1 | RW | 0x0 | Enable/Disable second lane (0 = enabled, 1 = disabled). |
 |  |      [0]| LANE_DISABLE0 | RW | 0x0 | Enable/Disable first lane (0 = enabled, 1 = disabled). |
 | __0x210__ | __LINK_CONF0__ | __RW__ | __0x00000003__ | __JESD204B link configuration.__ |
-|  |  [31:19]| Reserved | RO | 0x00 | |
-|  |  [18:16]| OCTETS_PER_FRAME | RW | 0x00 | Number of octets per frame - 1 (''F''). |
-|  |   [15:8]| Reserved | RO | 0x00 | |
-|  |    [7:0]| OCTETS_PER_MULTIFRAME | RW | 0x03 | Number of octets per multi-frame - 1 (''K'' x ''F''). |
+|  |  [31:24]| Reserved | RO | 0x00 | |
+|  |  [23:16]| OCTETS_PER_FRAME | RW | 0x00 | Number of octets per frame - 1 (__F__). |
+|  |   [15:10]| Reserved | RO | 0x00 | |
+|  |    [9:2]| OCTETS_PER_MULTIFRAME | RW | 0x03 | Number of octets per multi-frame - 1 (__K__ x __F__). |
+|  |    [1:0]| Reserved | RO | 0x00 | |
 | __0x214__ | __LINK_CONF1__ | __RW__ | __0x00000000__ | __JESD204B link configuration.__ |
 |  |   [31:2]| Reserved | RO | 0x0 | |
 |  |      [1]| CHAR_REPLACEMENT_DISABLE | RW | 0x0 | Enable/Disable user data alignment character replacement (0 = enabled, 1 = disabled). |
 |  |      [0]| DESCRAMBLER_DISABLE | RW | 0x0 | Enable/Disable user data descrambling (0 = enabled, 1 = disabled). |
-| __0x218__ | __MULTI_LINK_DISABLE__ | __RW__ | __0x00000000__ | __Enable/Disable links in case of a multi-link architecture.__ |
-|  |      [n]| LINK_DISABLEn | RW | 0x0 | Enable/Disable n-th link (0 = enabled, 1 = disabled). |
-|  |      ...| | | | |
-|  |      [1]| LINK_DISABLE1 | RW | 0x0 | Enable/Disable second link (0 = enabled, 1 = disabled). |
-|  |      [0]| LINK_DISABLE0 | RW | 0x0 | Enable/Disable first link (0 = enabled, 1 = disabled). |
 | __0x240__ | __LINK_CONF2__ | __RW__ | __0x00000000__ | __JESD204B link configuration.__ |
 |  |  [31:17]| Reserved | RO | 0x0 | |
 |  |     [16]| BUFFER_EARLY_RELEASE | RW | 0x0 | Elastic buffer release point. |
-|  |  [15:12]| Reserved | RO | 0x0 | |
-|  |   [11:0]| BUFFER_DEALY | RW | 0x0 | Buffer release opportunity offset from LMFC. |
-| __0x244__ | __LINK_CONF3__ | __RW__ | __0x00000000__ | __JESD204B error statistics configuration.__ |
-|  |  [31:11]| Reserved | RO | 0x0 | |
-|  |     [10]| MASK_UNEXPECTEDK | RW | 0x0 | If set, unexpected k errors are not counted|
-|  |      [9]| MASK_NOTINTABLE  | RW | 0x0 | If set, not in table errors are not counted|
-|  |      [8]| MASK_DISPERR     | RW | 0x0 | If set, disparity errors are not counted|
-|  |    [7:1]| Reserved          | RO | 0x0 | |
-|  |      [0]| RESET_COUNTER | RW | 0x0 | If set, resets the error counter |
+|  |  [15:10]| Reserved | RO | 0x0 | |
+|  |   [9:2]| BUFFER_DEALY | RW | 0x0 | Buffer release opportunity offset from LMFC. |
+|  |   [1:0]| Reserved | RO | 0x0 | |
 | __0x280__ | __LINK_STATUS__ | __RO-V__ | __0x00000000__ | __JESD204B link status.__ |
 |  |   [31:2]| Reserved | RO | 0x00 | |
 |  |    [1:0]| STATUS_STATE | RO-V | 0x00 | State of the [[#link_state_machine|link state machine]]. (0 = RESET, 1 = WAIT_FOR_PHY, 2 = CGS, 3 = SYNCHRONIZED) |
@@ -286,7 +285,7 @@ Both the transmitter as well as receiver device on the JESD204B link need to be 
 
 The __LINK_CONF2__ register controls the behavior of elastic buffer. The __BUFFER_EARLY_RELEASE__ (__[16]__) bit configures when the data is released from the elastic buffer to the RX_DATA port. If the bit is set to 0 the data will be released at the earliest configured release point after all lanes are ready. When the bit is set to 1 the data will be released as soon as all lanes are ready. The former gives deterministic latency and is required for subclass 1 operation, the later gives minimum latency.
 
-The __BUFFER_DELAY__ (__[11:0]__) field allows to configure the buffer release opportunity point relative to the local-multi frame-clock (LMFC). A setting of 0 indicates that the release opportunity is aligned to the LMFC edge. A setting of X indicates that it trails the LMFC edge by X octets.
+The __BUFFER_DELAY__ (__[9:2]__) field allows to configure the buffer release opportunity point relative to the local-multi frame-clock (LMFC). A setting of 0 indicates that the release opportunity is aligned to the LMFC edge. A setting of X indicates that it trails the LMFC edge by X octets.
 
 <p align="center"><img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/jesd204_rx_buffer_delay_timing.png" ></p>
 
