@@ -19,8 +19,11 @@ To form a complete JESD204B transmit logic device it has to be combined with a [
 
 | Name | Description |
 | --- | --- |
-| axi_jesd204_tx.v | Verilog dource for the peripheral |
-|axi_jesd204_tx_ip.tcl | TCL script to generate the Vivado IP-integrator project for the peripheral |
+| axi_jesd204_tx.v | Verilog source for the peripheral |
+| jesd204_up_common.v | Verilog source for the peripheral |
+| jesd204_up_sysref.v | Verilog source for the peripheral |
+| jesd204_up_tx.v | Verilog source for the peripheral |
+| up_axi.v | Verilog source for the peripheral |
 
 ## Block Diagram
 
@@ -31,8 +34,7 @@ To form a complete JESD204B transmit logic device it has to be combined with a [
 | Name | Description | Default |
 | --- | --- |:---:|
 | ___ID___ | Instance identification number. | 0 |
-| ___NUM_LANES___ | Maximum number of lanes supported by the peripheral. | 1 |
-| ___NUM_LINKS___ | Maximum number of links supported by the peripheral. | 1 |
+| ___NUM_LANES___ | Maximum number of lanes supported by the peripheral. | 4 |
 
 <br></br>
 
@@ -63,14 +65,11 @@ To form a complete JESD204B transmit logic device it has to be combined with a [
 | __0x004__ | | __PERIPHERAL_ID__ | __RO__ | __0x????????__ | __Value of the __ID__ configuration parameter.__ |
 | __0x008__ | | __SCRATCH__ | __RW__ | __0x00000000__ | __Scratch register.__ |
 | __0x00c__ | | __IDENTIFICATION__ | __RO__ | __0x32303454__ | __Peripheral identification ('2', '0', '4', 'T').__ |
-| __0x010__ | | __SYNTH_NUM_LANES__ | __RO__ | __0x????????__ | __Number of supported lanes.__ |
+| __0x010__ | | __SYNTH_NUM_LANES__ | __RO__ | __0x00000004__ | __Number of supported lanes.__ |
 | __0x014__ | | __SYNTH_DATA_PATH_WIDTH__ | __RO__ | __0x00000002__ | __Internal data path width in octets.__ |
-| __0x018__ | | __SYNTH_REG_1__ | __RO__ | __0x????????__ | __Core description register.__ |
-|  |  [31:8]| Reserved | RO | 0x0000 |
-|  |  [ 7:0]| NUM_LINKS | RO | 0x?? | Maximum supported links |
 | __0x080__ | | __IRQ_ENABLE__ | __RW__ | __0x00000000__ | __Interrupt enable.__ |
-| __0x084__ | | __IRQ_PENDING__ | __RW1C-V__ | __0x00000000__ | __Pending and enabled interrupts.__ |
-| __0x088__ | | __IRQ_SOURCE__ | __RW1C-V__ | __0x00000000__ | __Pending interrupts.__ |
+| __0x084__ | | __IRQ_PENDING__ | __RW1C-V__ | __0x00000000__ | __Clear Pending interrupts.__ |
+| __0x088__ | | __IRQ_SOURCE__ | __RO__ | __0x00000000__ | __Pending interrupts.__ |
 | __0x0c0__ | | __LINK_DISABLE__ | __RW__ | __0x00000001__ | __JESD204B link disable.__ |
 |  |   [31:1]| Reserved | RO | 0x00 | |
 |  |      [0]| LINK_DISABLE | RW | 0x1 | 0 = Enable link, 1 = Disable link. |
@@ -79,35 +78,35 @@ To form a complete JESD204B transmit logic device it has to be combined with a [
 |  |      [1]| EXTERNAL_RESET | RO | 0x? | 0 = External reset de-asserted, 1 = External reset asserted. |
 |  |      [0]| LINK_STATE | RW-V | 0x1 | 0 = Link enabled, 1 = Link disabled. |
 | __0x0c8__ | | __LINK_CLK_FREQ__ | __RO-V__ | __0x????????__ | __Ratio of the _device_clk_ frequency relative to the _s_axi_aclk_. Format is 16.16.__ |
+|  |   [31:21]| Reserved | RO | 0x00 | |
+|  |   [20:0]| LINK CLK FREQ | RO | 0x??????  | Only bits 20:0 are used |
 | __0x100__ | | __SYSREF_CONF__ | __RW__ | __0x00000000__ | __SYSREF configuration__ |
-|  |   [31:1]| Reserved | RO | 0x00 | |
+|  |   [31:2]| Reserved | RO | 0x00 | |
+|  |      [1]| ONE SHOT | RW | 0x0 | Enable/Disable SYSREF handling. |
 |  |      [0]| SYSREF_DISABLE | RW | 0x0 | Enable/Disable SYSREF handling. |
 | __0x104__ | | __SYSREF_LMFC_OFFSET__ | __RW__ | __0x00000000__ | __SYSREF LMFC offset__ |
 |  |  [31:10]| Reserved | RO | 0x00 | |
-|  |    [9:0]| SYSREF_LMFC_OFFSET | RW | 0x00 | Offset between SYSREF event and internal LMFC event in octets. |
+|  |    [9:2]| SYSREF_LMFC_OFFSET | RW | 0x00 | Offset between SYSREF event and internal LMFC event in octets. |
+|  |    [1:0]| Reserved | RO | 0x00 | |
 | __0x108__ | |__SYSREF_STATUS__ | __RW1C-V__ | __0x00000000__ | __SYSREF status__ |
 |  |   [31:2]| Reserved | RO | 0x00 | |
 |  |      [1]| SYSREF_ALIGNMENT_ERROR | RW1C-V| 0x0 | Indicates that an external SYSREF event has been observed that was unaligned to a previously observed event. |
 |  |      [0]| SYSREF_DETECTED | RW1C-V| 0x0 | Indicates that an external SYSREF event has been observed. |
 | __0x200__ | |__LANES_DISABLE__ | __RW__ | __0x00000000__ | __Enabled/Disabled lanes.__ |
-|  |      [n]| LANE_DISABLEn | RW | 0x0 | Enable/Disable n-th lane (0 = enabled, 1 = disabled). |
-|  |      ...| | | | |
+|  |      [3]| LANE_DISABLE3 | RW | 0x0 | Enable/Disable fourth lane (0 = enabled, 1 = disabled). |
+|  |      [2]| LANE_DISABLE2 | RW | 0x0 | Enable/Disable third lane (0 = enabled, 1 = disabled). |
 |  |      [1]| LANE_DISABLE1 | RW | 0x0 | Enable/Disable second lane (0 = enabled, 1 = disabled). |
 |  |      [0]| LANE_DISABLE0 | RW | 0x0 | Enable/Disable first lane (0 = enabled, 1 = disabled). |
 | __0x210__ | |__LINK_CONF0__ | __RW__ | __0x00000003__ | __JESD204B link configuration.__ |
-|  |  [31:19]| Reserved | RO | 0x00 | |
-|  |  [18:16]| OCTETS_PER_FRAME | RW | 0x00 | Number of octets per frame - 1 (__F__). |
-|  |   [15:8]| Reserved | RO | 0x00 | |
-|  |    [8:0]| OCTETS_PER_MULTIFRAME | RW | 0x03 | Number of octets per multi-frame - 1 (__K__ x __F__). |
+|  |  [31:24]| Reserved | RO | 0x00 | |
+|  |  [23:16]| OCTETS_PER_FRAME | RW | 0x00 | Number of octets per frame - 1 (__F__). |
+|  |   [15:10]| Reserved | RO | 0x00 | |
+|  |    [9:2]| OCTETS_PER_MULTIFRAME | RW | 0x03 | Number of octets per multi-frame - 1 (__K__ x __F__). |
+|  |    [1:0]| Reserved | RO | 0x00 | |
 | __0x214__ | |__LINK_CONF1__ | __RW__ | __0x00000000__ | __JESD204B link configuration.__ |
 |  |   [31:2]| Reserved | RO | 0x0 | |
 |  |      [1]| CHAR_REPLACEMENT_DISABLE | RW | 0x0 | Enable/Disable user data alignment character replacement (0 = enabled, 1 = disabled). |
 |  |      [0]| SCRAMBLER_DISABLE | RW | 0x0 | Enable/Disable user data scrambling (0 = enabled, 1 = disabled). |
-| __0x218__ | |__MULTI_LINK_DISABLE__ | __RW__ | __0x00000000__ | __Enable/Disable links in case of a multi-link architecture.__ |
-|  |      [n]| LINK_DISABLEn | RW | 0x0 | Enable/Disable n-th link (0 = enabled, 1 = disabled). |
-|  |      ...| | | | |
-|  |      [1]| LINK_DISABLE1 | RW | 0x0 | Enable/Disable second link (0 = enabled, 1 = disabled). |
-|  |      [0]| LINK_DISABLE0 | RW | 0x0 | Enable/Disable first link (0 = enabled, 1 = disabled). |
 | __0x240__ | |__LINK_CONF2__ | __RW__ | __0x00000000__ | __JESD204B link configuration.__ |
 |  |   [31:3]| Reserved | RO | 0x0 | |
 |  |      [2]| SKIP_ILAS | RW | 0x0 | Skip ILAS sequence during link startup. |
@@ -120,8 +119,8 @@ To form a complete JESD204B transmit logic device it has to be combined with a [
 |  |   [31:1]| Reserved | RO | 0x0 | 
 |  |      [0]| MANUAL_SYNC_REQUEST | W1S | 0x0 | Trigger manual synchronization request. |
 | __0x280__ | |__LINK_STATUS__ | __RO-V__ | __0x00000000__ | __JESD204B link status.__ |
-|  |   [31:12]| Reserved | RO | 0x00 | |
-|  |   [11:4]| STATUS_SYNC | RO-V | 0x?? | Raw state of the external SYNC~ signals. |
+|  |   [31:5]| Reserved | RO | 0x00 | |
+|  |      [4]| STATUS_SYNC | RO-V | 0x?? | Raw state of the external SYNC pin. |
 |  |    [3:2]| Reserved | RO | 0x00 | | 
 |  |    [1:0]| STATUS_STATE | RO-V | 0x00 | State of the [link state machine](#link_state_machine). (0 = WAIT, 1 = CGS, 2 = ILAS, 3 = DATA) |
 | __0x310 + (0x20 * n)__ | |__LANEn_ILAS0__ | __RW__ | __0x00000000__ | __ILAS config data for the n-th lane.__ |
@@ -137,7 +136,7 @@ To form a complete JESD204B transmit logic device it has to be combined with a [
 |  |  [14:13]| Reserved | RO | 0x0 | |
 |  |   [12:8]| L | RW | 0x00 | L (Number of lanes) field of the ILAS config sequence. |
 |  |    [7:5]| Reserved | RO | 0x0 | |
-|  |    [4:0]| LID | RW | 0x00 | LID (Lane ID) field of the ILAS config sequence |
+|  |    [4:0]| LID | RW | 0x00 | LID (Lane ID n) field of the ILAS config sequence |
 | __0x318 + (0x20 * n)__ | |__LANEn_ILAS2__ | __RW__ | __0x00000000__ | __ILAS config data for the n-th lane.__ |
 |  |  [31:29]| JESDV | RW | 0x0 | JESDV (JESD204 version) field of the ILAS config sequence. |
 |  |  [28:24]| S | RW | 0x00 | S (Samples per frame) field of the ILAS config sequence. |
