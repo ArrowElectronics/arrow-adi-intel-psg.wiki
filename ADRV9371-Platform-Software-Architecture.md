@@ -2,12 +2,12 @@
 
 ### Introduction
 
-The mitysom a10 SoC FPGA module has dual core Cortex-A9 processors that delivers 5000 DMIPS of performance.
+The MitySOM-A10S&trade; SoC FPGA module has dual core Cortex-A9&trade; processors that delivers 5000 DMIPS of performance.
 The 9371 reference platform runs embedded linux on this platform. linux provides a rich set of infrastructure for netorking, file access and system management. In addition it is a widely supported platform and grants the developer access to a library of system services and existing applications.
 
 User space applications, typically do not directly access hardware. This is done via system calls to drivers running in kernel space. The Industrial Input/Output (IIO) framework is used to support access to ADC and DAC devices from within a linux user space application. Analog Devices Inc. has created IIO device drivers to support many of their devices including the AD9371. 
 
-## IIO architecture
+### IIO architecture
 
 The following [presentation] provides an overview of the IIO framework. An associated lecture can be viewed for more detail.
 
