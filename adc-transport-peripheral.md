@@ -64,7 +64,10 @@ The register map of the core contains instances of several generic register maps
 | --- | --- | --- | --- | --- | --- |
 |DWORD |BYTE |  |  |  |  |
 |__0x0000__ |__0x0000__ |__BASE__ | | | __See the [Base (common to all cores)](#base-common-to-all-cores) table for more detail__ |
-|__0x0110__ |__0x0440__ |__ADC CHANNELS__ | | | __See the [ADC Channel](#adc-channel-axi_ad9371_rx_channel_n) table for more detail__ |
+|__0x0100__ |__0x0400__ |__ADC CHANNEL 0__ | | | __See the [ADC Channel](#adc-channel-axi_ad9371_rx_channel_n) table for more detail__ |
+|__0x0110__ |__0x0440__ |__ADC CHANNEL 1__ | | | __See the [ADC Channel](#adc-channel-axi_ad9371_rx_channel_n) table for more detail__ |
+|__0x0120__ |__0x0480__ |__ADC CHANNEL 2__ | | | __See the [ADC Channel](#adc-channel-axi_ad9371_rx_channel_n) table for more detail__ |
+|__0x0130__ |__0x04C0__ |__ADC CHANNEL 3__ | | | __See the [ADC Channel](#adc-channel-axi_ad9371_rx_channel_n) table for more detail__ |
 
 #### Base (common to all cores)
 
