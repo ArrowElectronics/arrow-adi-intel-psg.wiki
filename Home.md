@@ -36,7 +36,9 @@ Example designs include:
 Each platform is provided with a unique Quick Start Guide ensuring a good Out-of-Box experience. Complete example design source code is provided in repositories. This includes source for Linux and FPGA HDL code. 
 
 All examples are based on original content provided by Analog Devices&trade; and Intel PSG&trade;. 
-### [Return to Table of Contents](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki#Table-of-Contents)
+
+#### [Return to Table of Contents](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki#Table-of-Contents)
+
 ## Platforms
 The following platforms are available
 
