@@ -14,9 +14,10 @@ The peripheral can be configured at runtime through a AXI4-Lite memory mapped re
   * Runtime re-configurability through memory-mapped register interface (AXI4-Lite)
 
 ## Files
-
 [up_adc_common.v]
+
 [axi_ad9371_rx_channel.v]
+
 [axi_ad9371_rx.v]
 
 
@@ -30,12 +31,7 @@ The peripheral can be configured at runtime through a AXI4-Lite memory mapped re
 | Name | Description | Default |
 | --- | --- |:---:|
 | ___ID___ | Instance identification number. | 0 |
-| ___NUM_LANES___ | Number of lanes supported by the peripheral.\\ Equivalent to JESD204 ___L___ parameter. | 4 |
-| ___NUM_CHANNELS___ | Number of converters supported by the peripheral.\\ Equivalent to JESD204 ___M___ parameter.| 2 |
-| ___SAMPLES_PER_FRAME___ | Number of samples per frame.\\ Equivalent to JESD204 ___S___ parameter.  | 1 |
-| ___CONVERTER_RESOLUTION___ | Resolution of the converter.\\ Equivalent to JESD204 ___N___ parameter.  | 16 |
-| ___BITS_PER_SAMPLE___ | Number of bits per sample.\\ Equivalent to JESD204 ___NP___ parameter.  | 16 |
-| ___OCTETS_PER_BEAT___ | Number of bytes per beat for each link.  | 4 |
+| ___ADC_DATAPATH_DISABLE___ | ADC data path disabled | 0 |
 
 ## Signal and Interface Pins
 
@@ -48,10 +44,23 @@ The peripheral can be configured at runtime through a AXI4-Lite memory mapped re
 | ___link_clk___ | Clock | [Device clock](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/jesd204b-glossary#clocks) for the JESD204B interface. Must be line clock / 40 for correct operation. |
 | ___LINK_DATA___ | AXI4-Streaming interface slave | JESD204 link data interface. |
 __Application layer interface__
-| ___enable___ | Output | Channel enable indicator. |
-| ___adc_valid___ | Output | Qualifier signal for each channel.  Always '1'. |
-| ___adc_data___ | Output | Raw application layer data, every channel concatenated.  |
+| ___adc_clk___ | Input| ADC Clock. |
+| ___adc_data___ | Input| Raw application layer data, every channel concatenated.  |
 | ___adc_dovf___ | Input  | Application layer overflow. |
+| ___adc_dunf___ | Input  | Application layer underflow. |
+| ___adc_rst___ | Output | Reset to the ADC |
+| ___adc_enable_i0___ | Output | ADC I-Channel 0 enable indicator. |
+| ___adc_valid_i0___ | Output | ADC I-Channel 0 data valid indicator (Always '1'). |
+| ___adc_data_i0___ | Output | ADC I-Channel 0 data. |
+| ___adc_enable_q0___ | Output | ADC Q-Channel 0 enable indicator. |
+| ___adc_valid_q0___ | Output | ADC Q-Channel 0 data valid indicator (Always '1'). |
+| ___adc_data_q0___ | Output | ADC Q-Channel 0 data. |
+| ___adc_enable_i1___ | Output | ADC I-Channel 1 enable indicator. |
+| ___adc_valid_i1___ | Output | ADC I-Channel 1 data valid indicator (Always '1'). |
+| ___adc_data_i1___ | Output | ADC I-Channel 1 data. |
+| ___adc_enable_q1___ | Output | ADC Q-Channel 1 enable indicator. |
+| ___adc_valid_q1___ | Output | ADC Q-Channel 1 data valid indicator (Always '1'). |
+| ___adc_data_q1___ | Output | ADC Q-Channel 1 data. |
 
 The S_AXI interface is synchronous to the s_axi_aclk clock. All other signals and interfaces are synchronous to the device_clk clock.
 
