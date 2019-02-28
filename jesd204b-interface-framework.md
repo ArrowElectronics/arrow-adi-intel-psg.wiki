@@ -154,7 +154,7 @@ Interfaces are a well-defined collection of wires that are used to communicate b
 
 #### [Next- IIO Oscilloscope](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/iio-oscilloscope)
 #### [Return to Table of Contents](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki#Table-of-Contents)
-#### [Return to Arrow High-Speed Converter Platforms](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki)__
+#### [Return to Arrow High-Speed Converter Platforms](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki#arrow-high-speed-converter-platforms-featuring-technology-from-analog-devices--intel-psg)
 
 <br>  
 
