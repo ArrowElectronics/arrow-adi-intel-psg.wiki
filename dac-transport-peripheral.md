@@ -69,7 +69,6 @@ The register map of the core contains instances of several generic register maps
 | --- | --- | --- | --- |
 |DWORD |BYTE |  |  |
 |__0x0000__ |__0x0000__ |__BASE__ | __See the [Base (common to all cores)](#base-common-to-all-cores) table for more detail__ |
-|__0x0010__ |__0x0040__ |__DAC COMMON__ | __See the [DAC Common](#base-dac-common-axi_ad) table for more detail__ |
 |__0x0100__ |__0x0400__ |__DAC CHANNELS__ | __See the [DAC Channel](#dac-channel-axi_ad) table for more detail__ |
 
 #### Base (common to all cores)
