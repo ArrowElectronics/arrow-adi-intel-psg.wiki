@@ -7,6 +7,16 @@ The ADRV9371 reference platform runs embedded linux on this platform. linux prov
 
 User space applications, typically do not directly access hardware. This is done via system calls to drivers running in kernel space. The Industrial Input/Output (IIO) framework is used to support access to ADC and DAC devices from within a linux user space application. Analog Devices Inc. has created IIO device drivers to support many of their devices including the AD9371. 
 
+## Target boot and device discovery
+
+### Devicetree
+
+### Linux kernel build
+
+
+
+### Boot log
+
 ## The Linux IIO framework 
 
 The reader is encouraged to view the following [presentation]. It provides an overview of the IIO framework. An associated [video] can be viewed for more detail and a deeper understanding.
@@ -34,17 +44,16 @@ A typical Linux User Space application will utilize the Libiio API calls to acce
  *
  **/
 
-
-#include <stdbool.h>
-#include <stdint.h>
-#include <string.h>
-#include <signal.h>
-#include <stdio.h>
+#include &lt;stdbool.h&gt;
+#include &lt;stdint.h&gt;
+#include &lt;string.h&gt;
+#include &lt;signal.h&gt;
+#include &lt;stdio.h&gt;
 
 #ifdef __APPLE__
-#include <iio/iio.h>
+#include &lt;iio/iio.h&gt;
 #else
-#include <iio.h>
+#include &lt;iio.h&gt;
 #endif
 
 /* helper macros */
