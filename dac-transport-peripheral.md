@@ -15,11 +15,9 @@ The peripheral can be configured at runtime through a AXI4-Lite memory mapped re
 
 ## Files
 
-[axi_ad9371_tx.v]()
-
-[up_dac_common]()
-
-[axi_ad9371_tx_channel.v]()
+axi_ad9371_tx.v \
+up_dac_common \
+axi_ad9371_tx_channel.v
 
 ## Block Diagram
 
@@ -72,7 +70,6 @@ The register map of the core contains instances of several generic register maps
 |DWORD |BYTE |  |  |
 |__0x0000__ |__0x0000__ |__BASE__ | __See the [Base (common to all cores)](#base-common-to-all-cores) table for more detail__ |
 |__0x0010__ |__0x0040__ |__DAC COMMON__ | __See the [DAC Common](#base-dac-common-axi_ad) table for more detail__ |
-|__0x0080__ |__0x0200__ |__DAC TPL__ | __See the [JESD TPL](#jesd-tpl-up_tpl_common) table for more detail__ |
 |__0x0100__ |__0x0400__ |__DAC CHANNELS__ | __See the [DAC Channel](#dac-channel-axi_ad) table for more detail__ |
 
 #### Base (common to all cores)
@@ -80,31 +77,16 @@ The register map of the core contains instances of several generic register maps
 | Address | Bits | Name | Type | Default | Description |
 | --- | --- | --- | --- | --- | --- |
 | DWORD | BYTE |
-| __0x0000__ | __0x0000__ | __REG_VERSION__ ||| __Version and Scratch Registers__
-|| [31:0] | VERSION[31:0] | RO | 0x00000000 | Version number. Unique to all cores.
-| __0x0001__ | __0x0004__ | __REG_ID__ ||| __Version and Scratch Registers__
+| __0x0000__ | __0x0000__ | __REG_VERSION__ ||| __Version Register__
+|| [31:0] | VERSION[31:0] | RO | 0x00090062 | Version number. Unique to all cores.
+| __0x0001__ | __0x0004__ | __REG_ID__ ||| __ID Register__
 || [31:0] | ID[31:0] | RO | 0x00000000 | Instance identifier number.
-| __0x0002__ | __0x0008__ | __REG_SCRATCH__ ||| __Version and Scratch Registers__
+| __0x0002__ | __0x0008__ | __REG_SCRATCH__ ||| __Scratch Register__
 || [31:0] | SCRATCH[31:0] | RW | 0x00000000 | Scratch register.
-| __0x0003__ | __0x000c__ | __REG_CONFIG__ ||| __Version and Scratch Registers__
-|| [0] | IQCORRECTION_DISABLE | RO | 0x0 | If set, indicates that the IQ Correction module was not implemented. (as a result of a configuration of the IP instance)
-|| [1] | DCFILTER_DISABLE | RO | 0x0 | If set, indicates that the DC Filter module was not implemented. (as a result of a configuration of the IP instance)
-|| [2] | DATAFORMAT_DISABLE | RO | 0x0 | If set, indicates that the Data Format module was not implemented. (as a result of a configuration of the IP instance)
-|| [3] | USERPORTS_DISABLE | RO | 0x0 | If set, indicates that the logic related to the User Data Format (e.g. decimation) was not implemented. (as a result of a configuration of the IP instance)
-|| [4] | MODE_1R1T | RO | 0x0 | If set, indicates that the core was implemented in 1 channel mode. (e.g. refer to AD9361 data sheet)
-|| [5] | DELAY_CONTROL_DISABLE | RO | 0x0 | If set, indicates that the delay control is disabled for this IP. (as a result of a configuration of the IP instance)
-|| [6] | DDS_DISABLE | RO | 0x0 | If set, indicates that the DDS is disabled for this IP. (as a result of a configuration of the IP instance)
-|| [7] | CMOS_OR_LVDS_N | RO | 0x0 | CMOS or LVDS mode is used for the interface. (as a result of a configuration of the IP instance)
-|| [8] | PPS_RECEIVER_ENABLE | RO | 0x0 | If set, indicates the PPS receiver is enabled. (as a result of a configuration of the IP instance)
-|| [9] | SCALECORRECTION_ONLY | RO | 0x0 | If set, indicates that the IQ Correction module implements only scale correction. IQ correction must be enabled. (as a result of a configuration of the IP instance)
+| __0x0003__ | __0x000c__ | __REG_CONFIG__ ||| __Configuration Registers__
+|| [31:0] | CONFIG | RO | 0x00000000 | Configuration of the IP instance)
 | __0x0004__ | __0x0010__ | __REG_PPS_IRQ_MASK__ ||| __PPS Interrupt mask__
 || [0] | PPS_IRQ_MASK | RW | 0x1 | Mask bit for the 1PPS receiver interrupt
-
-#### DAC Common (axi_ad*)
-
-| Address | Bits | Name | Type | Default | Description |
-| --- | --- | --- | ---- | ---- | --- |
-| DWORD | BYTE |
 | __0x0010__ | __0x0040__ | __REG_RSTN__ ||| __DAC Interface Control & Status__
 || [2] | CE_N | RW | 0x0 | Clock enable, default is enabled(0x0). An inverse version of the signal is exported out of the module to control clock enables
 || [1] | MMCM_RSTN | RW | 0x0 | MMCM reset only (required for DRP access). Reset, default is IN-RESET (0x0), software must write 0x1 to bring up the core.
@@ -118,7 +100,7 @@ The register map of the core contains instances of several generic register maps
 || [4] | DATA_FORMAT | RW | 0x0 | Select data format 2's complement (0x0) or offset binary (0x1). NOT-APPLICABLE if DAC_DP_DISABLE is set (0x1).
 || [3:0] | RESERVED[3:0] | NA | 0x00 | Reserved
 | __0x0013__ | __0x004c__ | __REG_RATECNTRL__ ||| __DAC Interface Control & Status__
-|| [7:0] | RATE[7:0] | RW | 0x00 | The effective dac rate (the maximum possible rate is dependent on the interface clock). The samples are generated at 1/RATE of the interface clock.
+|| [15:0] | RATE[15:0] | RW | 0x0000 | The effective dac rate (the maximum possible rate is dependent on the interface clock). The samples are generated at 1/RATE of the interface clock.
 | __0x0014__ | __0x0050__ | __REG_FRAME__ ||| __DAC Interface Control & Status__
 || [0] | FRAME | RW | 0x0 | The use of frame is device specific. Usually setting this bit to 1 generates a FRAME (1 DCI clock period) pulse on the interface. This bit self clears.
 | __0x0015__ | __0x0054__ | __REG_STATUS__ ||| __DAC Interface Control & Status__
@@ -138,9 +120,9 @@ The register map of the core contains instances of several generic register maps
 || [16] | DRP_STATUS | RO | 0x0 | If set indicates busy (access pending). The read data may not be valid if this bit is set (does not include GTX lanes). NOT-APPLICABLE if DRP_DISABLE is set (0x1).
 || [15:0] | RESERVED[15:0] | RO | 0x0000 | Reserved for backwards compatibility
 | __0x001E__ | __0x0078__ | __REG_DRP_WDATA__ ||| __DAC Interface Control & Status__
-|| [15:0] | DRP_WDATA[15:0] | RW | 0x0000 | DRP write data (does not include GTX lanes). NOT-APPLICABLE if DRP_DISABLE is set (0x1).
+|| [31:0] | DRP_WDATA[31:0] | RW | 0x00000000 | DRP write data. NOT-APPLICABLE if DRP_DISABLE is set (0x1).
 | __0x001F__ | __0x007c__ | __REG_DRP_RDATA__ ||| __DAC Interface Control & Status__
-|| [15:0] | DRP_RDATA | RO | 0x0000 | DRP read data (does not include GTX lanes). NOT-APPLICABLE if DRP_DISABLE is set (0x1).
+|| [31:0] | DRP_RDATA | RO | 0x00000000 | DRP read data. NOT-APPLICABLE if DRP_DISABLE is set (0x1).
 | __0x0022__ | __0x0088__ | __REG_UI_STATUS__ ||| __User Interface Status__
 || [1] | UI_OVF | RW1C | 0x0 | User Interface overflow. If set, indicates an overflow occurred during data transfer at the user interface (FIFO interface). Software must write a 0x1 to clear this register bit.
 || [0] | UI_UNF | RW1C | 0x0 | User Interface underflow. If set, indicates an underflow occurred during data transfer at the user interface (FIFO interface). Software must write a 0x1 to clear this register bit.
@@ -150,26 +132,8 @@ The register map of the core contains instances of several generic register maps
 || [31:0] | DAC_GPIO_IN[31:0] | RO | 0x00000000 | This reads auxiliary GPI pins of the DAC core
 | __0x002F__ | __0x00bc__ | __REG_DAC_GPIO_OUT__ ||| __DAC GPIO outputs__
 || [31:0] | DAC_GPIO_OUT[31:0] | RW | 0x00000000 | This controls auxiliary GPO pins of the DAC core NOT-APPLICABLE if GPIO_DISABLE is set (0x1).
-
-#### JESD TPL (up_tpl_common)
-
-| Address | Bits | Name | Type | Default | Description|
-| --- | --- | --- | --- | --- | --- |
-| DWORD | BYTE |
-| __0x00000__ | __0x0000__ | __REG_TPL_CNTRL__ ||| __JESD, TPL Control__
-|| [3:0] | PROFILE_SEL | RW | 0x00 | Selects one of the available deframer/framers from the transport layer. Valid only if PROFILE_NUM > 1.
-| __0x00001__ | __0x0004__ | __REG_TPL_STATUS__ ||| __JESD, TPL Status__
-|| [3:0] | PROFILE_NUM | RO | 0x00 | Number of supported framer/deframer profiles.
-| __0x00010__ | __0x0040__ | __REG_TPL_DESCRIPTOR_1__ ||| __JESD, TPL descriptor for profile__
-|| [7:0] | JESD_M | RO | 0x00 | Converter Count.
-|| [15:8] | JESD_L | RO | 0x00 | Lane Count.
-|| [23:16] | JESD_S | RO | 0x00 | Samples per Converter per Frame.
-|| [7:0] | JESD_F | RO | 0x00 | Octets per Frame per Lane.
-| __0x00011__ | __0x0044__ | __REG_TPL_DESCRIPTOR_2__ ||| __JESD, TPL descriptor for profile__
-|| [7:0] | JESD_N | RO | 0x00 | Converter Resolution.
-|| [15:8] | JESD_NP | RO | 0x00 | Total Number of Bits per Sample.
-| __0x00012__ | __0x0048__ | __REG\_\*__ ||| __Profile 1, similar to registers 0x00010 to 0x00011.__
-| __0x00014__ | __0x0050__ | __REG\_\*__ ||| __Profile 2, similar to registers 0x00010 to 0x00011.__
+| __0x0040__ | __0x0100__ | __UP_TIMER__ ||| __Loadable Counter that counts down__
+|| [31:0] | UP_TIMER[31:0] | RW | 0x00000000 | 
 
 #### DAC Channel (axi_ad*)
 
