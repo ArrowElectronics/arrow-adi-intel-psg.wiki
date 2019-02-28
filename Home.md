@@ -37,8 +37,6 @@ Each platform is provided with a unique Quick Start Guide ensuring a good Out-of
 
 All examples are based on original content provided by Analog Devices&trade; and Intel PSG&trade;. 
 
-#### [Return to Table of Contents](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki#Table-of-Contents)
-
 ## Platforms
 The following platforms are available
 
@@ -53,6 +51,9 @@ The following platforms are available
 ## Terms of Use
 -->
   
+#### [Next-JESD204B Interface Framework](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/jesd204b-interface-framework)
+#### [Return to Table of Contents](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki#Table-of-Contents)
+
   
 <br><br>  
 
