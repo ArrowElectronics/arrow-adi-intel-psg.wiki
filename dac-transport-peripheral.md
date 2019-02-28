@@ -16,7 +16,10 @@ The peripheral can be configured at runtime through a AXI4-Lite memory mapped re
 ## Files
 
 axi_ad9371_tx.v \
-up_dac_common \
+up_dac_common.v \
+up_dac_channel.v \
+ad_iqcor.v \
+ad_dds.v \
 axi_ad9371_tx_channel.v
 
 ## Block Diagram
@@ -69,7 +72,10 @@ The register map of the core contains instances of several generic register maps
 | --- | --- | --- | --- |
 |DWORD |BYTE |  |  |
 |__0x0000__ |__0x0000__ |__BASE__ | __See the [Base (common to all cores)](#base-common-to-all-cores) table for more detail__ |
-|__0x0100__ |__0x0400__ |__DAC CHANNELS__ | __See the [DAC Channel](#dac-channel-axi_adad9371_tx_channel_n) table for more detail__ |
+|__0x0100__ |__0x0400__ |__DAC CHANNELS 0__ | __See the [DAC Channel](#dac-channel-axi_adad9371_tx_channel_n) table for more detail__ |
+|__0x0110__ |__0x0440__ |__DAC CHANNELS 1__ | __See the [DAC Channel](#dac-channel-axi_adad9371_tx_channel_n) table for more detail__ |
+|__0x0120__ |__0x0440__ |__DAC CHANNELS 2__ | __See the [DAC Channel](#dac-channel-axi_adad9371_tx_channel_n) table for more detail__ |
+|__0x0130__ |__0x04c0__ |__DAC CHANNELS 3__ | __See the [DAC Channel](#dac-channel-axi_adad9371_tx_channel_n) table for more detail__ |
 
 #### Base (common to all cores)
 
@@ -172,9 +178,7 @@ The register map of the core contains instances of several generic register maps
 ||[15:0]|USR_INTERPOLATION_N[15:0]|RW|0x0000|This holds the user interpolation N value of the channel that is currently being selected on the multiplexer above. The total interpolation factor is of the form M/N. NOT-APPLICABLE if USERPORTS_DISABLE is set (0x1).
 |__0x000A__|__0x0028__|__REG_USR_CNTRL_5__|||__DAC Channel Control & Status (channel - 0)__
 ||[1:0]|DAC_IQ_MODE[1:0]|RW|0x0|Allows IQ swap
-|__0x0010__|__0x0040__|__REG\_\*__ |||__Channel 1, similar to registers 0x100 to 0x10f.__
-|__0x0020__|__0x0080__|__REG\_\*__ |||__Channel 2, similar to registers 0x100 to 0x10f.__
-|__0x00F0__|__0x03c0__| __REG\_\*__ |||__Channel 15, similar to registers 0x100 to 0x10f.__
+
 
 ## Theory of Operation
 
