@@ -15,7 +15,7 @@ A typical Linux User Space application will utilize the Libiio API calls to acce
 
 ## Example code
 
-/*
+<pre>/*
  * libiio - AD9371 IIO streaming example
  *
  * Copyright (C) 2014 IABG mbH
@@ -33,6 +33,7 @@ A typical Linux User Space application will utilize the Libiio API calls to acce
  * Lesser General Public License for more details.
  *
  **/
+
 
 #include <stdbool.h>
 #include <stdint.h>
@@ -321,7 +322,7 @@ int main (int argc, char **argv)
 
 	return 0;
 }
-
+</pre>
 
 
 9371 Example
