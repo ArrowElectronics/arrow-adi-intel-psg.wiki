@@ -2,6 +2,8 @@
 
 Note: needs to be edited.
 
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/ADRV9371_platform.png" />
+
 The ADRV9371&trade; Platform is a complete development platform for applications that require high-performance radios over a wideband frequency range. It connects an Intel PSG Arria 10&trade; SoC FPGA to an ADRV9371&trade; evaluation board by using the space-saving high-speed _JESD204B_ serial interface. 
 
 The Arrow High-Speed Radio Card Development Board is a complete development platform for applications that require high-performance radios over a wideband frequency range,  with the space-saving high-speed GSPS JESD204B serial interface. 
