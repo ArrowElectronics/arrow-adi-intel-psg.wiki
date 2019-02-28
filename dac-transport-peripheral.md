@@ -69,7 +69,7 @@ The register map of the core contains instances of several generic register maps
 | --- | --- | --- | --- |
 |DWORD |BYTE |  |  |
 |__0x0000__ |__0x0000__ |__BASE__ | __See the [Base (common to all cores)](#base-common-to-all-cores) table for more detail__ |
-|__0x0100__ |__0x0400__ |__DAC CHANNELS__ | __See the [DAC Channel](#dac-channel-axi_ad) table for more detail__ |
+|__0x0100__ |__0x0400__ |__DAC CHANNELS__ | __See the [DAC Channel](#dac-channel-axi_adad9371_tx_channel_n) table for more detail__ |
 
 #### Base (common to all cores)
 
@@ -134,7 +134,7 @@ The register map of the core contains instances of several generic register maps
 | __0x0040__ | __0x0100__ | __UP_TIMER__ ||| __Loadable Counter that counts down__
 || [31:0] | UP_TIMER[31:0] | RW | 0x00000000 | 
 
-#### DAC Channel (axi_ad*)
+#### DAC Channel (axi_adad9371_tx_channel_n)
 
 |Address|Bits|Name|Type|Default|Description|
 | --- | --- | --- | --- | --- | --- |
