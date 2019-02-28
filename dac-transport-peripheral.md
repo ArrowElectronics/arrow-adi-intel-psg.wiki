@@ -15,7 +15,11 @@ The peripheral can be configured at runtime through a AXI4-Lite memory mapped re
 
 ## Files
 
-[ad_ip_jesd204_tpl_dac.v](http://github.com/analogdevicesinc/hdl/blob/master/library/jesd204/ad_ip_jesd204_tpl_dac/ad_ip_jesd204_tpl_dac.v)
+[axi_ad9371_tx.v]()
+
+[up_dac_common]()
+
+[axi_ad9371_tx_channel.v]()
 
 ## Block Diagram
 
@@ -26,15 +30,6 @@ The peripheral can be configured at runtime through a AXI4-Lite memory mapped re
 | Name | Description | Default |
 | --- | --- |:---:|
 | ___ID___ | Instance identification number. | 0 |
-| ___NUM_LANES___ | Number of lanes supported by the peripheral.<br /> Equivalent to JESD204 __L__ parameter. | 4 |
-| ___NUM_CHANNELS___ | Number of converters supported by the peripheral.<br /> Equivalent to JESD204 __M__ parameter.| 2 |
-| ___SAMPLES_PER_FRAME___ | Number of samples per frame.<br /> Equivalent to JESD204 __S__ parameter.  | 1 |
-| ___CONVERTER_RESOLUTION___ | Resolution of the converter.<br /> Equivalent to JESD204 __N__ parameter.  | 16 |
-| ___BITS_PER_SAMPLE___ | Number of bits per sample.<br /> Equivalent to JESD204 __NP__ parameter.  | 16 |
-| ___OCTETS_PER_BEAT___ | Number of bytes per beat for each link.  | 4 |
-| ___DDS_TYPE___ | DDS Type. Set 1 for CORDIC or 2 for Polynomial | 1 |
-| ___DDS_CORDIC_DW___ | CORDIC DDS Data Width | 16 |
-| ___DDS_CORDIC_PHASE_DW___ | CORDIC DDS Phase Width | 16 |
 | ___DATAPATH_DISABLE___ | Disable instantiation of DDS core. | 0 |
 
 ## Signal and Interface Pins
@@ -45,14 +40,25 @@ The peripheral can be configured at runtime through a AXI4-Lite memory mapped re
 | ___s_axi_aclk___    | Clock                        | All __S_AXI__ signals and __irq__ are synchronous to this clock. |
 | ___s_axi_aresetn___ | Synchronous active low reset | Resets the internal state of the peripheral. |
 | ___S_AXI___         | AXI4-Lite bus slave          | Memory mapped AXI-lite bus that provides access to modules register map. |
-| Link layer interface | | |
-| ___link_clk___  | Clock | [Device clock](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/jesd204b-glossary#clocks) for the JESD204B interface. Must be line clock / 40 for correct operation. |
-| ___LINK_DATA___ | AXI4-Streaming interface | Framed transmit data towards link layer. |
-| Application layer interface | | |
-| ___enable___    | Output | Request signal for each channel. |
-| ___dac_valid___ | Output | Qualifier signal for each channel.  Always '1'. |
-| ___dac_ddata___ | Input  | Raw application layer data, every channel concatenated.  |
+| DAC interface | | |
+| ___dac_clk___ | Input | Clock for DAC Operation |
+| ___dac_rst___ | Output | Reset to DAC |
+| ___dac_data___ | AXI4-Streaming interface | Framed transmit data towards link layer. |
+| DMA interface | | |
 | ___dac_dunf___ | Input  | Application layer underflow. |
+| ___dac_dovf___ | Input  | Application layer overflow. |
+| ___dac_enable_i0___    | Output | Request signal for I-Channel 0. |
+| ___dac_valid_i0___ | Output | Qualifier signal for I-Channel 0.  Always '1'. |
+| ___dac_data_i0___ | Input  | Raw application layer data, for I-Channel 0.  |
+| ___dac_enable_q0___    | Output | Request signal for Q-Channel 0. |
+| ___dac_valid_q0___ | Output | Qualifier signal for Q-Channel 0.  Always '1'. |
+| ___dac_data_q0___ | Input  | Raw application layer data, for Q-Channel 0.  |
+| ___dac_enable_i1___    | Output | Request signal for I-Channel 1. |
+| ___dac_valid_i1___ | Output | Qualifier signal for I-Channel 1.  Always '1'. |
+| ___dac_data_i1___ | Input  | Raw application layer data, for I-Channel 1.  |
+| ___dac_enable_q1___    | Output | Request signal for Q-Channel 1. |
+| ___dac_valid_q1___ | Output | Qualifier signal for Q-Channel 1.  Always '1'. |
+| ___dac_data_q1___ | Input  | Raw application layer data, for Q-Channel 1.  |
 
 
 ## Register Map
