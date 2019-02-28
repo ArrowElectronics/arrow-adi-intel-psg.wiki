@@ -15,7 +15,11 @@ The peripheral can be configured at runtime through a AXI4-Lite memory mapped re
 
 ## Files
 
-[ad_ip_jesd204_tpl_adc.v](http://github.com/analogdevicesinc/hdl/blob//master/library/jesd204/ad_ip_jesd204_tpl_adc/ad_ip_jesd204_tpl_adc.v)
+[up_adc_common.v]
+[axi_ad9371_rx_channel.v]
+[axi_ad9371_rx.v]
+
+
 
 ## Block Diagram
 
@@ -60,9 +64,7 @@ The register map of the core contains instances of several generic register maps
 | --- | --- | --- | --- | --- | --- |
 |DWORD |BYTE |  |  |  |  |
 |__0x0000__ |__0x0000__ |__BASE__ | | | __See the [Base (common to all cores)](#base-common-to-all-cores) table for more detail__ |
-|__0x0010__ |__0x0040__ |__ADC COMMON__ | | | __See the [ADC Common](#adc-common-axi_ad) table for more detail__ |
-|__0x0080__ |__0x0200__ |__ADC TPL__ | | | __See the [JESD TPL](#jesd-tpl-up_tpl_common) table for more detail__ |
-|__0x0100__ |__0x0400__ |__ADC CHANNELS__ | | | __See the [ADC Channel](#adc-channel-axi_ad) table for more detail__ |
+|__0x0110__ |__0x0440__ |__ADC CHANNELS__ | | | __See the [ADC Channel](#adc-channel-axi_ad9371_rx_channel_n) table for more detail__ |
 
 #### Base (common to all cores)
 
@@ -88,17 +90,12 @@ The register map of the core contains instances of several generic register maps
 ||[9]	|SCALECORRECTION_ONLY	|RO	|0x0	|If set, indicates that the IQ Correction module implements only scale correction. IQ correction must be enabled. (as a result of a configuration of the IP instance)|
 |__0x0004__	|__0x0010__	|__REG_PPS_IRQ_MASK__	| | |__PPS Interrupt mask__|
 ||[0]	|PPS_IRQ_MASK|	RW	|0x1	|Mask bit for the 1PPS receiver interrupt|
-
-#### ADC Common (axi_ad*)
-
-|Address|Bits|Name|Type|Default	|Description|
-| --- | --- | --- | --- | --- | --- |
-|DWORD	|BYTE|
 |__0x0010__	|__0x0040__	|__REG_RSTN__	|||__ADC Interface Control & Status__|
 ||[2]	|CE_N	|RW	|0x0	|Clock enable, default is enabled(0x0). An inverse version of the signal is exported out of the module to control clock enables|
 ||[1]	|MMCM_RSTN	|RW	|0x0	|MMCM reset only (required for DRP access). Reset, default is IN-RESET (0x0), software must write 0x1 to bring up the core.|
 ||[0]	|RSTN	|RW	|0x0	|Reset, default is IN-RESET (0x0), software must write 0x1 to bring up the core.|
 |__0x0011__	|__0x0044__	|__REG_CNTRL__	|||__ADC Interface Control & Status__|
+||[4]	|SREF_SYNC	|RW	|0x0	|Reference synchronization between multiple ADCs|
 ||[3]	|SYNC	|RW	|0x0	|Initialize synchronization between multiple ADCs|
 ||[2]	|R1_MODE	|RW	|0x0	|Select number of RF channels 1 (0x1) or 2 (0x0).|
 ||[1]	|DDR_EDGESEL	|RW	|0x0	|Select rising edge (0x0) or falling edge (0x1) for the first part of a sample (if applicable) followed by the successive edges for the remaining parts. This only controls how the sample is delineated from the incoming data post DDR registers.|
@@ -112,15 +109,6 @@ The register map of the core contains instances of several generic register maps
 ||[2]	|PN_OOS	|RO	|0x0	|If set, indicates pn oos in one or more channels.|
 ||[1]	|OVER_RANGE	|RO	|0x0	|If set, indicates over range in one or more channels.|
 ||[0]	|STATUS	|RO	|0x0	|Interface status, if set indicates no errors. If not set, there are errors, software may try resetting the cores.|
-|__0x0018__	|__0x0060__	|__REG_DELAY_CNTRL__ |__(Deprecated from version 9)__	|||__ADC Interface Control & Status__|
-||[17]	|DELAY_SEL	|RW	|0x0	|Delay select, a 0x0 to 0x1 transition in this register initiates a delay access controlled by the registers below.|
-||[16]	|DELAY_RWN	|RW	|0x0	|Delay read (0x1) or write (0x0), the delay is accessed directly (no increment or decrement) with an address corresponding to each pin, and data corresponding to the total delay.|
-||[15:8]	|DELAY_ADDRESS[7:0]	|RW	|0x00	|Delay address, the range depends on the interface pins, data pins are usually at the lower range.|
-||[4:0]	|DELAY_WDATA[4:0]	|RW	|0x0	|Delay write data, a value of 1 corresponds to (1/200)ns for most devices.|
-|__0x0019__	|__0x0064__	|__REG_DELAY_STATUS__ |__(Deprecated from version 9)__	|||__ADC Interface Control & Status__|
-||[9]	|DELAY_LOCKED	|RO	|0x0	|Indicates delay locked (0x1) state. If this bit is read 0x0, delay control has failed to calibrate the elements.|
-||[8]	|DELAY_STATUS	|RO	|0x0	|If set, indicates busy status (access pending). The read data may not be valid if this bit is set.|
-||[4:0]	|DELAY_RDATA[4:0]	|RO	|0x0	|Delay read data, current delay value in the elements|
 |__0x001A__	|__0x0068__	|__REG_SYNC_STATUS__	|||__ADC Synchronization Status register__|
 ||[0]	|ADC_SYNC	|RO	|0x0	|ADC synchronization status. Will be set to 1 after the synchronization has been successfully completed|
 |__0x001C__	|__0x0070__	|__REG_DRP_CNTRL__	|||__ADC Interface Control & Status__|
@@ -132,13 +120,15 @@ The register map of the core contains instances of several generic register maps
 ||[16]	|DRP_STATUS	|RO	|0x0	|If set indicates busy (access pending). The read data may not be valid if this bit is set (does not include GTX lanes). NOT-APPLICABLE if DRP_DISABLE is set (0x1).|
 ||[15:0]	|RESERVED[15:0]	|RO	|0x00	|Reserved for backward compatibility.|
 |__0x001E__	|__0x0078__	|__REG_DRP_WDATA__	|||__ADC DRP Write Data__|
-||[15:0]	|DRP_WDATA[15:0]	|RW	|0x00	|DRP write data (does not include GTX lanes). NOT-APPLICABLE if DRP_DISABLE is set (0x1).|
+||[31:0]	|DRP_WDATA[31:0]	|RW	|0x00	|DRP write data. NOT-APPLICABLE if DRP_DISABLE is set (0x1).|
 |__0x001F__	|__0x007c__	|__REG_DRP_RDATA__	|||__ADC DRP Read Data__|
 ||[15:0]	|DRP_RDATA[15:0]	|RO	|0x00	|DRP read data (does not include GTX lanes).|
 |__0x0022__	|__0x0088__	|__REG_UI_STATUS__	|||__User Interface Status__|
 ||[2]	|UI_OVF	|RW1C	|0x0	|User Interface overflow. If set, indicates an overflow occurred during data transfer at the user interface (FIFO interface). Software must write a 0x1 to clear this register bit.|
 ||[1]	|UI_UNF|RW1C	|0x0	|User Interface underflow. If set, indicates an underflow occurred during data transfer at the user interface (FIFO interface). Software must write a 0x1 to clear this register bit.|
 ||[0]	|UI_RESERVED	|RW1C	|0x0	|Reserved for backward compatibility.|
+|__0x0023__	|__0x008c__	|__CONSTANT__	|||__Fixed Value__|
+||[31:0]	|CONSTANT[31:0]	|RW	|0x00000008	|Fixed to 0x008.|
 |__0x0028__	|__0x00a0__	|__REG_USR_CNTRL_1__	|||__ADC Interface Control & Status__|
 ||[7:0]	|USR_CHANMAX[7:0]	|RW	|0x00	|This indicates the maximum number of inputs for the channel data multiplexers. User may add different processing modules post data capture as another input to this common multiplexer. NOT-APPLICABLE if USERPORTS_DISABLE is set (0x1).|
 |__0x0029__	|__0x00a4__	|__REG_ADC_START_CODE__	|||__ADC Synchronization start word__|
@@ -151,36 +141,18 @@ The register map of the core contains instances of several generic register maps
 ||[31:0]	|PPS_COUNTER[31:0]	|RO	|0x00000000	|Counts the core clock cycles (can be a device clock or interface clock) between two 1PPS pulse.|
 |__0x0031__	|__0x00c4__	|__REG_PPS_STATUS__	|||__PPS Status register__|
 ||[0]	|PPS_STATUS	|RO	|0x0	|If this bit is asserted there is no incomming 1PPS signal. Maybe the source is out of sync or it's not active.|
-
-#### JESD TPL (up_tpl_common)
-
-|Address|Bits|Name|Type|Default|Description|
-| --- | --- | --- | --- | --- | --- |
-|DWORD|BYTE|
-|__0x00000__|__0x0000__	|__REG_TPL_CNTRL__	|||__JESD, TPL Control__|
-||[3:0]	|PROFILE_SEL	|RW	|0x00	|Selects one of the available deframer/framers from the transport layer. Valid only if PROFILE_NUM > 1.|
-|__0x00001__|__0x0004__	|__REG_TPL_STATUS__	|||__JESD, TPL Status__|
-||[3:0]	|PROFILE_NUM	|RO	|0x00	|Number of supported framer/deframer profiles.|
-|__0x00010__|__0x0040__	|__REG_TPL_DESCRIPTOR_1__	|||__JESD, TPL descriptor for profile__|
-||[7:0]	|JESD_M	|RO	|0x00	|Converter Count.|
-||[15:8]|JESD_L	|RO	|0x00	|Lane Count.|
-||[23:16]|JESD_S	|RO	|0x00	|Samples per Converter per Frame.|
-||[7:0]	|JESD_F	|RO	|0x00	|Octets per Frame per Lane.|
-|__0x00011__|__0x0044__	|__REG_TPL_DESCRIPTOR_2__	|||__JESD, TPL descriptor for profile__|
-||[7:0]	|JESD_N	|RO	|0x00	|Converter Resolution.|
-||[15:8]|JESD_NP	|RO	|0x00	|Total Number of Bits per Sample.|
-|__0x00012__|__0x0048__	|__REG\_\*__	|||__Profile 1, similar to registers 0x00010 to 0x00011.__|
-|__0x00014__|__0x0050__	|__REG\_\*__	|||__Profile 2, similar to registers 0x00010 to 0x00011.__|
+|__0x0040__	|__0x0100__	|__UP_TIMER__	|||__Timer Register__|
+||[31:0]	|UP_TIMER[31:0]	|RO	|0x00000000	|Counts down to 0 from a value written in the register.|
 
 
-#### ADC Channel (axi_ad*)
+#### ADC Channel (axi_ad9371_rx_channel_n)
 
 |Address|Bits|Name|Type|Default|Description|
 | --- | --- | --- | --- | --- | --- |
 |DWORD|BYTE|
 |__0x0000__	|__0x0000__	|__REG_CHAN_CNTRL__	|||__ADC Interface Control & Status__|
-||[11]	|ADC_LB_OWR	|RW	|0x0	|If set, forces ADC_DATA_SEL to 1, enabling data loopback|
-||[10]	|ADC_PN_SEL_OWR	|RW	|0x0	|If set, forces ADC_PN_SEL to 0x9, device specific pn (e.g. ad9361) If both ADC_PN_TYPE_OWR and ADC_PN_SEL_OWR are set, they are ignored|
+||[11]	|ADC_LB_ENB	|RW	|0x0	|If set, forces ADC_DATA_SEL to 1, enabling data loopback|
+||[10]	|ADC_PN_SEL	|RW	|0x0	|If set, forces ADC_PN_SEL to 0x9, device specific pn (e.g. ad9361) If both ADC_PN_TYPE and ADC_PN_SEL are set, they are ignored|
 ||[9]	|IQCOR_ENB	|RW	|0x0	|if set, enables IQ correction or scale correction. NOT-APPLICABLE if IQCORRECTION_DISABLE is set (0x1).|
 ||[8]	|DCFILT_ENB	|RW	|0x0	|if set, enables DC filter (to disable DC offset, set offset value to 0x0). NOT-APPLICABLE if DCFILTER_DISABLE is set (0x1).|
 ||[6]	|FORMAT_SIGNEXT	|RW	|0x0	|if set, enables sign extension (applicable only in 2's complement mode). The data is always sign extended to the nearest byte boundary. NOT-APPLICABLE if DATAFORMAT_DISABLE is set (0x1).|
@@ -188,7 +160,7 @@ The register map of the core contains instances of several generic register maps
 ||[4]	|FORMAT_ENABLE	|RW	|0x0	|Enable data format conversion (see register bits above). NOT-APPLICABLE if DATAFORMAT_DISABLE is set (0x1).|
 ||[3]	|RESERVED	|RO	|0x0	|Reserved for backward compatibility.|
 ||[2]	|RESERVED	|RO	|0x0	|Reserved for backward compatibility.|
-||[1]	|ADC_PN_TYPE_OWR	|RW	|0x0	|If set, forces ADC_PN_SEL to 0x1, modified pn23 If both ADC_PN_TYPE_OWR and ADC_PN_SEL_OWR are set, they are ignored|
+||[1]	|ADC_PN_TYPE	|RW	|0x0	|If set, forces ADC_PN_SEL to 0x1, modified pn23 If both ADC_PN_TYPE and ADC_PN_SEL are set, they are ignored|
 ||[0]	|ENABLE	|RW	|0x0	|If set, enables channel. A 0x0 to 0x1 transition transfers all the control signals to the respective channel processing module. If a channel is part of a complex signal (I/Q), even channel is the master and the odd channel is the slave. Though a single control is used, both must be individually selected.|
 |__0x0001__	|__0x0004__	|__REG_CHAN_STATUS__	|||__ADC Interface Control & Status__|
 ||[2]	|PN_ERR	|RW1C	|0x0	|PN errors. If set, indicates spurious mismatches in sync state. This bit is cleared if OOS is set and is only indicates errors when OOS is cleared.|
