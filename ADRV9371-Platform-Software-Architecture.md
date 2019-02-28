@@ -331,23 +331,28 @@ This code can be built and run on a connected host or locally on the target.
 The target file system includes a native compiler and the necessary iio and libiio code. Use a serial terminal on the target.
 
 * compile the code
-cd /usr/local/src/libiio/examples
-make ad9371-iiostream.c
+
+        $ cd /usr/local/src/libiio/examples
+        $ make ad9371-iiostream.c
 
 * run the code
-./ad9371-iiostream.c
+
+        $ ./ad9371-iiostream.c
 
 #### Build code on the provided Linux VM
 
 * compile the code
-cd ~/ad9371/libiio/examples
-make ad9371-iiostream.c
+
+        $ cd ~/ad9371/libiio/examples
+        $ make ad9371-iiostream.c
 
 * declare the targets IP address to the IIO daemon for remote access
-export IIOD_REMOTE 192.168.0.2
+
+        $ export IIOD_REMOTE 192.168.0.2
 
 * run the code
-./ad9371-iiostream.c
+
+        $ ./ad9371-iiostream.c
 
 
 
