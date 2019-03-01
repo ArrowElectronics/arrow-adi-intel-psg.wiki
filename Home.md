@@ -11,9 +11,6 @@
 4. [IIO](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/iio)
 5. [LibIIO](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/libiio)
 6. [Terms of Use](#terms-of-use)
-7. Interesting generic ADI stuff (Engineerzone, wiki etc)
-8. Interesting generic Intel PSG stuff (Engineerzone, wiki etc)
-9. Generic SOM stuff
 
 ## Introduction
 Arrow High-Speed Converter Platforms include example designs for high performance Analog to Digital (ADC) and Digital to Analog (DAC) converters. Typical end user applications of this technology include Software Defined Radio and Radar.
