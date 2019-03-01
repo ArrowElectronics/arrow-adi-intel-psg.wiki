@@ -9,7 +9,23 @@ User space applications, typically do not directly access hardware. This is done
 
 ## Target boot and device discovery
 
-### Devicetree
+The target board boot linux from the inserted SD card. The SD card is partitioned into three separate partitions.
+
+* binary partition which houses the preloader and uboot boot loaders
+* fat partition which contains the fpga image file, the linux kernel and the [devicetree]
+* linux partition which contains the root file system
+
+### Devicetree and the Embedded System
+
+The devicetree is used to dynamically describe the embedded systems memory map for Linux. Linux reads the devicetree at boot time and uses this information to install device drivers for the peripherals listed there. This includes peripherals in the HPS and FPGA portions of the SoC on the SoM module.
+
+The [devicetree for the ADRV9371 platform] lists all peripherals in the embedded systems memory map that require the installation of an associated linux driver. It lists the driver name and any pertinent settings that must be passed to the driver. 
+
+For example the image below shows the instantiation of the JESD204B peripheral in the FPGA. There are two sections in this peripheral that require separate driver support. These are the link management slave and the link reconfiguration slave.
+
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/platform_designer1.png" />
+
+
 
 ### Linux kernel build
 
@@ -393,4 +409,8 @@ libiio -- > iio api
 [video]: http://ftp.fau.de/fosdem/2015/devroom-software_defined_radio/iiosdr.mp4
 
 [Example]: https://github.com/analogdevicesinc/libiio/tree/master/examples
+
+[devicetree]: https://elinux.org/images/f/f9/Petazzoni-device-tree-dummies_0.pdf
+
+[devicetree for the ADRV9371 platform]: https://github.com/dvincelette/linux/blob/altera_4.9/arch/arm/boot/dts/mitysom_a10s_devkit_adrv9371.dts
 
