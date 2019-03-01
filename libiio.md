@@ -63,7 +63,7 @@ Finally, in the ___libiio/___ directory:
 
 This will build and install _libiio_ to __/usr__. Note that it is possible to install to a different location by setting the __PREFIX__ variable.
 
-To build _iio oscilloscope_ you'll have to make sure _libiio_ directories can be found.  One way to do this given that its installed to _/usr/lib_ is add it to your sessions ___PATH___:  
+To build _iio oscilloscope_ you'll have to make sure _libiio_ directories can be found.  One way to do this given that its installed to _/usr/lib_ is add it to your sessions' ___PATH___:  
   
     $ PATH=/usr/lib/:$PATH  
   
