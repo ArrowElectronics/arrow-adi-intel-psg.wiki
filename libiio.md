@@ -70,7 +70,7 @@ To build _iio oscilloscope_ you'll have to make sure _libiio_ directories can be
 
 #### Understanding which libiio is being used  
   
-During development, sometimes it can be a puzzle which version of _libiio_ is being used. An easy way to tell is to do something like the following in the _~/github/libiio directory_:  
+During development, sometimes it can be a puzzle which version of _libiio_ is being used. An easy way to tell is to do something like the following in the _~/github/libiio_ directory:  
   
 
     $ **git describe --tags    
@@ -168,7 +168,7 @@ In the _cmake_ log, if you see:
  
 The fix:
   - Download the file: https://raw.githubusercontent.com/torvalds/linux/master/include/uapi/linux/usb/functionfs.h 
-  - And place it in /usr/include/linux/usb/functionsfs.h, overwriting the old one.  
+  - And place it in ___/usr/include/linux/usb/functionsfs.h___, overwriting the old one.  
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/info1.PNG" width="350" />   
   
