@@ -24,9 +24,10 @@ You should see the Ubuntu 64-bit VM in the image below:
 
 ## DHCP Server
 
-The IP address of the Arria 10 dev board is fixed to 192.168.0.2. In order to connect the development kit directly to the PC Ethernet port, a DHCP Server needs to be running on the PC.
+The Host computer is connected via ethernet directly to the taget board. A DHCP server facility is provided to set up IP addresses for both the host and the target. The host is hard wired to 192.168.0.1 and the target is allocated 192.168.0.2
+When using the IIO Oscilloscope application or any other User Space application designate the taget address as 192.168.0.2
 
-* Acquire the [setup.7z](<! -- Still to be deposited -->).
+* Acquire the [setup.7z](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dhcp_server.7z).
 * Unzip the file.
 
 
