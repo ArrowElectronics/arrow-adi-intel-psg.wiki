@@ -1,84 +1,130 @@
-#### coming soon
+#### coming soon  
+# I/Q Rotation  
+<!-- 
+In many multi-channel RF systems like the _AD-FMCOMMS5&trade;_, or even on the _AD-FMCOMMS2&trade;_ or _AD-FMCOMMS3&trade;_,  it is necessary to measure or correct for the phase difference between two complex (_I/Q_) RF signals. 
 
-<!--
-===== I/Q Rotation ======
+From a pure mathematical description, a single sine wave has no phase, a phase can only develop between two different sine waves. The added complexity is that we do not have a single real signal (_sine wave_), we have a complex signal:  
 
-In many multi-channel RF systems like the [[../ad-fmcomms5-ebz|AD-FMCOMMS5]], or even on the [[../ad-fmcomms2-ebz|AD-FMCOMMS2]], [[../ad-fmcomms3-ebz|AD-FMCOMMS3]] it is necessary to measure or correct for the phase difference between two complex (I/Q) RF signals. 
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/complex_signal.png" />  
+  
+Rotating this signal by 180° or <m>pi</m> radians, becomes  
 
-From a pure mathematical description, a single sine wave has no phase, a phase can only develop between two different sine waves. The added complexity is that we do not have a single real signal (sine wave), we have a complex signal <m>(I + Qi) = cos(omega) + sin(omega){i} = e^{{i}{omega}}</m>. Rotating this signal by 180° or <m>pi</m> radians, becomes <m>e^{{i}{pi}} + 1</m>, and this is the result we want to be able to find, and eventually correct for. If you are not sure why the math works this way, check out this [[http://whiteboard.ping.se/SDR/IQ|explanation]].
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/complex_signal_rotate_90.png" />  
+  
+and this is the result we want to be able to find, and eventually correct for.  
+(If you are not sure why the math works this way, check out this [explanation](http://whiteboard.ping.se/SDR/IQ)).
 
-In a previous section, we talked about [[../ad-fmcomms1-ebz/iq_correction|I/Q correction]] - phase shifting Q with respect to a fixed I, and making the magnitudes of I and Q equal. In the [[adi>AD9361]]/[[adi>AD9364]] this is done inside the device automatically, and is know as "Quadrature correction".
+[_I/Q correction_](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/IQ-correction) - is phase shifting _Q_ with respect to a fixed _I_, and making the magnitudes of _I_ and _Q_ equal. In the [_AD9361&trade;_](http://www.analog.com/AD9361)/[_AD9364&trade;_](http://www.analog.com/AD9364) this is done inside the device automatically, and is know as _Quadrature correction_.
 
 The first stage we will examine is measuring phase differences.
 
-===== Determining Phase difference =====
+### Determining Phase difference  
 
-In the classical sense - measuring phase synchronization of a different signals, only the phase is important. No restriction on the amplitudes is imposed. Thus, the phase synchronization of coupled systems is defined as the appearance of relations between their phases, while the amplitudes can remain non-correlated. Many of the techniques below will measure both phase/frequency/amplitude differences, and others will simply measure phase only. Depending on the application, and signal, different schemes may provide better results.
+In the classical sense - when measuring phase synchronization of different signals, only the phase is important. No restriction on the amplitudes is imposed. Thus, the phase synchronization of coupled systems is defined as the appearance of relations between their phases, while the amplitudes can remain non-correlated. Many of the techniques below will measure _phase_/_frequency_/_amplitude_ differences, and others will simply measure _phase_ only. Depending on the application, and signal, different schemes may provide better results.
 
-Although Simulink may have a block to directly measure [[mw>help/comm/ref/complexphasedifference.html|phase difference between two complex input signals]], most other environments do not, and we will need to get a better understanding how to do this.
+Although _Simulink&trade;_ may have a block to directly measure [phase difference between two complex input signals](http://www.mathworks.com/help/comm/ref/complexphasedifference.html), most other environments do not, and we will need to get a better understanding how to do this.
 
 The exact method of measuring a phase difference between two RF signals depends on the signal, and application  in question:
   * Is there noise in the signals, is the noise correlated, or is it random Gaussian noise in both?
-  * What does the signal look like? It is a wide band signal (like QPSK, QAM, LTE, etc), or is it a single tone, constant frequency signal? Is the frequency of the signal changing (like a chirp?)
+  * What does the signal look like?  
+     * Is it a wide-band signal (like _QPSK_, _QAM_, _LTE_, etc), or is it a single-tone, constant-frequency signal?  
+     * Is the frequency of the signal changing (like a chirp?)
   * Is the amplitude of the two signals close to being the same? or are they very different?
-  * Does the application need the average phase lag across the entire frame/dataset, or does it require tracking of how the phase changes throughout time?
+  * Does the application need the average phase lag across the entire _frame_/_dataset_, or does it require tracking of how the phase changes throughout time?
 
 Depending on your answer to these questions, you could consider the following techniques:
-  * zero crossings - while this can be done with the I/Q separately, it's computationally intensive to look at 2 different I, and 2 different Q signals, and then average/combine the difference. This also has issues if there are small amounts of DC offset, or amplitude differences between the signals . The other options below do not have these same drawbacks.
-  * [[wp>Cross-correlation|Cross Correlation]] : This is implemented in the iio oscilloscope application, by using the code found in [[http://blog.dmaggot.org/about/|David E. Narváez]] post about his [[http://blog.dmaggot.org/2010/06/cross-correlation-using-fftw3/|thesis project]], and in his [[https://github.com/dMaggot/libxcorr|Github repository]]. This measures of similarity (phase and magnitude) of two series (in this case either real or complex signals) as a function of the lag of one relative to the other. The downside of this is it is accuracy is based on the sample time relative to the signal being analyzed. In this case, both amplitude and phase/frequency are looked at.
-{{  http://upload.wikimedia.org/wikipedia/commons/0/05/Inner-product-angle.png?150}}
-  * single point analysis : this uses the above picture, and looks at the phase between 2 points. Since we are not really interested in the a point in time (since this isn't how complex modulation works), this isn't applicable, or implemented. The below methods treat things with multiple captured samples, and are used, but are mostly based on this ([[wp>Law_of_cosines|Law of cosines]] developed by [[wp>Euclid|Euclid of Alexandria]] in the 3rd century BC). The only issue is that the law of cosines, always provides the inside, or obtuse angle, not the reflex one, which may be the one we are interested in. 
-{{  https://www.mathsisfun.com/geometry/images/angle-obtuse-vs-reflex.gif?150}}
-  * [[wp>Inner_product_space|Inner Product]] - although this works better for pure sinusoids, it can be used for arbitrary signals, but what you get is the angle between the two vectors (including all the noise), independent of amplitude. This uses the single point analysis described above, and uses it across the entire sampled data \\ <m>theta = arccos(sum{n=0}{N-1}{(x[n] ~ overline{y[n]})}/{sqrt{sum{n=0}{N-1}{delim{|}x[n]{|}^2} ~ sum{n=0}{N-1}{delim{|}y[n]{|}^2}}})</m> where <m>overline{y[n]}</m> denotes the [[wp>Complex_conjugate|complex conjugate]]
-  * Frequency Domain: This works well for signals which are dominated by a constant frequency. Here you convert your signals into the frequency domain (using fftw). Then, you'd find the bin that corresponds to the frequency that you care about and get the angle between the two signals. For example, if we knew that the 18th bin was the frequency of interest, it's just simply : <m > theta_difference = theta_1 - theta_2 = atan(fft_1[18]) - atan(fft_2[18])</m>. You can use the [[wp>Law_of_cosines|Law of cosines]] to re-write this in the [[wp>Law_of_cosines#Vector_formulation|vector method]] (using dot products, and therefore [[wp>Dot_product#Complex_vectors|multiplication of the complex conjugate]]) as: <m>theta_difference = acos({vec{x}~•~vec{y}}/{delim{|}x{|}delim{|}y{|}}) = acos({vec{x}~*~overline{y}}/{delim{|}x{|}delim{|}y{|}})</m> When you want to use the atan vs acos depends -- if the angles are close to 90º, use acos (tan of 90º is ∞). The downside is that cos/acos does have symmetry -- there is no way to tell the difference between 45º and -45º, or 90º and -90º so some extra testing of the real/imaginary signs may be necessary. If the angles are closer to 0º, use atan (the resolution of atan at 0º is higher than acos, so it will provide a more accurate number). Care also must be taken to ensure we are measuring the reflex angle when necessary. This is all implemented in the iio oscilloscope application, just choose 2 complex inputs for the frequency method, and the phase difference at different bins (the markers) will show up.
-  * Hilbert transform. This can be done, but I have not done it yet, so until I do, you can look it up on google.
+  * _zero crossings_ - while this can be done with the I/Q separately, it's computationally intensive to look at 2 different I, and 2 different Q signals, and then average/combine the difference. This also has issues if there are small amounts of _DC offset_, or amplitude differences between the signals . The other options below do not have these same drawbacks.
+  * [Cross Correlation](https://en.wikipedia.org/wiki/Cross-correlation) : This is implemented in the [iio oscilloscope]( https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/iio-oscilloscope) application, by using the code found in [David E. Narváez](http://blog.dmaggot.org/about/) post about his [thesis project](http://blog.dmaggot.org/2010/06/cross-correlation-using-fftw3/), and in his [Github repository](https://github.com/dMaggot/libxcorr).  This measures similarity (_phase_ and _magnitude_) of two series (in this case either _real_ or _complex_ signals) as a function of the lag of one relative to the other.  The downside of this is its accuracy is based on the sample time relative to the signal being analyzed.  In this case, both amplitude and phase/frequency are examined.  
 
-===== Magnitude =====
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/Inner-product-angle.png" width="150" vspace="20" hspace="70" />  
+  
+  * _single point analysis_ : this uses the above picture, and looks at the phase between 2 points. Since we are not really interested in a point in time (since this isn't how complex modulation works), this isn't applicable, or implemented. The below methods treat things with multiple captured samples, and are used, but are mostly based on this [_Law of cosines_](https://en.wikipedia.org/wiki/Law_of_cosines) developed by [_Euclid of Alexandria_](https://en.wikipedia.org/wiki/Euclid) in the 3rd century BC). The only issue is that the _law of cosines_, always provides the _inside_, or _obtuse angle_, not the _reflex_ one, which may be the one we are interested in.  
 
-Understanding what sort of issues we are trying to solve -- it's nice to understand the relationship between phase angle, and time lag/lead.
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/angle-obtuse-vs-reflexive.gif" width="150" hspace="70" vspace="20" />    
+  
 
-<m>psi{°} = 360{°} * omega * {Delta}t</m> or <m>{Delta}t = {psi{°}} / {360{°} * omega}</m>
+  * [Inner Product](https://en.wikipedia.org/wiki/Inner_product_space) - although this works better for _pure sinusoids_, it can be used for arbitrary signals, but what you get is the angle between the two vectors (including all the noise), independent of amplitude. This uses the _single point analysis_ described above, and uses it across the entire sampled data  
 
-So for a 1MHz baseband sine wave, that is off by .5°, that is a <m>{Delta}t = {0.5{°}} / {360{°} ~ * ~ 1 * 10^6Hz} = 1.389 * 10^{-9} seconds = 1.389ns</m>. Like all electromagnetic waves, [[wp>Radio_wave|radio waves]] travel at the [[wp>Speed_of_light|speed of light]] (~0.299792458 meter / ns). In this case 0.5°, means we could be ~41.64cm off any relative distance measurement (if that is what you are doing).
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/theta_complex_conjugate.png" hspace="70" />    
 
-This is why we need to be sure we don't think about baseband.
+where  
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/overline.png" hspace="70" />  
+      
+denotes the [_complex conjugate_](https://en.wikipedia.org/wiki/Complex_conjugate)  
 
-For a 1MHz baseband sine wave, that we are modulating to 2.4GHz (2.401MHz wave), it's <m>{Delta}t = {0.5{°}} / {360{°} ~ * ~ 2.401 * 10^9Hz} = 5.784626775880420195288999953723 * 10^{-13} seconds = 0.5784ps</m>. This turns into a relative distance measurement of ~0.173 mm.
+  * _Frequency Domain_: This works well for signals which are dominated by a constant frequency. Here you convert your signals into the frequency domain (using _fftw_). Then, find the _bin_ that corresponds to the frequency that you care about and get the angle between the two signals. For example, if we knew that the 18th bin was the frequency of interest, it's just simply :  
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/theta_difference.png" hspace="70" />  
 
-Needless to say - we want to be as precise as possible, and make sure we reference things to the air/RF interface, not the baseband signals.
+You can use the [_Law of cosines_](https://en.wikipedia.org/wiki/Law_of_cosines) to re-write this in the [vector method](https://en.wikipedia.org/wiki/Law_of_cosines#Vector_formulation) (using _dot products_, and therefore [multiplication of the complex conjugate](https://en.wikipedia.org/wiki/Dot_product#Complex_vectors) as:  
 
-===== Rotating I/Q =====
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/theta_difference2.png" hspace="70" />  
+  
+When you want to use the _atan_ vs _acos_ depends -- if the angles are close to 90º, use __acos__ (_tan_ of 90º is ∞). The downside is that _cos/acos_ does have symmetry -- there is no way to tell the difference between 45º and -45º, or 90º and -90º so some extra testing of the _real_/_imaginary_ signs may be necessary. If the angles are closer to 0º, use __atan__ (the resolution of _atan_ at 0º is higher than _acos_, so it will provide a more accurate number). Care also must be taken to ensure we are measuring the _reflex angle_ when necessary. This is all implemented in the _iio oscilloscope_ application, just choose 2 complex inputs for the frequency method, and the phase difference at different _bins_ (the markers) will show up.
+  * _Hilbert transform_. This can be done, but I have not done it yet, so until I do, you can look it up on [Google](https://google.com)  
 
-When a single Continuous Wave (CW) RF tone is mixed to baseband, it creates two signals (in-phase and quadrature) should be orthogonal to each other with the same amplitude. Without loss of generality, we normalize the magnitude and the phase, then the two signals can be expressed as: 
 
-<m> I(t)=cos(omega t) </m> and
+### Magnitude  
+  
+Understanding what sort of issues we are trying to solve -- it's nice to understand the relationship between _phase angle_, and _time lag_/_lead_.  
 
-<m> Q(t)=sin(omega t) </m>,
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/psi.png" hspace="70" />  
 
-As mentioned above, we want to rotate these signal around the same point, which is the same as providing a constant phase shift.
+So for a _1MHz baseband sine wave_, that is off by .5°, that is a   
+  
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/delta.png" hspace="70" />  
+  
+Like all electromagnetic waves, [_radio waves_](https://en.wikipedia.org/wiki/Radio_wave) travel at the [speed of light](https://en.wikipedia.org/wiki/Speed_of_light) (~0.299792458 meter / ns).  In this case 0.5°, means we could be ~41.64cm off any relative distance measurement (if that is what you are doing).  
 
-<m>I prime(t)=cos(omega t+psi)</m> and
+This is why we need to be sure we don't think about _baseband_.
 
-<m>Q prime(t)=sin(omega t+psi)</m>,
+For a 1MHz baseband sine wave, that we are modulating to 2.4GHz (_2.401MHz wave_), it's  
+  
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/delta2.png" hspace="70" />  
+  
+This turns into a relative distance measurement of _~0.173 mm_.
 
-where <m>omega</m> is the baseband frequency of the tone, and <m>psi</m> is the desired phase shift, which will cause a fixed rotation around the origin (in a constellation, or I vs Q plot).
+Needless to say - we want to be as precise as possible, and make sure we reference things to the _air/RF interface_, not the _baseband signals_.  
+  
+### Rotating I/Q  
 
-We can use the [[http://www.sosmath.com/trig/Trig5/trig5/trig5.html|trigonometric sum/difference identities]] to re-write that as:
+When a single _Continuous Wave_ (_CW_) _RF_ tone is mixed to _baseband_, it creates two signals (_in-phase_ and _quadrature_) that should be orthogonal to each other with the same amplitude. Without loss of generality, we normalize the magnitude and the phase, then the two signals can be expressed as:  
+  
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/i_cos_omega.png" hspace="70" />  
 
-<m>I prime(t)=cos(omega t)*cos(psi) - sin(omega t)*sin(psi)</m> and
+and  
 
-<m>Q prime(t)=sin(omega t)*cos(psi) + cos(omega t)*sin(psi)</m>,
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/q_sin_omega.png" hspace="70" />  
+  
+  
+As mentioned above, we want to rotate these signals around the same point, which is the same as providing a constant phase shift.
 
-and substitute our original uncorrected values, (and swap the order of <m>Q prime</m>, so we can see the matrix a little easier...
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/i_prime_cos_omega.png" hspace="70" /> 
+ 
+and  
+  
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/q_prime_sin_omega.png" hspace="70" />  
+  
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/omega_psi_verbiage.PNG" />  
+  
 
-<m>I prime(t)=I(t)*cos(psi) - Q(t)*sin(psi)</m> and
+We can use the [trigonometric sum/difference identities](http://www.sosmath.com/trig/Trig5/trig5/trig5.html) to re-write that as:
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/i_prime_cos_omega2.png" hspace="70" />  
 
-<m>Q prime(t)=I(t)*sin(psi) + Q(t)*cos(psi)</m>,
+and  
 
-translating that into a 2 x 4 matrix multiply is quite easy.
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/q_prime_sin_omega2.png" hspace="70" />  
+  
+and substitute our original uncorrected values, (and swap the order of _Q'_, so we can see the matrix a little easier...
 
-<m> [matrix{2}{1}{{I prime(t)} {Q prime(t)}}] = [matrix{2}{2}{{cos(psi)} {-sin(psi)} {sin(psi)} {cos(psi)}}] * [matrix{2}{1}{{I(t)} {Q(t)}}] </m>.
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/i_prime_cos_psi.png" hspace="70" /> 
+ 
+and  
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/q_prime_sin_psi.png" hspace="70" />  
 
+
+translating that into a _2 x 4 matrix_ multiply is quite easy.
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/matrix2x4.png" hspace="70" />  
+  
 And while the coefficients are much different than adjusting Q with respect to I, the same hardware (the 2 by 2 multiplier) can be used.
 
 This is well and good - but since we are dealing with fixed point math inside of an FPGA, we need to be careful of overflow. If we determine that we want to rotate something <m>psi</m> is 45°, (or <m>pi/4</m> radians),
