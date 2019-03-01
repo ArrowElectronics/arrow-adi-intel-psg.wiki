@@ -25,7 +25,7 @@ For example the image below shows the instantiation of the JESD204B peripheral i
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/platform_designer2.png" />
 
-The snapshot of the boot log below shows these drivers being loaded and probed by the kernel. The driver probe for the link reconfiguration slave is shown.
+The snapshot of the boot log below shows these drivers being loaded and probed by the kernel. The driver probe for the link management slave is shown.
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/boot_log1.png" />
 
