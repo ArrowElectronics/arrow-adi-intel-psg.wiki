@@ -380,28 +380,6 @@ The target file system includes a native compiler and the necessary iio and libi
         $ ./ad9371-iiostream.c
 
 
-
-
-9371 Example
-
-Bare Metal Application
-
-system boot time discovery
-
-linux boot with device tree
-loaded drivers
-spi discovery  
-kernel space iio population
-
-user space app access
-
-libiio -- > iio api
-
-  
-
-<br>  
-  
-
 [**Return to Platform Architecture Table of Contents**](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9371-Platform-Architecture)
 
 [presentation]: https://archive.fosdem.org/2015/schedule/event/iiosdr/attachments/slides/708/export/events/attachments/iiosdr/slides/708/fosdem_2015_iio_sdr.pdf
