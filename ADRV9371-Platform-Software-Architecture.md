@@ -39,6 +39,18 @@ The reader is encouraged to view the following [presentation]. It provides an ov
 
 A typical Linux User Space application will utilize the Libiio API calls to access the kernel space IIO drivers. [Example] code is included in the Linux repository. It demonstrates how to configure the AD9371 and to stream data to and from the device with the use of buffers.
 
+Devices that were discoverd at boot time can be displayed by doing the following
+
+    root@analog:~# cd /sys/bus/iio/devices
+    root@analog:/sys/bus/iio/devices# ls
+    iio:device0  iio:device1  iio:device2  iio:device3  iio:device4
+    root@analog:/sys/bus/iio/devices# cat */name
+    ad9528-1
+    ad9371-phy
+    axi-ad9371-rx-obs-hpc
+    axi-ad9371-tx-hpc
+    axi-ad9371-rx-hpc
+
 ## Example code
 
 <pre>/*
