@@ -23,7 +23,7 @@ The [devicetree for the ADRV9371 platform] lists all peripherals in the embedded
 
 For example the image below shows the instantiation of the JESD204B peripheral in the FPGA. There are two sections in this peripheral that require separate driver support. These are the link management slave and the link reconfiguration slave.
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/platform_designer1.png" />
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/platform_designer2.png" />
 
 
 
