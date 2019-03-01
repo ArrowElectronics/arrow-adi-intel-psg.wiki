@@ -25,7 +25,7 @@ To build on a host, you **must**:
   
  
 - ___build___ and ___install___ the _libiio_ library, by following these [how_to_build_it_instructions](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/how-to-build-and-install-libiio). Make sure to do the final ___make install___  
-- ___build___ and ___install___ the [libad9361-iio](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/libad9361iio-fmcomms5-ebz-multichip-sync) library [[:resources:eval:user-guides:ad-fmcomms5-ebz:multi-chip-sync#linux|instructions].  
+- ___build___ and ___install___ the [libad9361-iio](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/libad9361iio-fmcomms5-ebz-multichip-sync) library.  
 - download the source  
   
     $ git clone https://github.com/analogdevicesinc/iio-oscilloscope.git  
@@ -67,7 +67,7 @@ For macOS install libiio and _libad9361_ from source or using pkg's on the assoc
 [libad9361](https://github.com/analogdevicesinc/libad9361-iio/releases)  
 [libiio](https://github.com/analogdevicesinc/libiio/releases)  
 
-Then using brew install IIO-Scope:  
+Then using _brew_ install _IIO-Scope_:  
   
     brew install --HEAD tfcollins/homebrew-formulae/i-i-o-oscilloscope  
   
@@ -82,13 +82,13 @@ To start the _IIO Oscilloscope&trade;_, open up the start menu of your system an
   - Settings -> Connect and enter the IP address in the popup window, and _Refresh_.  
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/connect.png" width="250" hspace="40" vspace="20" />  
 
-This will populate the iio Devices available. Click _OK_.
+This will populate the iio devices available. Click _OK_.
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/iio_devices.png" width="400" hspace="40" vspace="20"/> 
 
 ### Using the application
 
-When IIO Oscilloscope is processing a command, it goes grey indicating a busy status.
+When _IIO Oscilloscope&trade;_ is processing a command, it goes grey indicating a _busy_ status.
 
 #### Main Window
 
@@ -102,18 +102,18 @@ The Main Window is designed to display a configuration panel (plugin) for each d
 
 The **DMM** Plugin: The Digital Multimeter continuously displays device specific data once the start button is activated.
   * **Device** tab: Displays the list of all available devices.
-  * **Active channels** tab:Displays the list of channels that belong to the enabled devices. All channels can be enabled simultaneously by using the //All Channels// button.
-  * **Right side** tab: Displays data readings of the "enabled" channels in Active channels tab.  <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dmm_plugin.png" width="500" hspace="40" vspace="20"/>
+  * **Active channels** tab:Displays the list of channels that belong to the enabled devices. All channels can be enabled simultaneously by using the ___All Channels___ button.
+  * **Right side** tab: Displays data readings of the _enabled_ channels in __Active__ channels tab.  <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dmm_plugin.png" width="500" hspace="40" vspace="20"/>
 
 
 #### Debug Tab/Plugin
 
-**Debug** Plugin: Is a tool for device debugging. Since "normal" users should not be doing this, features on this tab may not work unless you have started the ''osc'' application as root (try ''sudo osc'' in a terminal).
+**Debug** Plugin: Is a tool for device debugging. Since _normal_ users should not be doing this, features on this tab may not work unless you have started the _osc_ application as root (try __sudo osc__ in a terminal).
 
   * **Device Selection:** Sets the active device. Once a device is selected any other information displayed in the plugin is related to this particular device.
   * **IIO Device Attributes:** Allows Read/Write operation for the attributes of a device.
   * **Register:** Provides low level access to the registers of the device.
-    * **Detailed Register Map:** When enabled it displays a graphical representation of a register and groups the bits by their functionality. When disabled the newly displayed option (//Register Map Type//) allows the selection of the register map to be used. SPI registers refer to the internal registers of the device while the AXI Core registers belong to the HDL core associated with the device.
+    * **Detailed Register Map:** When enabled it displays a graphical representation of a register and groups the bits by their functionality. When disabled the newly displayed option (_Register Map Type_) allows the selection of the register map to be used. _SPI_ registers refer to the internal registers of the device while the _AXI Core_ registers belong to the _HDL core_ associated with the device.
     * **Enable AutoRead:** When enabled it allows the register to be read automatically as the register address changes.
     * **Address:** The address of the register.
     * **Value:** The value of the register at the given address.  
@@ -132,12 +132,12 @@ The Capture Window is where device data is displayed.
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/osc_plot_window.png" width="500" hspace="40" vspace="20"/>
 
   * **Capture Window Settings**
-    * **Plot Title:** Click Edit->Plot Title to 
-    * **Show Settings:** Click View->Show Settings to 
-  * **Menu** (Along top of the capture/plot window).
+    * **Plot Title:** Click ___Edit->Plot Title___ to 
+    * **Show Settings:** Click ___View->Show Settings___ to 
+  * **Menu** (Along top of the _capture/plot_ window).
     * **File**
       * **Save As :** Saves data to file.
-      * **Quit :** Close the capture/plot window
+      * **Quit :** Close the _capture/plot_ window
     * **Edit**
       * **Plot Title :** Change the name of the window.
     * **View**
@@ -149,11 +149,11 @@ The Capture Window is where device data is displayed.
       * **Time domain:** Plots the signal in the time domain. Displays the raw samples.
         * **Sample count:** Selects the number of samples for time domain, constellation and cross-correlation plotting
         * **Graph Type:** Selects the type of all graphs: lines or dots.
-      * **Frequency domain:** Plots the signal in the frequency domain. Performs a FFT on the signal and displays it.
-        * **FFT size:** Selects the size of the FFT for frequency domain plotting
-        * **FFT Average:** Selects the average weight to be applied to the FFT samples.
-        * **PWR Offset:** Selects the offset of the FFT graph.
-      * **Constellation:** Plots the signal as a constellation plot. The I-channel will be plotted on the X-axis and the Q-channel on the Y-axis.
+      * **Frequency domain:** Plots the signal in the frequency domain. Performs an _FFT_ on the signal and displays it.
+        * **FFT size:** Selects the size of the _FFT_ for frequency domain plotting
+        * **FFT Average:** Selects the average weight to be applied to the _FFT_ samples.
+        * **PWR Offset:** Selects the offset of the _FFT_ graph.
+      * **Constellation:** Plots the signal as a constellation plot. The _I-channel_ will be plotted on the _X-axis_ and the _Q-channel_ on the _Y-axis_.
         * **Sample count:** Selects the number of samples for time domain, constellation and cross-correlation plotting
         * **Graph Type:** Selects the type of all graphs: lines or dots.
       * **Cross Correlation:** Plots the signal as a cross-correlation plot.
@@ -178,16 +178,16 @@ The Capture Window is where device data is displayed.
 ### Activating Markers 
 
 Markers are used for plot data measurement in when looking in the frequency domain or cross correlations. To activate the markers right click on the plot and select from the marker menu the type of marker you want to enable. Make sure the capture process is running and the appropriate domain is selected in order to enable the markers properly. The following types of markers are available:
-  * FFT domain (1 channel enabled): Peak, Fixed and Single Tone markers. 
-  * FFT domain (2 channels enabled): Peak, Fixed, Single Tone and Image markers. 
-  * Constellation: Peak marker.
+  * FFT domain (1 channel enabled): _Peak_, _Fixed_ and _Single Tone_ markers. 
+  * FFT domain (2 channels enabled): _Peak_, _Fixed_, _Single Tone_ and _Image markers_. 
+  * Constellation: _Peak marker_.
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/markers_menu.png" width="250" />  
 
-The enabling of a marker will display a set of 5 markers by default. You can add more markers by selecting Add Marker from the marker menu and remove some by selection Remove Maker.
+The enabling of a marker will display a set of 5 markers by default. You can add more markers by selecting __Add Marker__ from the marker menu and remove some by selection __Remove Maker__.
 
-Fixed markers are designed to have their position moved by the user. Once the fixed markers are visible on the plot right click on the marker symbol and while holding the right button pressed move the mouse to the desired location on the plot and release the right button.
+_Fixed_ markers are designed to have their position moved by the user. Once the fixed markers are visible on the plot _right click_ on the marker symbol and while holding the right button pressed move the mouse to the desired location on the plot and release the right button.
 
-To disable the markers select Markers Off from the marker menu.
+To disable the markers select __Markers Off__ from the __marker__ menu.
 
 <br><br>
 
@@ -224,11 +224,11 @@ The settings can be applied only in _Time domain_.
 
 In time domain, it is possible to select a capture channel as the trigger source of the oscilloscope.
 To do so, right-click on the name of the device used for capture, and select **Trigger settings**.
-The pop-up window that will open will allow you to configure the channel used for the trigger, as well as the trigger level and edge.
+The pop-up window that will open will allow you to configure the channel used for the trigger, as well as the _trigger level_ and _edge_.
 
 ## Provided Waveforms
 
-Several waveforms are provided with the application for demonstration purposes, which can be loaded into different devices.  However, these are generally not meant for transceiver characterization or demodulation.  If you want to do such tasks, we would recommend creation of your own waveforms from tools such as [MATLAB](https://wiki.analog.com/resources/eval/user-guides/ad-fmcomms2-ebz/software/basic_iq_datafiles).
+Several waveforms are provided with the application for demonstration purposes, which can be loaded into different devices.  However, these are generally not meant for _transceiver characterization_ or _demodulation_.  If you want to do such tasks, we would recommend creation of your own waveforms from tools such as [MATLAB](https://wiki.analog.com/resources/eval/user-guides/ad-fmcomms2-ebz/software/basic_iq_datafiles).
 
 ## Source code 
 
