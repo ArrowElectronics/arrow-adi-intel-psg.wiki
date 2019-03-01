@@ -4,7 +4,7 @@
 
 A wired point to point connection between the host PC and the embedded target is required. Use the DHCP server utility to setup the host and target IP addresses. The target should be powered up for at least 30 seconds before the DHCP server utility is launched.
 
-* Find the ___setup___ folder which contains the DHCP Server,
+* Find the ___dhcp_server___ folder which contains the DHCP Server,
 * Right-click the ___JESD204B\_Demo.bat___ file and select "Run As Administrator" and agree to it,
 * Follow the instructions in the Command window until you arrive to the screen below and select the option that represents the appropriate Ethernet controller. In the example below option 2 is the correct choice:
 
