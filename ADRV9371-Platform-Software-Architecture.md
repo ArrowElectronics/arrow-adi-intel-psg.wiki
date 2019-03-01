@@ -9,9 +9,9 @@ User space applications, typically do not directly access hardware. This is done
 
 ## Target boot and device discovery
 
-The target board boot linux from the inserted SD card. The SD card is partitioned into three separate partitions.
+The target board boots linux from the inserted SD card. The SD card is partitioned into three separate partitions.
 
-* binary partition which houses the preloader and uboot boot loaders
+* binary partition which contains the uboot boot loader
 * fat partition which contains the fpga image file, the linux kernel and the [devicetree]
 * linux partition which contains the root file system
 
@@ -21,11 +21,13 @@ The devicetree is used to dynamically describe the embedded systems memory map f
 
 The [devicetree for the ADRV9371 platform] lists all peripherals in the embedded systems memory map that require the installation of an associated linux driver. It lists the driver name and any pertinent settings that must be passed to the driver. 
 
-For example the image below shows the instantiation of the JESD204B peripheral in the FPGA. There are two sections in this peripheral that require separate driver support. These are the link management slave and the link reconfiguration slave.
+For example the image below shows the instantiation of the JESD204B peripheral in the FPGA. There are two sections in this peripheral that require separate driver support. These are the link management slave and the link reconfiguration slave. The associated Device Tree entry is shown for the link management and link reconfiguration slaves. Note the reference to the address and drivers for each slave.
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/platform_designer2.png" />
 
+The snapshot of the boot log below shows these drivers being loaded and probed by the kernel. The driver probe for the link reconfiguration slave is shown.
 
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/platform_designer2.png" />
 
 ### Linux kernel build
 
