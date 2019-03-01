@@ -24,10 +24,10 @@ You should see the Ubuntu 64-bit VM in the image below:
 
 ## DHCP Server
 
-The Host computer is connected via ethernet directly to the taget board. A DHCP server facility is provided to set up IP addresses for both the host and the target. The host is hard wired to 192.168.0.1 and the target is allocated 192.168.0.2
-When using the IIO Oscilloscope application or any other User Space application designate the taget address as 192.168.0.2
+The Host computer is connected via ethernet directly to the target board. A DHCP server facility is provided to set up IP addresses for both the host and the target. The host is hard wired to 192.168.0.1 and the target is allocated 192.168.0.2
+When using the IIO Oscilloscope application or any other User Space application designate the target address as 192.168.0.2
 
-* Acquire the [setup.7z](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dhcp_server.7z).
+* Acquire the [setup.7z](https://s3.amazonaws.com/arrow_sjk/dhcp_server.7z).
 * Unzip the file.
 
 
