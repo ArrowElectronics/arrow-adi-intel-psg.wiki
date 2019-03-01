@@ -29,6 +29,10 @@ The snapshot of the boot log below shows these drivers being loaded and probed b
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/boot_log1.png" />
 
+Further examination of the AD9371 Device Tree will show all the peripherals and their associated drivers. 
+
+One other peripheral is worth investigating. The HPS component in Platform Designer also instantiates a SPI master. This is used to communicate with the AD9258 timing device and the AD9371 transceiver on the ADRV9371 FMC board. At boot time the kernel loads and then probes the associated [AD9371] and [AD9258] drivers.
+
 ### Linux kernel build
 
 
@@ -416,3 +420,6 @@ libiio -- > iio api
 
 [devicetree for the ADRV9371 platform]: https://github.com/dvincelette/linux/blob/altera_4.9/arch/arm/boot/dts/mitysom_a10s_devkit_adrv9371.dts
 
+[AD9371]: https://github.com/dvincelette/linux/blob/altera_4.9/drivers/iio/adc/ad9371.c
+
+[AD9258]: https://github.com/dvincelette/linux/blob/altera_4.9/drivers/iio/frequency/ad9528.c
