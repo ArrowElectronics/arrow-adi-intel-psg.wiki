@@ -1,11 +1,11 @@
-#### coming soon  
 # I/Q Rotation  
-<!-- 
+ 
 In many multi-channel RF systems like the _AD-FMCOMMS5&trade;_, or even on the _AD-FMCOMMS2&trade;_ or _AD-FMCOMMS3&trade;_,  it is necessary to measure or correct for the phase difference between two complex (_I/Q_) RF signals. 
 
 From a pure mathematical description, a single sine wave has no phase, a phase can only develop between two different sine waves. The added complexity is that we do not have a single real signal (_sine wave_), we have a complex signal:  
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/complex_signal.png" />  
+  
   
 Rotating this signal by 180° or <m>pi</m> radians, becomes  
 
@@ -107,14 +107,15 @@ and
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/omega_psi_verbiage.PNG" />  
   
 
-We can use the [trigonometric sum/difference identities](http://www.sosmath.com/trig/Trig5/trig5/trig5.html) to re-write that as:
+We can use the [trigonometric sum/difference identities](http://www.sosmath.com/trig/Trig5/trig5/trig5.html) to re-write that as:  
+  
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/i_prime_cos_omega2.png" hspace="70" />  
 
 and  
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/q_prime_sin_omega2.png" hspace="70" />  
   
-and substitute our original uncorrected values, (and swap the order of _Q'_, so we can see the matrix a little easier...
+and substitute our original uncorrected values, (and swap the order of Q'), so we can see the matrix a little easier...
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/i_prime_cos_psi.png" hspace="70" /> 
  
@@ -122,40 +123,52 @@ and
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/q_prime_sin_psi.png" hspace="70" />  
 
 
-translating that into a _2 x 4 matrix_ multiply is quite easy.
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/matrix2x4.png" hspace="70" />  
+translating that into a _2 x 4 matrix_ multiplier is quite easy.  
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/matrix_2x4.png" hspace="70" />  
+
+And while the coefficients are much different than adjusting _Q_ with respect to _I_, the same hardware (the _2-by-2 multiplier)) can be used.
+
+This is all well and good - but since we are dealing with _fixed point_ math inside of an FPGA, we need to be careful of overflow. If we determine that we want to rotate something, __psi__ is 45°, (or _pi/4 radians_),
+since   
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/cos_pi.png" hspace="70" />,  
+ 
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/i_prime_q_prime.png" hspace="50" />,<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/q_prime_i_prime.png" />  
   
-And while the coefficients are much different than adjusting Q with respect to I, the same hardware (the 2 by 2 multiplier) can be used.
-
-This is well and good - but since we are dealing with fixed point math inside of an FPGA, we need to be careful of overflow. If we determine that we want to rotate something <m>psi</m> is 45°, (or <m>pi/4</m> radians),
-since <m>cos(pi/4) = sin(pi/4) = 1/sqrt{2}</m>,  
-
-<m>I prime(t)={I(t)}/sqrt{2} - {Q(t)}/sqrt{2} = {I(t)- Q(t)}/sqrt{2} </m>, <m>Q prime(t)={I(t)}/sqrt{2} + {Q(t)}/sqrt{2} = {I(t) + Q(t)}/sqrt{2}</m>,
-
-If you are just investigating continuous tones, this would be fine. However, since simple CW tones don't really represent complex (I/Q) radio signals like QPSK, it's possible that the I/Q may be close to the max of the resolution, for the AD9361 that would be 12 bits, or 1.11 bits (1 sign bit, 11 magnitude bits) result. For example: If I and Q are both at +1638 (about 80% of full scale), the results of the corrected I' and Q' would be I' = 0 and Q' = 2317. Q' will overflow an 1.11 bit representation.
+  
+If you are just investigating _continuous tones_, this would be fine. However, since simple _CW tones_ don't really represent complex (I/Q) radio signals like _QPSK_, it's possible that the _I/Q_ may be close to the max of the resolution, for the _AD9361&trade;_ that would be 12 bits, or 1.11 bits (1 _sign_ bit, 11 _magnitude_ bits) result. For example:  If _I_ and _Q_ are both at _+1638_ (about 80% of full scale), the results of the corrected I' and Q' would be I' = 0 and Q' = 2317. Q' will overflow an 1.11 bit representation.
 
 There are two solutions:
-  - make the data path wider (which is what is done in the ADI designs, where we allow 16-bit results). This has a side effect of changing the scale of the device. Results are no longer just 12 bits, but could be half a bit higher. (as mentioned above, we could change the scale by a factor of <m>sqrt{2}</m> or 1.41, which could add almost 1/2 a bit of magnitude).
+  - make the data path wider (which is what is done in the ADI designs, where we allow 16-bit results). This has a side effect of changing the scale of the device.  Results are no longer just 12 bits, but could be half a bit higher (as mentioned above, we could change the scale by a factor of _sqrt(2)_ or _1.41_, which could add almost 1/2 a bit of magnitude).
   - scaling down. While reducing the amplitude (which could throw away existing resolution) is always an issue, this does have the benefit of not changing the scale from ±1 (full scale will always be the same, no matter the rotation).
 
-To scale, it's just a matter to dividing by the gain, (<m>delim{|}{sin(psi)}{|} + delim{|}{cos(psi)}{|}</m>). It's important to take the absolute value, to ensure that <m>sin(psi) + cos(psi) <> 0</m> (which would happen otherwise at +135 degrees (+3/4π radians) or +315 (-45) degrees (-π/4 radians)). This translates into:
+<p>To scale, it's just a matter of dividing by the gain, <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/sin_psi_cos_psi.png" align="top" /></p>  
+  
+<p>It's important to take the <i>absolute value</i>, to ensure that <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/sin_psi_cos_psi_not_0.png" align="top"/> (which would happen otherwise at +135 degrees (+3/4π radians) or +315 (-45) degrees (-π/4 radians)). This translates into:</p>  
 
-<m>I prime(t)={I(t)*cos(psi) - Q(t)*sin(psi)}/{delim{|}{sin(psi)}{|} + delim{|}{cos(psi)}{|}}</m> and
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/i_prime_cos_psi2.png" hspace="70" />  
+  
+and  
 
-<m>Q prime(t)={I(t)*sin(psi) + Q(t)*cos(psi)}/{delim{|}{sin(psi)}{|} + delim{|}{cos(psi)}{|}}</m>,
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/q_prime_sin_psi2.png" hspace="70" />  
+  
+OR  
+  
 
-OR
 
-<m>I prime(t)={{I(t)*cos(psi)}/{delim{|}{sin(psi)}{|} + delim{|}{cos(psi)}{|}}} - {{Q(t)*sin(psi)}/{delim{|}{sin(psi)}{|} + delim{|}{cos(psi)}{|}}}</m> and
-
-<m>Q prime(t)={{I(t)*sin(psi)}/{delim{|}{sin(psi)}{|} + delim{|}{cos(psi)}{|}}} + {{Q(t)*cos(psi)}/{delim{|}{sin(psi)}{|} + delim{|}{cos(psi)}{|}}}</m>,
-
-Which makes the matrix:
-
-<m> [matrix{2}{1}{{I prime(t)} {Q prime(t)}}] = [matrix{2}{2}{{{cos(psi)}/{delim{|}{sin(psi)}{|} + delim{|}{cos(psi)}{|}}} {{-sin(psi)}/{delim{|}{sin(psi)}{|} + delim{|}{cos(psi)}{|}}} {{sin(psi)}/{delim{|}{sin(psi)}{|} + delim{|}{cos(psi)}{|}}} {{cos(psi)}/{delim{|}{sin(psi)}{|} + delim{|}{cos(psi)}{|}}}}] * [matrix{2}{1}{{I(t)} {Q(t)}}] </m>.
-
-The above can be used directly, depending on what sort of functions your math library has available (sin, cos, tan) and the amount of rotation that you will allow (the above is for ±180 degrees). You can re-write in terms of other trig functions, but care must be taken to ensure that denominator never approaches zero.
--->  
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/i_prime_cos_psi3.png" hspace="70" />  
+  
+and  
+  
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/q_prime_sin_psi3.png" hspace="70" /> 
+ 
+  
+Which makes the matrix:  
+  
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/matrix_2x1.png" hspace="70" />  
+  
+  
+The above can be used directly, depending on what sort of functions your math library has available (_sin_, _cos_, _tan_) and the amount of rotation that you will allow (the above is for ±180 degrees). You can re-write in terms of other _trig_ functions, but care must be taken to ensure that denominator never approaches zero.  
+  
 
 <br><br>  
 
