@@ -31,13 +31,7 @@ The snapshot of the boot log below shows these drivers being loaded and probed b
 
 Further examination of the AD9371 Device Tree will show all the peripherals and their associated drivers. 
 
-One other peripheral is worth investigating. The HPS component in Platform Designer also instantiates a SPI master. This is used to communicate with the AD9258 timing device and the AD9371 transceiver on the ADRV9371 FMC board. At boot time the kernel loads and then probes the associated [AD9371] and [AD9258] drivers.
-
-### Linux kernel build
-
-
-
-### Boot log
+One other peripheral is worth investigating. The HPS component in Platform Designer also instantiates a SPI master. This is used to communicate with the AD9258 timing device and the AD9371 transceiver on the ADRV9371 FMC board. At boot time the kernel loads and then probes the associated [AD9371] and [AD9258] drivers. Examining the driver source code shows that these devices associated iio_dev structures are defined at boot time when the kernel drivers are probed. These iio structures are then made available to user space applications which utilize them at run time. This is shown in the example application below.
 
 ## The Linux IIO framework 
 
