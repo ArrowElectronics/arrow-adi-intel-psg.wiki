@@ -8,12 +8,10 @@ A wired point to point connection between the host PC and the embedded target is
 * Right-click the ___JESD204B\_Demo.bat___ file and select "Run As Administrator" and agree to it,
 * Follow the instructions in the Command window until you arrive to the screen below and select the option that represents the appropriate Ethernet controller. In the example below option 2 is the correct choice:
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/raw/master/images/ethernet_connection.png" width="500" hspace="40"/>
-
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/raw/master/images/ethernet_connection.png" width="500" hspace="40"/><br>
 * Wait until it starts listening
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/raw/master/images/ethernet_listening.png" width="500" hspace="40"/>
-
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/raw/master/images/ethernet_listening.png" width="500" hspace="40"/><br>
 * IP address is allocated to the target
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/raw/master/images/ethernet_allocated.png" width="500" hspace="40"/>
@@ -38,9 +36,14 @@ Locate the IIO Oscilloscope icon <img src="https://github.com/ArrowElectronics/a
 
 The AD9371 is a highly programmable device. The local oscillator, low noise amplifier gain and bandwidth are among some of the available parameters that can be preset. A predefined profile is recommended for the demo.
 
-* Load the adrv9371_demo.ini profile
+* Load the indicated profile
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/profile.png" width="400" hspace="40"/>
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/profile.png" width="400" hspace="40"/><br>
+
+* Set the Receiver Gain Control to Automatic mode
+
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/rcvr_gain_control.png" width="400" hspace="40"/>
+
 
 ### Transmit DDS Waveforms
 
