@@ -1,35 +1,35 @@
 #### coming soon  
+<!-- 
+# I/Q Correction  
 
-<!--  
-
-====== I/Q Correction ======
-As shown in the previous section, in an FMComms system, the complex modulation/demodulation scheme is used. In theory, the two baseband signals (in-phase and quadrature) should be orthogonal to each other with the same amplitude. However, due to the different channel environments and component properties ((This
+As shown in the previous section, in an _FMComms_ system, the complex modulation/demodulation scheme is used. In theory, the two baseband signals (_in-phase_ and _quadrature_) should be orthogonal to each other with the same amplitude. However, due to the different channel environments and component properties *(This
 imbalance mainly attributes to the mismatched components in
 the in-phase (I) and the quadrature (Q) branches. Examples include
 but not limited to an imperfectly balanced local oscillator
 (LO) and/or baseband low pass filters (LPF) with mismatched
-frequency responses.)) , there is usually offset on the phase and the amplitude, which sets the context of I/Q correction. 
+frequency responses.)* , there is usually offset on the phase and the amplitude, which sets the context of _I/Q correction_. 
 
 
 
 
 
-===== Why I/Q Correction =====
-The I/Q imbalance is commonly seen in any
-RF front-end that exploits analog quadrature down-mixing. 
+## Why I/Q Correction  
+
+The _I/Q imbalance_ is commonly seen in any _RF_ front-end that exploits analog quadrature down-mixing. 
 With an imbalanced I/Q, there will be several problems.
 
 In contrast to an ideal down-converter that performs simple frequency shifting, a down-converter with I/Q imbalance not only down-converts the desired signal, but also introduces its image interference. Such image interference, if left uncorrected, presents an error floor which limits the demodulation performance. 
-Moreover, although the I/Q imbalance introduced by the LO may be assumed constant over the signal bandwidth, the mismatches in the subsequent baseband I/Q amplifiers and filters tend to vary with frequencies. Such
-frequency dependent I/Q imbalance is particularly severe in a wideband direct-conversion receiver and the corresponding estimation and compensation process becomes more challenging. ((Guanbin Xing, Manyuan Shen, and Hui Liu. Frequency Offset and I/Q Imbalance Compensation for Direct-Conversion Receivers. IEEE TRANSACTIONS ON WIRELESS COMMUNICATIONS, VOL. 4, NO. 2, MARCH 2005.)) 
+Moreover, although the I/Q imbalance introduced by the _LO_ may be assumed constant over the signal bandwidth, the mismatches in the subsequent baseband I/Q amplifiers and filters tend to vary with frequencies. Such
+frequency-dependent I/Q imbalance is particularly severe in a _wideband direct-conversion receiver_ and the corresponding estimation and compensation process becomes more challenging. _(Guanbin Xing, Manyuan Shen, and Hui Liu. Frequency Offset and I/Q Imbalance Compensation for Direct-Conversion Receivers. IEEE TRANSACTIONS ON WIRELESS COMMUNICATIONS, VOL. 4, NO. 2, MARCH 2005.)_ 
 
-In order to overcome these problems and to realize a successful communication, it is necessary to implement the I/Q correction in the FMComms system.
+In order to overcome these problems and to realize a successful communication, it is necessary to implement the I/Q correction in the _FMComms_ system.
 
 
-===== Math of I/Q Correction =====
-We will use the algorithm introduced in S.W. Ellingson's paper Correcting I-Q Imbalance in Direct Conversion Receivers (([[http://www.ece.vt.edu/swe/argus/iqbal.pdf|S.W. Ellingson's paper]])) to conduct the I/Q correction.
+## Math of I/Q Correction  
 
-Given a single tone that converts the signal from RF to baseband, ideally, the two baseband signals (in-phase and quadrature) should be orthogonal to each other with the same amplitude. Without loss of generality, we normalize the magnitude and the phase, then the two signals can be expressed as: 
+We will use the algorithm introduced in _[S.W. Ellingson's paper](http://www.ece.vt.edu/swe/argus/iqbal.pdf)_  ___Correcting I-Q Imbalance in Direct Conversion Receivers___  to conduct the I/Q correction.
+
+Given a single tone that converts the signal from _RF_ to _baseband_, ideally, the two baseband signals (_in-phase_ and _quadrature_) should be orthogonal to each other with the same amplitude. Without loss of generality, we normalize the magnitude and the phase, then the two signals can be expressed as: 
 
 <m> I(t)=cos(omega t) </m> and
 
