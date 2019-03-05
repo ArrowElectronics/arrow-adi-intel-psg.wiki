@@ -31,19 +31,27 @@ We will use the algorithm introduced in _[S.W. Ellingson's paper](http://www.ece
 
 Given a single tone that converts the signal from _RF_ to _baseband_, ideally, the two baseband signals (_in-phase_ and _quadrature_) should be orthogonal to each other with the same amplitude. Without loss of generality, we normalize the magnitude and the phase, then the two signals can be expressed as: 
 
-<m> I(t)=cos(omega t) </m> and
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/icoswt.png" hspace="50" />  
+  
+and  
 
-<m> Q(t)=sin(omega t) </m>,
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/qsinwt.png" hspace="50" />,  
 
-where <m>omega</m> is the baseband frequency of the tone. 
 
-However, due to the different channel environments and component properties, there is usually DC bias, as well as the offset on the phase and the amplitude, which makes the two signals as following:
+where ___omega___  is the baseband frequency of the tone.
 
-<m> I prime(t)=alpha cos(omega t)+beta_I </m> and
+However, due to the different channel environments and component properties, there is usually _DC bias_, as well as the offset on the phase and the amplitude, which makes the two signals as following:  
 
-<m> Q prime(t)=sin(omega t+psi)+beta_Q </m>,
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/iprime_acoswt.png" hspace="50" />  
+  
+and  
+  
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/qprime_sinwt.png" hspace="50" />  
+  
 
-where <m>beta_I</m> and <m>beta_Q</m> are DC biases on two channels, <m>alpha</m> stands for the amplitude offset, and <m>psi</m> stands for the phase offset.  
+
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/beta_description.PNG" width="950" />  
+  
 
 Since the DC biases can be easily found out by calculating the mean value of the signals, the main challenge is to correct the following two signals:
 
