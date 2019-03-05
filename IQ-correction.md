@@ -1,5 +1,3 @@
-#### coming soon  
-<!-- 
 # I/Q Correction  
 
 As shown in the previous section, in an _FMComms_ system, the complex modulation/demodulation scheme is used. In theory, the two baseband signals (_in-phase_ and _quadrature_) should be orthogonal to each other with the same amplitude. However, due to the different channel environments and component properties *(This
@@ -55,83 +53,87 @@ and
 
 Since the DC biases can be easily found out by calculating the mean value of the signals, the main challenge is to correct the following two signals:
 
-<m> I prime prime(t)=alpha cos(omega t) </m>,
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/i_prime_prime_acoswt.png" hspace="50" />,  
+  
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/q_prime_prime_sin_wt_plus_psi.png" hspace="50" />,  
+  
+  
 
-<m> Q prime prime(t)=sin(omega t + psi) </m>,
-
-and recover them back to <m>I(t)</m> and <m>Q(t)</m>. Using Trigonometric Identities, these two equations can be rewritten in the matrix format: 
-
-<m> [matrix{2}{1}{{I prime prime(t)} {Q prime prime(t)}}] =[matrix{2}{2}{alpha 0 {sin(psi)} {cos(psi)}}] [matrix{2}{1}{{I(t)} {Q(t)}}] </m>.
-
-Then according to the linear algebra, <m>I(t)</m> and <m>Q(t)</m> can be obtained by doing a matrix inverse: 
-
-<m> [matrix{2}{1}{{I(t)} {Q(t)}}] =[matrix{2}{2}{alpha^{-1} 0 {-alpha^{-1}tan(psi)} {sec(psi)}}] [matrix{2}{1}{{I prime prime(t)} {Q prime prime(t)}}] </m>.
-
-<WRAP info><m> [matrix{2}{1}{{I(t)} {Q(t)}}] =[matrix{2}{2}{A 0 C D}] [matrix{2}{1}{{I prime prime(t)} {Q prime prime(t)}}]=[matrix{2}{2}{A 0 C D}] [matrix{2}{1}{{I prime(t)-beta_I} {Q prime(t)-beta_Q}}] </m>, 
-
-where <m>I prime(t)</m> and <m>Q prime(t)</m> are observed signals, and <m>A, C, D</m> are correction matrix parameters.</WRAP>
-
-Please refer to the S.W. Ellingson's paper(([[http://www.ece.vt.edu/swe/argus/iqbal.pdf|S.W. Ellingson's paper]])) for the detailed procedures of finding out the correction matrix parameters. 
-
-
-
-===== Implementation =====
-Based on the theory introduced in the previous section, the implementation of I/Q correction is conducted in two steps, namely the correction matrix calculation and the matrix multiplication. Specifically, in the first step, we use some software, such as MATLAB or Simulink, to calculate the parameters of the correction matrix. Then in the second step, we use hardware to implement the matrix multiplication and obtain the corrected I and Q.  
-
-==== Simulink Model ====
-A Simulink model is created to calculate the parameters of the correction matrix. The top level of the model is shown in the figure below:
-
-{{model_top.jpg?600|Model diagram}}
-
-In this model, the amplitude, phase and DC offset of the I and Q signals are specified by the users. These two signals are <m>I prime(t)</m> and <m>Q prime(t)</m> in the previous section, which serve as the input to the IQcorrect subsystem. In real-world application, these two inputs can be captured data from users' systems. For example, the output data from ADC on the receiver side. 
-The output of the IQcorrect subsystem are the parameters of the correction matrix (A, C, D). The structure of this subsystem is shown below:  
-
-{{subsystem.jpg?900|Subsystem diagram}}
-
-Basically, this subsystem executes Step 2 through Step 7 of the algorithm in S.W. Ellingson's paper. In order to facilitate the real-world application, this model supports fixed point data type and sample-based processing. It is noted that all the averaging operations are implemented by FIR filter.
-
-<WRAP round download 80%>
-You can download the Simulink model from below:
-  * {{iqcorrection.zip}}  
-
-Pay attention to the output data type of each block. It should be defined according to the range of the data value of your system. Otherwise, you will not get the correct result.
-</WRAP>
-
-<WRAP round info 80%>
-In order to run this model, your MATLAB license needs to include the following components:
-  * MATLAB      
-  * Simulink       
-  * Communications System Toolbox                
-  * DSP System Toolbox        
-  * Fixed-Point Designer
-
-If you want to generate HDL code from this model, the following component is also required:     
-  * HDL Coder                                                     
-</WRAP>
-==== HDL ====
-The HDL is implemented for matrix multiplication on FPGA. It takes the correction matrix parameters as input, and multiplies them with the observed I and Q signals to get the corrected signals.
+and recover them back to ___I(t)___ and ___Q(t)___. Using _Trigonometric Identities_, these two equations can be rewritten in the matrix format:  
+  
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/matrix_2x1_iprimeprime.png" hspace="50" />  
+  
+Then according to the _linear algebra_, ___I(t)___ and ___Q(t)___ can be obtained by doing a _matrix inverse_:  
+  
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/matrix_2x1_iq.png" hspace="50" />  
+  
+  
+<br><br>
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/i_q_matrix_block.PNG" width="800" />  
+ 
+  
+Please refer to the [_S.W. Ellingson's paper_](http://www.ece.vt.edu/swe/argus/iqbal.pdf|]) for the detailed procedures of finding out the correction matrix parameters. 
 
 
-===== Results =====
-In this section, the time-domain and scatter plots of I and Q signals from the Simulink model are shown before and after I/Q correction. Comparing the figures, it is easy to find the impact of I/Q correction.   
+
+## Implementation  
+
+Based on the theory introduced in the previous section, the implementation of _I/Q correction_ is conducted in two steps, namely the ___correction matrix calculation___ and the ___matrix multiplication___. Specifically, in the first step, we use some software, such as _MATLAB&trade;_ or _Simulink&trade;_, to calculate the parameters of the correction matrix. Then in the second step, we use hardware to implement the matrix multiplication and obtain the corrected _I_ and _Q_.  
+
+### Simulink&trade; Model  
+
+A _Simulink&trade;_ model is created to calculate the parameters of the correction matrix. The top level of the model is shown in the figure below:  
+  
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/model_top.jpg" width="800" />  
+  
+In this model, the _amplitude_, _phase_ and _DC offset_ of the _I_ and _Q_ signals are specified by the users. These two signals are ***I'(t)*** ***Q' (t)*** in the previous section, which serve as the input to the _IQ correct subsystem_. In real-world application, these two inputs can be captured data from users' systems. For example, the output data from ADC on the receiver side. 
+The output of the _IQ correct subsystem_ are the parameters of the correction matrix (_A_, _C_, _D_). The structure of this subsystem is shown below:  
+ 
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/subsystem.jpg" width="900" />  
+  
 
 
-==== Without I/Q Correction ====
-Before the I/Q correction, it is obvious that the amplitude of the I and Q signals is very different, and their phase difference is not 90 degrees. The scatter plot shows an ellipse, which also reflects the imbalance of I and Q.
+Basically, this subsystem executes Step 2 through Step 7 of the algorithm in S.W. Ellingson's paper. In order to facilitate the real-world application, this model supports fixed point data type and sample-based processing. It is noted that all the averaging operations are implemented by FIR filter.  
 
-{{before.png?800|Block diagram}}
-{{scatter1.png}}
-==== With I/Q Correction ====
-After the I/Q correction, the amplitude of the I and Q signals is identical, and they are orthogonal to each other. Therefore, the scatter plot shows a perfect circle centering in the origin.
+You can download the _Simulink&trade;_ model from below:  
+- [iqcorrection.zip](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/iqcorrection.zip)  
+  
+Pay attention to the output data type of each block. It should be defined according to the range of the data value of your system. Otherwise, you will not get the correct result.  
 
-{{after.png?800|Block diagram}}
-{{scatter2.png}}
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/matlab_info.PNG" width="800" />  
 
-<WRAP round help 80%>
-  * Questions? [[https://ez.analog.com/community/fpga|Ask Help & Support]].
-</WRAP>
+### HDL  
 
--->
+The _HDL_ is implemented for matrix multiplication on _FPGA_. It takes the correction matrix parameters as input, and multiplies them with the observed _I_ and _Q_ signals to get the corrected signals.
+
+
+### Results  
+
+In this section, the _time-domain_ and _scatter_ plots of _I_ and _Q_ signals from the _Simulink&trade;_ model are shown before and after _I/Q correction_. Comparing the figures, it is easy to find the impact of _I/Q correction_.   
+
+
+### Without I/Q Correction  
+
+Before the I/Q correction, it is obvious that the amplitude of the _I_ and _Q_ signals is very different, and their phase difference is not 90 degrees. The scatter plot shows an ellipse, which also reflects the imbalance of _I_ and _Q_.
+
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/before.png" width="800" hspace="50" />  
+  
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/scatter1.png" hspace="70" />  
+  
+  
+### With I/Q Correction  
+
+After the _I/Q correction_, the amplitude of the _I_ and _Q_ signals is identical, and they are orthogonal to each other. Therefore, the scatter plot shows a perfect circle centering in the origin.  
+
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/after.png" width="800" hspace="50" />  
+  
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/scatter2.png" hspace="70" />  
+  
+<br><br>  
+
+<a href="https://ez.analog.com/community/fpga"><img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/support.PNG" width="800" /></a>
+
+
 <br><br>  
 
 __[Return to IQ Rotation and Correction](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/IQ-Rotation-and-Correction)__  
