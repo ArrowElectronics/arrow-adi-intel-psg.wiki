@@ -10,7 +10,7 @@
   
 2. Clone the git repo  
 
-        $ git clone https://github.com/dvincelette/linux.git git status  
+        $ git clone https://github.com/dvincelette/linux.git 
   
 3. Change into the new repo  
   
@@ -65,7 +65,7 @@ Call it _env.sh_ in _~/gcc-linaro/gcc-linaro-5.5.0-2017.10-x86_64_arm-linux-gnue
   
 2. Clone the git repo  
 
-        $ git clone https://github.com/dvincelette/linux.git git status  
+        $ git clone https://github.com/dvincelette/linux.git 
   
 3. Change into the new repo  
   
