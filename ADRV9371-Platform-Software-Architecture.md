@@ -365,7 +365,7 @@ This code can be built and run on a connected host or locally on the target.
 
 #### Build code on target
 
-The target file system includes a native compiler and the necessary iio and libiio code. Use a serial terminal on the target.
+The target file system includes a native compiler and the necessary iio and libiio code. Use a serial terminal to connect to the target.
 
 * compile the code
 
