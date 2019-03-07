@@ -38,11 +38,16 @@ All examples are based on original content provided by Analog Devices&trade; and
 The following platforms are available
 
 * [ADRV9371 Platform User Guide](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9371-Platform-User-Guide)
-* [ADRV9375 Platform User Guide](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9375-Platform-User-Guide)
-* [ADRV9009 Platform User Guide](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9009-Platform-User-Guide)
+
+Available soon
+
+* [AD-FMCDAQ2-EBZ Platform User Guide](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/AD-FMCDAQ2-EBZ-Platform-User-Guide)
   
 
 <!--
+
+* [ADRV9375 Platform User Guide](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9375-Platform-User-Guide)
+* [ADRV9009 Platform User Guide](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9009-Platform-User-Guide)
 ## [IIO](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/iio)
 ## [IIO Oscilloscope](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/iio-oscilloscope)
 ## Terms of Use
