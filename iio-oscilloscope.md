@@ -131,6 +131,7 @@ The Capture Window is where device data is displayed.
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/osc_plot_window.png" width="500" hspace="40" vspace="20"/>
 
+<!-- For Window version Only
   * **Capture Window Settings**
     * **Plot Title:** Click ___Edit->Plot Title___ to 
     * **Show Settings:** Click ___View->Show Settings___ to 
@@ -143,6 +144,9 @@ The Capture Window is where device data is displayed.
     * **View**
       * **Show Settings :** show/hide all settings in the left panel and allow the plot to fill the entire window.
       * **Full Screen :** Will make the window full screen.
+
+-->
+
   * **Settings**
     * **Device list:** Lists all available ADCs and the corresponding channels. It allows selecting the channels to be displayed.
     * **Plot type**
