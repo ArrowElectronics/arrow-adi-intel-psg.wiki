@@ -129,5 +129,15 @@ Change the file selection to Tx_20MHz_245.76Msps_PeakScaling3.0dBFS_ETM1.1_PAR7.
 
 ### Create Plots
 
+### Shutting down the demo
+
+* Turn power off the MitySOM-A10S dev kit
+* Close out IIO Oscilloscope and all associated windows
+* Open the terminal window and hit any key to terminate (it takes 2 times)
+
+___Important: DO NOT just click 'X' on the terminal window to close it as it will not properly end the script and restore proper settings to the PC___
+
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/terminal_terminate_x.png" width="500"  hspace="40"/>
+
 
 [**Return to Quick Start Guide Table of Contents**](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9371-Platform-Quick-Start-Guide)
