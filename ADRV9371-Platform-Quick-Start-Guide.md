@@ -16,7 +16,7 @@ In addition this Guide instructs the user how to use the example design to verif
 
 <br>  
 
-__[Next- Prepare and Install the SD Card](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/Prepare-and-Install-the-SD-Card-(ADRV9371))  
+__[Next- Prepare and Install the SD Card](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/Prepare-and-Install-the-SD-Card-ADRV9371)  
 
 <br>
 
