@@ -54,8 +54,7 @@ Available soon
 -->
   
 #### [Next-JESD204B Interface Framework](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/jesd204b-interface-framework)
-#### [Return to Table of Contents](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki#Table-of-Contents)
-#### [Return to Arrow High-Speed Converter Platforms](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki#arrow-high-speed-converter-platforms-featuring-technology-from-analog-devices--intel-psg)
+#### [Return to Top of Page](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki#home)
   
 <br><br>  
 
