@@ -54,7 +54,7 @@ Available soon
 -->
   
 #### [Next-JESD204B Interface Framework](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/jesd204b-interface-framework)
-#### [Return to Top of Page](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki#home)
+#### [Return to Top of Page](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki)
   
 <br><br>  
 
