@@ -2,7 +2,9 @@
 [AD-FMCDAQ2-EBZ Platform User Guide](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/AD-FMCDAQ2-EBZ-Platform-User-Guide)<br>
 
 [Home](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki)<br>
-&nbsp;&nbsp;**Table of Contents**<br>
+&nbsp;&nbsp;
+**Table of Contents**
+<br>
 &nbsp;&nbsp;&nbsp;&nbsp;[Introduction](#introduction)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;[Platforms](#platforms)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;[JESD204B Interface Framework](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/jesd204b-interface-framework)<br>
