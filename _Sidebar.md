@@ -3,7 +3,7 @@
 
 [Home](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki)<br>
 &nbsp;&nbsp;
-**Table of Contents**
+**Table of Contents** <br>
 [Table of Contents](#table-of-contents)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;[Introduction](#introduction)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;[Platforms](#platforms)<br>
