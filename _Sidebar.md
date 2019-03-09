@@ -1,6 +1,5 @@
 [Arrow High-Speed Converter Platforms](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki)
 <br>
-[ADRV9371 Quick Start Guide](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9371-Platform-Quick-Start-Guide)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;[Introduction](#introduction)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;[Platforms](#platforms)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;[JESD204B Interface Framework](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/jesd204b-interface-framework)<br>
@@ -9,5 +8,6 @@
 &nbsp;&nbsp;&nbsp;&nbsp;[LibIIO](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/libiio)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;[Terms of Use](#terms-of-use)<br>
 <br>
+[ADRV9371 Quick Start Guide](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9371-Platform-Quick-Start-Guide)<br>
 [AD-FMCDAQ2-EBZ Platform User Guide (*coming soon)](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/AD-FMCDAQ2-EBZ-Platform-User-Guide)<br>
 
