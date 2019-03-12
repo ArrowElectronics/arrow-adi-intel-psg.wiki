@@ -4,6 +4,7 @@
 
 The ADRV9371&trade; Platform uses 3 boards to implement a JESD204B interface between the IntelPSG Arria-10's&trade; HPS and the AD9371&trade;.
 
+<br><br>
 
 # Table of Contents
 
@@ -13,10 +14,10 @@ The ADRV9371&trade; Platform uses 3 boards to implement a JESD204B interface bet
 
 ![3](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_3.png)  [Analog Devices ADRV9371-W/PCBZ&trade; Development Board](#analog-devices-adrv9371-wideband-pcbz-development-board)
 
+<br><br>
 
 
-
-## [Critical Link MitySOM-A10S&trade; Development Kit](https://www.criticallink.com/product/mitysom-a10s-development-kit/)
+## [Critical Link MitySOM-A10S&trade; Development Kit (P/N: 80-001201)](https://www.criticallink.com/product/mitysom-a10s-development-kit/) 
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/A10S_DK_n.png" width="700" hspace="40"/>
 
@@ -34,10 +35,11 @@ The major components of the Critical Link MitySOM-A10S&trade; Development Kit ar
 
 ![5](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_5.png)  FMC loopback interfaces supporting gigabit transceivers, LVDS and single-ended I/Os
 
-![6](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_6.png)  PCIe x8 edge connector (optional)
+![6](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_6.png)  PCIe x8 edge connector (optional). Dev kit with this option P/N: 80-001181
 
 ![7](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_7.png)  Power management
 
+<br><br>
 
 ## [Critical Link MitySOM-A10S&trade; System On Module](https://www.CriticalLink.com/product/mitysom-a10s/)
 
@@ -95,6 +97,7 @@ The major components of the Critical Link MitySOM-A10S&trade; are identified by 
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/A10S_SOM_bd.PNG" width="700" hspace="40"/>
 
+<br><br>
 
 ## [Analog Devices ADRV9371-Wideband PCBZ&trade; Development Board](https://www.analog.com/en/design-center/evaluation-hardware-and-software/evaluation-boards-kits/eval-adrv9371.html)
 
