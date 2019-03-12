@@ -66,7 +66,7 @@ Interfaces are a well-defined collection of wires that are used to communicate b
   * [JESD204B Transmit Linux Driver](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/linux-drivers-axi_jesd204_tx): Linux driver for the JESD204B transmit core.
   * [JESD204B Receive Linux Driver](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/linux-drivers-axi_jesd204_rx): Linux driver for the JESD204B receive core.
 
-<! -- Very Xilinx centric
+<!-- Very Xilinx centric
   * [JESD204B Statistical Eyescan Application](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/jesd-eye-scan)
 -->
 
