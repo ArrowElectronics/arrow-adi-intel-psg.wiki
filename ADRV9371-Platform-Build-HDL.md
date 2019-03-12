@@ -8,29 +8,23 @@ This will build the **Platform Designer&trade;** (formerly called *QSys&trade;*)
 
 # Building A Cloned HDL Project
   
-If using a Windows&trade; PC, cloning the HDL from Github requires a "git" command which is not available via the NIOS II Command Shell. A shell program such as [___Git Bash___](https://gitforwindows.org) may need to be downloaded and installed on the PC. If operating inside of the VM, the "git" command is already available.
- 
 ### Follow these steps to...    
 -  [launch a shell](#1---launch-a-shell)  
--  [obtain a clone of the ADI HDL repository](#2---clone-the-adi-hdl-repository) 
+-  [obtain a clone of the Critical Link HDL repository](#2---clone-the-critical-link-hdl-repository) 
 -  [execute the build](#3---execute-the-build)  
 
   
 ### 1 - Launch a Shell  
-Open ___Git Bash___ in Windows&trade; or ___Terminal___ in the VM.
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/git_bash_icon.png" width="50" hspace="40"/> or 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/vm_terminal.png" width="70" hspace="40"/>
-<br>    
+- Open the NIOS II Command Shell.
 
-<!-- Commented for now  
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/Nios_II_command_shell_select.png" width="700" />  
   
 <br><br>  
 The shell will look something like this:  
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/NiosIICmdSh.PNG" width="700" /> 
--->  
+ 
 
 ### 2 - Clone the Critical Link HDL repository  
 - create and navigate to a selected directory where the project will be stored  
@@ -41,7 +35,10 @@ The shell will look something like this:
  
   
 - exec the clone command  
-  
+
+  ___Note:___ Cloning the HDL project on a Windows&trade; PC requires a "git" command. If the NIOS II Command Shell does not recognize the "git" command, add "C:\Program Files\Git\cmd" to the PATH environment variable.
+ 
+ 
         $ git clone https://github.com/dvincelette/hdl  
 
   
