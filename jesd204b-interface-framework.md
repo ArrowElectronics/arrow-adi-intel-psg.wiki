@@ -99,7 +99,7 @@ Interfaces are a well-defined collection of wires that are used to communicate b
 
 ## Technical Articles
 
-  * [JESD204B Survival Guide]([http://www.analog.com/media/en/technical-documentation/technical-articles/JESD204B-Survival-Guide.pdf)
+  * [JESD204B Survival Guide](http://www.analog.com/media/en/technical-documentation/technical-articles/JESD204B-Survival-Guide.pdf)
   * [Synchronizing Sample Clocks of a Data Converter Array](http://www.analog.com/media/en/technical-documentation/technical-articles/Synchronizing-Sample-Clocks-of-a-Data-Converter-Array-Web.pdf)
 
 ## JESD204B Rapid Prototyping Platforms
