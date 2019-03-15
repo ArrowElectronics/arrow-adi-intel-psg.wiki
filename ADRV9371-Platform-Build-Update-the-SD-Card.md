@@ -1,12 +1,28 @@
-As a prerequisite the [hdl must be built](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9371-Platform-Build-HDL) and referenced when creating a custom version of uboot.
+In the previous sections methods are described to build the FPGA image, the Linux kernel, the Linux devicetree and finally the uboot image. These files must be copied to the SD card in order for the system to boot. The following steps describe how to implement this,
 
-1. [Build with provided Virtual Machine](#build-with-provided-virtual-machine)
-2. [Build with user Linux Host](#build-with-user-linux-host) 
+### Copy the uboot image to the SD card
 
-## Build with provided Virtual Machine  
-1. Open an embedded command shell   
+ Note: This must be done on a Linux host. The instructions below assume that an partitioned SD card is being used. The easiest way to achieve this is to copy the complete SD card image as described [here](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/Prepare-and-Install-the-SD-Card-(ADRV9371)).
 
-        $ ./intelFPGA/18.0/embedded/embedded_command_shell.sh  
+ Exercise caution: dd targeted at an incorrect drive letter can brick your computer.
+
+1. Determine the device associated with the SD card on the host. Run the command below before and after inserting the SD card. The new drive letter will show up as _/dev/sdx/_ where 'x' represents the actual letter (a,b,c,d etc)  
+  
+        $ cat /proc/partitions  
+
+2. Navigate to the uboot image folder
+
+        $ cd <hdl-repo-directory>/hdl/projects/adrv9371x/mitysom_a10s/software/uboot_bsp
+ 
+3. Use _dd_ utility to write the uboot image to the SD card binary partition. Use _soceds1_ as the password when prompted.  
+  
+        $ sudo dd if=mitysom_a10_9371_20190212rev3.img of=/dev/sdx bs=512  
+
+5. Use _sync_ utility to flush the changes to the SD card.  
+  
+        $ sudo sync  
+
+6. Eject the mounted drive before removing the SD card media.  
 
 
 
