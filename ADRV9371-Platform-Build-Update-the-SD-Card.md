@@ -5,8 +5,9 @@ In the previous sections methods are described to build the FPGA image, the Linu
 Follow the steps in the order shown below.
 
 1. [Copy the uboot image to the SD card](#copy-the-uboot-image-to-the-sd-card)
+2. [Copy the FPGA image to the SD card](#copy-the-fpga-image-to-the-sd-card)
 
-### Copy the uboot image to the SD card
+## Copy the uboot image to the SD card
 
  Note: This must be done on a Linux host. The instructions below assume that an partitioned SD card is being used. The easiest way to achieve this is to copy the complete SD card image as described [here](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/Prepare-and-Install-the-SD-Card-(ADRV9371)).
 
@@ -28,8 +29,38 @@ Follow the steps in the order shown below.
   
         $ sudo sync  
 
-6. Eject the mounted drive before removing the SD card media.  
+6. Eject the mounted drive before removing the SD card media. 
 
+## Copy the FPGA image to the SD card
+
+### Convert the FPGA image file to the Raw Binary Format (RBF)
+
+1. Open a Nios II Embedded Command Shell
+
+2. Navigate to the FPGA image folder
+
+        $ cd <hdl-repo-directory>/hdl/projects/adrv9371x/mitysom_a10s 
+
+3. Convert the FPGA image file to the RBF format
+
+        $ quartus_cpf -c -o bitstream_compression=on adrv9371x_mitysom_a10s.sof adrv9371x_mitysom_a10s.rbf
+
+### Copy the RBF file to the SD card
+
+ Note: This can be done on a Linux or Windows host 
+
+1. Insert the SD card into the host computer
+
+2. Open a File browser such as 'Files' in Ubuntu or 'Windows Explorer' in Windows. Navigate to the FAT partition in the browser.
+
+3. Open a second File browser. Navigate to the FPGA image folder
+
+        $ cd <hdl-repo-directory>/hdl/projects/adrv9371x/mitysom_a10s
+
+4. Drop and drag the adrv9371x_mitysom_a10s.rbf file to the FAT partition of the SD card. 
+
+
+ 
 
 
 
