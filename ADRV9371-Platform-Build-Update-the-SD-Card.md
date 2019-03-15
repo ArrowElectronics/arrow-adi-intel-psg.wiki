@@ -2,8 +2,6 @@ In the previous sections methods are described to build the FPGA image, the Linu
 
 # Table of Contents
 
-Follow the steps in the order shown below.
-
 1. [Copy the uboot image to the SD card](#copy-the-uboot-image-to-the-sd-card)
 2. [Copy the FPGA image to the SD card](#copy-the-fpga-image-to-the-sd-card)
 3. [Copy the Linux kernel image to the SD card](#copy-the-linux-kernel-image-to-the-sd-card)
