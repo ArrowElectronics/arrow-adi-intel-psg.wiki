@@ -29,6 +29,8 @@ This can be done with a Linux or Windows host. Both sets of instructions are lis
   
         $ sudo sync  
 
+6. Eject the mounted drive before removing the SD card media.
+
 ### Copy the bootable image to the SD card using a Windows host
 1. Download the SD card image [mitysom_a10_9371_20190212r1.tar.gz](https://s3.amazonaws.com/arrow_sjk/mitysom_a10_9371_20190212r1.tar.gz)
 
