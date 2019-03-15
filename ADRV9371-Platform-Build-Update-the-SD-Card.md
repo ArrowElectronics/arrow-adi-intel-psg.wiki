@@ -1,4 +1,10 @@
-In the previous sections methods are described to build the FPGA image, the Linux kernel, the Linux devicetree and finally the uboot image. These files must be copied to the SD card in order for the system to boot. The following steps describe how to implement this,
+In the previous sections methods are described to build the FPGA image, the Linux kernel, the Linux devicetree and finally the uboot image. These files must be copied to the SD card in order for the system to boot. The following steps describe how to implement this.
+
+# Table of Contents
+
+Follow the steps in the order shown below.
+
+1. [Copy the uboot image to the SD card](#copy-the-uboot-image-to-the-sd-card)
 
 ### Copy the uboot image to the SD card
 
@@ -16,7 +22,7 @@ In the previous sections methods are described to build the FPGA image, the Linu
  
 3. Use _dd_ utility to write the uboot image to the SD card binary partition. Use _soceds1_ as the password when prompted.  
   
-        $ sudo dd if=mitysom_a10_9371_20190212rev3.img of=/dev/sdx bs=512  
+        $ $ sudo dd if=uboot_w_dtb-mkpimage.bin of=/dev/sdx3 bs=64k seek=0  
 
 5. Use _sync_ utility to flush the changes to the SD card.  
   
