@@ -6,6 +6,7 @@ Follow the steps in the order shown below.
 
 1. [Copy the uboot image to the SD card](#copy-the-uboot-image-to-the-sd-card)
 2. [Copy the FPGA image to the SD card](#copy-the-fpga-image-to-the-sd-card)
+3. [Copy the Linux kernel image to the SD card](#copy-the-linux-kernel-image-to-the-sd-card)
 
 ## Copy the uboot image to the SD card
 
@@ -59,15 +60,14 @@ Follow the steps in the order shown below.
 
 4. Drop and drag the adrv9371x_mitysom_a10s.rbf file to the FAT partition of the SD card. 
 
+## Copy the Linux kernel image to the SD card
 
- 
+Note: This must be done on a Linux host.
 
+1. Insert the SD card into the host computer
 
+2. Open a File browser such as 'Files' in Ubuntu. Navigate to the SD card FAT partition in the browser.
 
+3. Open a second File browser. Navigate to the kernel image folder located at <linux-repo-directory>/linux/arch/arm/boot
 
-
-
-
-
-**[Return to Build the Example Design](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9371-Platform-Build-the-Example-Design)**  
-**[Return to ADRV9371 Platform User Guide](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9371-Platform-User-Guide)**
+4. Drop and drag the zImage file to the FAT partition of the SD card.
