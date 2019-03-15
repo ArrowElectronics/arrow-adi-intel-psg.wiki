@@ -51,7 +51,7 @@ Follow the steps in the order shown below.
 
 1. Insert the SD card into the host computer
 
-2. Open a File browser such as 'Files' in Ubuntu or 'Windows Explorer' in Windows. Navigate to the FAT partition in the browser.
+2. Open a File browser such as 'Files' in Ubuntu or 'Windows Explorer' in Windows. Navigate to the SD card FAT partition in the browser.
 
 3. Open a second File browser. Navigate to the FPGA image folder
 
