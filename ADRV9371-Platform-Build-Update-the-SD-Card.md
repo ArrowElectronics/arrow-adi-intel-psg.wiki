@@ -85,10 +85,10 @@ Note: This must be done on a Linux host.
 
 2. Open a File browser such as 'Files' in Ubuntu. Navigate to the SD card FAT partition in the browser.
 
-3. Open a second File browser. Navigate to the devicetree image folder located at <linux-repo-directory>/linux/arch/arm/boot/dts
+3. Open a second File browser. Navigate to the devicetree image folder located at &lt;linux-repo-directory&gt;/linux/arch/arm/boot/dts
 
 4. Rename the file **socfpga_arria10_socdk_adrv9371.dtb** to **socfpga_arria10_socdk_sdmmc.dtb**
 
-4. Drop and drag the socfpga_arria10_socdk_sdmmc.dtbfile to the FAT partition of the SD card.
+4. Drop and drag the socfpga_arria10_socdk_sdmmc.dtb file to the FAT partition of the SD card.
 
 5. Eject the mounted drive before removing the SD card media.
