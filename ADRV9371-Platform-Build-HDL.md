@@ -55,9 +55,6 @@ The shell will look something like this:
   
 The build can take a significant period of time to complete. Open and regularly refresh the adrv9371x_mitysom_a10s_quartus.txt file in a text editor to monitor progress. This is located in the hdl/projects/adrv9371x/mitysom_a10s subdirectory.
 
-### 4 - Configure the A10 SX
-
-When "make" step has completed, use Quartus&trade; and Platform Designer&trade; to view the project and configure the A10S on the MitySOM_A10S board.
   
 <br>  
 
