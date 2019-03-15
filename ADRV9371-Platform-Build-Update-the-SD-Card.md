@@ -69,7 +69,7 @@ Note: This must be done on a Linux host.
 
 2. Open a File browser such as 'Files' in Ubuntu. Navigate to the SD card FAT partition in the browser.
 
-3. Open a second File browser. Navigate to the kernel image folder located at <linux-repo-directory>/linux/arch/arm/boot
+3. Open a second File browser. Navigate to the kernel image folder located at &lt;linux-repo-directory&gt;/linux/arch/arm/boot
 
 4. Drop and drag the zImage file to the FAT partition of the SD card.
 
