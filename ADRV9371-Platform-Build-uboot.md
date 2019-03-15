@@ -20,17 +20,24 @@ As a prerequisite the [hdl must be built](https://github.com/ArrowElectronics/ar
 
 4. Reference the Preloader settings directory  
 
-        Navigate to the hdl project hps_isw_handoff sub directory. Select "Open", then select "OK". 
-        Select "Generate" to create the uboot project. Select "Exit" to close bsp-editor.
+        Navigate to the hdl project hps_isw_handoff sub directory. Select "Open", then select "OK".
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/hps_isw_handoff.png" width="400" /> 
-  
-5. Build uboot
+
+5. Specify the rbf file  
+
+        uboot will read the FPFA image Raw Binary File (RBF) from the FAT partition of the SD card. Enter the filename 
+        exactly as shown in the image below - adrv9371x_mitysom_a10s.rbf. 
+        Select "Generate" to create the uboot project. Select "Exit" to close bsp-editor.
+
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/bsp-editor-rbf.png" width="400" />  
+
+6. Build uboot
 
         $ cd <hdl repository>/hdl/project/adrv9371x/mitysom_a10s/software/uboot_bsp
         $ make  
   
-6. uboot_w_dtb-mkpimage.bin is located in the uboot_bsp directory 
+7. uboot_w_dtb-mkpimage.bin is located in the uboot_bsp directory 
   
 ## Build with user Linux Host  
 ### a - Setting up the tool chain  
@@ -59,16 +66,23 @@ As a prerequisite the [hdl must be built](https://github.com/ArrowElectronics/ar
 4. Reference the Preloader settings directory  
 
         Navigate to the hdl project hps_isw_handoff sub directory. Select "Open", then select "OK". 
+        
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/hps_isw_handoff.png" width="400" /> 
+
+5. Specify the rbf file  
+
+        uboot will read the FPFA image Raw Binary File (RBF) from the FAT partition of the SD card. Enter the filename 
+        exactly as shown in the image below - adrv9371x_mitysom_a10s.rbf. 
         Select "Generate" to create the uboot project. Select "Exit" to close bsp-editor.
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/hps_isw_handoff.png" width="400" /> 
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/bsp-editor-rbf.png" width="400" /> 
   
-5. Build uboot
+6. Build uboot
 
         $ cd <hdl repository>/hdl/project/adrv9371x/mitysom_a10s/software/uboot_bsp
         $ make  
   
-6. uboot_w_dtb-mkpimage.bin is located in the uboot_bsp directory 
+7. uboot_w_dtb-mkpimage.bin is located in the uboot_bsp directory 
   
 <br><br>
   
