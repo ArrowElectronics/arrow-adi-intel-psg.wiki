@@ -7,7 +7,7 @@ Follow the steps in the order shown below.
 1. [Copy the uboot image to the SD card](#copy-the-uboot-image-to-the-sd-card)
 2. [Copy the FPGA image to the SD card](#copy-the-fpga-image-to-the-sd-card)
 3. [Copy the Linux kernel image to the SD card](#copy-the-linux-kernel-image-to-the-sd-card)
-4. [Copy the devicetree file to the SD card](#copy-the-linux-devicetree-file-to-the-sd-card)
+4. [Copy the devicetree file to the SD card](#copy-the-devicetree-file-to-the-sd-card)
 
 ## Copy the uboot image to the SD card
 
