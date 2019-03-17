@@ -1,0 +1,55 @@
+# Table of Contents
+1. [Copy the bootable image to the SD card using a Linux host](#copy-the-bootable-image-to-the-sd-card-using-a-linux-host)
+2. [Copy the bootable image to the SD card using a Windows host](#copy-the-bootable-image-to-the-sd-card-using-a-windows-host)
+
+## Prepare and Install the SD Card
+
+This can be done with a Linux or Windows host. Both sets of instructions are listed below.
+
+### Copy the bootable image to the SD card using a Linux host
+
+ Exercise caution: dd targeted at an incorrect drive letter can brick your computer.
+
+1. Download the SD card image [mitysom_a10_9375_20190212r1.tar.gz](https://s3.amazonaws.com/arrow_sjk/mitysom_a10_9375_20190212r1.tar.gz)
+
+2. Extract the SD card image from the binaries archive.  
+  
+        $ tar -xvzf mitysom_a10_9375_20190212r1.tar.gz  
+  
+
+3. Determine the device associated with the SD card on the host. Run the command below before and after inserting the SD card. The new drive letter will show up as _/dev/sdx/_ where 'x' represents the actual letter (a,b,c,d etc)  
+  
+        $ cat /proc/partitions  
+ 
+4. Use _dd_ utility to write the SD image to the SD card. Use _soceds1_ as the password when prompted.  
+  
+        $ sudo dd if=mitysom_a10_9375_20190212rev3.img of=/dev/sdx bs=512  
+
+5. Use _sync_ utility to flush the changes to the SD card.  
+  
+        $ sudo sync  
+
+6. Eject the mounted drive before removing the SD card media.
+
+### Copy the bootable image to the SD card using a Windows host
+1. Download the SD card image [mitysom_a10_9375_20190212r1.tar.gz](https://s3.amazonaws.com/arrow_sjk/mitysom_a10_9375_20190212r1.tar.gz)
+
+2. Extract the SD card image from the binaries archive using a _BASH_ shell  
+  
+        $ tar -xvzf mitysom_a10_9375_20190212r1.tar.gz  
+
+3. Get disk imaging software [Win32diskimager](http://sourceforge.net/projects/win32diskimager)
+
+4. Insert the SD Adaptor. Use Windows Explorer to determine the drive letter
+
+5. Select the _Image File_. Navigate to _mitysom_a10_9375_20190212rev3.img_
+
+6. Press the _Write_ button
+
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/win32diskimager.jpg" hspace="40"/>
+
+<br><br>  
+
+__[Next- Install Required Hardware](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/Install-Required-Hardware-(ADRV9375))__  
+<br>
+[**Return to Quick Start Guide Table of Contents**](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9375-Platform-Quick-Start-Guide)
