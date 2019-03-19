@@ -60,7 +60,7 @@ This module contains the _PHY_ in the form of four (4) SERDES transceivers which
 
 ## Receive Path
  
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/rx_path.PNG" width="700" hspace="40"/>  
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/ad9375_rx_path.png" width="700" hspace="40"/>  
   
 <br><br>  
   
