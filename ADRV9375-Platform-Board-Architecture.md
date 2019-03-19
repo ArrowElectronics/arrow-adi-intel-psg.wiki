@@ -99,7 +99,7 @@ The major components of the Critical Link MitySOM-A10S&trade; are identified by 
 
 <br><br>
 
-## [Analog Devices ADRV9375-Wideband PCBZ&trade; Development Board](https://www.analog.com/en/design-center/evaluation-hardware-and-software/evaluation-boards-kits/eval-adrv9375.html)
+## [Analog Devices ADRV9375-Wideband PCBZ&trade; Development Board](https://www.analog.com/en/design-center/evaluation-hardware-and-software/evaluation-boards-kits/ADRV9375.html)
 
 The ADRV9375-W/PRBZ&trade; FMC radio card features the [AD9375]&trade; highly integrated RF Transceiver. 
  
