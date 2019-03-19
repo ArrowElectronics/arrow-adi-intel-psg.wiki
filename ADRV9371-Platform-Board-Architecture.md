@@ -106,11 +106,11 @@ The ADRV9371-W/PRBZ&trade; FMC radio card features the [AD9371]&trade; highly in
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/ADRV9371_TB_n.PNG" width="900" hspace="40"/>
 
 ![1](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_1.png) [AD9371&trade; Integrated, Dual RF Transceiver](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/AD9371-Device-Architecture)
-    - 2x Differential Transmit outputs
-    - 2x Differential Receive Inputs
-    - 2x Observation Receiver Inputs
-    - 1x Sniffer Receiver Path Input
-    - JESD2048B digital interface
+ - 2x Differential Transmit outputs
+ - 2x Differential Receive Inputs
+ - 2x Observation Receiver Inputs
+ - 1x Sniffer Receiver Path Input
+ - JESD204B digital interface
 
 ![2](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_2.png) [AD7291]&trade; - 8-Channel, I2C, 12-Bit SAR ADC with Temperature Sensor
 
