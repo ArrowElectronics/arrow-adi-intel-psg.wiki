@@ -19,7 +19,7 @@ The JESD204B interface between the Arria-10&trade; HPS and the AD9375&trade; ADC
 
 ### TX Path
  
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/tx_path.PNG" width="900" hspace="40"/>
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/ad9375_tx_path.png" width="900" hspace="40"/>
 
 The TX path has three (3) possible start points:
 * Using the IIO Oscilloscope&trade; application running on a host PC, along with a gigabit Ethernet cable connected from the PC to the Arria 10&trade; SoC FPGA deposits data in the DDR4 memory to be fetched by the TX DMA block,
