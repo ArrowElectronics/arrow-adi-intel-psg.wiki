@@ -110,7 +110,7 @@ The ADRV9375-W/PRBZ&trade; FMC radio card features the [AD9375]&trade; highly in
     - 2x Differential Receive Inputs
     - 2x Observation Receiver Inputs
     - 1x Sniffer Receiver Path Input
-    - JESD2048B digital interface
+    - JESD204B digital interface
 
 ![2](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_2.png) [AD7291]&trade; - 8-Channel, I2C, 12-Bit SAR ADC with Temperature Sensor
 
