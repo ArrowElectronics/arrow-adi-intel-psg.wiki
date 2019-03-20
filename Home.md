@@ -6,10 +6,10 @@
 1. [Introduction](#introduction)
 2. [Platforms](#platforms)
 3. [JESD204B Interface Framework](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/jesd204b-interface-framework)
-3. [IIO Oscilloscope](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/iio-oscilloscope)
+3. [IIO Oscilloscope&trade;](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/iio-oscilloscope)
 
 4. [IIO](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/iio)
-5. [LibIIO](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/libiio)
+5. [LibIIO&trade;](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/libiio)
 6. [Terms of Use](#terms-of-use)
 
 ## Introduction
@@ -17,7 +17,7 @@ Arrow High-Speed Converter Platforms include example designs for high performanc
 
 These converters offer the flexibility of a selectable wideband frequency range. The converter hardware footprint is reduced by the utilization of the space-saving, high-speed JESD204B serial interface. These interfaces are typically comprised of multiple Giga-bit-per-second serial interfaces. Intel PSG&trade; SoC FPGAs are well suited to interface to these converters and are featured prominently in these platforms. Intel PSG&trade; SoC FPGAs include powerful ARM Cortex-A&trade; processors. 
 
-Arrow Electronics&trade; has used production ready FPGA System on Modules (SOM) in these platforms. They meet stringent industrial requirements and  can be used in end-user custom products. SOMs reduce design complexity, enhance time to market, and in some cases, can lower total cost of ownership (TCO).
+Arrow Electronics&trade; has used production ready FPGA _System on Modules_ (SOM) in these platforms. They meet stringent industrial requirements and  can be used in end-user custom products. _SOMs_ reduce design complexity, enhance time to market, and in some cases, can lower total cost of ownership (_TCO_).
 
 A platform is typically comprised of:
 * SoC FPGA SOM
@@ -28,29 +28,29 @@ Example designs include:
 * FPGA HDL code 
 * Linux operating system
 * Custom IIO Linux device drivers  
-* IIO Oscilloscope, a Linux user space application 
+* IIO Oscilloscope&trade;, a Linux user space application 
 
-Each platform is provided with a unique Quick Start Guide ensuring a good Out-of-Box experience. Complete example design source code is provided in repositories. This includes source for Linux and FPGA HDL code. 
+Each platform is provided with a unique _Quick Start Guide_ ensuring a good out-of-box experience. Complete example design source code is provided in repositories. This includes source for Linux and FPGA HDL code. 
 
 All examples are based on original content provided by Analog Devices&trade; and Intel PSG&trade;. 
 
 ## Platforms
 The following platforms are available
 
-* [ADRV9371 Platform User Guide](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9371-Platform-User-Guide)
-* [ADRV9375 Platform User Guide](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9375-Platform-User-Guide)
+* [ADRV9371&trade; Platform User Guide](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9371-Platform-User-Guide)
+* [ADRV9375&trade; Platform User Guide](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9375-Platform-User-Guide)
 
 Available soon
 
-* [AD-FMCDAQ2-EBZ Platform User Guide](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/AD-FMCDAQ2-EBZ-Platform-User-Guide)
+* [AD-FMCDAQ2-EBZ&trade; Platform User Guide](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/AD-FMCDAQ2-EBZ-Platform-User-Guide)
   
 
 <!--
 
-* [ADRV9375 Platform User Guide](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9375-Platform-User-Guide)
-* [ADRV9009 Platform User Guide](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9009-Platform-User-Guide)
+* [ADRV9375&trade; Platform User Guide](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9375-Platform-User-Guide)
+* [ADRV9009&trade; Platform User Guide](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9009-Platform-User-Guide)
 ## [IIO](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/iio)
-## [IIO Oscilloscope](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/iio-oscilloscope)
+## [IIO Oscilloscope&trade;](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/iio-oscilloscope)
 ## Terms of Use
 -->
   
