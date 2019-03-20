@@ -21,9 +21,9 @@ Intel Arria 10 SoC SOM; SOM p/n: iW-G24M-CU2F-4E002G-S000G-BEC, Fansink, Etherne
 * #### Connect the microUSB cable (#X) between the J600 ___CONSOLE___  and a PC.
 -->
 
-<p>&nbsp;&nbsp;&nbsp; &#x25CF;  &nbsp;Connect an RG316 SMA RF Cable between J306 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_6.png" valign="middle"> and J201 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_7.png" valign="middle"> of the AD-FMCDAQ2 board.</p>
+<p>&nbsp;&nbsp;&nbsp; &#x25CF;  &nbsp;Connect an RG316 SMA RF Cable between IN_A <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_6.png" valign="middle"> and OUT_A <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_7.png" valign="middle"> of the AD-FMCDAQ2 board.</p>
 
-<p>&nbsp;&nbsp;&nbsp; &#x25CF;  &nbsp;Connect an RG316 SMA RF Cable between J305 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_8.png" valign="middle"> and J200 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_9.png" valign="middle"> of the AD-FMCDAQ2&trade; board.</p>
+<p>&nbsp;&nbsp;&nbsp; &#x25CF;  &nbsp;Connect an RG316 SMA RF Cable between IN_B <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_8.png" valign="middle"> and OUTB <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_9.png" valign="middle"> of the AD-FMCDAQ2&trade; board.</p>
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/RF_Cables-daq2.png" width="300" />
 <br><br>  
