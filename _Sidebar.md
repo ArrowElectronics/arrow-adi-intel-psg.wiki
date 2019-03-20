@@ -10,5 +10,5 @@
 <br>
 [ADRV9371 Quick Start Guide](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9371-Platform-Quick-Start-Guide)<br>
 [ADRV9375 Quick Start Guide](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9375-Platform-Quick-Start-Guide)<br>
-[AD-FMCDAQ2-EBZ Platform User Guide (*coming soon)](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/AD-FMCDAQ2-EBZ-Platform-User-Guide)<br>
+[AD-FMCDAQ2 Quick Start Guide](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/AD-FMCDAQ2-Platform-Quick-Start-Guide)<br>
 
