@@ -9,21 +9,6 @@ Intel Arria 10 SoC SOM; SOM p/n: iW-G24M-CU2F-4E002G-S000G-BEC, Fansink, Etherne
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/kit_assembled.png" width="800" hspace="40"/>
 
-* #### Install the included Fansink
-
-1. Remove the backing from the underside of the heatsink to expose the thermal pad.
-2. Position the fansink on the Arria-10&trade; with the 2-clip side closest to J3, the fan header. Make sure the 2-clip feet are under the FPGA.
-
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/Fansink_2-clip.png" width="200" hspace="40"/>
-
-3. Insert the 2-tab side of the provided fansink tool into the available slots on the clip and pull the handle up while pressing the clip down until it clicks under the FPGA.
-
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/Fansink_1-clip.png" width="200" hspace="40"/>
-
-4. Plug the fan into J3.
-
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/fansink_j1.png" width="200" hspace="40"/>
-
 <br><br>
 <p>&nbsp;&nbsp;&nbsp; &#x25CF;  &nbsp;Plug the <b>AD-FMCDAQ2&trade; board</b> <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_1.png" valign="middle">  into the FMC (J300) connector on the Critical Link carrier card.</p>
 <p>&nbsp;&nbsp;&nbsp; &#x25CF; &nbsp;Connect the <b>12VDC power source</b> <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_2.png" valign="middle"> to P700 of the Critical Link Carrier board </p>
