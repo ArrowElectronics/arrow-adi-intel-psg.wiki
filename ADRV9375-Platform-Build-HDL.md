@@ -2,7 +2,7 @@
 
 This section describes how to download the HDL design from the Critical Link github repository. The designs can be built by using *make* in a *shell* (**Nios II&trade; command shell** is preferred, as it is installed with the Quartus&trade; download, and has access to its environment). The following steps describe how to do this.  A specific example would be
 
-	$ make adrv9375.mitySOM_a10s
+	$ make adrv9371.mitySOM_a10s
 	
 This will build the **Platform Designer&trade;** (formerly called *QSys&trade;*) and **Quartus&trade;** projects, and then generate and compile them. This approach guarantees quality of results for anyone initially working with these designs.
 
@@ -51,9 +51,11 @@ The shell will look something like this:
 
 ### 3 - Execute the build  
 
-        $ make adrv9375x.mitysom_a10s  
+  ___Note: Building the HDL for the ADRV9375 is identical to that of the ADRV9371 and therefore the ADRV9371 is used for both.___
+
+        $ make adrv9371x.mitysom_a10s  
   
-The build can take a significant period of time to complete. Open and regularly refresh the adrv9375x_mitysom_a10s_quartus.txt file in a text editor to monitor progress. This is located in the hdl/projects/adrv9375x/mitysom_a10s subdirectory.
+The build can take a significant period of time to complete. Open and regularly refresh the adrv9371x_mitysom_a10s_quartus.txt file in a text editor to monitor progress. This is located in the hdl/projects/adrv9371x/mitysom_a10s subdirectory.
 
   
 <br>  
