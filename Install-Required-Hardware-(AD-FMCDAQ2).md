@@ -12,10 +12,10 @@ Intel Arria 10 SoC SOM; SOM p/n: iW-G24M-CU2F-4E002G-S000G-BEC, Fansink, Etherne
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/kit_assembled-daq2.png" width="800" hspace="40"/>
 
 <br><br>
-<p>&nbsp;&nbsp;&nbsp; &#x25CF;  &nbsp;Plug the <b>AD-FMCDAQ2&trade; board</b> <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_1.png" valign="middle">  into the FMC (J300) connector on the Critical Link carrier card.</p>
-<p>&nbsp;&nbsp;&nbsp; &#x25CF; &nbsp;Connect the <b>12VDC power source</b> <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_2.png" valign="middle"> to P700 of the Critical Link Carrier board </p>
+<p>&nbsp;&nbsp;&nbsp; &#x25CF;  &nbsp;Plug the <b>AD-FMCDAQ2&trade; board</b> <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_1.png" valign="middle">  into the FMC  connector on the iWave carrier card.</p>
+<p>&nbsp;&nbsp;&nbsp; &#x25CF; &nbsp;Connect the <b>12VDC power source</b> <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_2.png" valign="middle"> to the power jack of the iWave Carrier board </p>
 
-<p>&nbsp;&nbsp;&nbsp; &#x25CF; &nbsp;Connect the <b>Ethernet cable</b> <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_3.png" valign="middle"> between J400 and a PC</p>
+<p>&nbsp;&nbsp;&nbsp; &#x25CF; &nbsp;Connect the <b>Ethernet cable</b> <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_3.png" valign="middle"> between the Ethernet connector and a PC</p>
 
 <!--
 * #### Connect the microUSB cable (#X) between the J600 ___CONSOLE___  and a PC.
