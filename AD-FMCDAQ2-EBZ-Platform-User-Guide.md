@@ -1,15 +1,11 @@
-## Coming soon
-
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/wiki_intro.png" />
-
 ## Introduction
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/ADRV9371_platform.png" />
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/DAQ2.png" width="800" />
 
 The AD-FMCDAQ2&trade; Platform is a complete development platform for applications that require high-performance radios over a wideband frequency range. It connects an Intel PSG Arria 10&trade; SoC FPGA to an AD-FMCDAQ2&trade; evaluation board by using the space-saving high-speed _JESD204B_ serial interface. 
 
 The Arrow _High-Speed Radio Card Development Board_ is a complete development platform for applications that require high-performance radios over a wideband frequency range,  with the space-saving high-speed GSPS JESD204B serial interface. 
-Featuring Analog Devices’ AD-FMCDAQ2&trade;, a highly integrated wideband RF transceiver with integrated synthesizers and DSP functions, and the Intel Arria 10&trade; SoC FPGA on the iWave Arria 10 SoC&trade;, the kit allows them to communicate across 4 serial lanes in each direction at speeds of up to 6.144Gbps per lane.  Also provided are all the timing and power components required to both develop solutions and demonstrate the capabilities of JESD204B.  
+Featuring Analog Devices’ AD-FMCDAQ2&trade;, a highly integrated wideband RF transceiver with integrated synthesizers and DSP functions, and the Intel Arria 10&trade; SoC FPGA on the iWave Arria 10 SoC&trade; development kit, the kit allows them to communicate across 4 serial lanes in each direction at speeds of up to 6.144Gbps per lane.  Also provided are all the timing and power components required to both develop solutions and demonstrate the capabilities of JESD204B.  
   
 With lane rates up to 6.144Gbps this is the ideal platform for developing a wide range of applications including:  
 - 3G/4G micro and macro base stations  
