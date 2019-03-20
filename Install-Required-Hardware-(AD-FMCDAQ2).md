@@ -55,7 +55,6 @@ Intel Arria 10 SoC SOM; SOM p/n: iW-G24M-CU2F-4E002G-S000G-BEC, Fansink, Etherne
 
 * #### Slide the **POWER** switch ![5](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_5.png) to the **ON** position.  
 -->  
-  
 <br><br>  
 __[Next- Install Required Software](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/Install-Required-Software-(AD-FMCDAQ2))__
 <br>  
