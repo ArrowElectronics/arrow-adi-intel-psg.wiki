@@ -43,7 +43,7 @@ The IIO Oscilloscope includes Transmit / Direct Digital Synthesis (DDS) waveform
 * Select the One CW Tone option in the DDS mode pulldown menu
 * Select an appropriate frequency in MHz. 5-20 MHz is suitable for the demo profile.
 * Select a Scale of -12 dB (default)
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/one_cw_tone.png" width="400" hspace="40"/>
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/one_cw_tone-daq2.png" width="400" hspace="40"/>
 
 ## View the waveform
 
@@ -63,14 +63,14 @@ View the wave in the frequency domain:
 * Press the Capture / Stop button for a continuous display of the spectrum.
 * Right click in the display plot and select Peak Markers
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/one_cw_tone_fft_capture.png" width="600" hspace="40"/>
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/one_cw_tone_fft_capture-daq2.png" width="600" hspace="40"/>
 
 ## Transmit Two CW tones
 
 * Select the Two CW Tones option in the DDS mode pulldown menu
 * Select appropriate frequencies in MHz. 5 and 10 MHz are suitable oices.
 * Select a Scale of -12 dB (default)
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/two_cw_tones.png" width="400" hspace="40"/>
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/two_cw_tones-daq2.png" width="400" hspace="40"/>
 
 ## View the waveform
 
@@ -89,7 +89,7 @@ View the wave in the frequency domain:
 * Select a 4096 FFT Size and set Average to 10.
 * Press the Capture / Stop button for a continuous display of the spectrum.
 * Right click in the display plot and select Peak Markers
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/two_cw_tones_fft_capture.png" width="600" hspace="40"/>
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/two_cw_tones_fft_capture-daq2.png" width="600" hspace="40"/>
 
 ## Transmit Complex waveforms
 
@@ -97,7 +97,7 @@ View the wave in the frequency domain:
 * Select qam16_20M waveform
 * Select DAC Channels voltage0 and voltage1
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dac_buffer_output.png" width="400" hspace="40"/>
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dac_buffer_output-daq2.png" width="400" hspace="40"/>
 
 View the wave in the frequency domain:
 
@@ -111,9 +111,7 @@ Change the file selection to LTE20
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/lte20_fft_capture.png" width="400" hspace="40"/>
 
-Change the file selection to Tx_20MHz_245.76Msps_PeakScaling3.0dBFS_ETM1.1_PAR7.5db_Offset0MHz_4Carrier
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/4carrier_fft_capture.png" width="400"  hspace="40"/>
 
 
 ### Create Plots
