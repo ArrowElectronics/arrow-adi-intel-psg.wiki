@@ -90,3 +90,8 @@ Note: This must be done on a Linux host.
 4. Drop and drag the socfpga_arria10_socdk_sdmmc.dtb file to the FAT partition of the SD card.
 
 5. Eject the mounted drive before removing the SD card media.
+
+<br><br>
+
+**[Return to Build the Example Design](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9371-Platform-Build-the-Example-Design)**  
+**[Return to ADRV9371 Platform User Guide](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9371-Platform-User-Guide)**  
