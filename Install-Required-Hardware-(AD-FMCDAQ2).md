@@ -1,7 +1,7 @@
 ## Install Required Hardware
 The AD-FMCDAQ2&trade; Evaluation Platform is comprised of three (3) components:
 * Analog Devices [AD-FMCDAQ2-EBZ]&trade; data converter board
-* Critical Link [MitySOM-A10S&trade; development kit] p/n: 80-001201 (includes MitySOM-A10S&trade; SOM p/n: 80-001124, Fansink, Ethernet cable, and AC/DC 12V@5A Power Supply)
+* iWave [IW-G24D&trade; development kit] p/n: 80-001201 (includes MitySOM-A10S&trade; SOM p/n: 80-001124, Fansink, Ethernet cable, and AC/DC 12V@5A Power Supply)
 * (2) 9" [RG316 SMA RF Cable]
 
 ### Assemble the Hardware
@@ -84,5 +84,5 @@ __[Next- Install Required Software](https://github.com/ArrowElectronics/arrow-ad
 [**Return to Quick Start Guide Table of Contents**](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/AD-FMCDAQ2-Platform-Quick-Start-Guide)
 
 [AD-FMCDAQ2-EBZ]: <https://www.arrow.com/en/products/ad-fmcdaq2-ebz/analog-devices>
-[MitySOM-A10S&trade; development kit]: <https://www.arrow.com/en/products/iw-g24d-cu2f-4e002g-s008g-lcc/iwave-systems-technologies-pvt-ltd>
+[IW-G24D&trade; development kit]: <https://www.arrow.com/en/products/iw-g24d-cu2f-4e002g-s008g-lcc/iwave-systems-technologies-pvt-ltd>
 [RG316 SMA RF Cable]: <https://www.arrow.com/en/products/135101-01-m0.25/amphenol-rf>
