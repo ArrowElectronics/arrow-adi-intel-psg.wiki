@@ -17,6 +17,8 @@ Once the data is captured in the FPGA it is sent over the gigabit Ethernet conne
 ##	JESD204B Path Block Description
 The JESD204B interface between the Arria-10&trade; HPS and the AD9375&trade; ADC’s and DAC’s comprises of one (1) Transmit (_TX_) path and 2 Receive (_RX_ and _OS RX_) paths. The following sections give a brief description of what each block does. More detailed description of the JESD204B operation can be found on the ADI website: https://www.analog.com/en/technical-articles/understanding-layers-in-jesd204b-specification.html
 
+___Note: The ADRV9375 and ADRV9371 have identical JESD204B paths and therefore the ADRV9371 HDL is used for both.___
+
 ### TX Path
  
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/ad9375_tx_path.png" width="900" hspace="40"/>
@@ -34,13 +36,13 @@ The data flows through the corresponding FMC connector on the ADRV9375-W/PCBZ&tr
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/jesd204b_tx.PNG" width="900" hspace="40"/>
 
 #### TX DMA
-The _axi_ad9375_tx_dma_ module uses a 128-bit memory-mapped _AXI4_ source interface, which is a slave to the HPS;  and a 128-bit streaming _AXI4_ destination master interface. It has a 2KB FIFO which holds up to 16 bursts, where each burst can be up to 128 bytes.
+The _axi_ad9371_tx_dma_ module uses a 128-bit memory-mapped _AXI4_ source interface, which is a slave to the HPS;  and a 128-bit streaming _AXI4_ destination master interface. It has a 2KB FIFO which holds up to 16 bursts, where each burst can be up to 128 bytes.
 
 #### TX FIFO
-The _avl_ad9375_tx_fifo_ module sits between the _TX DMA_ and the _TX UPACK_ modules. It can optionally be bypassed. It accepts data from two (2) sources. The first and primary source is the 128-bit DMA data. The secondary and optional source is the Fabric’s DDR4 controller. Each of the input paths has a FIFO that is 4K deep and 128-bit wide and can handle bursts of 64 words. See [JESD204B Tx Path figure](#jesd204b-tx-path).
+The _avl_ad9371_tx_fifo_ module sits between the _TX DMA_ and the _TX UPACK_ modules. It can optionally be bypassed. It accepts data from two (2) sources. The first and primary source is the 128-bit DMA data. The secondary and optional source is the Fabric’s DDR4 controller. Each of the input paths has a FIFO that is 4K deep and 128-bit wide and can handle bursts of 64 words. See [JESD204B Tx Path figure](#jesd204b-tx-path).
 
 #### TX UPACK
-The _axi_ad9375_tx_upack_ module takes a 128-bit data bus. It unpacks and demuxes it and sends it downstream to the _axi_ad9375_ module to be split into four 32-bit paths to the 4 TX channels.
+The _axi_ad9371_tx_upack_ module takes a 128-bit data bus. It unpacks and demuxes it and sends it downstream to the _axi_ad9371_ module to be split into four 32-bit paths to the 4 TX channels.
 
 #### TX Channel
 The _axi_tx_ module contains 4 copies of the _axi_tx_channel_ module. Each of these 4 channel modules receives a 32-bit data pipe from the _TX UPACK_ module representing two (2) _I data_ and two (2) _Q data_ channels. The user, under processor control, can select one (1) of three (3) data sources to pass through. The module does the following tasks:
@@ -51,7 +53,7 @@ The _axi_tx_ module contains 4 copies of the _axi_tx_channel_ module. Each of th
 
 #### TX JESD IP
 
-The _jesd204_tx_ inside of the _ad9375_tx_jesd204_ module handles data preparation before it goes to the SERDES transceivers in the link layer. This module contains 4 _lane_ submodules where each one handles one (1) 32-bit lane of data to a corresponding transceiver. The _lane_ submodule has optional features, under program control, to scramble the data in order to reduce EMI. If the scrambling is selected in the TX path, the descrambling should be selected in the RX path. It generates the lane alignment character along with 8B/10B encoding. It also creates and maintains link synchronization. See [JESD204B Tx Path figure](#jesd204b-tx-path).  
+The _jesd204_tx_ inside of the _ad9371_tx_jesd204_ module handles data preparation before it goes to the SERDES transceivers in the link layer. This module contains 4 _lane_ submodules where each one handles one (1) 32-bit lane of data to a corresponding transceiver. The _lane_ submodule has optional features, under program control, to scramble the data in order to reduce EMI. If the scrambling is selected in the TX path, the descrambling should be selected in the RX path. It generates the lane alignment character along with 8B/10B encoding. It also creates and maintains link synchronization. See [JESD204B Tx Path figure](#jesd204b-tx-path).  
 
 Additional detailed information can be found [here](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/axi_jesd204_tx)
 
@@ -80,7 +82,7 @@ The received data is then sent to the host PC over the gigabit Ethernet connecti
 The _RX JESD LINK_ (PHY) contains two (2) Serdes transceivers running at 6.144Gbps. This pair of transceivers gets its serial data from the AD9375&trade; ADC and sends a 32-bit parallel bus to the _RX JESD IP_ block.
 
 #### RX JESD IP
-The _RX JESD IP_ has two (2) lanes for processing data from the Serdes transceivers. Each of the lanes handles link synchronization, lane alignment, character replacement, and optionally descrambling the data (if scrambled in the TX). The data goes through an elastic buffer before it exits to the RX Channel in the AD9375&trade; IP block.
+The _RX JESD IP_ has two (2) lanes for processing data from the Serdes transceivers. Each of the lanes handles link synchronization, lane alignment, character replacement, and optionally descrambling the data (if scrambled in the TX). The data goes through an elastic buffer before it exits to the RX Channel in the AD9371 IP block.
  
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/rx_jesd204_ip_lane.PNG" width="300" hspace="40"/>  
 
