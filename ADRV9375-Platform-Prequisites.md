@@ -15,5 +15,7 @@ For instructions on installing the _Virtual Machine_ visit the [Install Required
   
 <br><br>  
 
+__[Next - Build HDL](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9375-Platform-Build-HDL)__
+
 __[Return to Build the Example Design](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9375-Platform-Build-the-Example-Design)__  
 __[Return to ADRV9375 Platform User Guide](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9375-Platform-User-Guide)__  
