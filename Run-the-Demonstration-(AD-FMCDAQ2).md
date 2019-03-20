@@ -54,7 +54,7 @@ View the wave in the time domain:
 * In the Plot Type section select the Time Domain mode and 64 Samples
 * Press the Capture / Stop button for a continuous waveform. Press the Single Shot capture to obtain a snapshot.
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/one_cw_tone_capture.png" width="600" hspace="40"/><br>
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/one_cw_tone_capture-daq2.png" width="600" hspace="40"/><br>
 
 View the wave in the frequency domain:
 
@@ -81,7 +81,7 @@ View the wave in the time domain:
 * In the Plot Type section select the Time Domain mode and 64 Samples
 * Press the Capture / Stop button for a continuous waveform. Press the Single Shot capture to obtain a snapshot.
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/two_cw_tones_capture.png" width="600"  hspace="40"/>
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/two_cw_tones_capture-daq2.png" width="600"  hspace="40"/>
 
 View the wave in the frequency domain:
 
