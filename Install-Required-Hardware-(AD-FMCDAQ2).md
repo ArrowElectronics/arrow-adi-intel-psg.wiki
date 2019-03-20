@@ -83,6 +83,6 @@ __[Next- Install Required Software](https://github.com/ArrowElectronics/arrow-ad
 <br>  
 [**Return to Quick Start Guide Table of Contents**](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/AD-FMCDAQ2-Platform-Quick-Start-Guide)
 
-[AD-FMCDAQ2-W/PCBZ]: <https://www.arrow.com/en/products/adrv9371-wpcbz/analog-devices>
+[AD-FMCDAQ2-EBZ]: <https://www.arrow.com/en/products/ad-fmcdaq2-ebz/analog-devices>
 [MitySOM-A10S&trade; development kit]: <https://www.arrow.com/en/products/80-001201/critical-link>
 [RG316 SMA RF Cable]: <https://www.arrow.com/en/products/135101-01-m0.25/amphenol-rf>
