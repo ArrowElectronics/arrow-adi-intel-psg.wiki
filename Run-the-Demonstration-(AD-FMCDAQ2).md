@@ -118,7 +118,7 @@ Change the file selection to LTE20
 
 ### Shutting down the demo
 
-* Turn power off the MitySOM-A10S dev kit
+* Turn power off the iWave Arria 10 SoC dev kit
 * Close out IIO Oscilloscope and all associated windows
 * Open the terminal window and hit any key to terminate (it takes 2 times)
 
