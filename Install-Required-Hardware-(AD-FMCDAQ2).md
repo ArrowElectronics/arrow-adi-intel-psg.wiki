@@ -1,7 +1,7 @@
 ## Install Required Hardware
 The AD-FMCDAQ2&trade; Evaluation Platform is comprised of three (3) components:
 * Analog Devices [AD-FMCDAQ2-EBZ]&trade; data converter board
-* iWave [IW-G24D&trade; development kit] p/n: 80-001201 (includes iWave iW-RainboW-G24M
+* iWave [IW-G24D&trade; development kit] (includes iWave iW-RainboW-G24M
 Intel Arria 10 SoC SOM; SOM p/n: iW-G24M-CU2F-4E002G-S000G-BEC, Fansink, Ethernet cable, and AC/DC 12V@5A Power Supply)
 * (2) 9" [RG316 SMA RF Cable]
 
@@ -54,10 +54,6 @@ Intel Arria 10 SoC SOM; SOM p/n: iW-G24M-CU2F-4E002G-S000G-BEC, Fansink, Etherne
 * #### Connect an RG316 SMA RF Cable between J305 ![8](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_8.png) and J200 ![9](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_9.png) of the AD-FMCDAQ2 board.
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/RF_Cables.PNG" width="300" />
-
-* #### Ensure that the ***SOM POWER*** ![11](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_11.png) slide switch is in the ***5V*** position.
-
-* #### Ensure that the ***BOOT MEDIA*** ![10](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_10.png) slide switch ___S200___ is in the ***uSD*** position.
 
 * #### [Prepare the microSD card](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/Prepare-and-Install-the-SD-Card-(AD-FMCDAQ2)) containing the software image and plug it into the slot on the bottom side of the SOM board.
 
