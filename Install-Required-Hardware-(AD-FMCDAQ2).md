@@ -1,5 +1,3 @@
-# Under construction
-
 ## Install Required Hardware
 The AD-FMCDAQ2&trade; Evaluation Platform is comprised of three (3) components:
 * Analog Devices [AD-FMCDAQ2-EBZ]&trade; data converter board
