@@ -1,7 +1,8 @@
 ## Install Required Hardware
 The AD-FMCDAQ2&trade; Evaluation Platform is comprised of three (3) components:
 * Analog Devices [AD-FMCDAQ2-EBZ]&trade; data converter board
-* iWave [IW-G24D&trade; development kit] p/n: 80-001201 (includes MitySOM-A10S&trade; SOM p/n: 80-001124, Fansink, Ethernet cable, and AC/DC 12V@5A Power Supply)
+* iWave [IW-G24D&trade; development kit] p/n: 80-001201 (includes iWave iW-RainboW-G24M
+Intel Arria 10 SoC SOM; SOM p/n: iW-G24M-CU2F-4E002G-S000G-BEC, Fansink, Ethernet cable, and AC/DC 12V@5A Power Supply)
 * (2) 9" [RG316 SMA RF Cable]
 
 ### Assemble the Hardware
