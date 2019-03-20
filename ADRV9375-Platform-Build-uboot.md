@@ -86,5 +86,7 @@ As a prerequisite the [hdl must be built](https://github.com/ArrowElectronics/ar
   
 <br><br>
   
+**[Next - Update the SD Card](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9375-Platform-Build-Update-the-SD-Card)**
+
 **[Return to Build the Example Design](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9371-Platform-Build-the-Example-Design)**  
 **[Return to ADRV9371 Platform User Guide](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9371-Platform-User-Guide)**  
