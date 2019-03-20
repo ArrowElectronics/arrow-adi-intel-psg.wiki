@@ -30,20 +30,9 @@ Locate the IIO Oscilloscope icon <img src="https://github.com/ArrowElectronics/a
 * Select the Remote Devices option and enter the IP address 192.168.0.2 and click the ___Refresh___ button..
 * A successful connection results in discovery of the IIO devices. Press OK to continue. 
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/settings.png" width="400" hspace="40"/>
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/settings-daq2.png" width="400" hspace="40"/>
 
 ### Load a demonstration profile
-
-The AD9371 is a highly programmable device. The local oscillator, low noise amplifier gain and bandwidth are among some of the available parameters that can be preset. A predefined profile is recommended for the demo.
-
-* Load the indicated profile
-
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/profile.png" width="400" hspace="40"/><br>
-
-* Set the Receiver Gain Control to Automatic mode
-
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/rcvr_gain_control.png" width="400" hspace="40"/>
-
 
 ### Transmit DDS Waveforms
 
