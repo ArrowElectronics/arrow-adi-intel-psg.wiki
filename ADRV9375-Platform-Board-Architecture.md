@@ -103,7 +103,7 @@ The major components of the Critical Link MitySOM-A10S&trade; are identified by 
 
 The ADRV9375-W/PRBZ&trade; FMC radio card features the [AD9375]&trade; highly integrated RF Transceiver. 
  
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/ADRV9375_TB_n.PNG" width="900" hspace="40"/>
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/ADRV9371_TB_n.PNG" width="900" hspace="40"/>
 
 ![1](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_1.png) [AD9375&trade; Integrated, Dual RF Transceiver](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/AD9375-Device-Architecture)
   - 2x Differential Transmit outputs
