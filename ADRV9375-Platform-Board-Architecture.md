@@ -1,6 +1,6 @@
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/assembled_kit_n.png" width="800" hspace="40"/>
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/adrv9371_platform_bd_n.PNG" width="800" hspace="40"/>
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/adrv9375_platform_bd_n.PNG" width="800" hspace="40"/>
 
 The ADRV9375&trade; Platform uses 3 boards to implement a JESD204B interface between the IntelPSG Arria-10's&trade; HPS and the AD9375&trade;.
 
