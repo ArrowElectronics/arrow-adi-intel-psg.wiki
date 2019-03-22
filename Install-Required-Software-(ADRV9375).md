@@ -34,7 +34,7 @@ When using the IIO Oscilloscope application or any other User Space application 
 ## IIO Oscilloscope
 
 IIO Oscilloscope is a tool developed by Analog Devices. It can be downloaded for windows or Linux from this web site: 
-https://wiki.analog.com/resources/tools-software/linux-software/iio_oscilloscope
+https://wiki.analog.com/resources/tools-software/linux-software/iio_oscilloscope (Download and install v0.7)
 
 **NOTE:** IIO Oscilloscope is already pre-installed in the VM. 
 
