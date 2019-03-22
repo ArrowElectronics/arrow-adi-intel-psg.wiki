@@ -1,7 +1,7 @@
 ## Install Required Hardware
 The ADRV9371&trade; Evaluation Platform is comprised of three (3) components:
-* Analog Devices [ADRV9371-W/PCBZ]&trade; data converter board
-* Critical Link [MitySOM-A10S&trade; development kit] p/n: 80-001201 (includes MitySOM-A10S&trade; SOM p/n: 80-001124, Fansink, Ethernet cable, and AC/DC 12V@5A Power Supply)
+* Analog Devices [ADRV9371-W/PCBZ]&reg; data converter board
+* Critical Link [MitySOM-A10S&reg; development kit] p/n: 80-001201 (includes MitySOM-A10S&reg; SOM p/n: 80-001124, Fansink, Ethernet cable, and AC/DC 12V@5A Power Supply)
 * (2) 9" [RG316 SMA RF Cable]
 
 ### Assemble the Hardware
@@ -11,7 +11,7 @@ The ADRV9371&trade; Evaluation Platform is comprised of three (3) components:
 * #### Install the included Fansink
 
 1. Remove the backing from the underside of the heatsink to expose the thermal pad.
-2. Position the fansink on the Arria-10&trade; with the 2-clip side closest to J3, the fan header. Make sure the 2-clip feet are under the FPGA.
+2. Position the fansink on the Arria-10&reg; with the 2-clip side closest to J3, the fan header. Make sure the 2-clip feet are under the FPGA.
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/Fansink_2-clip.png" width="200" hspace="40"/>
 
