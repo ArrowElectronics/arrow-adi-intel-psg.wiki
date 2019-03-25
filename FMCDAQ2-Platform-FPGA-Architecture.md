@@ -16,8 +16,103 @@ For a closed loop system, the signals from the DAC’s SMA connectors are transm
 
 Once the data is captured in the FPGA it is sent over the gigabit Ethernet connection to the host PC running the IIO Oscilloscope&trade; application, where the results can be viewed in the time and frequency domains or as a constellation plot.
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/daq2_fpga_bd.png" width="900" hspace="40"/>
+##	JESD204B Path Block Description
+The JESD204B interface between the Arria-10&trade; HPS and the FMCDAQ2&trade; ADC’s and DAC’s comprises of 2 Transmit (_TX_) path and 2 Receive (_RX_) paths. The following sections give a brief description of what each block does. More detailed description of the JESD204B operation can be found on the ADI website: https://www.analog.com/en/technical-articles/understanding-layers-in-jesd204b-specification.html
 
+### TX Path
+
+<!--
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/tx_path.PNG" width="900" hspace="40"/>
+-->
+
+The TX path has three (3) possible start points:
+* Using the IIO Oscilloscope&trade; application running on a host PC, along with a gigabit Ethernet cable connected from the PC to the Arria 10&trade; SoC FPGA deposits data in the DDR4 memory to be fetched by the TX DMA block,
+* Digital sine wave in the 0-500MHz range generated from the FPGA’s internal DDS frequency synthesizer blocks (_TX Channel_), 
+* Data file with a digital signal representation is selected. The TX DMA fetches that data from the DDR4 and sends it downstream.
+Inside the Arria 10&trade; SX, the digital signal is converted into the JESD204B format using Analog Devices’ IP.  It is then sent out across 4 lanes to an FMC connector on the iWave iW-RainboW-G24M&trade; kit at a rate of 24.576Gbps (_4 lanes @ 6.144Gbps each_).  Refer to [TX Path figure](#tx-path).
+
+The data flows through the corresponding FMC connector on the AD-FMCDAQ2-EBZ&trade; board and into the AD9144’s&trade; multi-channel high-speed DAC where it is converted from the JESD204B standard to the proper digital format prior to being converted to analog.  The DAC generates both the _I_ (_in-phase_) and _Q_ (_quadrature_) signals used for _quadrature amplitude modulation_ (_QAM_) of the RF signal, converts it to analog and sends each signal out via SMA RF connectors connected to RG316 RF coaxial cables.  
+  
+#### JESD204B Tx Path  
+
+<!--
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/jesd204b_tx.PNG" width="900" hspace="40"/>
+-->
+
+#### TX DMA
+The _axi_ad9371_tx_dma_ module uses a 128-bit memory-mapped _AXI4_ source interface, which is a slave to the HPS;  and a 128-bit streaming _AXI4_ destination master interface. It has a 2KB FIFO which holds up to 16 bursts, where each burst can be up to 128 bytes.
+
+#### TX FIFO
+The _avl_ad9144_dma_ module sits between the _TX DMA_ and the _TX UPACK_ modules. It can optionally be bypassed. It accepts data from two (2) sources. The first and primary source is the 128-bit DMA data. The secondary and optional source is the Fabric’s DDR4 controller. Each of the input paths has a FIFO that is 4K deep and 128-bit wide and can handle bursts of 64 words. See [JESD204B Tx Path figure](#jesd204b-tx-path).
+
+#### TX UPACK
+The _axi_ad9144_upack_ module takes a 128-bit data bus. It unpacks and demuxes it and sends it downstream to the _axi_ad9144_ module to be split into four 32-bit paths to the 4 TX channels.
+
+#### TX Channel
+The _axi_tx_ module contains 4 copies of the _axi_tx_channel_ module. Each of these 4 channel modules receives a 32-bit data pipe from the _TX UPACK_ module representing two (2) _I data_ and two (2) _Q data_ channels. The user, under processor control, can select one (1) of three (3) data sources to pass through. The module does the following tasks:
+* Generate DDS data under processor control,
+* Generate a 32-bit pattern under processor control,
+* Pass the data from the _TX UPACK_ module,
+* Performs _IQ_ correction with coefficients provided under processor control to the data past the multiplexer.
+
+#### TX JESD IP
+
+The _jesd204_tx_ inside of the _ad9144_tx_jesd204_ module handles data preparation before it goes to the SERDES transceivers in the link layer. This module contains 4 _lane_ submodules where each one handles one (1) 32-bit lane of data to a corresponding transceiver. The _lane_ submodule has optional features, under program control, to scramble the data in order to reduce EMI. If the scrambling is selected in the TX path, the descrambling should be selected in the RX path. It generates the lane alignment character along with 8B/10B encoding. It also creates and maintains link synchronization. See [JESD204B Tx Path figure](#jesd204b-tx-path).  
+
+Additional detailed information can be found [here](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/axi_jesd204_tx)
+
+#### TX JESD LINK
+This module contains the _PHY_ in the form of four (4) SERDES transceivers which convert the 32-bit parallel data into a 6.144Gbps serial stream which goes to the AD9144&trade; DAC.
+
+## Receive Path
+
+<!--
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/rx_path.PNG" width="700" hspace="40"/>  
+-->
+
+<br><br>  
+  
+The analog RF signals flow through the two coaxial cables from the TX path and back into the AD-FMCDAQ2&trade; board through two additional SMA RF connectors routed to the AD9680’s&trade; 2-channel ADC. The signal is then sampled and digitized and converted back into the JESD204B standard.
+
+Data is sent back to the Arria 10&trade; SX along 4 Serdes lanes at a rate of 6.144Gbps per lane (12.288Gbps total) across the FMC connector where it is decoded by Arria 10&trade; FPGA IP blocks.
+
+The received data is then sent to the host PC over the gigabit Ethernet connection.  Using the ADI IIO Oscilloscope&trade; graphical user interface application on the host, the received data can be viewed in the _time domain_, _frequency domain_ or as a _polar plot_. 
+
+<!--
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/jesd204b_rx.PNG" width="900" hspace="40"/>  
+-->
+
+#### RX JESD LINK
+
+The _RX JESD LINK_ (PHY) contains four (4) Serdes transceivers running at 6.144Gbps. This pair of transceivers gets its serial data from the AD9371&trade; ADC and sends a 32-bit parallel bus to the _RX JESD IP_ block.
+
+#### RX JESD IP
+The _RX JESD IP_ has two (2) lanes for processing data from the Serdes transceivers. Each of the lanes handles link synchronization, lane alignment, character replacement, and optionally descrambling the data (if scrambled in the TX). The data goes through an elastic buffer before it exits to the RX Channel in the AD9371&trade; IP block.
+
+<!--
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/rx_jesd204_ip_lane.PNG" width="300" hspace="40"/>  
+-->
+
+  
+Additional detailed information can be found [here](
+https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/axi_jesd204_rx)
+
+#### RX CHANNEL
+
+The two (2) lanes each drive a pair of _rx_channel_ blocks. This pair of channels splits the 32-bit incoming data into 16-bit for the _I_, and 16-bit for the _Q_ processing. The _RX CHANNEL_ has an optional DC filter and optional _IQ correction circuit_.  
+  
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/rx_ch_pair.PNG" width="300" hspace="40"/>  
+  
+
+#### RX PACK
+The _RX PACK_ module takes the four (4) 16-bit data streams, along with their associated valid signals, and packs them into a 64-bit bus to most efficiently present them to the _RX DMA_.
+ 
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/jesd204b_cpack.PNG" width="300" hspace="40"/>  
+  
+
+#### RX DMA
+The _RX DMA_ module contains a 256x64 FIFO which can process up to 16 bursts of 128-bytes/burst. The DMA sends data from the FIFO to the DDR4 memory on the board.  
+  
 
 
 <br><br>
