@@ -29,7 +29,7 @@ The iW-RainboW-G24D Arria 10SoC/FPGA Development Kit comprises of of an [Arria 1
 
 - FMC (HPC) Connector
 - Up to 43 LVDS I/Os
-- 4x PCIex4 Connectors
+- 4x PCIex4 Connectors (for JESD204B not PCIe)
 - Gigabit Ethernet RJ45 (for HPS)
 - USB2.0 OTG (for HPS)
 - FPGA USB3.0 (USB Type C Connector)
