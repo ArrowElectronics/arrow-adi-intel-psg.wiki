@@ -108,6 +108,9 @@ The AD-FMCDAQ2-EBZ Evaluation Board contains the following.
 - [AD9680](https://www.analog.com/en/products/ad9680.html) 2-channel 14-Bit 1.0GSPS JESD204B ADC
 - [AD9144](https://www.analog.com/en/products/ad9144.html) 4-Channel 16-Bit 2.8GSPS JESD204B DAC
 - [AD9523-1](https://www.analog.com/en/products/ad9523-1.html) 14-Output 1GHz Clock Generator
+    - 1 GHz for DAC sample rate
+    - 1 GHz for ADC sample rate
+    - 500 MHz for the reference clocks to the FPGA
 - FPGA Mezzanine Card (FMC) High-Speed Connector
 - [AD7291](https://www.analog.com/en/products/ad7291.html) 8-Channel 12-Bit ADC
 - Miscellaneous Power and Timing components
