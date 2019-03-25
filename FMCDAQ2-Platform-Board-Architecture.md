@@ -18,11 +18,16 @@ The FMCDAQ2&trade; Platform uses 3 boards to implement a JESD204B interface betw
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/iWave-RainboW-G24D.png" width="800" hspace="40"/>
 
+<br><br>
+
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/iWave-RainboW-G24D_bd.png" width="800" hspace="40"/>
+
+
 The iW-RainboW-G24D Arria 10SoC/FPGA Development Kit comprises of of an [Arria 10 SoC/FPGA SOM](https://www.iwavesystems.com/arria-10-soc-som.html) and a custom carrier card.  The SOM is equipped with 32-bit DDR4 memory support for HPS with optional ECC and 64-bit DDR4 support for FPGA. The Arria 10 development kit carrier board supports required set of features like FMC (HPC) connector & PCIex4 connectors to validate Arria 10 SoC/FPGA high speed transceivers and other On-Board connectors to validate Arria10 SoC HPS interfaces.
 
-The major component of the iW-RainboW-G24D is the [Arria 10 SOM](https://www.iwavesystems.com/arria-10-soc-som.html).
+### iW-RainboW-G24D [Arria 10 SOM](https://www.iwavesystems.com/arria-10-soc-som.html).
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/iWave-RainboW-G24M.png" width="500" hspace="40"/>
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/iWave-RainboW-G24M.png" width="400" hspace="40"/>
 
 - SoC/FPGA:
     - Intel Arria10 SoC/FPGA
@@ -72,7 +77,7 @@ The major component of the iW-RainboW-G24D is the [Arria 10 SOM](https://www.iwa
         - Two General Purpose Clock Input LVDS Pairs/Single Ended
         - Two General Purpose Clock Output LVDS Pairs/Single Ended
         - FPGA IOs & General Purpose Clocks – Bank3C
-        - Upto 24 LVDS IOs
+        - Up to 24 LVDS IOs
         - Two General Purpose Clock Input LVDS Pairs/Single Ended
         - Two General Purpose Clock Output LVDS Pairs/Single Ended
         - JTAG Interface
@@ -81,14 +86,23 @@ The major component of the iW-RainboW-G24D is the [Arria 10 SOM](https://www.iwa
 - Form Factor: 95mm x 75mm
 - REACH & RoHS Compliant
 
+### Custom Carrier Board
+
+- FMC (HPC) Connector
+- Up to 43 LVDS I/Os
+- 4x PCIex4 Connectors
+- Gigabit Ethernet RJ45 (for HPS)
+- USB2.0 OTG (for HPS)
+- FPGA USB3.0 (USB Type C Connector)
+- 12VDC Power Input Jack
+- 180mm x 120mm
+- 20-pin HPS I/O Header
 
 <br><br>
 
 ## [Analog Devices AD-FMCDAQ2-EBZ&trade; Evaluation Board](https://www.arrow.com/en/products/ad-fmcdaq2-ebz/analog-devices)
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/FMCDAQ2.png" width="800" hspace="40"/>
-
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/FMCDAQ2_bd.png" width="600" hspace="40"/>
 
 The AD-FMCDAQ2-EBZ Evaluation Board contains the following.
 - [AD9680](https://www.analog.com/en/products/ad9680.html) 2-channel 14-Bit 1.0GSPS JESD204B ADC
@@ -97,6 +111,9 @@ The AD-FMCDAQ2-EBZ Evaluation Board contains the following.
 - FPGA Mezzanine Card (FMC) High-Speed Connector
 - [AD7291](https://www.analog.com/en/products/ad7291.html) 8-Channel 12-Bit ADC
 - Miscellaneous Power and Timing components
+
+
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/FMCDAQ2_bd.png" width="600" hspace="40"/>
 
 
 <br><br>
