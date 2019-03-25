@@ -25,4 +25,8 @@ The FMCDAQ2&trade; Platform uses 3 boards to implement a JESD204B interface betw
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/FMCDAQ2.png" width="400" hspace="40"/>
 
 
+<br><br>
+  
+__[Return to FMCDAQ2 Platform User Guide](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/AD-FMCDAQ2-EBZ-Platform-User-Guide)__
+
 
