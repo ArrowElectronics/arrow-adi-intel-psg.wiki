@@ -24,6 +24,16 @@ The FMCDAQ2&trade; Platform uses 3 boards to implement a JESD204B interface betw
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/FMCDAQ2.png" width="400" hspace="40"/>
 
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/FMCDAQ2_bd.png" width="600" hspace="40"/>
+
+The AD-FMCDAQ2-EBZ Evaluation Board contains the following.
+- AD9680 2-channel 14-Bit 1.0GSPS JESD204B ADC
+- AD9144 4-Channel 16-Bit 2.8GSPS JESD204B DAC
+- AD9523-1 14-Output 1GHz Clock Generator
+- FPGA Mezzanine Card (FMC) High-Speed Connector
+- AD7291 8-Channel 12-Bit ADC
+- Miscellaneous Power and Timing components
+
 
 <br><br>
   
