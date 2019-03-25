@@ -25,7 +25,20 @@ The FMCDAQ2&trade; Platform uses 3 boards to implement a JESD204B interface betw
 
 The iW-RainboW-G24D Arria 10SoC/FPGA Development Kit comprises of of an [Arria 10 SoC/FPGA SOM](https://www.iwavesystems.com/arria-10-soc-som.html) and a custom carrier card.  The SOM is equipped with 32-bit DDR4 memory support for HPS with optional ECC and 64-bit DDR4 support for FPGA. The Arria 10 development kit carrier board supports required set of features like FMC (HPC) connector & PCIex4 connectors to validate Arria 10 SoC/FPGA high speed transceivers and other On-Board connectors to validate Arria10 SoC HPS interfaces.
 
-### iW-RainboW-G24D [Arria 10 SOM](https://www.iwavesystems.com/arria-10-soc-som.html).
+### Custom Carrier Board
+
+- [iW-RainboW-G24M](#iw-rainbow-g24m-arria-10-som) SOM
+- FMC (HPC) Connector
+- Up to 43 LVDS I/Os
+- 4x PCIex4 Connectors
+- Gigabit Ethernet RJ45 (for HPS)
+- USB2.0 OTG (for HPS)
+- FPGA USB3.0 (USB Type C Connector)
+- 12VDC Power Input Jack
+- 180mm x 120mm
+- 20-pin HPS I/O Header
+
+### iW-RainboW-G24M [Arria 10 SOM](https://www.iwavesystems.com/arria-10-soc-som.html).
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/iWave-RainboW-G24M.png" width="400" hspace="40"/>
 
@@ -85,18 +98,6 @@ The iW-RainboW-G24D Arria 10SoC/FPGA Development Kit comprises of of an [Arria 1
 - Power Supply: 5V
 - Form Factor: 95mm x 75mm
 - REACH & RoHS Compliant
-
-### Custom Carrier Board
-
-- FMC (HPC) Connector
-- Up to 43 LVDS I/Os
-- 4x PCIex4 Connectors
-- Gigabit Ethernet RJ45 (for HPS)
-- USB2.0 OTG (for HPS)
-- FPGA USB3.0 (USB Type C Connector)
-- 12VDC Power Input Jack
-- 180mm x 120mm
-- 20-pin HPS I/O Header
 
 <br><br>
 
