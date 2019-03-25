@@ -1,4 +1,4 @@
-<! --
+<!--
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/ad9371_platform.PNG" width="900" />
 
 -->
