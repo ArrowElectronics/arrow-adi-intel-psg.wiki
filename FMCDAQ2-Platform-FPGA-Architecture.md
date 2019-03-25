@@ -17,3 +17,9 @@ For a closed loop system, the signals from the DAC’s SMA connectors are transm
 Once the data is captured in the FPGA it is sent over the gigabit Ethernet connection to the host PC running the IIO Oscilloscope&trade; application, where the results can be viewed in the time and frequency domains or as a constellation plot.
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/daq2_fpga_bd.png" width="900" hspace="40"/>
+
+
+
+<br><br>
+  
+__[Return to FMCDAQ2 Platform User Guide](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/AD-FMCDAQ2-EBZ-Platform-User-Guide)__
