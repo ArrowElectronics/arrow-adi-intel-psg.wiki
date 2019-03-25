@@ -20,7 +20,7 @@ The FMCDAQ2&trade; Platform uses 3 boards to implement a JESD204B interface betw
 
 The iW-RainboW-G24D Arria 10SoC/FPGA Development Kit comprises of of an [Arria 10 SoC/FPGA SOM](https://www.iwavesystems.com/arria-10-soc-som.html) and a custom carrier card.  The SOM is equipped with 32-bit DDR4 memory support for HPS with optional ECC and 64-bit DDR4 support for FPGA. The Arria 10 development kit carrier board supports required set of features like FMC (HPC) connector & PCIex4 connectors to validate Arria 10 SoC/FPGA high speed transceivers and other On-Board connectors to validate Arria10 SoC HPS interfaces.
 
-The major component of the iW-RainboW-G24D is the Arria 10 SOM.
+The major component of the iW-RainboW-G24D is the [Arria 10 SOM](https://www.iwavesystems.com/arria-10-soc-som.html).
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/iWave-RainboW-G24M.png" width="500" hspace="40"/>
 
@@ -32,11 +32,11 @@ The major component of the iW-RainboW-G24D is the Arria 10 SOM.
           With upto 1150K Logic Elements and 24 High Speed transceivers
 
 - Memory:
-    - 1GB DDR4 SDRAM (32bit) with ECC for HPS/FPGA (Expandable) ¹, ²
-    - MicroSD Connector for HPS booting ¹, ³
-    - NAND Flash for HPS booting (Optional) ¹, ³
+    - 1GB DDR4 SDRAM (32bit) with ECC for HPS/FPGA (Expandable)
+    - MicroSD Connector for HPS booting
+    - NAND Flash for HPS booting (Optional)
     - Configuration Flash for FPGA (Optional)
-    - DDR4 RAM (64bit) from FPGA (Optional)4
+    - DDR4 RAM (64bit) from FPGA (Optional)
 
 - Other On-SOM Features:
     - JTAG Header
@@ -56,7 +56,7 @@ The major component of the iW-RainboW-G24D is the Arria 10 SOM.
         - Two General Purpose Clock Output LVDS Pairs/Single Ended
 
 - Board to Board 2 Interfaces:
-    - From HPS Block: 1, 5
+    - From HPS Block:
         - Gigabit Ethernet x 1 Port (through On-SOM Gigabit Ethernet PHY)
         - USB OTG x 1 Port (through On-SOM USB ULPI PHY)
         - Debug UART (UART0) x 1 Port
