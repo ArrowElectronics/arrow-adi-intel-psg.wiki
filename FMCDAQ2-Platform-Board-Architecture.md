@@ -16,13 +16,77 @@ The FMCDAQ2&trade; Platform uses 3 boards to implement a JESD204B interface betw
 
 ## [iWave IW-G24D-CU2F-4E002G-S008G-LCC&trade; Development Kit](https://www.verical.com/datasheet/iwave-systems-technologies-programmable-devices-development-tools-iw-g24d-cu2f-4e002g-s008g-lcc-5903608.pdf)
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/iWave-RainboW-G24D.png" width="700" hspace="40"/>
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/iWave-RainboW-G24D.png" width="800" hspace="40"/>
+
+The iW-RainboW-G24D Arria 10SoC/FPGA Development Kit comprises of of an [Arria 10 SoC/FPGA SOM](https://www.iwavesystems.com/arria-10-soc-som.html) and a custom carrier card.  The SOM is equipped with 32-bit DDR4 memory support for HPS with optional ECC and 64-bit DDR4 support for FPGA. The Arria 10 development kit carrier board supports required set of features like FMC (HPC) connector & PCIex4 connectors to validate Arria 10 SoC/FPGA high speed transceivers and other On-Board connectors to validate Arria10 SoC HPS interfaces.
+
+The major component of the iW-RainboW-G24D is the Arria 10 SOM.
+
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/iWave-RainboW-G24M.png" width="500" hspace="40"/>
+
+- SoC/FPGA:
+    - Intel Arria10 SoC/FPGA
+        - Compatible Arria10 SoC Family - SX270, SX320, SX480, SX570, SX660
+          With upto 660K Logic Elements, 24 High Speed Transceivers and integrated Dual Core ARM Cortex A9 @ upto 1.5 Hz/Core Hard Processor System (HPS).
+        - Compatible Arria10 FPGA Family - GX270, GX320, GX480, GX570, GX660, GX900, GX1150
+          With upto 1150K Logic Elements and 24 High Speed transceivers
+
+- Memory:
+    - 1GB DDR4 SDRAM (32bit) with ECC for HPS/FPGA (Expandable) ¹, ²
+    - MicroSD Connector for HPS booting ¹, ³
+    - NAND Flash for HPS booting (Optional) ¹, ³
+    - Configuration Flash for FPGA (Optional)
+    - DDR4 RAM (64bit) from FPGA (Optional)4
+
+- Other On-SOM Features:
+    - JTAG Header
+    - FAN Header
+    - FPGA AS Header (Optional)
+    - FPGA Configuration Selection Switch (Optional)
+
+- Board to Board 1 Interfaces:
+    - FPGA High Speed Transceivers (upto 17.4Gbps) x 18
+    - FPGA IOs & General Purpose Clocks - Bank2A
+        - Up to 46 Single Ended IOs
+        - One General Purpose Clock Input LVDS Pair/Single Ended
+        - Two General Purpose Clock Output LVDS Pairs/Single Ended
+    - FPGA IOs & General Purpose Clocks – Bank3A
+        - Up to 47 Single Ended IOs
+        - Two General Purpose Clock Input LVDS Pairs/Single Ended
+        - Two General Purpose Clock Output LVDS Pairs/Single Ended
+
+- Board to Board 2 Interfaces:
+    - From HPS Block: 1, 5
+        - Gigabit Ethernet x 1 Port (through On-SOM Gigabit Ethernet PHY)
+        - USB OTG x 1 Port (through On-SOM USB ULPI PHY)
+        - Debug UART (UART0) x 1 Port
+        - Data UART (UART1) x 1 Port (With CTS & RTS)
+        - SPI x 1 Port
+        - I2C x 1 Port
+        - HPS GPIOs
+        - HPS Warm Reset
+    - From FPGA Block:
+        - FPGA High Speed Transceivers (upto 17.4Gbps) x 6
+        - FPGA IOs & General Purpose Clocks – Bank3B
+        - Upto 24 LVDS IOs
+        - Two General Purpose Clock Input LVDS Pairs/Single Ended
+        - Two General Purpose Clock Output LVDS Pairs/Single Ended
+        - FPGA IOs & General Purpose Clocks – Bank3C
+        - Upto 24 LVDS IOs
+        - Two General Purpose Clock Input LVDS Pairs/Single Ended
+        - Two General Purpose Clock Output LVDS Pairs/Single Ended
+        - JTAG Interface
+
+- Power Supply: 5V
+- Form Factor: 95mm x 75mm
+- REACH & RoHS Compliant
+
 
 <br><br>
 
 ## [Analog Devices AD-FMCDAQ2-EBZ&trade; Evaluation Board](https://www.arrow.com/en/products/ad-fmcdaq2-ebz/analog-devices)
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/FMCDAQ2.png" width="400" hspace="40"/>
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/FMCDAQ2.png" width="800" hspace="40"/>
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/FMCDAQ2_bd.png" width="600" hspace="40"/>
 
