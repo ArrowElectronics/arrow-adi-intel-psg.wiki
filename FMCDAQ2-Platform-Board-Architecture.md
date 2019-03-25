@@ -23,11 +23,10 @@ The FMCDAQ2&trade; Platform uses 3 boards to implement a JESD204B interface betw
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/iWave-RainboW-G24D_bd.png" width="800" hspace="40"/>
 
 
-The iW-RainboW-G24D Arria 10SoC/FPGA Development Kit comprises of of an [Arria 10 SoC/FPGA SOM](https://www.iwavesystems.com/arria-10-soc-som.html) and a custom carrier card.  The SOM is equipped with 32-bit DDR4 memory support for HPS with optional ECC and 64-bit DDR4 support for FPGA. The Arria 10 development kit carrier board supports required set of features like FMC (HPC) connector & PCIex4 connectors to validate Arria 10 SoC/FPGA high speed transceivers and other On-Board connectors to validate Arria10 SoC HPS interfaces.
+The iW-RainboW-G24D Arria 10SoC/FPGA Development Kit comprises of of an [Arria 10 SoC/FPGA SOM](#iw-rainbow-g24m-Arria-10-som) and a [custom carrier card](#custom-carrier-board).  The SOM is equipped with 32-bit DDR4 memory support for HPS with optional ECC and 64-bit DDR4 support for FPGA. The Arria 10 development kit carrier board supports required set of features like FMC (HPC) connector & PCIex4 connectors to validate Arria 10 SoC/FPGA high speed transceivers and other On-Board connectors to validate Arria10 SoC HPS interfaces.
 
 ### Custom Carrier Board
 
-- [iW-RainboW-G24M](#iw-rainbow-g24m-arria-10-som) SOM
 - FMC (HPC) Connector
 - Up to 43 LVDS I/Os
 - 4x PCIex4 Connectors
