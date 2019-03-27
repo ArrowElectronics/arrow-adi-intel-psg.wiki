@@ -1,6 +1,6 @@
 Several tool installations are required to build the example. &nbsp;You will need the following:  
 - ___Quartus Prime Standard&trade;___ to build the project (this project uses ___version 18.0.0___)  _(see below)_
-- [A linux virtual machine](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/Install-Required-Software-(ADRV9375)#virtual-machine) or a standalone linux host
+- A linux virtual machine or a standalone linux host
 
 ### Install the Intel PSG&trade; development tools  
 An installation of ___Quartus Prime Standard&trade;___ is required to build the hw reference design (this project uses ___version 18.0.0___)  
@@ -11,9 +11,20 @@ An installation of ___Quartus Prime Standard&trade;___ is required to build the 
 
 ### Install the VM and software  
 
-For instructions on installing the _Virtual Machine_ visit the [Install Required Software](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/Install-Required-Software-(ADRV9375)) section of this wiki. 
+## Virtual Machine
+A Virtual Machine (_VM_) running a Linux OS, is required when building the kernel, device tree and uboot for the target board. The VM needs to run inside of a player like _VMware_&reg;.
+
+### Getting a VM
+1. Download a [VMware Workstation Player&reg;](https://www.vmware.com/products/workstation-player/workstation-player-evaluation.html) and install it.
+2. Download the Arrow [Ubuntu-64bit](https://s3.amazonaws.com/arrow_sjk/Ubuntu+64-bit.7z) VM and unzip it.
+3. Open the VMware Workstation Player.
+    1. Click on the \"*Open a Virtual Machine*\"
+    2. Navigate to the unzipped \"*Ubuntu 64-bit.vmx*\" file and double-click it.
+4. Click \"*Play virtual machine*\". You will be asked about copying or moving it, select \"*I Copied it*\"
+You should see the Ubuntu 64-bit VM in the image below:
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/Ubuntu.png" width="700" hspace="40"/> 
   
-<br><br>  
+<br><br>   
 
 __[Next - Build HDL](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9375-Platform-Build-HDL)__
 
