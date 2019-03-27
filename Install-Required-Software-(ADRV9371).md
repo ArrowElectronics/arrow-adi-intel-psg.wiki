@@ -34,7 +34,7 @@ When using the IIO Oscilloscope&trade; application or any other User Space appli
 ## IIO Oscilloscope&trade;
 
 IIO Oscilloscope&trade; is a tool developed by Analog Devices. It can be downloaded for windows or Linux from this web site: 
-https://github.com/analogdevicesinc/iio-oscilloscope/releases (Download and install v0.7)
+https://github.com/analogdevicesinc/iio-oscilloscope/releases (Download and install v0.10)
 
 
 **NOTE:** IIO Oscilloscope&trade; is already pre-installed in the VM. 
