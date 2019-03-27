@@ -19,10 +19,10 @@ With lane rates up to 6.144Gbps this is the ideal platform for developing a wide
 ## Table of Contents
 1. [Quick Start Guide](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/AD-FMCDAQ2-Platform-Quick-Start-Guide)
 2. [Platform Architecture](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/FMCDAQ2-Platform-Architecture)
-
+<!--
 
 3. [Build the Example Design](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/FMCDAQ2-Platform-Build-the-Example-Design)
-<!-- 
+ 
 4. Additional pages
      - simple software example
      - how to port the som to a customer specific product
