@@ -85,7 +85,9 @@ The AD-FMCDAQ2-EBZ Evaluation Board contains the following.
 
 
 <br><br>
-  
+
+__[Return to FMCDAQ2 Platform Architecture](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/FMCDAQ2-Platform-Architecture)__
+
 __[Return to FMCDAQ2 Platform User Guide](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/AD-FMCDAQ2-EBZ-Platform-User-Guide)__
 
 
