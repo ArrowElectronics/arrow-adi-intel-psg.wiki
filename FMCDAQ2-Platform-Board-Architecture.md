@@ -1,8 +1,10 @@
 # ___UNDER CONSTRUCTION___
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/DAQ2.png" width="800" hspace="40"/>
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/daq2_dk_n.png" width="700" hspace="40"/>
 
-The FMCDAQ2&trade; Platform uses 3 boards to implement a JESD204B interface between the IntelPSG Arria-10's&trade; HPS and the FMCDAQ2&trade;.
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/daq2_dk_bd_n.png" width="700" hspace="40"/>
+
+The FMCDAQ2&trade; Platform uses 3 boards to implement a JESD204B interface between the IntelPSG Arria-10's&trade; HPS and the AD9144&trade; DAC and the AD9680&trade; ADC.
 
 <br><br>
 
@@ -10,7 +12,9 @@ The FMCDAQ2&trade; Platform uses 3 boards to implement a JESD204B interface betw
 
 ![1](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_1.png)  [iWave IW-G24D-CU2F-4E002G-S008G-LCC&trade; Development Kit](#iWave-iw-g34d-cu2f-4e002g-s008g-lcc-development-kit)
 
-![2](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_2.png)  [Analog Devices AD-FMCDAQ2-EBZ&trade; Evaluation Board](#analog-devices-ad-fmcdaq2-ebz-evaluation-board)
+![2](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_2.png)  [iWave iW-RainboW-G24M&trade; SOM Board](#iw-rainbow-g24m-arria-10-som])
+
+![3](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_3.png)  [Analog Devices AD-FMCDAQ2-EBZ&trade; Evaluation Board](#analog-devices-ad-fmcdaq2-ebz-evaluation-board)
 
 <br><br>
 
