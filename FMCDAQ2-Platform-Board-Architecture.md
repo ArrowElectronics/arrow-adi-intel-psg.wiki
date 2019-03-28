@@ -12,7 +12,7 @@ The FMCDAQ2&trade; Platform uses 3 boards to implement a JESD204B interface betw
 
 ![1](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_1.png)  [iWave IW-G24D-CU2F-4E002G-S008G-LCC&trade; Development Kit](#iWave-iw-g34d-cu2f-4e002g-s008g-lcc-development-kit)
 
-![2](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_2.png)  [iWave iW-RainboW-G24M&trade; SOM Board](#iw-rainbow-g24m-arria-10-som])
+![2](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_2.png)  [iWave iW-RainboW-G24M&trade; SOM Board](#iw-rainbow-g24m-arria-10-som)
 
 ![3](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_3.png)  [Analog Devices AD-FMCDAQ2-EBZ&trade; Evaluation Board](#analog-devices-ad-fmcdaq2-ebz-evaluation-board)
 
@@ -20,30 +20,33 @@ The FMCDAQ2&trade; Platform uses 3 boards to implement a JESD204B interface betw
 
 ## [iWave IW-G24D-CU2F-4E002G-S008G-LCC&trade; Development Kit](https://www.verical.com/datasheet/iwave-systems-technologies-programmable-devices-development-tools-iw-g24d-cu2f-4e002g-s008g-lcc-5903608.pdf)
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/iWave-RainboW-G24D.png" width="800" hspace="40"/>
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/iWave Carrier Board_n.png" width="800" hspace="40"/>
 
 <br><br>
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/iWave-RainboW-G24D_bd.png" width="800" hspace="40"/>
 
 
-The iW-RainboW-G24D Arria 10SoC/FPGA Development Kit comprises of of an [Arria 10 SoC/FPGA SOM](#iw-rainbow-g24m-Arria-10-som) and a [custom carrier card](#custom-carrier-board).  The SOM is equipped with 32-bit DDR4 memory support for HPS with optional ECC and 64-bit DDR4 support for FPGA. The Arria 10 development kit carrier board supports required set of features like FMC (HPC) connector & PCIex4 connectors to validate Arria 10 SoC/FPGA high speed transceivers and other On-Board connectors to validate Arria10 SoC HPS interfaces.
+The iW-RainboW-G24D Arria 10SoC/FPGA Development Kit comprises of 2 boards, an [Arria 10 SoC/FPGA SOM](#iw-rainbow-g24m-Arria-10-som) and a [custom carrier card](#custom-carrier-board). The SOM plugs into the carrier board via 2 240-pin connectors.
 
-### Custom Carrier Board
+The major components of the iWave Development Kit are identified by numbers:
 
-- FMC (HPC) Connector
+- ![2](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_2.png) 4x PCIex4 Connectors (for JESD204B not PCIe)
+- ![3](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_3.png) Gigabit Ethernet RJ45 (for HPS)
+- ![4](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_4.png)USB2.0 OTG (for HPS)
+- ![5](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_5.png)FPGA USB3.0 (USB Type C Connector)
+- ![6](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_6.png)12VDC Power Input Jack
+- ![7](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_7.png)20-pin HPS I/O Header
+- ![8](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_8.png) [iW-RainboW-G24M Arria 10 SOM](#iw-rainbow-g24m-arria-10-som)
 - Up to 43 LVDS I/Os
-- 4x PCIex4 Connectors (for JESD204B not PCIe)
-- Gigabit Ethernet RJ45 (for HPS)
-- USB2.0 OTG (for HPS)
-- FPGA USB3.0 (USB Type C Connector)
-- 12VDC Power Input Jack
 - 180mm x 120mm
-- 20-pin HPS I/O Header
 
 ### iW-RainboW-G24M [Arria 10 SOM](https://www.iwavesystems.com/arria-10-soc-som.html).
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/iWave-RainboW-G24M.png" width="400" hspace="40"/>
+
+The SOM is equipped with 32-bit DDR4 memory support for HPS with optional ECC and 64-bit DDR4 support for FPGA. The Arria 10 development kit carrier board supports required set of features like FMC (HPC) connector & PCIex4 connectors to validate Arria 10 SoC/FPGA high speed transceivers and other On-Board connectors to validate Arria10 SoC HPS interfaces.
+
 
 - SoC/FPGA:
     - Intel Arria10 SoC/FPGA
