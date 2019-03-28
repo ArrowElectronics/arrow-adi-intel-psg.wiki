@@ -27,17 +27,18 @@ The FMCDAQ2&trade; Platform uses 3 boards to implement a JESD204B interface betw
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/iWave-RainboW-G24D_bd.png" width="800" hspace="40"/>
 
 
-The iW-RainboW-G24D Arria 10SoC/FPGA Development Kit comprises of 2 boards, an [Arria 10 SoC/FPGA SOM](#iw-rainbow-g24m-Arria-10-som) and a [custom carrier card](#custom-carrier-board). The SOM plugs into the carrier board via 2 240-pin connectors.
+The iW-RainboW-G24D Arria 10SoC/FPGA Development Kit comprises of 2 boards, an [Arria 10 SoC/FPGA SOM](#iw-rainbow-g24m-Arria-10-som) and a custom carrier card. The SOM plugs into the carrier board via 2 240-pin connectors.
 
 The major components of the iWave Development Kit are identified by numbers:
 
+- ![1](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_1.png) [iW-RainboW-G24M Arria 10 SOM](#iw-rainbow-g24m-arria-10-som)
 - ![2](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_2.png) 4x PCIex4 Connectors (for JESD204B not PCIe)
 - ![3](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_3.png) Gigabit Ethernet RJ45 (for HPS)
 - ![4](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_4.png)USB2.0 OTG (for HPS)
 - ![5](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_5.png)FPGA USB3.0 (USB Type C Connector)
 - ![6](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_6.png)12VDC Power Input Jack
 - ![7](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_7.png)20-pin HPS I/O Header
-- ![8](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_8.png) [iW-RainboW-G24M Arria 10 SOM](#iw-rainbow-g24m-arria-10-som)
+- ![8](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_8.png) FMC (HPC) Connector
 - ![9](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_9.png) Up to 43 LVDS I/Os
 
 <br><br>
@@ -46,65 +47,21 @@ The major components of the iWave Development Kit are identified by numbers:
 
 The SOM is equipped with 32-bit DDR4 memory support for HPS with optional ECC and 64-bit DDR4 support for FPGA. The Arria 10 development kit carrier board supports required set of features like FMC (HPC) connector & PCIex4 connectors to validate Arria 10 SoC/FPGA high speed transceivers and other On-Board connectors to validate Arria10 SoC HPS interfaces.
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/iWave-RainboW-G24M.png" width="400" hspace="40"/>
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/iwave_som_n.png" width="400" hspace="40"/>
 
 
-- SoC/FPGA:
-    - Intel Arria10 SoC/FPGA
-        - Compatible Arria10 SoC Family - SX270, SX320, SX480, SX570, SX660
-          With upto 660K Logic Elements, 24 High Speed Transceivers and integrated Dual Core ARM Cortex A9 @ upto 1.5 Hz/Core Hard Processor System (HPS).
-        - Compatible Arria10 FPGA Family - GX270, GX320, GX480, GX570, GX660, GX900, GX1150
-          With upto 1150K Logic Elements and 24 High Speed transceivers
+- ![1](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_1.png) [Intel Arria10 SoC/FPGA](https://www.intel.com/content/www/us/en/products/programmable/soc/arria-10.html)
+    - Compatible Arria10 SoC Family - SX270, SX320, SX480, SX570, SX660 with upto 660K Logic Elements, 24 High Speed Transceivers and integrated Dual Core ARM Cortex A9 @ upto 1.5 Hz/Core Hard Processor System (HPS).
+    - Compatible Arria10 FPGA Family - GX270, GX320, GX480, GX570, GX660, GX900, GX1150 with upto 1150K Logic Elements and 24 High Speed transceivers
 
-- Memory:
-    - 1GB DDR4 SDRAM (32bit) with ECC for HPS/FPGA (Expandable)
-    - MicroSD Connector for HPS booting
-    - NAND Flash for HPS booting (Optional)
-    - Configuration Flash for FPGA (Optional)
-    - DDR4 RAM (64bit) from FPGA (Optional)
+- ![2](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_2.png) DDR4 RAM (64-bit) for FPGA (Optional)
+- ![3](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_3.png) 1GB DDR4 SDRAM (32-bit) for HPS (Expandable)
+- ![4](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_4.png) DDR4 SDRAM (8-bit) with ECC  for HPS (Expandable)
+- ![5](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_5.png) MicroSD Connector for HPS booting
+- ![6](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_6.png) NAND Flash (on back side) for HPS booting (Optional)
+- Configuration Flash for FPGA (Optional)
 
-- Other On-SOM Features:
-    - JTAG Header
-    - FAN Header
-    - FPGA AS Header (Optional)
-    - FPGA Configuration Selection Switch (Optional)
-
-- Board to Board 1 Interfaces:
-    - FPGA High Speed Transceivers (upto 17.4Gbps) x 18
-    - FPGA IOs & General Purpose Clocks - Bank2A
-        - Up to 46 Single Ended IOs
-        - One General Purpose Clock Input LVDS Pair/Single Ended
-        - Two General Purpose Clock Output LVDS Pairs/Single Ended
-    - FPGA IOs & General Purpose Clocks – Bank3A
-        - Up to 47 Single Ended IOs
-        - Two General Purpose Clock Input LVDS Pairs/Single Ended
-        - Two General Purpose Clock Output LVDS Pairs/Single Ended
-
-- Board to Board 2 Interfaces:
-    - From HPS Block:
-        - Gigabit Ethernet x 1 Port (through On-SOM Gigabit Ethernet PHY)
-        - USB OTG x 1 Port (through On-SOM USB ULPI PHY)
-        - Debug UART (UART0) x 1 Port
-        - Data UART (UART1) x 1 Port (With CTS & RTS)
-        - SPI x 1 Port
-        - I2C x 1 Port
-        - HPS GPIOs
-        - HPS Warm Reset
-    - From FPGA Block:
-        - FPGA High Speed Transceivers (upto 17.4Gbps) x 6
-        - FPGA IOs & General Purpose Clocks – Bank3B
-        - Upto 24 LVDS IOs
-        - Two General Purpose Clock Input LVDS Pairs/Single Ended
-        - Two General Purpose Clock Output LVDS Pairs/Single Ended
-        - FPGA IOs & General Purpose Clocks – Bank3C
-        - Up to 24 LVDS IOs
-        - Two General Purpose Clock Input LVDS Pairs/Single Ended
-        - Two General Purpose Clock Output LVDS Pairs/Single Ended
-        - JTAG Interface
-
-- Power Supply: 5V
-- Form Factor: 95mm x 75mm
-- REACH & RoHS Compliant
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/iwave_som_bd.png" width="600" hspace="40"/>
 
 <br><br>
 
