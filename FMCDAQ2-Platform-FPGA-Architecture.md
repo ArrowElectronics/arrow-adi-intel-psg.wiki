@@ -10,9 +10,9 @@ The FPGA provides many capabilities in this kit.  The primary means of configuri
 
 A wired Ethernet connection between the FPGA and the host PC is used to transfer the data to and from the host IIO Oscilloscope&trade; application and the Linux OS running on the Arria-10 SoC&trade; HPS in the FPGA. 
  
-The data sent out from the FPGA to the DAC is supplied from one of two sources: the FPGA can either create a digital sine wave internally via its _Direct Digital Synthesizer block (DDS)_, or read in an externally supplied data file.  From here the digital data is packaged and sent to the JESD204B IP block inside the FPGA, where it is configured per the JESD204B standard. The serialized data is then transmitted to the DAC over an _FPGA Mezzanine Card_ (FMC) connection on two 6.144 Gbps channels. Once the data has been received and decoded by the JESD204B DAC, the analog signals are sent to a pair of RF SMA connectors; this is defined as the _transmit path_.
+The data sent out from the FPGA to the DAC is supplied from one of two sources: the FPGA can either create a digital sine wave internally via its _Direct Digital Synthesizer block (DDS)_, or read in an externally supplied data file.  From here the digital data is packaged and sent to the JESD204B IP block inside the FPGA, where it is configured per the JESD204B standard. The serialized data is then transmitted to the DAC over an _FPGA Mezzanine Card_ (FMC) connection on four 10 Gbps channels. Once the data has been received and decoded by the JESD204B DAC, the analog signals are sent to a pair of RF SMA connectors; this is defined as the _transmit path_.
 
-For a closed loop system, the signals from the DAC’s SMA connectors are transmitted over RF cables to SMA connectors connected to the inputs of the ADC.  The ADC takes the analog signals and converts to the serialized digital JESD204B format, then sends this back to the FPGA over the FMC connection using two additional 6.144Gbps channels; this is the _receive path_.
+For a closed loop system, the signals from the DAC’s SMA connectors are transmitted over RF cables to SMA connectors connected to the inputs of the ADC.  The ADC takes the analog signals and converts to the serialized digital JESD204B format, then sends this back to the FPGA over the FMC connection using four additional 10Gbps channels; this is the _receive path_.
 
 Once the data is captured in the FPGA it is sent over the gigabit Ethernet connection to the host PC running the IIO Oscilloscope&trade; application, where the results can be viewed in the time and frequency domains or as a constellation plot.
 
@@ -28,7 +28,7 @@ The TX path has three (3) possible start points:
 * Using the IIO Oscilloscope&trade; application running on a host PC, along with a gigabit Ethernet cable connected from the PC to the Arria 10&trade; SoC FPGA deposits data in the DDR4 memory to be fetched by the TX DMA block,
 * Digital sine wave in the 0-500MHz range generated from the FPGA’s internal DDS frequency synthesizer blocks (_TX Channel_), 
 * Data file with a digital signal representation is selected. The TX DMA fetches that data from the DDR4 and sends it downstream.
-Inside the Arria 10&trade; SX, the digital signal is converted into the JESD204B format using Analog Devices’ IP.  It is then sent out across 4 lanes to an FMC connector on the iWave iW-RainboW-G24M&trade; kit at a rate of 10Gbps (_4 lanes @ 10Gbps each_).  Refer to [TX Path figure](#tx-path).
+Inside the Arria 10&trade; SX, the digital signal is converted into the JESD204B format using Analog Devices’ IP (128-bit bus at 250MHz).  It is then sent out across 4 lanes to an FMC connector on the iWave iW-RainboW-G24M&trade; kit at a rate of 10Gbps (_4 lanes @ 10Gbps each_).  Refer to [TX Path figure](#tx-path).
 
 The data flows through the corresponding FMC connector on the AD-FMCDAQ2-EBZ&trade; board and into the AD9144’s&trade; multi-channel high-speed DAC where it is converted from the JESD204B standard to the proper digital format prior to being converted to analog.  The DAC generates both the _I_ (_in-phase_) and _Q_ (_quadrature_) signals used for _quadrature amplitude modulation_ (_QAM_) of the RF signal, converts it to analog and sends each signal out via SMA RF connectors connected to RG316 RF coaxial cables. 
 
@@ -74,7 +74,7 @@ This module contains the _PHY_ in the form of four (4) SERDES transceivers where
   
 The analog RF signals flow through the two coaxial cables from the TX path and back into the AD-FMCDAQ2&trade; board through two additional SMA RF connectors routed to the AD9680’s&trade; 2-channel ADC. The signal is then sampled and digitized and converted back into the JESD204B standard.
 
-Data is sent back to the Arria 10&trade; SX along 4 Serdes lanes at a rate of 10Gbps per lane (40Gbps total) across the FMC connector where it is decoded by Arria 10&trade; FPGA IP blocks.
+Data is sent back to the Arria 10&trade; SX along 4 Serdes lanes at a rate of 10Gbps per lane (40Gbps total) across the FMC connector where it is decoded by Arria 10&trade; FPGA IP blocks. The data leaves the transceivers as a 128-bit bus running at 250MHz. 
 
 The received data is then sent to the host PC over the gigabit Ethernet connection.  Using the ADI IIO Oscilloscope&trade; graphical user interface application on the host, the received data can be viewed in the _time domain_, _frequency domain_ or as a _polar plot_. 
 
