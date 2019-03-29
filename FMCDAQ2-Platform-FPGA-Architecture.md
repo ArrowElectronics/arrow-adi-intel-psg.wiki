@@ -28,7 +28,7 @@ The TX path has three (3) possible start points:
 * Using the IIO Oscilloscope&trade; application running on a host PC, along with a gigabit Ethernet cable connected from the PC to the Arria 10&trade; SoC FPGA deposits data in the DDR4 memory to be fetched by the TX DMA block,
 * Digital sine wave in the 0-500MHz range generated from the FPGA’s internal DDS frequency synthesizer blocks (_TX Channel_), 
 * Data file with a digital signal representation is selected. The TX DMA fetches that data from the DDR4 and sends it downstream.
-Inside the Arria 10&trade; SX, the digital signal is converted into the JESD204B format using Analog Devices’ IP.  It is then sent out across 4 lanes to an FMC connector on the iWave iW-RainboW-G24M&trade; kit at a rate of 10Gbps (_4 lanes @ 2.5Gbps each_).  Refer to [TX Path figure](#tx-path).
+Inside the Arria 10&trade; SX, the digital signal is converted into the JESD204B format using Analog Devices’ IP.  It is then sent out across 4 lanes to an FMC connector on the iWave iW-RainboW-G24M&trade; kit at a rate of 10Gbps (_4 lanes @ 10Gbps each_).  Refer to [TX Path figure](#tx-path).
 
 The data flows through the corresponding FMC connector on the AD-FMCDAQ2-EBZ&trade; board and into the AD9144’s&trade; multi-channel high-speed DAC where it is converted from the JESD204B standard to the proper digital format prior to being converted to analog.  The DAC generates both the _I_ (_in-phase_) and _Q_ (_quadrature_) signals used for _quadrature amplitude modulation_ (_QAM_) of the RF signal, converts it to analog and sends each signal out via SMA RF connectors connected to RG316 RF coaxial cables. 
 
@@ -62,7 +62,7 @@ It generates the lane alignment character along with 8B/10B encoding. It also cr
 Additional detailed information can be found [here](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/axi_jesd204_tx)
 
 #### TX PHY
-This module contains the _PHY_ in the form of four (4) SERDES transceivers where each transceiver converts a 32-bit parallel data into a 2.5Gbps serial stream which goes to the AD9144&trade; DAC.
+This module contains the _PHY_ in the form of four (4) SERDES transceivers where each transceiver converts a 32-bit parallel data into a 10Gbps serial stream which goes to the AD9144&trade; DAC.
 
 <br><br>
 
@@ -74,7 +74,7 @@ This module contains the _PHY_ in the form of four (4) SERDES transceivers where
   
 The analog RF signals flow through the two coaxial cables from the TX path and back into the AD-FMCDAQ2&trade; board through two additional SMA RF connectors routed to the AD9680’s&trade; 2-channel ADC. The signal is then sampled and digitized and converted back into the JESD204B standard.
 
-Data is sent back to the Arria 10&trade; SX along 4 Serdes lanes at a rate of 2.5Gbps per lane (10Gbps total) across the FMC connector where it is decoded by Arria 10&trade; FPGA IP blocks.
+Data is sent back to the Arria 10&trade; SX along 4 Serdes lanes at a rate of 10Gbps per lane (40Gbps total) across the FMC connector where it is decoded by Arria 10&trade; FPGA IP blocks.
 
 The received data is then sent to the host PC over the gigabit Ethernet connection.  Using the ADI IIO Oscilloscope&trade; graphical user interface application on the host, the received data can be viewed in the _time domain_, _frequency domain_ or as a _polar plot_. 
 
@@ -82,7 +82,7 @@ The received data is then sent to the host PC over the gigabit Ethernet connecti
 
 #### RX PHY
 
-The _RX PHY_ contains four (4) Serdes transceivers running at 2.5Gbps. These transceivers get their serial data from the AD9680&trade; ADC and sends 4 32-bit parallel busses to the 4 _lane_ blocks.
+The _RX PHY_ contains four (4) Serdes transceivers running at 10Gbps. These transceivers get their serial data from the AD9680&trade; ADC and sends 4 32-bit parallel busses to the 4 _lane_ blocks.
 
 #### RX LANE IP
 There are four (4) _Lane_ modules for processing data from the Serdes transceivers. Each of the lanes handles link synchronization, lane alignment, character replacement, and optionally descrambling the data (if scrambled in the TX). The data goes through an elastic buffer before it exits to the RX Channel in the _AD9680_CORE_ IP block.
