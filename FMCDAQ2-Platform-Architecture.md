@@ -1,9 +1,7 @@
 # ___UNDER CONSTRUCTION___
 
-<!--
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/ad9371_platform.PNG" width="900" />
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/daq2_platform.png" width="900" />
 
--->
 
 # Table of Contents
 1. [Board architecture](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/FMCDAQ2-Platform-Board-Architecture)
