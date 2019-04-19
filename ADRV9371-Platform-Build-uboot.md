@@ -22,7 +22,7 @@ As a prerequisite the [hdl must be built](https://github.com/ArrowElectronics/ar
 
         Navigate to the hdl project hps_isw_handoff sub directory. Select "Open", then select "OK".
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/hps_isw_handoff.png" width="400" /> 
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/hps_isw_handoff.png" width="400" hspace="50" /> 
 
 5. Specify the rbf file  
 
@@ -30,7 +30,7 @@ As a prerequisite the [hdl must be built](https://github.com/ArrowElectronics/ar
         exactly as shown in the image below - adrv9371x_mitysom_a10s.rbf. 
         Select "Generate" to create the uboot project. Select "Exit" to close bsp-editor.
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/bsp-editor-rbf.png" width="400" />  
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/bsp-editor-rbf.png" width="400" hspace="50" />  
 
 6. Build uboot
 
@@ -67,7 +67,7 @@ As a prerequisite the [hdl must be built](https://github.com/ArrowElectronics/ar
 
         Navigate to the hdl project hps_isw_handoff sub directory. Select "Open", then select "OK". 
         
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/hps_isw_handoff.png" width="400" /> 
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/hps_isw_handoff.png" width="400" hspace="50"/> 
 
 5. Specify the rbf file  
 
@@ -75,7 +75,7 @@ As a prerequisite the [hdl must be built](https://github.com/ArrowElectronics/ar
         exactly as shown in the image below - adrv9371x_mitysom_a10s.rbf. 
         Select "Generate" to create the uboot project. Select "Exit" to close bsp-editor.
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/bsp-editor-rbf.png" width="400" /> 
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/bsp-editor-rbf.png" width="400" hspace="50"/> 
   
 6. Build uboot
 
