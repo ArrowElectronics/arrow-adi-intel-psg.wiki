@@ -2,26 +2,26 @@
 
 ### Introduction
 
-The MitySOM-A10S&trade; SoC FPGA module has dual core Cortex-A9&trade; processors that delivers 5000 DMIPS of performance.
-The ADRV9371 reference platform runs embedded linux on this platform. Linux provides a rich set of infrastructure for networking, file access and system management. In addition it is a widely supported platform and grants the developer access to a library of system services and existing applications.
+The MitySOM-A10S&reg; SoC FPGA module has dual core Cortex-A9&reg; processors that delivers 5000 DMIPS of performance.
+The ADRV9371&reg; reference platform runs embedded linux on this platform. Linux provides a rich set of infrastructure for networking, file access and system management. In addition it is a widely supported platform and grants the developer access to a library of system services and existing applications.
 
-User space applications, typically do not directly access hardware. This is done via system calls to drivers running in kernel space. The Industrial Input/Output (IIO) framework is used to support access to ADC and DAC devices from within a linux user space application. Analog Devices Inc. has created IIO device drivers to support many of their devices including the AD9371. 
+_User space_ applications typically do not directly access hardware. This is done via system calls to drivers running in _kernel space_. The _Industrial Input/Output_ (_IIO_) framework is used to support access to ADC and DAC devices from within a linux user space application. Analog Devices Inc. has created _IIO_ device drivers to support many of their devices including the AD9371&reg;. 
 
 ## Target boot and device discovery
 
 The target board boots linux from the inserted SD card. The SD card is partitioned into three separate partitions.
 
-* binary partition which contains the uboot boot loader
-* fat partition which contains the fpga image file, the linux kernel and the [devicetree]
+* binary partition which contains the _uboot_ boot loader
+* _fat_ partition which contains the fpga image file, the linux kernel and the [devicetree]
 * linux partition which contains the root file system
 
 ### Devicetree and the Embedded System
 
-The devicetree is used to dynamically describe the embedded systems memory map for Linux. Linux reads the devicetree at boot time and uses this information to install device drivers for the peripherals listed there. This includes peripherals in the HPS and FPGA portions of the SoC on the SoM module.
+The _devicetree_ is used to dynamically describe the embedded systems memory map for Linux. Linux reads the _devicetree_ at boot time and uses this information to install device drivers for the peripherals listed there. This includes peripherals in the _HPS_ and _FPGA_ portions of the SoC on the SoM module.
 
 The [devicetree for the ADRV9371 platform] lists all peripherals in the embedded systems memory map that require the installation of an associated linux driver. It lists the driver name and any pertinent settings that must be passed to the driver. 
 
-For example the image below shows the instantiation of the JESD204B peripheral in the FPGA. There are two sections in this peripheral that require separate driver support. These are the link management slave and the link reconfiguration slave. The associated Device Tree entry is shown for the link management and link reconfiguration slaves. Note the reference to the address and drivers for each slave.
+For example the image below shows the instantiation of the JESD204B peripheral in the FPGA. There are two sections in this peripheral that require separate driver support. These are the _link management slave_ and the _link reconfiguration slave_. The associated Device Tree entry is shown for the link management and link reconfiguration slaves. Note the reference to the address and drivers for each slave.
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/platform_designer2.png" />
 
@@ -29,15 +29,15 @@ The snapshot of the boot log below shows these drivers being loaded and probed b
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/boot_log1.png" />
 
-Further examination of the AD9371 Device Tree will show all the peripherals and their associated drivers. 
+Further examination of the AD9371&reg; Device Tree will show all the peripherals and their associated drivers. 
 
-One other peripheral is worth investigating. The HPS component in Platform Designer also instantiates a SPI master. This is used to communicate with the AD9258 timing device and the AD9371 transceiver on the ADRV9371 FMC board. At boot time the kernel loads and then probes the associated [AD9371] and [AD9258] drivers. Examining the driver source code shows that these devices associated iio_dev structures are defined at boot time when the kernel drivers are probed. These iio structures are then made available to user space applications which utilize them at run time. This is shown in the example application below.
+One other peripheral is worth investigating. The HPS component in Platform Designer also instantiates a SPI master. This is used to communicate with the AD9258&reg; timing device and the AD9371&reg; transceiver on the ADRV9371&reg; FMC board. At boot time the kernel loads and then probes the associated [AD9371] and [AD9258] drivers. Examining the driver source code shows that these devices associated _iio_dev_ structures are defined at boot time when the kernel drivers are probed. These _iio_ structures are then made available to user space applications which utilize them at run time. This is shown in the example application below.
 
 ## The Linux IIO framework 
 
-The reader is encouraged to view the following [presentation]. It provides an overview of the IIO framework. An associated [video] can be viewed for more detail and a deeper understanding.
+The reader is encouraged to view the following [presentation]. It provides an overview of the _IIO framework_. An associated [video] can be viewed for more detail and a deeper understanding.
 
-A typical Linux User Space application will utilize the Libiio API calls to access the kernel space IIO drivers. [Example] code is included in the Linux repository. It demonstrates how to configure the AD9371 and to stream data to and from the device with the use of buffers.
+A typical Linux User Space application will utilize the _Libiio_ API calls to access the kernel space _IIO&trade;_ drivers. [Example] code is included in the Linux repository. It demonstrates how to configure the AD9371&reg; and to stream data to and from the device with the use of buffers.
 
 Devices that were discovered at boot time can be displayed by doing the following
 
@@ -383,7 +383,7 @@ The target file system includes a native compiler and the necessary iio and libi
         $ cd ~/ad9371/libiio/examples
         $ make ad9371-iiostream.c
 
-* declare the targets IP address to the IIO daemon for remote access
+* declare the target's IP address to the _IIO_ daemon for remote access
 
         $ export IIOD_REMOTE 192.168.0.2
 
