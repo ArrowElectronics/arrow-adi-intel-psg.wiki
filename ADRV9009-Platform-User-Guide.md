@@ -4,10 +4,10 @@
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/assembled_adrv9009_kit.png" />
 
-The ADRV9009&trade; Platform is a complete development platform for applications that require high-performance radios over a wideband frequency range. It connects an Intel PSG Arria 10&trade; SoC FPGA to an ADRV9009&trade; evaluation board by using the space-saving high-speed _JESD204B_ serial interface. 
+The ADRV9009&reg; Platform is a complete development platform for applications that require high-performance radios over a wideband frequency range. It connects an Intel PSG Arria 10&reg; SoC FPGA to an ADRV9009&reg; evaluation board by using the space-saving high-speed _JESD204B_ serial interface. 
 
 The Arrow _High-Speed Radio Card Development Board_ is a complete development platform for applications that require high-performance radios over a wideband frequency range,  with the space-saving high-speed GSPS JESD204B serial interface. 
-Featuring Analog Devices’ ADRV9009&trade;, a highly integrated wideband RF transceiver with integrated synthesizers and DSP functions, and the Intel Arria 10&trade; SoC FPGA on the Critical Link MitySOM-A10S&trade;, the kit allows them to communicate across 12.288Gbps per lane with 2 serial lanes per transmitter and 1 serial lane per receiver.  Also provided are all the timing and power components required to both develop solutions and demonstrate the capabilities of JESD204B.  
+Featuring Analog Devices’ ADRV9009&reg;, a highly integrated wideband RF transceiver with integrated synthesizers and DSP functions, and the Intel Arria 10&reg; SoC FPGA on the Critical Link MitySOM-A10S&reg;, the kit allows them to communicate across 12.288Gbps per lane with 2 serial lanes per transmitter and 1 serial lane per receiver.  Also provided are all the timing and power components required to both develop solutions and demonstrate the capabilities of JESD204B.  
   
 With lane rates up to 12.288Gbps this is the ideal platform for developing a wide range of applications including:  
 - 3G/4G/5G TDD Macro Cell Base Stations  
