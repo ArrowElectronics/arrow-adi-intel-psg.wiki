@@ -62,8 +62,8 @@ View the wave in the time domain:
 
 * Switch to the _Plot_ window. Add a Plot window if necessary. __File --> New Plot__
 * In the _Plot Channels_ section select __voltage0_i__ and __voltage0_q__
-* In the _Plot Type_ section select the __Time Domain__ mode and _64 Samples_
-* Press the _Capture / Stop_ button for a continuous waveform. Press the _Single Shot capture_ to obtain a snapshot.
+* In the _Plot Type_ section select the __Time Domain__ mode and __64 Samples__
+* Press the __Capture / Stop__ button for a continuous waveform. Press the __Single Shot capture__ to obtain a snapshot.
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/one_cw_tone_capture.png" width="600" hspace="40"/><br>
 
