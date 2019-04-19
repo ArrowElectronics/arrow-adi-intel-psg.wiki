@@ -234,7 +234,7 @@ See the dedicated page: [About libiio](https://github.com/ArrowElectronics/arrow
 
 ## libiio Examples  
   
-### libiio - AD9361&trade; IIO streaming example  
+### libiio - AD9361&reg; IIO streaming example  
  
 [ad9361-iiotream.c](https://github.com/analogdevicesinc/libiio/blob/master/examples/ad9361-iiostream.c) | Configures the AD9361 transceiver, receives samples, processes them and sends them back out.  
   
