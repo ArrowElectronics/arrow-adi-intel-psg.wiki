@@ -131,7 +131,7 @@ Change the file selection to __Tx_20MHz_245.76Msps_PeakScaling3.0dBFS_ETM1.1_PAR
 
 ### Shutting down the demo
 
-* Connect the USB cable to the __CONSOLE__ port of the baseboard (marked as such with silkscreen)
+* Connect the USB cable provided in the box to the __CONSOLE__ port of the baseboard (marked as such with silkscreen)
 * Launch a terminal (like _Tera Term VT_ or _Putty_) and connect using __serial port__
 * Select __115200__ baud
 * Power down the target. At the linux prompt, type  
