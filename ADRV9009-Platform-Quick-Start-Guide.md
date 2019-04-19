@@ -14,13 +14,13 @@ Follow the steps in the order shown below.
 
 This _Quick Start Guide_ describes the hardware and software setup needed to run the _Example Design_.
 
-In addition this Guide instructs the user how to use the example design to verify interoperability between the FPGA and the ADRV9009&trade;. This is done by using the _IIO Oscilloscope&trade;_ application to generate outbound DAC waveforms that are looped back to the ADC and displayed in time or frequency domains.  
+In addition this Guide instructs the user how to use the example design to verify interoperability between the FPGA and the ADRV9009&reg;. This is done by using the _IIO Oscilloscope&trade;_ application to generate outbound DAC waveforms that are looped back to the ADC and displayed in time or frequency domains.  
 <br>  
 
 __[Next- Prepare and Install the SD Card](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/Prepare-and-Install-the-SD-Card-(ADRV9990))__  
 <br>
 
-__[Return to ADRV9009&trade; Platform User Guide](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9009-Platform-User-Guide)__
+__[Return to ADRV9009&reg; Platform User Guide](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9009-Platform-User-Guide)__
 
 
 
