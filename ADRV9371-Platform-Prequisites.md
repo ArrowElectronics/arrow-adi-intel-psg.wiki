@@ -1,9 +1,9 @@
 Several tool installations are required to build the example. &nbsp;You will need the following:  
-- ___Quartus Prime Standard&trade;___ to build the project (this project uses ___version 18.0.0___)  _(see below)_
+- ___Quartus Prime Standard&reg;___ to build the project (this project uses ___version 18.0.0___)  _(see below)_
 - A linux virtual machine or a standalone linux host
 
-### Install the Intel PSG&trade; development tools  
-An installation of ___Quartus Prime Standard&trade;___ is required to build the hw reference design (this project uses ___version 18.0.0___)  
+### Install the Intel PSG&reg; development tools  
+An installation of ___Quartus Prime Standard&reg;___ is required to build the hw reference design (this project uses ___version 18.0.0___)  
 - Download the tools from the [Download Center for FPGAs](http://fpgasoftware.intel.com/18.0/?edition=standard&platform=windows&download_manager=dlm3)  
 - Make sure to select ___standard edition___ and ___release 18.0___ in the pulldowns
 - Follow the instructions on the page.  
