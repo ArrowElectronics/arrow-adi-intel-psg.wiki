@@ -3,7 +3,7 @@
 ## Install Required Hardware
 The ADRV9009&trade; Evaluation Platform is comprised of three (3) components:
 * Analog Devices [ADRV9009-W/PCBZ]&reg; data converter board
-* Critical Link [MitySOM-A10S&trade; development kit] p/n: 80-001201 (includes MitySOM-A10S SOM p/n: 80-001124, Fansink, Ethernet cable, and AC/DC 12V@5A Power Supply)
+* Critical Link [MitySOM-A10S&reg; development kit] p/n: 80-001201 (includes MitySOM-A10S SOM p/n: 80-001124, Fansink, Ethernet cable, and AC/DC 12V@5A Power Supply)
 * (2) 9" [RG316 SMA RF Cable]
 
 ### Assemble the Hardware
@@ -26,7 +26,7 @@ The ADRV9009&trade; Evaluation Platform is comprised of three (3) components:
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/fansink_j1.png" width="200" hspace="40"/>
 
 <br><br>
-<p>&nbsp;&nbsp;&nbsp; &#x25CF;  &nbsp;Plug the <b>ADRV9009&trade; board</b> <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_1.png" valign="middle">  into the FMC (J300) connector on the Critical Link carrier card.</p>
+<p>&nbsp;&nbsp;&nbsp; &#x25CF;  &nbsp;Plug the <b>ADRV9009&reg; board</b> <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_1.png" valign="middle">  into the FMC (J300) connector on the Critical Link carrier card.</p>
 <p>&nbsp;&nbsp;&nbsp; &#x25CF; &nbsp;Connect the <b>12VDC power source</b> <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_2.png" valign="middle"> to P700 of the Critical Link Carrier board </p>
 
 <p>&nbsp;&nbsp;&nbsp; &#x25CF; &nbsp;Connect the <b>Ethernet cable</b> <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_3.png" valign="middle"> between J400 and a PC</p>
@@ -35,9 +35,9 @@ The ADRV9009&trade; Evaluation Platform is comprised of three (3) components:
 * #### Connect the microUSB cable (#X) between the J600 ___CONSOLE___  and a PC.
 -->
 
-<p>&nbsp;&nbsp;&nbsp; &#x25CF;  &nbsp;Connect an RG316 SMA RF Cable between J304 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_6.png" valign="middle"> and J202 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_7.png" valign="middle"> of the ADRV9009&trade; board.</p>
+<p>&nbsp;&nbsp;&nbsp; &#x25CF;  &nbsp;Connect an RG316 SMA RF Cable between J304 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_6.png" valign="middle"> and J202 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_7.png" valign="middle"> of the ADRV9009&reg; board.</p>
 
-<p>&nbsp;&nbsp;&nbsp; &#x25CF;  &nbsp;Connect an RG316 SMA RF Cable between J303 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_8.png" valign="middle"> and J201 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_9.png" valign="middle"> of the ADRV9009&trade; board.</p>
+<p>&nbsp;&nbsp;&nbsp; &#x25CF;  &nbsp;Connect an RG316 SMA RF Cable between J303 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_8.png" valign="middle"> and J201 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_9.png" valign="middle"> of the ADRV9009&reg; board.</p>
 
 <!--
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/RF_Cables.PNG" width="300" />
@@ -88,5 +88,5 @@ __[Next- Install Required Software](https://github.com/ArrowElectronics/arrow-ad
 [**Return to Quick Start Guide Table of Contents**](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9009-Platform-Quick-Start-Guide)
 
 [ADRV9009-W/PCBZ]: <https://www.arrow.com/en/products/adrv9009-wpcbz/analog-devices>
-[MitySOM-A10S&trade; development kit]: <https://www.arrow.com/en/products/80-001201/critical-link>
+[MitySOM-A10S&reg; development kit]: <https://www.arrow.com/en/products/80-001201/critical-link>
 [RG316 SMA RF Cable]: <https://www.arrow.com/en/products/135101-01-m0.25/amphenol-rf>
