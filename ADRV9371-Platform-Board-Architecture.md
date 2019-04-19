@@ -8,11 +8,19 @@ The ADRV9371&reg; Platform uses 3 boards to implement a JESD204B interface betwe
 
 # Table of Contents
 
+<!-- 
 ![1](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_1.png)  [Critical Link MitySOM-A10S&reg; Development Kit](#critical-link-mitysom-a10s-development-kit)
 
-![2](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_2.png)  [Critical Link MitySOM-A10S&reg; System On Module](#critical-link-mitysom-a10s-system-on-module)
-
+![2](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_2.png)  [Critical Link MitySOM-A10S&reg; System On Module](#critical-link-mitysom-a10s-system-on-module)  
+  
 ![3](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_3.png)  [Analog Devices ADRV9371-W/PCBZ&reg; Development Board](#analog-devices-adrv9371-wideband-pcbz-development-board)
+-->  
+
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_1.png" valign="middle" />  [Critical Link MitySOM-A10S&reg; Development Kit](#critical-link-mitysom-a10s-development-kit)  
+
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_2.png" valign="middle" />  [Critical Link MitySOM-A10S&reg; System On Module](#critical-link-mitysom-a10s-system-on-module)  
+
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_3.png" valign="middle" />  [Analog Devices ADRV9371-W/PCBZ&reg; Development Board](#analog-devices-adrv9371-wideband-pcbz-development-board)  
 
 <br><br>
 
@@ -25,6 +33,7 @@ The Critical Link MitySOM-A10S&reg; Development Kit is comprised of 2 boards, a 
 
 The major components of the Critical Link MitySOM-A10S&reg; Development Kit are identified by numbers:
 
+<!--  
 ![1](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_1.png)  [MitySOM-A10S&reg;](#critical-link-mitysom-a10s-system-on-module)
 
 ![2](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_2.png)  Ethernet RJ-45 interface
@@ -38,6 +47,21 @@ The major components of the Critical Link MitySOM-A10S&reg; Development Kit are 
 ![6](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_6.png)  PCIe x8 edge connector (optional). Dev kit with this option P/N: 80-001181
 
 ![7](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_7.png)  Power management
+-->  
+
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_1.png" valign="middle" />  [MitySOM-A10S&reg;](#critical-link-mitysom-a10s-system-on-module)
+
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_2.png" valign="middle" />  Ethernet RJ-45 interface
+
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_3.png" valign="middle" />  USB-OTG interface
+
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_4.png" valign="middle" />  USB-serial interface
+
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_5.png" valign="middle" />  FMC loopback interfaces supporting gigabit transceivers, LVDS and single-ended I/Os
+
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_6.png" valign="middle" />  PCIe x8 edge connector (optional). Dev kit with this option P/N: 80-001181
+
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_7.png" valign="middle" />  Power management
 
 <br><br>
 
@@ -48,8 +72,8 @@ The Critical Link MitySOM-A10S&reg; system on a module featuring the Intel Arria
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/A10S_SOM_n.PNG" width="500" hspace="40"/>
 
 The major components of the Critical Link MitySOM-A10S&reg; are identified by numbers:
-
-![1](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_1.png)  [Intel Arria 10 SoC&reg;](https://www.intel.com/content/www/us/en/products/programmable/soc/arria-10.html)
+  
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_1.png" valign="middle" />  [Intel Arria 10 SoC&reg;](https://www.intel.com/content/www/us/en/products/programmable/soc/arria-10.html)
   - SX Processor:
     -	Dual ARM Cortex&reg; A9 MPU
     -	Up to 1500 MHz max clock speed
@@ -72,23 +96,23 @@ The major components of the Critical Link MitySOM-A10S&reg; are identified by nu
     - 1 x8 PCIe Hard IP Block (Up to Gen 3) 
     - 1 x4 Bonded Set 
 
-![2](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_2.png)  Bank 1: Up to 4GB DDR4 
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_2.png" valign="middle" />  Bank 1: Up to 4GB DDR4 
       - 32-bits wide
       - 8.5GBps burst transfer rate shared with HPS
 
-![3](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_3.png)  Bank 2: Up to 2GB DDR4
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_3.png" valign="middle" />  Bank 2: Up to 2GB DDR4
       - 16-bits wide
       - 4.24GBps burst transfer rate
 
-![4](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_4.png)  JTAG connector on-module
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_4.png" valign="middle" />  JTAG connector on-module
 
-![5](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_5.png)  On board MicroSD Card Interface (bottom side)
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_5.png" valign="middle" />  On board MicroSD Card Interface (bottom side)
 
-![6](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_6.png)  Optional eMMC
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_6.png" valign="middle" />  Optional eMMC
 
-![7](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_7.png)  Hirose 144-pin Board-to-Board Connector
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_7.png" valign="middle" />  Hirose 144-pin Board-to-Board Connector
 
-![8](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_8.png)  FMC (HPC) Board-to-Board Connector
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_8.png" valign="middle" />  FMC (HPC) Board-to-Board Connector
  - Integrated Power Management
  - On Board USB 2.0 PHY
  - On Board RTC
@@ -105,22 +129,22 @@ The ADRV9371-W/PRBZ&reg; FMC radio card features the [AD9371]&reg; highly integr
  
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/ADRV9371_TB_n.PNG" width="900" hspace="40"/>
 
-![1](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_1.png) [AD9371&reg; Integrated, Dual RF Transceiver](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/AD9371-Device-Architecture)
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_1.png" valign="middle" /> [AD9371&reg; Integrated, Dual RF Transceiver](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/AD9371-Device-Architecture)
  - 2x Differential Transmit outputs
  - 2x Differential Receive Inputs
  - 2x Observation Receiver Inputs
  - 1x Sniffer Receiver Path Input
  - JESD204B digital interface
 
-![2](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_2.png) [AD7291]&reg; - 8-Channel, I2C, 12-Bit SAR ADC with Temperature Sensor
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_2.png" valign="middle" /> [AD7291]&reg; - 8-Channel, I2C, 12-Bit SAR ADC with Temperature Sensor
 
-![3](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_3.png) EEPROM - Board ID
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_3.png" valign="middle" /> EEPROM - Board ID
 
-![4](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_4.png) [AD9528]&reg; - JESD204B Clock Generator with 14 LVDS/HSTL Outputs
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_4.png" valign="middle" /> [AD9528]&reg; - JESD204B Clock Generator with 14 LVDS/HSTL Outputs
 
-![5](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_5.png) VCXO - 122.8MHz VCXO
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_5.png" valign="middle" /> VCXO - 122.8MHz VCXO
 
-![6](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_6.png) [ADP5054]&reg; - Quad Buck Regulator PMIC
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_6.png" valign="middle" /> [ADP5054]&reg; - Quad Buck Regulator PMIC
 
 The develpment boardcomes with:
 * Two 8GB SD cards:
