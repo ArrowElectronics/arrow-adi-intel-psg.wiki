@@ -23,7 +23,7 @@ A wired point to point connection between the host PC and the embedded target is
 
 ___Note:___ IIO Oscilloscope creates a .osc_profile.ini file in the home directory. The next time IIO Oscilloscope is opened, the existence of this file delays connection to the target. It is recommended to delete the .osc_profile.ini (if it exists) prior to launching IIO Oscilloscope.
 
-Locate the IIO Oscilloscope icon <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/raw/master/images/iioscope_icon.png" width="50" /> on the toolbar to launch the application 
+<p>Locate the IIO Oscilloscope icon <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/raw/master/images/iioscope_icon.png" width="50" valign="middle"/> on the toolbar to launch the application</p> 
 
 ### Connect to the target
 
@@ -60,19 +60,19 @@ The IIO Oscilloscope includes Transmit / Direct Digital Synthesis (DDS) waveform
 
 View the wave in the time domain:
 
-* Switch to the Plot window. Add a Plot window if necessary. File --> New Plot
-* In the Plot Channels section select voltage0_i and voltage_q
-* In the Plot Type section select the Time Domain mode and 64 Samples
-* Press the Capture / Stop button for a continuous waveform. Press the Single Shot capture to obtain a snapshot.
+* Switch to the _Plot_ window. Add a Plot window if necessary. __File --> New Plot__
+* In the _Plot Channels_ section select __voltage0_i__ and __voltage0_q__
+* In the _Plot Type_ section select the __Time Domain__ mode and __64__ Samples
+* Press the __Capture / Stop__ button for a continuous waveform. Press the __Single Shot__ capture to obtain a snapshot.
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/one_cw_tone_capture.png" width="600" hspace="40"/><br>
 
 View the wave in the frequency domain:
 
-* In the Plot Type section select the Frequency Domain mode.
-* Select a 4096 FFT Size and set Average to 10.
-* Press the Capture / Stop button for a continuous display of the spectrum.
-* Right click in the display plot and select Peak Markers
+* In the _Plot Type_ section select the __Frequency Domain__ mode.
+* Select a __4096__ _FFT Size_ and set _Average_ to __10__.
+* Press the __Capture / Stop__ button for a continuous display of the spectrum.
+* Right click in the display plot and select __Peak Markers__
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/one_cw_tone_fft_capture.png" width="600" hspace="40"/>
 
@@ -129,9 +129,17 @@ Change the file selection to Tx_20MHz_245.76Msps_PeakScaling3.0dBFS_ETM1.1_PAR7.
 
 ### Create Plots
 
-### Shutting down the demo
+### Shutting down the demo  
+  
 
-* Turn power off the MitySOM-A10S dev kit
+* Connect a USB cable (like the one provided in the box) to the __CONSOLE__ port of the baseboard (marked as such with silkscreen)
+* Launch a terminal (like _Tera Term VT_ or _Putty_) and connect using __serial port__
+* Select __115200__ baud
+* Power down the target. At the linux prompt, type  
+  
+        $ poweroff  
+
+* Turn power off to the MitySOM-A10S&reg; dev kit with the power slider switch 
 * Close out IIO Oscilloscope and all associated windows
 * Open the terminal window and hit any key to terminate (it takes 2 times)
 
