@@ -103,7 +103,7 @@ The Main Window is designed to display a configuration panel (plugin) for each d
 The **DMM** Plugin: The Digital Multimeter continuously displays device specific data once the start button is activated.
   * **Device** tab: Displays the list of all available devices.
   * **Active channels** tab:Displays the list of channels that belong to the enabled devices. All channels can be enabled simultaneously by using the ___All Channels___ button.
-  * **Right side** tab: Displays data readings of the _enabled_ channels in __Active__ channels tab.  <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dmm_plugin.png" width="500" hspace="40" vspace="20"/>
+  * **Right side** tab: Displays data readings of the _enabled_ channels in __Active__ channels tab.  <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dmm_plugin.png" width="500" hspace="20" vspace="20" />
 
 
 #### Debug Tab/Plugin
