@@ -2,7 +2,7 @@
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/adrv9009_assembled_kit_n.png" width="800" hspace="40"/>
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/adrv9009_platform_bd_n.PNG" width="800" hspace="40"/>
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/adrv9009_platform_bd_n.png" width="800" hspace="40"/>
 
 The ADRV9371&reg; Platform uses 3 boards to implement a JESD204B interface between the IntelPSG Arria-10's&reg; HPS and the ADRV9009&reg;.
 
@@ -129,7 +129,7 @@ The major components of the Critical Link MitySOM-A10S&reg; are identified by nu
 
 The ADRV9009-W/PRBZ&reg; FMC radio card features the [ADRV9009]&reg; highly integrated RF Transceiver. 
  
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/ADRV9009_TB_n.PNG" width="900" hspace="40"/>
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/ADRV9009_TB_n.png" width="900" hspace="40"/>
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_1.png" valign="middle" /> [ADRV9009&reg; Integrated, Dual RF Transceiver](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9009-Device-Architecture)
  - 2x Differential Transmit outputs
@@ -156,7 +156,7 @@ The develpment boardcomes with:
 The block diagram of the ADRV9009-W/PCBZ&reg; Eval board (below) shows the major components.  The clock is being sourced from the onboard 122.88MHz voltage controller crystal oscillator feeding the AD9528&reg; JESD204B clock generator which provides all of the clocks to both the AD9371&reg; module and the FMC connector, where it will route to the Critical Link MitySOM A10S&reg;.  Also shown is the ADP5054&reg; quad buck regulator integrated power solution powered by the FMC connector, the AD7291&reg; 8-channel, 12-bit SAR voltage sensor, and the hi-speed RX and Tx links connecting from the AD9371&reg; to the FMC connector.
 
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/adrv9009_bd.PNG" width="400" hspace="40"/>  
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/adrv9009_bd.png" width="400" hspace="40"/>  
   
 <br><br>  
   
