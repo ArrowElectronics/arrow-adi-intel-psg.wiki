@@ -1,8 +1,6 @@
 ## Under Construction
 
-<!--
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/ad9371_platform.PNG" width="900" />
--->
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/adrv9009_platform.png" width="900" />
 
 # Table of Contents
 1. [Board architecture](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9009-Platform-Board-Architecture)
