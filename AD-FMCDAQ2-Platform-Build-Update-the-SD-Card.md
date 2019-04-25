@@ -1,0 +1,97 @@
+In the previous sections methods are described to build the FPGA image, the Linux kernel, the Linux devicetree and finally the uboot image. These files must be copied to the SD card in order for the system to boot. The following steps describe how to implement this. The instructions below assume that a partitioned SD card is being used. The easiest way to achieve this is to copy the complete SD card image as described [here](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/Prepare-and-Install-the-SD-Card-(ADRV9371)).
+
+# Table of Contents
+
+1. [Copy the uboot image to the SD card](#copy-the-uboot-image-to-the-sd-card)
+2. [Copy the FPGA image to the SD card](#copy-the-fpga-image-to-the-sd-card)
+3. [Copy the Linux kernel image to the SD card](#copy-the-linux-kernel-image-to-the-sd-card)
+4. [Copy the devicetree file to the SD card](#copy-the-devicetree-file-to-the-sd-card)
+
+## Copy the uboot image to the SD card
+
+ Note: This must be done on a Linux host.
+
+ Exercise caution: dd targeted at an incorrect drive letter can brick your computer.
+
+1. Determine the device associated with the SD card on the host. Run the command below before and after inserting the SD card. The new drive letter will show up as _/dev/sdx/_ where 'x' represents the actual letter (a,b,c,d etc)  
+  
+        $ cat /proc/partitions  
+
+2. Navigate to the uboot image folder
+
+        $ cd <hdl-repo-directory>/hdl/projects/adrv9371x/mitysom_a10s/software/uboot_bsp
+ 
+3. Use _dd_ utility to write the uboot image to the SD card binary partition. Use _soceds1_ as the password when prompted.  
+  
+        $ $ sudo dd if=uboot_w_dtb-mkpimage.bin of=/dev/sdx3 bs=64k seek=0  
+
+5. Use _sync_ utility to flush the changes to the SD card.  
+  
+        $ sudo sync  
+
+6. Eject the mounted drive before removing the SD card media. 
+
+## Copy the FPGA image to the SD card
+
+### Convert the FPGA image file to the Raw Binary Format (RBF)
+
+1. Open a Nios II Embedded Command Shell
+
+2. Navigate to the FPGA image folder
+
+        $ cd <hdl-repo-directory>/hdl/projects/adrv9371x/mitysom_a10s 
+
+3. Convert the FPGA image file to the RBF format
+
+        $ quartus_cpf -c -o bitstream_compression=on adrv9371x_mitysom_a10s.sof adrv9371x_mitysom_a10s.rbf
+
+### Copy the RBF file to the SD card
+
+ Note: This can be done on a Linux or Windows host 
+
+1. Insert the SD card into the host computer
+
+2. Open a File browser such as 'Files' in Ubuntu or 'Windows Explorer' in Windows. Navigate to the SD card FAT partition in the browser.
+
+3. Open a second File browser. Navigate to the FPGA image folder
+
+        $ cd <hdl-repo-directory>/hdl/projects/adrv9371x/mitysom_a10s
+
+4. Drop and drag the adrv9371x_mitysom_a10s.rbf file to the FAT partition of the SD card. 
+
+5. Eject the mounted drive before removing the SD card media if using a Linux host.
+
+## Copy the Linux kernel image to the SD card
+
+Note: This must be done on a Linux host.
+
+1. Insert the SD card into the host computer
+
+2. Open a File browser such as 'Files' in Ubuntu. Navigate to the SD card FAT partition in the browser.
+
+3. Open a second File browser. Navigate to the kernel image folder located at &lt;linux-repo-directory&gt;/linux/arch/arm/boot
+
+4. Drop and drag the zImage file to the FAT partition of the SD card.
+
+5. Eject the mounted drive before removing the SD card media.
+
+## Copy the devicetree file to the SD card
+
+Note: This must be done on a Linux host.
+
+1. Insert the SD card into the host computer
+
+2. Open a File browser such as 'Files' in Ubuntu. Navigate to the SD card FAT partition in the browser.
+
+3. Open a second File browser. Navigate to the devicetree image folder located at &lt;linux-repo-directory&gt;/linux/arch/arm/boot/dts
+
+4. Rename the file **socfpga_arria10_socdk_adrv9371.dtb** to **socfpga_arria10_socdk_sdmmc.dtb**
+
+4. Drop and drag the socfpga_arria10_socdk_sdmmc.dtb file to the FAT partition of the SD card.
+
+5. Eject the mounted drive before removing the SD card media.
+
+<br><br>
+
+**[Return to Build the Example Design](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/AD-FMCDAQ2-Platform-Build-the-Example-Design)**  
+**[Return to AD-FMCDAQ2 Platform User Guide](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/AD-FMCDAQ2-Platform-User-Guide)**  
