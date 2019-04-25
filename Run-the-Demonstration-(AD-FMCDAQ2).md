@@ -19,11 +19,11 @@ A wired point to point connection between the host PC and the embedded target is
 <br />
 <br />
 
-### Open the VM and Launch IIO Oscilloscope
+### Launch IIO Oscilloscope&trade;
 
-___Note:___ IIO Oscilloscope creates a .osc_profile.ini file in the home directory. The next time IIO Oscilloscope is opened, the existence of this file delays connection to the target. It is recommended to delete the .osc_profile.ini (if it exists) prior to launching IIO Oscilloscope.
+___Note:___ IIO Oscilloscope&trade; creates a .osc_profile.ini file in the home directory. The next time IIO Oscilloscope is opened, the existence of this file delays connection to the target. It is recommended to delete the .osc_profile.ini (if it exists) prior to launching IIO Oscilloscope.
 
-Locate the IIO Oscilloscope icon <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/raw/master/images/iioscope_icon.png" width="50" /> on the toolbar to launch the application 
+<p>Launch IIO Oscilloscope&trade; </p>
 
 ### Connect to the target
 
