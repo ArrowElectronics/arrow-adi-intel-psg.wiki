@@ -21,7 +21,7 @@ The JESD204B interface between the Arria-10&reg; HPS and the ADRV9009&reg; ADCâ€
 
 ### TX Path
  
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/tx_path.PNG" width="900" hspace="40"/>
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/adrv9009_tx_path.png" width="900" hspace="40"/>
 
 The TX path has three (3) possible start points:
 * Using the IIO Oscilloscope&trade; application running on a host PC, along with a gigabit Ethernet cable connected from the PC to the Arria 10&reg; SoC FPGA deposits data in the DDR4 memory to be fetched by the TX DMA block,
@@ -62,7 +62,7 @@ This module contains the _PHY_ in the form of four (4) SERDES transceivers which
 
 ## Receive Path
  
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/rx_path.PNG" width="700" hspace="40"/>  
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/adrv9009_rx_path.png" width="900" hspace="40"/>  
   
 <br><br>  
   
