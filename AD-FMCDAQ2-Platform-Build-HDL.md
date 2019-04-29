@@ -39,21 +39,23 @@ The shell will look something like this:
   ___Note:___ Cloning the HDL project on a Windows PC requires a "git" command. If the NIOS II Command Shell does not recognize the "git" command, add "C:\Program Files\Git\cmd" to the PATH environment variable.
  
  
-        $ git clone https://github.com/dvincelette/hdl  
+        $ git clone https://github.com/analogdevicesinc/hdl  
 
   
 - then do the following to update the files in the working tree...  
 
         $ cd hdl  
-        $ git checkout cl_dev 
+        $ git checkout iwave_daq2
+        $ git revert 9d6f3d
+ 
 
 
 
 ### 3 - Execute the build  
 
-        $ make adrv9371x.mitysom_a10s  
+        $ make daq2.iwg24d  
   
-The build can take a significant period of time to complete. Open and regularly refresh the adrv9371x_mitysom_a10s_quartus.txt file in a text editor to monitor progress. This is located in the hdl/projects/adrv9371x/mitysom_a10s subdirectory.
+The build can take a significant period of time to complete. Open and regularly refresh the daq2_iwg24d_quartus.txt file in a text editor to monitor progress. This is located in the hdl/projects/daq2/iwg24d subdirectory.
 
   
 <br>  
