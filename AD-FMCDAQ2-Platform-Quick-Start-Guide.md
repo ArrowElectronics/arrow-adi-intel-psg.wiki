@@ -18,7 +18,7 @@ In addition this Guide instructs the user how to use the example design to verif
 __[Next- Prepare and Install the SD Card](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/Prepare-and-Install-the-SD-Card-(AD-FMCDAQ2))__  
 <br>
 
-__[Return to AD-FMCDAQ2&trade; Platform User Guide](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/AD-FMCDAQ2-EBZ-Platform-User-Guide)__
+__[Return to AD-FMCDAQ2&trade; Platform User Guide](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/AD-FMCDAQ2-Platform-User-Guide)__
 
 
 
