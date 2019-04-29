@@ -39,11 +39,11 @@ In the previous sections methods are described to build the FPGA image, the Linu
 
 2. Navigate to the FPGA image folder
 
-        $ cd <hdl-repo-directory>/hdl/projects/adrv9371x/mitysom_a10s 
+        $ cd <hdl-repo-directory>/hdl/projects/daq2/iwg24d 
 
 3. Convert the FPGA image file to the RBF format
 
-        $ quartus_cpf -c -o bitstream_compression=on adrv9371x_mitysom_a10s.sof adrv9371x_mitysom_a10s.rbf
+        $ quartus_cpf -c -o bitstream_compression=on daq2_iwg24d.sof socfpga.rbf
 
 ### Copy the RBF file to the SD card
 
@@ -55,9 +55,9 @@ In the previous sections methods are described to build the FPGA image, the Linu
 
 3. Open a second File browser. Navigate to the FPGA image folder
 
-        $ cd <hdl-repo-directory>/hdl/projects/adrv9371x/mitysom_a10s
+        $ cd <hdl-repo-directory>/hdl/projects/daq2/iwg24d
 
-4. Drop and drag the adrv9371x_mitysom_a10s.rbf file to the FAT partition of the SD card. 
+4. Drop and drag the socfpga.rbf file to the FAT partition of the SD card. 
 
 5. Eject the mounted drive before removing the SD card media if using a Linux host.
 
@@ -85,7 +85,7 @@ Note: This must be done on a Linux host.
 
 3. Open a second File browser. Navigate to the devicetree image folder located at &lt;linux-repo-directory&gt;/linux/arch/arm/boot/dts
 
-4. Rename the file **socfpga_arria10_socdk_adrv9371.dtb** to **socfpga_arria10_socdk_sdmmc.dtb**
+4. Rename the file **socfpga_arria10_iwg24d_daq2.dtb** to **socfpga_arria10_socdk_sdmmc.dtb**
 
 4. Drop and drag the socfpga_arria10_socdk_sdmmc.dtb file to the FAT partition of the SD card.
 
