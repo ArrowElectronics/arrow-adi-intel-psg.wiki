@@ -10,15 +10,15 @@
   
 2. Clone the git repo  
 
-        $ git clone https://github.com/dvincelette/linux.git 
+        $ git clone https://github.com/analogdevicesinc/linux.git 
   
 3. Change into the new repo  
   
         $ cd linux  
 
-4. Check out the Altera 4.9 branch  
+4. Check out the Altera 4.9 iwg24d branch  
   
-        $ git checkout altera_4.9  
+        $ git checkout altera_iwg24d_daq2  
   
 5. Set the defconfig  
 
@@ -30,7 +30,7 @@
   
 7. Build the device tree blob  
 
-        $ make mitysom_a10s_devkit_adrv9371.dtb 
+        $ make socfpga_arria10_iwg24d_daq2.dtb 
 
 ## Build with user Linux Host  
 ### a - Setting up the tool chain  
@@ -65,15 +65,15 @@ Call it _env.sh_ in _~/gcc-linaro/gcc-linaro-5.5.0-2017.10-x86_64_arm-linux-gnue
   
 2. Clone the git repo  
 
-        $ git clone https://github.com/dvincelette/linux.git 
+        $ git clone https://github.com/analogdevicesinc/linux.git 
   
 3. Change into the new repo  
   
         $ cd linux  
 
-4. Check out the Altera 4.9 branch  
+4. Check out the Altera 4.9 iwg24d branch  
   
-        $ git checkout altera_4.9  
+        $ git checkout altera_iwg24d_daq2  
   
 5. Set the defconfig  
 
@@ -85,11 +85,11 @@ Call it _env.sh_ in _~/gcc-linaro/gcc-linaro-5.5.0-2017.10-x86_64_arm-linux-gnue
   
 7. Build the device tree blob  
 
-        $ make mitysom_a10s_devkit_adrv9371.dtb  
+        $ make socfpga_arria10_iwg24d_daq2.dtb 
   
 <br><br>
 
-**[Next - Build uboot](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9371-Platform-Build-uboot)**
+**[Next - Build uboot](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/AD-FMCDAQ2-Platform-Build-uboot)**
   
-**[Return to Build the Example Design](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9371-Platform-Build-the-Example-Design)**  
-**[Return to ADRV9371 Platform User Guide](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9371-Platform-User-Guide)**  
+**[Return to Build the Example Design](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/AD-FMCDAQ2-Platform-Build-the-Example-Design)**  
+**[Return to AD-FMCDAQ2 Platform User Guide](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/AD-FMCDAQ2-Platform-User-Guide)**  
