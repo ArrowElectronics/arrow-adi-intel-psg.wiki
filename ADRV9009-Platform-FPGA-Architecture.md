@@ -33,7 +33,7 @@ The data flows through the corresponding FMC connector on the ADRV9009-W/PCBZ&re
   
 #### JESD204B Tx Path  
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/jesd204b_tx.PNG" width="900" hspace="40"/>
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/adrv9009_jesd204b_tx.PNG" width="900" hspace="40"/>
 
 #### TX DMA
 The _axi_ad9371_tx_dma_ module uses a 128-bit memory-mapped _AXI4_ source interface, which is a slave to the HPS;  and a 128-bit streaming _AXI4_ destination master interface. It has a 2KB FIFO which holds up to 16 bursts, where each burst can be up to 128 bytes.
@@ -73,7 +73,7 @@ Data is sent back to the Arria 10&reg; SX along 2 Serdes lanes at a rate of 12.5
 The received data is then sent to the host PC over the gigabit Ethernet connection.  Using the ADI IIO Oscilloscope&trade; graphical user interface application on the host, the received data can be viewed in the _time domain_, _frequency domain_ or as a _polar plot_. 
 
  
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/jesd204b_rx.PNG" width="900" hspace="40"/>  
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/adrv9009_jesd204b_rx.PNG" width="900" hspace="40"/>  
   
 <br><br>  
   
