@@ -12,7 +12,7 @@ A wired Ethernet connection between the FPGA and the host PC is used to transfer
  
 The data sent out from the FPGA to the DAC is supplied from one of two sources: the FPGA can either create a digital sine wave internally via its _Direct Digital Synthesizer block (DDS)_, or read in an externally supplied data file.  From here the digital data is packaged and sent to the JESD204B IP block inside the FPGA, where it is configured per the JESD204B standard. The serialized data is then transmitted to the DAC over an _FPGA Mezzanine Card_ (FMC) connection on two 6.144 Gbps channels. Once the data has been received and decoded by the JESD204B DAC, the analog signals are sent to a pair of RF SMA connectors; this is defined as the _transmit path_.
 
-For a closed loop system, the signals from the DAC’s SMA connectors are transmitted over RF cables to SMA connectors connected to the inputs of the ADC.  The ADC takes the analog signals and converts to the serialized digital JESD204B format, then sends this back to the FPGA over the FMC connection using two additional 12.5Gbps channels; this is the _receive path_.
+For a closed loop system, the signals from the DAC’s SMA connectors are transmitted over RF cables to SMA connectors connected to the inputs of the ADC.  The ADC takes the analog signals and converts to the serialized digital JESD204B format, then sends this back to the FPGA over the FMC connection using two additional 12.288Gbps channels; this is the _receive path_.
 
 Once the data is captured in the FPGA it is sent over the gigabit Ethernet connection to the host PC running the IIO Oscilloscope&trade; application, where the results can be viewed in the time and frequency domains or as a constellation plot.
  
@@ -58,7 +58,7 @@ The _jesd204_tx_ inside of the _adrv9009_tx_jesd204_ module handles data prepara
 Additional detailed information can be found [here](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/axi_jesd204_tx)
 
 #### TX PHY
-This module contains the _PHY_ in the form of four (4) SERDES transceivers which convert the 32-bit parallel data into a 12.5Gbps serial stream which goes to the ADR9009&reg; DAC.
+This module contains the _PHY_ in the form of four (4) SERDES transceivers which convert the 32-bit parallel data into a 12.288Gbps serial stream which goes to the ADR9009&reg; DAC.
 
 ## Receive Path
  
@@ -68,7 +68,7 @@ This module contains the _PHY_ in the form of four (4) SERDES transceivers which
   
 The analog RF signals flow through the two coaxial cables from the TX path and back into the ADRV9009-W/PCBZ&reg; board through two additional SMA RF connectors routed to the AD9371’s&reg; 2-channel ADC. The signal is then sampled and digitized and converted back into the JESD204B standard. The _Observation Receiver_ (_OS RX_) is not used in this demo.
 
-Data is sent back to the Arria 10&reg; SX along 2 Serdes lanes at a rate of 12.5Gbps per lane (25Gbps total) across the FMC connector where it is decoded by Arria 10&reg; FPGA IP blocks.
+Data is sent back to the Arria 10&reg; SX along 2 Serdes lanes at a rate of 12.288Gbps per lane (25Gbps total) across the FMC connector where it is decoded by Arria 10&reg; FPGA IP blocks.
 
 The received data is then sent to the host PC over the gigabit Ethernet connection.  Using the ADI IIO Oscilloscope&trade; graphical user interface application on the host, the received data can be viewed in the _time domain_, _frequency domain_ or as a _polar plot_. 
 
@@ -79,7 +79,7 @@ The received data is then sent to the host PC over the gigabit Ethernet connecti
   
 #### RX PHY
 
-The _RX PHY_ (and OS RX PHY) contains two (2) Serdes transceivers running at 12.5Gbps. This pair of transceivers gets its serial data from the ADRV9009&reg; ADC and sends a 32-bit parallel bus to the _RX JESD IP_ block.
+The _RX PHY_ (and OS RX PHY) contains two (2) Serdes transceivers running at 12.288Gbps. This pair of transceivers gets its serial data from the ADRV9009&reg; ADC and sends a 32-bit parallel bus to the _RX JESD IP_ block.
 
 #### RX JESD IP
 The _RX JESD IP_ has two (2) lanes for processing data from the Serdes transceivers. Each of the lanes handles link synchronization, lane alignment, character replacement, and optionally descrambling the data (if scrambled in the TX). The data goes through an elastic buffer before it exits to the RX Channel in the ADRV9009&reg; IP block.
