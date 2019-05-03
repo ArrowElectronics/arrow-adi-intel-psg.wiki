@@ -135,7 +135,6 @@ The ADRV9009-W/PRBZ&reg; FMC radio card features the [ADRV9009]&reg; highly inte
  - 2x Differential Transmit outputs
  - 2x Differential Receive Inputs
  - 2x Observation Receiver Inputs
- - 1x Sniffer Receiver Path Input
  - JESD204B digital interface
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_2.png" valign="middle" /> [AD7291]&reg; - 8-Channel, I2C, 12-Bit SAR ADC with Temperature Sensor
