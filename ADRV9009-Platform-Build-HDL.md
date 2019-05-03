@@ -1,3 +1,5 @@
+## Under Construction
+
 # Introduction
 
 This section describes how to download the HDL design from the Critical Link github repository. The designs can be built by using *make* in a *shell* (**Nios II&trade; command shell** is preferred, as it is installed with the Quartus&reg; download, and has access to its environment). The following steps describe how to do this.  A specific example would be
@@ -29,9 +31,9 @@ The shell will look something like this:
 ### 2 - Clone the Critical Link HDL repository  
 - create and navigate to a selected directory where the project will be stored  
   
-        $ cd <path to ADRV9371 project location on your machine>
-        $ mkdir <ADRV9371 projectname>
-        $ cd <ADRV9371 projectname>  
+        $ cd <path to ADRV9009 project location on your machine>
+        $ mkdir <ADRV9009 projectname>
+        $ cd <ADRV9009 projectname>  
  
   
 - exec the clone command  
@@ -51,17 +53,17 @@ The shell will look something like this:
 
 ### 3 - Execute the build  
 
-        $ make adrv9371x.mitysom_a10s  
+        $ make adrv9009.mitysom_a10s  
   
-The build can take a significant period of time to complete. Open and regularly refresh the adrv9371x_mitysom_a10s_quartus.txt file in a text editor to monitor progress. This is located in the hdl/projects/adrv9371x/mitysom_a10s subdirectory.
+The build can take a significant period of time to complete. Open and regularly refresh the adrv9009_mitysom_a10s_quartus.txt file in a text editor to monitor progress. This is located in the hdl/projects/adrv9009/mitysom_a10s subdirectory.
 
   
 <br>  
 
 **[Next - Build Linux / Devicetree](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9371-Platform-Build-Linux-&-the-Devicetree)**
 
-**[Return to Build the Example Design](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9371-Platform-Build-the-Example-Design)**  
-**[Return to ADRV9371 Platform User Guide](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9371-Platform-User-Guide)**  
+**[Return to Build the Example Design](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9009-Platform-Build-the-Example-Design)**  
+**[Return to ADRV9009 Platform User Guide](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9009-Platform-User-Guide)**  
 
 
 
