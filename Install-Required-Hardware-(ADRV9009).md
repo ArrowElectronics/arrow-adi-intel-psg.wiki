@@ -1,10 +1,9 @@
 ## Under Construction
 
 ## Install Required Hardware
-The ADRV9009&trade; Evaluation Platform is comprised of three (3) components:
+The ADRV9009&trade; Evaluation Platform is comprised of two (2) components:
 * Analog Devices [ADRV9009-W/PCBZ]&reg; data converter board
 * Critical Link [MitySOM-A10S&reg; development kit] p/n: 80-001201 (includes MitySOM-A10S SOM p/n: 80-001124, Fansink, Ethernet cable, and AC/DC 12V@5A Power Supply)
-* (2) 9" [RG316 SMA RF Cable]
 
 ### Assemble the Hardware
 
@@ -35,10 +34,6 @@ The ADRV9009&trade; Evaluation Platform is comprised of three (3) components:
 * #### Connect the microUSB cable (#X) between the J600 ___CONSOLE___  and a PC.
 -->
 
-<p>&nbsp;&nbsp;&nbsp; &#x25CF;  &nbsp;Connect an RG316 SMA RF Cable between J304 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_6.png" valign="middle"> and J202 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_7.png" valign="middle"> of the ADRV9009&reg; board.</p>
-
-<p>&nbsp;&nbsp;&nbsp; &#x25CF;  &nbsp;Connect an RG316 SMA RF Cable between J303 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_8.png" valign="middle"> and J201 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_9.png" valign="middle"> of the ADRV9009&reg; board.</p>
-
 <!--
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/RF_Cables.PNG" width="300" />
 <br><br>  
@@ -67,11 +62,6 @@ The ADRV9009&trade; Evaluation Platform is comprised of three (3) components:
 * #### Connect the microUSB cable (#X) between the J600 ___CONSOLE___  and a PC.
 -->
 <!--  
-* #### Connect an RG316 SMA RF Cable between J306 ![6](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_6.png) and J201 ![7](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_7.png) of the ADRV9009 board.
-
-* #### Connect an RG316 SMA RF Cable between J305 ![8](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_8.png) and J200 ![9](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_9.png) of the ADRV9009 board.
-
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/RF_Cables.PNG" width="300" />
 
 * #### Ensure that the ***SOM POWER*** ![11](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_11.png) slide switch is in the ***5V*** position.
 
@@ -89,4 +79,3 @@ __[Next- Install Required Software](https://github.com/ArrowElectronics/arrow-ad
 
 [ADRV9009-W/PCBZ]: <https://www.arrow.com/en/products/adrv9009-wpcbz/analog-devices>
 [MitySOM-A10S&reg; development kit]: <https://www.arrow.com/en/products/80-001201/critical-link>
-[RG316 SMA RF Cable]: <https://www.arrow.com/en/products/135101-01-m0.25/amphenol-rf>
