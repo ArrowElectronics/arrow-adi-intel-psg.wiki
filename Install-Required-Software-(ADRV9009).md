@@ -21,5 +21,5 @@ IIO Oscilloscope&trade; is a tool developed by Analog Devices. It can be downloa
 https://github.com/analogdevicesinc/iio-oscilloscope/releases (Download and install v0.10)
 
 
-__[Next- Run the Demonstration](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/Run-the-Demonstration-(AD-FMCDAQ2))__ <br>
-[**Return to Quick Start Guide Table of Contents**](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/AD-FMCDAQ2-Platform-Quick-Start-Guide)
+__[Next- Run the Demonstration](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/Run-the-Demonstration-(ADRV9009))__ <br>
+[**Return to Quick Start Guide Table of Contents**](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9009-Platform-Quick-Start-Guide)
