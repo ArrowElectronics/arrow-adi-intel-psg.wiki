@@ -152,7 +152,7 @@ The develpment boardcomes with:
     - One for Linux driver and IIO Scope (AD-FMC-SDCARD)
     - One for Windows-based GUI (ADRV9009&reg;-SDCARD)
 
-The block diagram of the ADRV9009-W/PCBZ&reg; Eval board (below) shows the major components.  The clock is being sourced from the onboard 122.88MHz voltage controller crystal oscillator feeding the AD9528&reg; JESD204B clock generator which provides all of the clocks to both the AD9371&reg; module and the FMC connector, where it will route to the Critical Link MitySOM A10S&reg;.  Also shown is the ADP5054&reg; quad buck regulator integrated power solution powered by the FMC connector, the AD7291&reg; 8-channel, 12-bit SAR voltage sensor, and the hi-speed RX and Tx links connecting from the AD9371&reg; to the FMC connector.
+The block diagram of the ADRV9009-W/PCBZ&reg; Eval board (below) shows the major components.  The clock is being sourced from the onboard 122.88MHz voltage controller crystal oscillator feeding the AD9528&reg; JESD204B clock generator which provides all of the clocks to both the ADRV9009&reg; module and the FMC connector, where it will route to the Critical Link MitySOM A10S&reg;.  Also shown is the ADP5054&reg; quad buck regulator integrated power solution powered by the FMC connector, the AD7291&reg; 8-channel, 12-bit SAR voltage sensor, and the hi-speed RX and Tx links connecting from the ADRV9009&reg; to the FMC connector.
 
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/adrv9009_bd.png" width="400" hspace="40"/>  
