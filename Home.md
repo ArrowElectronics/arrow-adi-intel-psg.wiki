@@ -30,7 +30,7 @@ Example designs include:
 * Custom IIO Linux device drivers  
 * IIO Oscilloscope&trade;, a Linux user space application 
 
-Each platform is provided with a unique _Quick Start Guide_ ensuring a good out-of-box experience. Complete example design source code is provided in repositories. This includes source for Linux and FPGA HDL code. 
+Each platform is provided with a unique _Quick Start Guide_, ensuring a good out-of-box experience. Complete example design source code is provided in repositories. This includes source for Linux and FPGA HDL code. 
 
 All examples are based on original content provided by Analog Devices&reg; and Intel PSG&reg;. 
 
