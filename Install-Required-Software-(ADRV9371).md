@@ -3,6 +3,7 @@ There are a few software components which need to be installed in order to run t
 
 1. [DHCP Server](#dhcp-server)
 2. [IIO Oscilloscope&trade;](#iio-oscilloscope)
+3. A SW terminal like [Tera Term VT](https://osdn.net/projects/ttssh2/releases/)  or [Putty](https://www.putty.org/)  
 
 ## DHCP Server
 
