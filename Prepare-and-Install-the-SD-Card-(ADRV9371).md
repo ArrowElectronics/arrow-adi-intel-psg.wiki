@@ -5,7 +5,7 @@
 ## Prepare and Install the SD Card
 
 This can be done with a Linux or Windows host. Both sets of instructions are listed below.
-Follow the instructions included in the case in which your kit was shipped to determine whether this step is required. Or check the contents of the SD card in your filesystem.  If you don't see the image already installed, then proceed with the instructions below.  
+Follow the instructions included in the case in which your kit was shipped to determine whether this step is required. Or check the contents of the SD card.  If you don't see the image already installed, then proceed with the instructions below.  
 
 ### Copy the bootable image to the SD card using a Linux host
 
