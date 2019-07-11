@@ -21,5 +21,6 @@ https://github.com/analogdevicesinc/iio-oscilloscope/releases (Download and inst
 
 
 __[Next- Run the Demonstration](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/Run-the-Demonstration-(ADRV9371))__ <br>
-__[Prev- Install Required Hardware](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/Install-Required-Hardware-(ADRV9371))__ <br>
+__[Prev- Install Required Hardware](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/Install-Required-Hardware-(ADRV9371))__ <br>  
+
 [**Return to Quick Start Guide Table of Contents**](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9371-Platform-Quick-Start-Guide)
