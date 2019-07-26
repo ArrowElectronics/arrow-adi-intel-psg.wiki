@@ -3,6 +3,8 @@ There are a few software components which need to be installed in order to run t
 
 1. [DHCP Server](#dhcp-server)
 2. [IIO Oscilloscope&trade;](#iio-oscilloscope)
+3. A SW terminal like [Tera Term VT](https://osdn.net/projects/ttssh2/releases/)  or [Putty](https://www.putty.org/)  
+
 
 ## DHCP Server
 
@@ -15,9 +17,11 @@ When using the IIO Oscilloscope&trade; application or any other User Space appli
 
 ## IIO Oscilloscope&trade;
 
-IIO Oscilloscope&trade; is a tool developed by Analog Devices. It can be downloaded for windows or Linux from this web site: 
+IIO Oscilloscope&trade; is a tool developed by Analog Devices. It can be downloaded for Windows or Linux from this web site: 
 https://github.com/analogdevicesinc/iio-oscilloscope/releases (Download and install v0.10)
 
 
 __[Next- Run the Demonstration](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/Run-the-Demonstration-(ADRV9375))__ <br>
+__[Prev- Install Required Hardware](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/Install-Required-Hardware-(ADRV9375))__ <br>  
+
 [**Return to Quick Start Guide Table of Contents**](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9375-Platform-Quick-Start-Guide)
