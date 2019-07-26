@@ -28,7 +28,8 @@ ___Note:___ IIO Oscilloscope&trade; creates a .osc_profile.ini file in the home 
 ### Connect to the target
 
 * Select the __Remote Devices__ option and enter the IP address __192.168.0.2__ and click the ___Refresh___ button..
-* A successful connection results in discovery of the IIO devices. Press __OK__ to continue. 
+* A successful connection results in discovery of the IIO devices. Press __OK__ to continue.  
+_(Note that ***Refresh*** may have to be clicked more than once if the connection is not successful)_
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/settings.png" width="400" hspace="40"/>
 
@@ -72,7 +73,8 @@ View the wave in the frequency domain:
 * In the _Plot Type_ section select the __Frequency Domain__ mode.
 * Select a __4096 FFT Size__ and set Average to __10__.
 * Press the __Capture / Stop__ button for a continuous display of the spectrum.
-* Right click in the display plot and select __Peak Markers__
+* Right click in the display plot and select __Peak Markers__  
+_(Note that your peak marker values may differ from those shown in the image)_
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/one_cw_tone_fft_capture.png" width="600" hspace="40"/>
 
