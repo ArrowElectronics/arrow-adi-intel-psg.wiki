@@ -1,4 +1,3 @@
-## Under Construction
 
 # Install Required Software
 There are a few software components which need to be installed in order to run this demo successfully:
