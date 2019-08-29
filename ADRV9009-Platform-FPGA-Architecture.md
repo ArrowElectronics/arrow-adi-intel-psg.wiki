@@ -1,5 +1,3 @@
-## Under Construction
-
 # ADRV9009 Plaform FPGA Architecture
 
 The kit is configured to allow the user to send data from the Arria 10 SX&reg; FPGA to the ADRV9009’s&reg; DAC using the JESD204B serial interface and _FMC (FPGA Mezzanine Card)_ connectors,  with the ADRV9009-W/PCBZ&reg; Evaluation Kit connected to the Critical Link MitySOM-A10S&reg; Development Kit. 
