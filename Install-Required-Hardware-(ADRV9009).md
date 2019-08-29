@@ -6,7 +6,7 @@
 ## Install Required Hardware
 The ADRV9009&trade; Evaluation Platform is comprised of two (2) components:
 * Analog Devices [ADRV9009-W/PCBZ]&reg; data converter board
-* Critical Link [MitySOM-A10S&reg; development kit] p/n: 80-001201 (includes MitySOM-A10S SOM p/n: 80-001124, Fansink, Ethernet cable, and AC/DC 12V@5A Power Supply)
+* iWave [RainBow-A10S&reg; development kit] p/n: 80-001201 (includes iWave-A10S SOM p/n: 80-001124, Fansink, Ethernet cable, and AC/DC 12V@5A Power Supply)
 
 ### Assemble the Hardware
 
@@ -28,8 +28,8 @@ The ADRV9009&trade; Evaluation Platform is comprised of two (2) components:
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/fansink_j1.png" width="200" hspace="40"/>
 
 <br><br>
-<p>&nbsp;&nbsp;&nbsp; &#x25CF;  &nbsp;Plug the <b>ADRV9009&reg; board</b> <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_1.png" valign="middle">  into the FMC (J300) connector on the Critical Link carrier card.</p>
-<p>&nbsp;&nbsp;&nbsp; &#x25CF; &nbsp;Connect the <b>12VDC power source</b> <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_2.png" valign="middle"> to P700 of the Critical Link Carrier board </p>
+<p>&nbsp;&nbsp;&nbsp; &#x25CF;  &nbsp;Plug the <b>ADRV9009&reg; board</b> <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_1.png" valign="middle">  into the FMC (J300) connector on the iWave carrier card.</p>
+<p>&nbsp;&nbsp;&nbsp; &#x25CF; &nbsp;Connect the <b>12VDC power source</b> <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_2.png" valign="middle"> to P700 of the iWave Carrier board </p>
 
 <p>&nbsp;&nbsp;&nbsp; &#x25CF; &nbsp;Connect the <b>Ethernet cable</b> <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_3.png" valign="middle"> between J400 and a PC</p>
 
@@ -54,9 +54,9 @@ The ADRV9009&trade; Evaluation Platform is comprised of two (2) components:
 <br></br>
 
 <!--  
-* #### Plug the ADRV9009 board ![1](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_1.png)  into the FMC (J300) connector on the Critical Link carrier card.
+* #### Plug the ADRV9009 board ![1](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_1.png)  into the FMC (J300) connector on the iWave carrier card.
 
-* #### Connect the 12VDC power source ![2](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_2.png) to P700 of the Critical Link Carrier board.
+* #### Connect the 12VDC power source ![2](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_2.png) to P700 of the iWave Carrier board.
 
 * #### Connect the Ethernet cable ![3](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_3.png) between J400 and a PC.
 -->    
@@ -81,4 +81,4 @@ __[Next- Install Required Software](https://github.com/ArrowElectronics/arrow-ad
 [**Return to Quick Start Guide Table of Contents**](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9009-Platform-Quick-Start-Guide)
 
 [ADRV9009-W/PCBZ]: <https://www.arrow.com/en/products/adrv9009-wpcbz/analog-devices>
-[MitySOM-A10S&reg; development kit]: <https://www.arrow.com/en/products/80-001201/critical-link>
+[iWave-A10S&reg; development kit]: <https://www.arrow.com/en/products/80-001201/iWave>
