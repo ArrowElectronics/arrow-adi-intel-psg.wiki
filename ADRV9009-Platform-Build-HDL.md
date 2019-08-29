@@ -1,5 +1,3 @@
-## Under Construction
-
 # Introduction
 
 This section describes how to download the HDL design from the Critical Link github repository. The designs can be built by using *make* in a *shell* (**Nios II&trade; command shell** is preferred, as it is installed with the Quartus&reg; download, and has access to its environment). The following steps describe how to do this.  A specific example would be
