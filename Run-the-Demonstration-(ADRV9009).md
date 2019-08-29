@@ -144,7 +144,7 @@ Change the file selection to __Tx_20MHz_245.76Msps_PeakScaling3.0dBFS_ETM1.1_PAR
 
         $ reboot : System Halted
 
-* Turn power off to the MitySOM-A10S&reg; dev kit with the power slider switch 
+* Turn power off to the Rainbow-A10S&reg; dev kit with the power slider switch 
 * Close out IIO Oscilloscope&trade; and all associated windows
 * Switch to the DHCP server command window and hit any key to terminate (it takes 2 times)
 
