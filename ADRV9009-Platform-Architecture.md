@@ -1,5 +1,3 @@
-## Under Construction
-
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/adrv9009_platform.png" width="900" />
 
 # Table of Contents
