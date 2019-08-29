@@ -60,7 +60,7 @@ The build can take a significant period of time to complete. Open and regularly 
   
 <br>  
 
-**[Next - Build Linux / Devicetree](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9371-Platform-Build-Linux-&-the-Devicetree)**
+**[Next - Build Linux / Devicetree](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9009-Platform-Build-Linux-&-the-Devicetree)**
 
 **[Return to Build the Example Design](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9009-Platform-Build-the-Example-Design)**  
 **[Return to ADRV9009 Platform User Guide](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9009-Platform-User-Guide)**  
