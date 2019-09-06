@@ -84,7 +84,7 @@ Before using the IIO System Object, the **libiio** library must be installed in 
 
 
 **Windows libiio installer:**  
-  * [ibiio Windows Installer](https://github.com/analogdevicesinc/libiio/releases) (the .exe file)
+  * [libiio Windows Installer](https://github.com/analogdevicesinc/libiio/releases) (the .exe file)
 
 **Libiio source code:** 
   * [libiio source code](https://github.com/analogdevicesinc/libiio/tree/2014_R2)  
