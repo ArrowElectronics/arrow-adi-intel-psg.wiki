@@ -20,6 +20,7 @@ With lane rates up to 6.144Gbps this is the ideal platform for developing a wide
 1. [Quick Start Guide](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9371-Platform-Quick-Start-Guide)
 2. [Platform Architecture](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9371-Platform-Architecture)
 3. [Build the Example Design](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9371-Platform-Build-the-Example-Design)
+4. [AD9371 MATLAB Profile Generator](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/AD9371-MATLAB-Profile-Generator)
 <!-- 
 4. Additional pages
      - simple software example
