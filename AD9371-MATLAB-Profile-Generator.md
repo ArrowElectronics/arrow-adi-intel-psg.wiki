@@ -11,4 +11,4 @@ Filter response can be viewed at the time of generation.
 
 It is available as source code to be compiled into MATLAB, or stand-alone executable which needs the MATLAB Runtime Engine to be installed.
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/ADRV9371_platform.png" />
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/AD9371%20Filter%20Design%20Wizard.jpg" />
