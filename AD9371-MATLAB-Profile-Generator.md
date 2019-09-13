@@ -17,7 +17,7 @@ It is available as source code to be compiled into MATLAB, or stand-alone execut
 
 ### Installing the MATLAB Runtime Engine ###
 
-- Copy the [MATLAB Runtime Engine](https://www.mathworks.com/products/compiler/matlab-runtime.html) executable. It must be verion R2015b (9.0).
+- Copy the [MATLAB Runtime Engine](https://www.mathworks.com/products/compiler/matlab-runtime.html) executable. It must be version R2015b (9.0).
 - Run the downloaded .exe file and follow installation procedure
 
 ### AD9371 Filter Wizard ###
