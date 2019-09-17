@@ -63,7 +63,7 @@
 ### Trigger and software ring buffer support  
 
 In many data analysis applications it is useful to be able to capture data based on some external signal (trigger).  
-These triggers might be  
+These triggers might be any of the following: 
 - a data ready signal  
 - a gpio line connected to some external system  
 - an on-processor periodic interrupt  
