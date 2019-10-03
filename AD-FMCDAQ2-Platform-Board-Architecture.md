@@ -10,7 +10,7 @@ The AD-FMCDAQ2&trade; Platform uses 3 boards to implement a JESD204B interface b
 
 # Table of Contents
 
-![1](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_1.png)  [iWave IW-G24D-CU2F-4E002G-S008G-LCC&trade; Development Kit](#iWave-iw-g34d-cu2f-4e002g-s008g-lcc-development-kit)
+![1](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_1.png)  [iW-G24D-CU2F-4E002G-S008G-LCI&trade; Development Kit](#iw-g24d-cu2f-4e002g-s008g-lci-development-kit)
 
 ![2](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_2.png)  [iWave iW-RainboW-G24M&trade; SOM Board](#iw-rainbow-g24m-arria-10-som)
 
@@ -18,7 +18,7 @@ The AD-FMCDAQ2&trade; Platform uses 3 boards to implement a JESD204B interface b
 
 <br><br>
 
-## [iWave IW-G24D-CU2F-4E002G-S008G-LCC&trade; Development Kit](https://www.verical.com/datasheet/iwave-systems-technologies-programmable-devices-development-tools-iw-g24d-cu2f-4e002g-s008g-lcc-5903608.pdf)
+## [iW-G24D-CU2F-4E002G-S008G-LCI&trade; Development Kit](https://static6.arrow.com/aropdfconversion/3a719da41beaaab6bf9d7475212b1c4286f1e39b/g24d-arria10-soc-fpga-development-kit-brochure-r1.0.pdf)
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/iWave Carrier Board_n.png" width="800" hspace="40"/>
 
