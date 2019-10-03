@@ -32,14 +32,16 @@ The iW-RainboW-G24D Arria 10SoC/FPGA Development Kit comprises of 2 boards, an [
 The major components of the iWave Development Kit are identified by numbers:
 
 - ![1](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_1.png) [iW-RainboW-G24M Arria 10 SOM](#iw-rainbow-g24m-arria-10-som)
-- ![2](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_2.png) 4x PCIex4 Connectors (for JESD204B not PCIe)
+- ![2](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_2.png) PCIe x4 Connector
 - ![3](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_3.png) Gigabit Ethernet RJ45 (for HPS)
-- ![4](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_4.png)USB2.0 OTG (for HPS)
-- ![5](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_5.png)FPGA USB3.0 (USB Type C Connector)
+- ![4](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_4.png)USB Blaster II Connector
+- ![5](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_5.png)DEBUG UART Connector
 - ![6](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_6.png)12VDC Power Input Jack
-- ![7](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_7.png)20-pin HPS I/O Header
+- ![7](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_7.png)PMOD Connectors
 - ![8](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_8.png) FMC (HPC) Connector
 - ![9](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_9.png) Up to 43 LVDS I/Os
+- ![10](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_10.png) HDMI Out Connector
+- ![11](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_11.png) Push Buttons and LED's
 
 <br><br>
 
