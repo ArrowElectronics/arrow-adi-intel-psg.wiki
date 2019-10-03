@@ -18,7 +18,7 @@ The AD-FMCDAQ2&trade; Platform uses 3 boards to implement a JESD204B interface b
 
 <br><br>
 
-## [iW-G24D-CU2F-4E002G-S008G-LCI&trade; Development Kit](https://static6.arrow.com/aropdfconversion/3a719da41beaaab6bf9d7475212b1c4286f1e39b/g24d-arria10-soc-fpga-development-kit-brochure-r1.0.pdf)
+## [iW-G24D-CU2F-4E002G-S008G-LCI&trade; Development Kit](https://www.arrow.com/en/products/iw-g24d-cu2f-4e002g-s008g-lci/iwave-systems-technologies-pvt-ltd)
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/iWave Carrier Board_n.png" width="800" hspace="40"/>
 
