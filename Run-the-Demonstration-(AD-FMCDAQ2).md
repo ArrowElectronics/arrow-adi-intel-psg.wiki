@@ -129,7 +129,7 @@ Change the file selection to LTE20
 
         $ reboot : System Halted
 
-* Turn power off to the MitySOM-A10S&reg; dev kit with the power slider switch 
+* Turn power off to the iWave&reg; Carrier Card with the power switch 
 * Close out IIO Oscilloscope&trade; and all associated windows
 * Switch to the DHCP server command window and hit any key to terminate (it takes 2 times)
 
