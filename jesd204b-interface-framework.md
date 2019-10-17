@@ -11,9 +11,9 @@ Analog Devices supplies a full-stack supporting JESD204B which provides a fully 
 
 ## How to Obtain a License
 
-When customers and partners download software from github, or e-mail downloaded software to someone, they are obligated to comply to the terms and conditions of the [Software License Agreement](https://github.com/analogdevicesinc/hdl/blob/dev/library/jesd204/README.md). The core is released under two difference licenses. You may choose either:
+When customers and partners download software from github, or e-mail downloaded software to someone, they are obligated to comply to the terms and conditions of the [Software License Agreement](https://github.com/analogdevicesinc/hdl/blob/dev/library/jesd204/README.md). The core is released under two different licenses. You may choose either:
   * Commercial licenses may be purchased from Analog Devices, Inc. or any authorized distributor by ordering [AD-IP-JESD204](https://www.analog.com/en/design-center/evaluation-hardware-and-software/jesd204-interface-framework.html). This will allow you to use the core in a closed system.
-  * GPL 2, this allows you to use the core for any purpose, but you must release anything else that links to the JESD204 core (this would normally be your algorithmic IP). You do not need to sign anything purchase anything to use the JESD204 core under the GPL license.
+  * GPL 2, this allows you to use the core for any purpose, but you must release anything else that links to the JESD204 core (this would normally be your algorithmic IP). You do not need to sign anything or purchase anything to use the JESD204 core under the GPL license.
 
 There is only one core, the only difference is the license and support. If you have a question about the license: you can email jesd204-licensing@analog.com.
 
