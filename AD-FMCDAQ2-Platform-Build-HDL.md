@@ -45,8 +45,7 @@ The shell will look something like this:
 - then do the following to update the files in the working tree...  
 
         $ cd hdl  
-        $ git checkout iwave_daq2
-        $ git revert 9d6f3d
+        $ git checkout iwave_daq2_new_carrier
  
 
 
