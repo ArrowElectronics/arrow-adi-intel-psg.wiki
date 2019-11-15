@@ -1,4 +1,4 @@
-## Under Construction
+## In Debug Stage. Only 100 MHz BW operational
 
 # Table of Contents
 1. [Prerequisites](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9009-Platform-Prequisites)
