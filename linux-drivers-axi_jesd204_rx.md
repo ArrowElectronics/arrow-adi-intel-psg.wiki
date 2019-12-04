@@ -3,7 +3,7 @@
 
 ## Supported Devices
 
-  * [ADI JESD204B Receive Peripheral](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/axi_esd204_rx)
+  * [ADI JESD204B Receive Peripheral](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/axi_jesd204_rx)
 
 ## Description
 
