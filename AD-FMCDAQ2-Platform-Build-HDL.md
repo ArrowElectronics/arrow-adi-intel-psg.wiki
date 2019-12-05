@@ -41,13 +41,19 @@ The shell will look something like this:
   ___Note:___ Cloning the HDL project on a Windows PC requires a "git" command. If the NIOS II Command Shell does not recognize the "git" command, add "C:\Program Files\Git\cmd" to the PATH environment variable.
  
  
-        $ git clone https://github.com/skravats/hdl.git
+        $ git clone https://github.com/ArrowElectronics/hdl.git
+        $ cd hdl
 
   
-- then do the following to update the files in the working tree...  
+- then do the following to update the files in the working tree for the Legacy 1.1 carrier ...  
 
-        $ cd hdl  
-        $ git checkout iwave_daq2_new_carrier
+  
+        $ git checkout R18.0_IW_LC_1.1
+
+- or do the following to update the files in the working tree for the Legacy 2.0 carrier ...  
+
+  
+        $ git checkout R18.0_IW_LC_2.0
  
 
 
