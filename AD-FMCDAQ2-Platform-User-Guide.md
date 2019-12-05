@@ -1,7 +1,7 @@
 # Under construction
 ## Introduction
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/DAQ2_2.jpg" width="800" />
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/DAQ2.jpg" width="800" />
 
 The AD-FMCDAQ2&trade; Platform is a complete development platform for applications that require high-performance radios over a wideband frequency range. It connects an Intel PSG Arria 10&trade; SoC FPGA to an AD-FMCDAQ2&trade; evaluation board by using the space-saving high-speed _JESD204B_ serial interface. 
 
