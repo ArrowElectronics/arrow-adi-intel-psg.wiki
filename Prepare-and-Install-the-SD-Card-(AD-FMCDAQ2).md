@@ -14,20 +14,16 @@ This can be done with a Linux or Windows host. Both sets of instructions are lis
 
 1. Download the SD card image
  
-      **Legacy 1.1 carrier card** 
+      **Legacy 1.1 carrier card**
 [iwg24d_daq2_lc_11_20191205r1.img.tar.gz](https://s3.amazonaws.com/arrow_sjk/iwg24d_daq2_lc_11_20191205r1.img.tar.gz)
 
       **Legacy 2.0 carrier card** 
 [iwg24d_daq2_lc_20_20191205r1.img.tar.gz](https://s3.amazonaws.com/arrow_sjk/iwg24d_daq2_lc_20_20191205r1.img.tar.gz)
 2. Extract the SD card image from the binaries archive. 
 
-      **Legacy 1.1 carrier card** 
-
-        $ tar -xvzf iwg24d_daq2_lc_11_20191205r1.img.tar.gz 
+        $ tar -xvzf iwg24d_daq2_lc_11_20191205r1.img.tar.gz     for Legacy 1.1 carrier card
  
-      **Legacy 2.0 carrier card** 
-
-        $ tar -xvzf iwg24d_daq2_lc_20_20191205r1.img.tar.gz 
+        $ tar -xvzf iwg24d_daq2_lc_20_20191205r1.img.tar.gz     for Legacy 2.0 carrier card
 
 3. Determine the device associated with the SD card on the host. Run the command below before and after inserting the SD card. The new drive letter will show up as _/dev/sdx/_ where ___x___ represents the actual letter (_a,b,c,d_ etc)  
   
@@ -55,13 +51,9 @@ This can be done with a Linux or Windows host. Both sets of instructions are lis
 [iwg24d_daq2_lc_20_20191205r1.img.tar.gz](https://s3.amazonaws.com/arrow_sjk/iwg24d_daq2_lc_20_20191205r1.img.tar.gz)
 2. Extract the SD card image from the binaries archive. 
 
-      **Legacy 1.1 carrier card** 
-
-        $ tar -xvzf iwg24d_daq2_lc_11_20191205r1.img.tar.gz 
+        $ tar -xvzf iwg24d_daq2_lc_11_20191205r1.img.tar.gz     for Legacy 1.1 carrier card
  
-      **Legacy 2.0 carrier card** 
-
-        $ tar -xvzf iwg24d_daq2_lc_20_20191205r1.img.tar.gz 
+        $ tar -xvzf iwg24d_daq2_lc_20_20191205r1.img.tar.gz     for Legacy 2.0 carrier card 
 
 3. Get disk imaging software [Win32diskimager](http://sourceforge.net/projects/win32diskimager)
 
