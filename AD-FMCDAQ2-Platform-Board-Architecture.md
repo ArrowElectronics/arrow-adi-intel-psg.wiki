@@ -37,11 +37,9 @@ The major components of the iWave Development Kit are identified by numbers:
 - ![4](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_4.png)USB Blaster II Connector
 - ![5](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_5.png)DEBUG UART Connector
 - ![6](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_6.png)12VDC Power Input Jack
-- ![7](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_7.png)PMOD Connectors
+- ![7](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_7.png)DEBUG Header
 - ![8](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_8.png) FMC (HPC) Connector
 - ![9](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_9.png) Up to 43 LVDS I/Os
-- ![10](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_10.png) HDMI Out Connector
-- ![11](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_11.png) Push Buttons and LED's
 
 <br><br>
 
