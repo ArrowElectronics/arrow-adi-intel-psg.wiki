@@ -1,7 +1,7 @@
 # Under construction
 ## iWave Platform Versions
 
-iWave&trade makes multiple versions of the Intel PSG Arria 10&trade; SoC FPGA Development Platform Carrier Card.
+iWave&trade; makes multiple versions of the Intel PSG Arria 10&trade; SoC FPGA Development Platform Carrier Card.
 Please observe the images below to identify which version you have.
  
 ### iW-PRFAZ-02-R1.1
