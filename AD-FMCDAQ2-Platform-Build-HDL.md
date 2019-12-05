@@ -1,6 +1,6 @@
 # Introduction
 
-This section describes how to download the HDL design from the Critical Link github repository. The designs can be built by using *make* in a *shell* (**Nios II&trade; command shell** is preferred, as it is installed with the Quartus&reg; download, and has access to its environment). The following steps describe how to do this.  A specific example would be
+This section describes how to download the HDL design from the iWave github repository. The designs can be built by using *make* in a *shell* (**Nios II&trade; command shell** is preferred, as it is installed with the Quartus&reg; download, and has access to its environment). The following steps describe how to do this.  A specific example would be
 
 	$ make daq2.iwg24d
 	
@@ -10,7 +10,7 @@ This will build the **Platform Designer&trade;** (formerly called *QSys&trade;*)
   
 ### Follow these steps to...    
 -  [launch a shell](#1---launch-a-shell)  
--  [obtain a clone of the Critical Link HDL repository](#2---clone-the-critical-link-hdl-repository) 
+-  [obtain a clone of the iWave HDL repository](#2---clone-the-iwave-hdl-repository) 
 -  [execute the build](#3---execute-the-build)  
 
   
@@ -26,7 +26,7 @@ The shell will look something like this:
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/NiosIICmdSh.PNG" width="700" /> 
  
 
-### 2 - Clone the Critical Link HDL repository  
+### 2 - Clone the iWave HDL repository  
 - create and navigate to a selected directory where the project will be stored  
   
         $ cd <path to AD-FMCDAQ2 project location on your machine>
