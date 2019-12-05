@@ -1,4 +1,6 @@
 # Under construction
+## NOTE: Please observe which version of the iWave&trade; Carrier Card you have by clicking [here](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/iWave-DAQ2-Platforms).
+
 ## Introduction
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/DAQ2.png" width="800" />
