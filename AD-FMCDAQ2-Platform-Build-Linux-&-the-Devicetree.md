@@ -18,7 +18,7 @@
 
 4. Check out the Altera 4.9 iwg24d branch  
   
-        $ git checkout R4.9_IWG24D  
+        $ git checkout altera_iwg24d  
   
 5. Set the defconfig  
 
@@ -73,7 +73,7 @@ Call it _env.sh_ in _~/gcc-linaro/gcc-linaro-5.5.0-2017.10-x86_64_arm-linux-gnue
 
 4. Check out the Altera 4.9 iwg24d branch  
   
-        $ git checkout R4.9_IWG24D  
+        $ git checkout altera_iwg24d   
   
 5. Set the defconfig  
 
