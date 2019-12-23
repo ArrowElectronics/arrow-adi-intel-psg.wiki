@@ -83,6 +83,9 @@ The AD-FMCDAQ2-EBZ Evaluation Board contains the following.
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/FMCDAQ2_bd.png" width="600" hspace="40"/>
 
+<br><br>
+
+__[AD-FMCDAQ2-EBZ Clocking](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/daq2_clocking)__
 
 <br><br>
 
