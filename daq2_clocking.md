@@ -138,6 +138,8 @@ ___B___ = ___N2___ / ___4___ => ___B___ = ___24___ / ___4___ = ___6___
 
 On Linux the default clock configuration is supplied through the [[https://www.devicetree.org/|devicetree]].
 
+___More info to come___
+
 <!--
 The devicetree file that is used for the AD-FMCDAQ2-EBZ and contains the clock configuration is called [[linux.github>master?arch/arm/boot/dts/adi-daq2.dtsi|adi-daq2.dtsi]]. This file contains nodes for the [[linux.github>master?arch/arm/boot/dts/adi-daq2.dtsi#L8|AD9523-1]], the [[linux.github>master?arch/arm/boot/dts/adi-daq2.dtsi#L105|AD9144]] and the [[linux.github>master?arch/arm/boot/dts/adi-daq2.dtsi#L120|AD9680]]. Each node contains properties that describe the hardware setup and provide default configuration parameters. For information on how to edit devicetree please see [[:resources:eval:user-guides:ad-fmcomms2-ebz:software:linux:zynq_tips_tricks#customizing_the_device_tree_on_the_target|Tips & Tricks - Customizing the device tree on the target]].
 
