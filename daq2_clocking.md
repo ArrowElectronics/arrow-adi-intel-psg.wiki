@@ -93,46 +93,52 @@ On the AD-FMCDAQ2-EBZ platform the reference clock signal for the AD9523-1 PLL2 
 
 Other VCO frequencies are possible by replacing the XO with a suitable replacement producing a different frequency. Replacing the XO might require changing the VCO feedback divider settings to produce a valid VCO frequency. The VCO frequency must be in the range of 2940 MHz to 3100 MHz, otherwise the PLL2 will not lock.
 
-{{ :resources:eval:user-guides:ad-fmcdaq2-ebz:ad9523_pll2.png|}}
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/ad9523_pll2.png" width="400" />
 
 The reference frequency can optionally be divided by the R2 (1-32) reference divider or multiplied by 2 using the frequency doubler. The result of this is the phase-frequency-detector (PFD) input frequency. The maximum PFD input frequency is 259 MHz. If the reference frequency exceeds this value the reference divider must be used to bring it into a valid range.
 
-''fPFD'' = ''fReference'' / ''R2'' * ''frequency_doubler''
+___fPFD___ = ___fReference___ / ___R2___ * ___frequency_doubler___
 
 The VCO frequency is the PFD input frequency multiplied by the VCO feedback divider (N2).
 
-''fVCO'' = ''fPFD'' * ''N2''
+___fVCO___ = ___fPFD___ * ___N2___
 
 The feedback divider is the combination of two counters, the A and B counter. These are the settings that are programmed to the AD9523-1 configuration registers.
 
-''N2'' = ''4'' * ''B'' + ''A''
+___N2___ = ___4___ * ___B___ + ___A___
 
 Rearranging these formulas it is possible to compute the A and B counter settings from a known reference and a desired VCO frequency.
 
-''N2'' = ''fVCO'' / ''fPFD'' \\
-''A'' = ''N2'' % ''4'' \\
-''B'' = ''N2'' / ''4''
+___N2___ = ___fVCO___ / ___fPFD___
 
-==== Example: fXO = 122.88 MHz, fVCO = 2949.12 MHz ====
+___A___ = ___N2___ % ___4___
+
+___B___ = ___N2___ / ___4___
+
+### Example: fXO = 122.88 MHz, fVCO = 2949.12 MHz
 
 In this example the frequency doubler is bypassed and the reference divider is set to 1. That means the PFD input frequency is equal to the reference frequency.
 
-''N2'' = ''fVCO'' / ''fPFD'' => ''N2'' = ''2949.12'' / ''122.88'' = ''24'' \\
-''A'' = ''N2'' % ''4'' => ''A'' = ''24'' % ''4'' = ''0'' \\
-''B'' = ''N2'' / ''4'' => ''B'' = ''24'' / ''4'' = ''6''
+___N2___ = ___fVCO___ / ___fPFD___ => ___N2___ = ___2949.12___ / ___122.88___ = ___24___
 
-^ Configuration Parameter ^ Setting ^
+___A___ = ___N2___ % ___4___ => ___A___ = ___24___ % ___4___ = ___0___
+
+___B___ = ___N2___ / ___4___ => ___B___ = ___24___ / ___4___ = ___6___
+
+| Configuration Parameter | Setting |
+| --- | --- |
 | PLL2 reference divider (R2) | 1 |
 | PLL2 reference frequency doubler | Disabled |
 | PLL2 feedback A divider | 0 |
 | PLL2 feedback B divider | 6 |
 
-===== Modifying the Clock Configuration =====
+### Modifying the Clock Configuration
 
-==== Linux ====
+#### Linux
 
 On Linux the default clock configuration is supplied through the [[https://www.devicetree.org/|devicetree]].
 
+<!--
 The devicetree file that is used for the AD-FMCDAQ2-EBZ and contains the clock configuration is called [[linux.github>master?arch/arm/boot/dts/adi-daq2.dtsi|adi-daq2.dtsi]]. This file contains nodes for the [[linux.github>master?arch/arm/boot/dts/adi-daq2.dtsi#L8|AD9523-1]], the [[linux.github>master?arch/arm/boot/dts/adi-daq2.dtsi#L105|AD9144]] and the [[linux.github>master?arch/arm/boot/dts/adi-daq2.dtsi#L120|AD9680]]. Each node contains properties that describe the hardware setup and provide default configuration parameters. For information on how to edit devicetree please see [[:resources:eval:user-guides:ad-fmcomms2-ebz:software:linux:zynq_tips_tricks#customizing_the_device_tree_on_the_target|Tips & Tricks - Customizing the device tree on the target]].
 
 To change the clocking configuration the properties of the AD9523-1 node can be modified. The following lists the most important properties for the AD-FMCDAQ2-EBZ and their corresponding hardware setting. The function of each of these settings and how to choose their value has been discussed above. For more information refer to the [[:resources:tools-software:linux-drivers:iio-pll:ad9523|AD9523-1 driver documenation]].
@@ -164,4 +170,5 @@ For changing the clocking configuration only two of the properties need to be ch
 	};
 </code>
 
+-->
 Based on the data output and input rates the converter drivers will automatically calculate the JESD204 lane rate and propagate the configuration to the JESD204 receiver and transmitter drivers. These drivers will update the high-speed transceiver configuration accordingly. This means no additional manual configuration is necessary to setup the JESD204 link.
