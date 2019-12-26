@@ -1,5 +1,3 @@
-## Under Construction
-
 # AD-FMCDAQ2-EBZ Clocking
 
 ## Overview
