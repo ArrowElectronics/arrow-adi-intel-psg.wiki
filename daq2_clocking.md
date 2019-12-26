@@ -141,36 +141,39 @@ On Linux the default clock configuration is supplied through the [[https://www.d
 ___More info to come___
 
 
-The devicetree file that is used for the AD-FMCDAQ2-EBZ and contains the clock configuration is called [adi-daq2.dtsi](https://github.com/ArrowElectronics/linux/tree/master/arch/arm/boot/dts/adi-daq2.dtsi). This file contains nodes for the [AD9523-1](https://github.com/ArrowElectronics/linux/tree/master/arch/arm/boot/dts/adi-daq2.dtsi#L8), the [[linux.github>master?arch/arm/boot/dts/adi-daq2.dtsi#L105|AD9144]] and the [[linux.github>master?arch/arm/boot/dts/adi-daq2.dtsi#L120|AD9680]]. Each node contains properties that describe the hardware setup and provide default configuration parameters. For information on how to edit devicetree please see [[:resources:eval:user-guides:ad-fmcomms2-ebz:software:linux:zynq_tips_tricks#customizing_the_device_tree_on_the_target|Tips & Tricks - Customizing the device tree on the target]].
+The devicetree file that is used for the AD-FMCDAQ2-EBZ and contains the clock configuration is called [adi-daq2.dtsi](https://github.com/ArrowElectronics/linux/tree/master/arch/arm/boot/dts/adi-daq2.dtsi). This file contains nodes for the [AD9523-1](https://github.com/ArrowElectronics/linux/tree/master/arch/arm/boot/dts/adi-daq2.dtsi#L8), the [AD9144](https://github.com/ArrowElectronics/linux/tree/master/arch/arm/boot/dts/adi-daq2.dtsi#L105) and the [AD9680](https://github.com/ArrowElectronics/linux/tree/master/arch/arm/boot/dts/adi-daq2.dtsi#L120). Each node contains properties that describe the hardware setup and provide default configuration parameters. 
 
-To change the clocking configuration the properties of the AD9523-1 node can be modified. The following lists the most important properties for the AD-FMCDAQ2-EBZ and their corresponding hardware setting. The function of each of these settings and how to choose their value has been discussed above. For more information refer to the [[:resources:tools-software:linux-drivers:iio-pll:ad9523|AD9523-1 driver documenation]].
+To change the clocking configuration, the properties of the AD9523-1 node can be modified. The following lists the most important properties for the AD-FMCDAQ2-EBZ and their corresponding hardware setting. The function of each of these settings and how to choose their value has been discussed above. For more information refer to the [[:resources:tools-software:linux-drivers:iio-pll:ad9523|AD9523-1 driver documenation]].
 
-^ Hardware configuration ^ Property name ^
-| Frequency of the external VCXO | ''adi,vcxo-freq'' |
-| PLL2 reference divider (R2) | ''adi,pll2-r2-div'' |
-| PLL2 feedback divider A counter | ''adi,pll2-ndiv-a-cnt'' |
-| PLL2 feedback divider B counter | ''adi,pll2-ndiv-b-cnt'' |
-| PLL2 VCO output divider (M1) | ''adi,pll2-vco-diff-m1'' |
+| Hardware configuration | Property name |
+| --- | --- |
+| Frequency of the external VCXO | ___adi,vcxo-freq___ |
+| PLL2 reference divider (R2) | ___adi,pll2-r2-div___ |
+| PLL2 feedback divider A counter | ___adi,pll2-ndiv-a-cnt___ |
+| PLL2 feedback divider B counter | ___adi,pll2-ndiv-b-cnt___ |
+| PLL2 VCO output divider (M1) | ___adi,pll2-vco-diff-m1___ |
 
-Each clock output of the AD9523-1 has its own subnode in the devicetree. This subnode is used to select the configuration of the clock output. A clock output node is identified by its ''reg'' property which corresponds to the clock output channel number. E.g. the on the AD-FMCDAQ2-EBZ the ADC converter clock is sourced from output 13, so the node for the ADC converter clock has its ''reg'' property set to 13. For a list of all used clock outputs and their function see above.
+Each clock output of the AD9523-1 has its own subnode in the devicetree. This subnode is used to select the configuration of the clock output. A clock output node is identified by its ___reg___ property which corresponds to the clock output channel number. Ex: On the AD-FMCDAQ2-EBZ, the ADC converter clock is sourced from output 13, so the node for the ADC converter clock has its ___reg___ property set to 13. For a list of all used clock outputs and their function see above.
 
 For changing the clocking configuration only two of the properties need to be changed, all other properties should remain at their default value.
 
-^ Hardware configuration ^ Property name ^
-| Output divider | ''adi,channel-divider'' |
-| Output phase | ''adi,divider-phase'' |
+| Hardware configuration | Property name |
+| --- | --- |
+| Output divider | ___adi,channel-divider___ |
+| Output phase | ___adi,divider-phase___ |
 
-**Example: Change the DAC converter clock divider to 4**
-<code>
-	ad9523_0_c1:channel@1 {
-		reg = <1>;
-		adi,extended-name = "DAC_CLK";
-		adi,driver-mode = <3>;
-		adi,divider-phase = <1>;
-		adi,channel-divider = <4>;
-//		adi,output-dis;
-	};
-</code>
+__Example: Change the DAC converter clock divider to 4__
+
+
+    ad9523_0_c1:channel@1 { 
+        reg = <1>; 
+        adi,extended-name = "DAC_CLK";
+        adi,driver-mode = <3>;
+        adi,divider-phase = <1>;
+        adi,channel-divider = <4>;
+    //  adi,output-dis;
+    };
+
 
 
 Based on the data output and input rates the converter drivers will automatically calculate the JESD204 lane rate and propagate the configuration to the JESD204 receiver and transmitter drivers. These drivers will update the high-speed transceiver configuration accordingly. This means no additional manual configuration is necessary to setup the JESD204 link.
