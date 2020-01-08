@@ -39,13 +39,13 @@ The shell will look something like this:
   ___Note:___ Cloning the HDL project on a Windows PC requires a "git" command. If the NIOS II Command Shell does not recognize the "git" command, add "C:\Program Files\Git\cmd" to the PATH environment variable.
  
  
-        $ git clone https://github.com/dvincelette/hdl.git 
+        $ git clone https://github.com/ArrowElectronics/arrow-adi-intel/hdl.git 
 
   
 - then do the following to update the files in the working tree...  
 
         $ cd hdl  
-        $ git checkout cl_dev 
+        $ git checkout R18.0_CL
 
 
 
