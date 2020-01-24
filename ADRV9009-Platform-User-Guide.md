@@ -1,4 +1,3 @@
-## In Debug Stage. Only 100 MHz BW Operational
 ## Introduction
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/assembled_adrv9009_kit.png" />
