@@ -16,7 +16,7 @@
   
         $ cd linux  
 
-4. Check out the Altera 4.9 iwg24d branch  
+4. Check out the Altera iwg24d branch  
   
         $ git checkout altera_iwg24d  
   
@@ -71,7 +71,7 @@ Call it _env.sh_ in _~/gcc-linaro/gcc-linaro-5.5.0-2017.10-x86_64_arm-linux-gnue
   
         $ cd linux  
 
-4. Check out the Altera 4.9 iwg24d branch  
+4. Check out the Altera iwg24d branch  
   
         $ git checkout altera_iwg24d   
   
