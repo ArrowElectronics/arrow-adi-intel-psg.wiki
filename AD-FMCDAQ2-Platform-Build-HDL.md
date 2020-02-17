@@ -62,7 +62,7 @@ The shell will look something like this:
 
         $ make daq2.iwg24d  
   
-The build can take a significant period of time to complete. Open and regularly refresh the daq2_iwg24d_quartus.txt file in a text editor to monitor progress. This is located in the hdl/projects/daq2/iwg24d subdirectory.
+The build can take a significant period of time to complete. Open and regularly refresh the daq2_iwg24d_quartus.log file in a text editor to monitor progress. This is located in the hdl/projects/daq2/iwg24d subdirectory.
 
   
 <br>  
