@@ -7,7 +7,10 @@ Intel Arria 10 SoC SOM; SOM p/n: iW-G24M-CU2F-4E002G-S000G-BEC, Fansink, Etherne
 
 ### Assemble the Hardware
 
+<!--
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/kit_assembled-daq2.png" width="800" hspace="40"/>
+-->
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/kit_assembled-daq2_2.png" width="800" hspace="40"/>
 
 <br><br>
 <p>&nbsp;&nbsp;&nbsp; &#x25CF;  &nbsp;Plug the <b>AD-FMCDAQ2&trade; board</b> <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_1.png" valign="middle">  into the FMC  connector on the iWave carrier card.</p>
