@@ -13,7 +13,7 @@ We will be referring to these Development Kits as **_Legacy 1.1_** and **_Legacy
 ### Low Cost Carrier Card
 The current release of the iWave&trade; _Low Cost_ Carrier Card is Rev-2.0. It is identified by the silkscreen and the label sticker as shown below.
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/iWaveLowCost_CC.png" width="800" />
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/iWaveCustom_Lbl.jpg" width="800" />
 
 
 
