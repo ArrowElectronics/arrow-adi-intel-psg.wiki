@@ -47,7 +47,7 @@ The major components of the iWave Development Kit are identified by numbers:
 
 The SOM is equipped with 32-bit DDR4 memory support for HPS with optional ECC and 64-bit DDR4 support for FPGA. The Arria 10 development kit carrier board supports required set of features like FMC (HPC) connector & PCIex4 connectors to validate Arria 10 SoC/FPGA high speed transceivers and other On-Board connectors to validate Arria10 SoC HPS interfaces.
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/iwave_som_n.png" width="400" hspace="40"/>
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/iwave_som_CC_n.png" width="400" hspace="40"/>
 
 
 - ![1](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_1.png) [Intel Arria10 SoC/FPGA](https://www.intel.com/content/www/us/en/products/programmable/soc/arria-10.html)
