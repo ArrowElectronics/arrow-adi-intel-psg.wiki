@@ -2,7 +2,7 @@
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/daq2_dk_CC_n.png" width="700" hspace="40"/>
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/daq2_dk_bd_n.png" width="900" hspace="40"/>
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/daq2_dk_bd_CC_n.png" width="900" hspace="40"/>
 
 The AD-FMCDAQ2&trade; Platform uses 3 boards to implement a JESD204B interface between the IntelPSG Arria-10's&trade; HPS and the AD9144&trade; DAC and the AD9680&trade; ADC.
 
@@ -20,11 +20,11 @@ The AD-FMCDAQ2&trade; Platform uses 3 boards to implement a JESD204B interface b
 
 ## [Arria10 SoC/FPGA FMC Development Platform](https://www.arrow.com/en/products/iw-g24d-cu2f-4e002g-s008g-lcc/iwave-systems-technologies-pvt-ltd)
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/iWave Carrier Board_n.png" width="800" hspace="40"/>
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/iWave Carrier Board_CC_n.png" width="800" hspace="40"/>
 
 <br><br>
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/iWave-RainboW-G24D_bd.png" width="800" hspace="40"/>
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/iWave-RainboW-G24D_CC_bd.png" width="800" hspace="40"/>
 
 
 The iW-RainboW-G24D Arria 10SoC/FPGA Development Kit comprises of 2 boards, an [Arria 10 SoC/FPGA SOM](#iw-rainbow-g24m-Arria-10-som) and a custom carrier card. The SOM plugs into the carrier board via 2 240-pin connectors.
