@@ -1,4 +1,3 @@
-# ___UNDER CONSTRUCTION___
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/daq2_platform_CC.png" width="900" />
 
