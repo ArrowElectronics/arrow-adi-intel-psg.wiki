@@ -1,6 +1,6 @@
 # ___UNDER CONSTRUCTION___
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/daq2_dk_n.png" width="700" hspace="40"/>
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/daq2_dk_CC_n.png" width="700" hspace="40"/>
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/daq2_dk_bd_n.png" width="900" hspace="40"/>
 
