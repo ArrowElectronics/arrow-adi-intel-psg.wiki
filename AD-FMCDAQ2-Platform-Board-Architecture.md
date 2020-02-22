@@ -28,7 +28,7 @@ The AD-FMCDAQ2&trade; Platform uses 3 boards to implement a JESD204B interface b
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/iWave-RainboW-G24D_CC_bd.png" width="800" hspace="40"/>
 
 
-The iW-RainboW-G24D Arria 10SoC/FPGA Development Kit comprises of 2 boards, an [Arria 10 SoC/FPGA SOM](#iw-rainbow-g24m-Arria-10-som) and a custom carrier card. The SOM plugs into the carrier board via 2 240-pin connectors.
+The iW-RainboW-G24D Arria 10SoC/FPGA Development Kit comprises of 2 boards, an [Arria 10 SoC/FPGA SOM](#iw-rainbow-g24m-Arria-10-som) and a custom carrier card. The SoM plugs into the carrier board via two 240-pin connectors.
 
 The major components of the iWave Development Kit are identified by numbers:
 
@@ -59,17 +59,29 @@ The SOM is equipped with 32-bit DDR4 memory support for HPS with optional ECC an
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/iwave_som_CC_n.png" width="400" hspace="40"/>
 
+<ul>
+  <li><img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_1.png" valign="middle" /> 
+ <a href="https://www.intel.com/content/www/us/en/products/programmable/soc/arria-10.html">Intel Arria10 SoC/FPGA</a>
+</li><ul>
+    <li>Compatible Arria10 SoC Family - SX270, SX320, SX480, SX570, SX660 with up to 660K Logic Elements, 24 High-Speed Transceivers and integrated Dual-Core ARM Cortex A9 @ up to 1.5GHz/Core Hard Processor System (HPS).</li>
+    <li>Compatible Arria10 FPGA Family - GX270, GX320, GX480, GX570, GX660, GX900, GX1150 with up to 1150K Logic Elements and 24 High-Speed transceivers</li></ul>  
+  
+    
+<li><img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_2.png" valign="middle" /> DDR4 RAM (64-bit) for FPGA (Optional)</li>  
 
-- ![1](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_1.png) [Intel Arria10 SoC/FPGA](https://www.intel.com/content/www/us/en/products/programmable/soc/arria-10.html)
-    - Compatible Arria10 SoC Family - SX270, SX320, SX480, SX570, SX660 with up to 660K Logic Elements, 24 High Speed Transceivers and integrated Dual Core ARM Cortex A9 @ up to 1.5GHz/Core Hard Processor System (HPS).
-    - Compatible Arria10 FPGA Family - GX270, GX320, GX480, GX570, GX660, GX900, GX1150 with up to 1150K Logic Elements and 24 High Speed transceivers
+<li><img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_3.png" valign="middle" />  1GB DDR4 SDRAM (32-bit) for HPS (Expandable)</li>  
 
-- ![2](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_2.png) DDR4 RAM (64-bit) for FPGA (Optional)
-- ![3](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_3.png) 1GB DDR4 SDRAM (32-bit) for HPS (Expandable)
-- ![4](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_4.png) DDR4 SDRAM (8-bit) with ECC  for HPS (Expandable)
-- ![5](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_5.png) MicroSD Connector for HPS booting
-- ![6](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_6.png) NAND Flash (on back side) for HPS booting (Optional)
-- Configuration Flash for FPGA (Optional)
+<li><img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_4.png" valign="middle" /> 
+ DDR4 SDRAM (8-bit) with ECC  for HPS (Expandable)</li>  
+
+<li><img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_5.png" valign="middle" /> 
+ MicroSD Connector for HPS booting </li>  
+
+<li><img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_5.png" valign="middle" /> 
+ NAND Flash (on back side) for HPS booting (Optional) </li>  
+
+<li> Configuration Flash for FPGA (Optional) </li></ul>  
+
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/iwave_som_bd.png" width="600" hspace="40"/>
 
