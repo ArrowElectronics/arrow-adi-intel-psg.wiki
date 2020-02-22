@@ -32,15 +32,24 @@ The iW-RainboW-G24D Arria 10SoC/FPGA Development Kit comprises of 2 boards, an [
 
 The major components of the iWave Development Kit are identified by numbers:
 
-- ![1](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_1.png) [iW-RainboW-G24M Arria 10 SOM](#iw-rainbow-g24m-arria-10-som)
-- ![2](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_2.png) PCIe x4 Connector
-- ![3](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_3.png) Gigabit Ethernet RJ45 (for HPS)
-- ![4](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_4.png)USB Blaster II Connector
-- ![5](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_5.png)DEBUG UART Connector
-- ![6](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_6.png)12VDC Power Input Jack
-- ![7](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_7.png)DEBUG Header
-- ![8](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_8.png) FMC (HPC) Connector
-- ![9](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_9.png) Up to 43 LVDS I/Os
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_1.png" valign="middle" />  [iW-RainboW-G24M Arria 10 SOM](#iw-rainbow-g24m-arria-10-som)  
+
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_2.png" valign="middle" />  PCIe x4 Connector  
+
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_3.png" valign="middle" />  Gigabit Ethernet RJ45 (for HPS)  
+
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_4.png" valign="middle" />  USB Blaster II Connector  
+
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_5.png" valign="middle" />  DEBUG UART Connector  
+
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_6.png" valign="middle" />  12VDC Power Input Jack  
+
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_7.png" valign="middle" />  DEBUG Header  
+
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_8.png" valign="middle" />  FMC (HPC) Connector  
+
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_9.png" valign="middle" />  Up to 43 LVDS I/Os  
+
 
 <br><br>
 
