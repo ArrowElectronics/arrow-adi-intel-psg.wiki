@@ -61,7 +61,7 @@ The SOM is equipped with 32-bit DDR4 memory support for HPS with optional ECC an
 
 
 - ![1](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_1.png) [Intel Arria10 SoC/FPGA](https://www.intel.com/content/www/us/en/products/programmable/soc/arria-10.html)
-    - Compatible Arria10 SoC Family - SX270, SX320, SX480, SX570, SX660 with up to 660K Logic Elements, 24 High Speed Transceivers and integrated Dual Core ARM Cortex A9 @ up to 1.5 Hz/Core Hard Processor System (HPS).
+    - Compatible Arria10 SoC Family - SX270, SX320, SX480, SX570, SX660 with up to 660K Logic Elements, 24 High Speed Transceivers and integrated Dual Core ARM Cortex A9 @ up to 1.5GHz/Core Hard Processor System (HPS).
     - Compatible Arria10 FPGA Family - GX270, GX320, GX480, GX570, GX660, GX900, GX1150 with up to 1150K Logic Elements and 24 High Speed transceivers
 
 - ![2](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_2.png) DDR4 RAM (64-bit) for FPGA (Optional)
