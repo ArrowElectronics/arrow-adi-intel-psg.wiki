@@ -4,7 +4,7 @@
 
 ### Introduction
 
-The MitySOM-A10S&reg; SoC FPGA module has dual core Cortex-A9&reg; processors that delivers 5000 DMIPS of performance.
+TheiW-RainboW-G24M&reg; Arria 10 SOM. SoC FPGA module has dual core Cortex-A9&reg; processors that delivers 5000 DMIPS of performance.
 The ADRV9371&reg; reference platform runs embedded linux on this platform. Linux provides a rich set of infrastructure for networking, file access and system management. In addition it is a widely supported platform and grants the developer access to a library of system services and existing applications.
 
 _User space_ applications typically do not directly access hardware. This is done via system calls to drivers running in _kernel space_. The _Industrial Input/Output_ (_IIO_) framework is used to support access to ADC and DAC devices from within a linux user space application. Analog Devices Inc. has created _IIO_ device drivers to support many of their devices including the AD9371&reg;. 
