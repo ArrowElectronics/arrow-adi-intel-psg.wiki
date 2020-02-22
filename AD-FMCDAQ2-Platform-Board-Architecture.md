@@ -9,11 +9,13 @@ The AD-FMCDAQ2&trade; Platform uses 3 boards to implement a JESD204B interface b
 
 # Table of Contents
 
-![1](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_1.png)  [Arria10 SoC/FPGA FMC+ Development Platform](#arria10-soc/fpga-fmc+-development-platform)
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_1.png" valign="middle" />  [Arria10 SoC/FPGA FMC+ Development Platform](#arria10-soc/fpga-fmc+-development-platform)  
+  
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_2.png" valign="middle" />  [iWave iW-RainboW-G24M&trade; SOM Board](#iw-rainbow-g24m-arria-10-som)  
+  
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_3.png" valign="middle" />  [Analog Devices AD-FMCDAQ2-EBZ&trade; Evaluation Board](#analog-devices-ad-fmcdaq2-ebz-evaluation-board)  
 
-![2](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_2.png)  [iWave iW-RainboW-G24M&trade; SOM Board](#iw-rainbow-g24m-arria-10-som)
-
-![3](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_3.png)  [Analog Devices AD-FMCDAQ2-EBZ&trade; Evaluation Board](#analog-devices-ad-fmcdaq2-ebz-evaluation-board)
+  
 
 <br><br>
 
