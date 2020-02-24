@@ -26,7 +26,7 @@ As a prerequisite the [hdl must be built](https://github.com/ArrowElectronics/ar
 
 5. Specify the rbf file  
 
-        uboot will read the FPFA image Raw Binary File (RBF) from the FAT partition of the SD card. Enter the filename 
+        uboot will read the FPGA image Raw Binary File (RBF) from the FAT partition of the SD card. Enter the filename 
         exactly as shown in the image below - socfpga.rbf. 
         Select "Generate" to create the uboot project. Select "Exit" to close bsp-editor.
 
