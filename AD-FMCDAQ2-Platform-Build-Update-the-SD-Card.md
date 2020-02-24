@@ -11,7 +11,7 @@ In the previous sections methods are described to build the FPGA image, the Linu
 
  Note: This must be done on a Linux host.
 
- Exercise caution: dd targeted at an incorrect drive letter can brick your computer.
+ __Exercise caution: dd targeted at an incorrect drive letter can brick your computer.__
 
 1. Determine the device associated with the SD card on the host. Run the command below before and after inserting the SD card. The new drive letter will show up as _/dev/sdx/_ where 'x' represents the actual letter (a,b,c,d etc)  
   
