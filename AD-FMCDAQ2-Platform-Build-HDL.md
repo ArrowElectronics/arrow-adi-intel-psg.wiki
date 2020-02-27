@@ -55,6 +55,11 @@ The shell will look something like this:
   
         $ git checkout R18.0_IW_LC_2.0
  
+- or do the following to update the files in the working tree for the Custom 2.0 carrier ...  
+
+  
+        $ git checkout R18.0_IW_CC_2.0
+ 
 
 
 
