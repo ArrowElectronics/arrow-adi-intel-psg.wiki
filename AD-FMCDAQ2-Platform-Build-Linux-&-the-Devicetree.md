@@ -1,3 +1,5 @@
+## NOTE: Please observe which version of the iWave&trade; Carrier Card you have by clicking [here](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/iWave-DAQ2-Platforms).
+
 # Table of Contents
 
 1. [Build with provided Virtual Machine](#build-with-provided-virtual-machine)
