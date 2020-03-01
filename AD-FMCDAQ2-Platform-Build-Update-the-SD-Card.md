@@ -85,11 +85,12 @@ Note: This must be done on a Linux host.
 
 3. Open a second File browser. Navigate to the devicetree image folder located at &lt;linux-repo-directory&gt;/linux/arch/arm/boot/dts
 
-4. Rename the file **socfpga_arria10_iwg24d_daq2.dtb** to **socfpga_arria10_socdk_sdmmc.dtb**
+4. Rename the file **socfpga_arria10_iwg24d_daq2.dtb** to **socfpga_arria10_socdk_sdmmc.dtb** for the Legacy 1.1 or 2.0 carrier
+or rename the file **socfpga_arria10_iwg24d_daq2_cc.dtb** to **socfpga_arria10_socdk_sdmmc.dtb** for the Custom 2.0 carrier
 
-4. Drop and drag the socfpga_arria10_socdk_sdmmc.dtb file to the FAT partition of the SD card.
+5. Drop and drag the socfpga_arria10_socdk_sdmmc.dtb file to the FAT partition of the SD card.
 
-5. Eject the mounted drive before removing the SD card media.
+6. Eject the mounted drive before removing the SD card media.
 
 <br><br>
 
