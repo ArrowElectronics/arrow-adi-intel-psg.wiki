@@ -91,7 +91,13 @@ Call it _env.sh_ in _~/gcc-linaro/gcc-linaro-5.5.0-2017.10-x86_64_arm-linux-gnue
   
 7. Build the device tree blob  
 
+  - do the following to update the files in the working tree for the Legacy 1.1 or 2.0 carrier ... 
+
         $ make socfpga_arria10_iwg24d_daq2.dtb 
+
+  - or do the following to update the files in the working tree for the Custom 2.0 carrier ...  
+
+        $ make socfpga_arria10_iwg24d_daq2_cc.dtb 
   
 <br><br>
 
