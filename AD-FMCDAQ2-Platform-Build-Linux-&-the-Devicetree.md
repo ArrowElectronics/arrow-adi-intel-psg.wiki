@@ -30,7 +30,7 @@
   
 7. Build the device tree blob
 
-   - do the following to update the files in the working tree for the Legacy 1.1 or 2.0 carrier ... 
+ - do the following to update the files in the working tree for the Legacy 1.1 or 2.0 carrier ... 
 
         $ make socfpga_arria10_iwg24d_daq2.dtb 
 
