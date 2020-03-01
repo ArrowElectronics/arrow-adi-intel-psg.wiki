@@ -36,7 +36,7 @@
 
         $ make socfpga_arria10_iwg24d_daq2.dtb 
 
-        or do the following to update the files in the working tree for the Custom 2.0 carrier ...  
+        * or do the following to update the files in the working tree for the Custom 2.0 carrier ...  
 
         $ make socfpga_arria10_iwg24d_daq2_cc.dtb 
 
