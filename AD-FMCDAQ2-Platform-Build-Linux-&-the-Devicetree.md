@@ -32,7 +32,7 @@
 
         $ git checkout R18.0_IW_LC_2.0
 
-        do the following to update the files in the working tree for the Legacy 1.1 or 2.0 carrier ... 
+        * do the following to update the files in the working tree for the Legacy 1.1 or 2.0 carrier ... 
 
         $ make socfpga_arria10_iwg24d_daq2.dtb 
 
