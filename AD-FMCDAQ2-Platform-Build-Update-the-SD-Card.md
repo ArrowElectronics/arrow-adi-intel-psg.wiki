@@ -25,11 +25,11 @@ In the previous sections methods are described to build the FPGA image, the Linu
   
         $ $ sudo dd if=uboot_w_dtb-mkpimage.bin of=/dev/sdx3 bs=64k seek=0  
 
-5. Use _sync_ utility to flush the changes to the SD card.  
+4. Use _sync_ utility to flush the changes to the SD card.  
   
         $ sudo sync  
 
-6. Eject the mounted drive before removing the SD card media. 
+5. Eject the mounted drive before removing the SD card media. 
 
 ## Copy the FPGA image to the SD card
 
@@ -85,8 +85,11 @@ Note: This must be done on a Linux host.
 
 3. Open a second File browser. Navigate to the devicetree image folder located at &lt;linux-repo-directory&gt;/linux/arch/arm/boot/dts
 
-4. Rename the file **socfpga_arria10_iwg24d_daq2.dtb** to **socfpga_arria10_socdk_sdmmc.dtb** for the Legacy 1.1 or 2.0 carrier
-or rename the file **socfpga_arria10_iwg24d_daq2_cc.dtb** to **socfpga_arria10_socdk_sdmmc.dtb** for the Custom 2.0 carrier
+4. Rename the dtb file 
+
+- rename **socfpga_arria10_iwg24d_daq2.dtb** to **socfpga_arria10_socdk_sdmmc.dtb** for the Legacy 1.1 or 2.0 carrier
+
+- or rename **socfpga_arria10_iwg24d_daq2_cc.dtb** to **socfpga_arria10_socdk_sdmmc.dtb** for the Custom 2.0 carrier
 
 5. Drop and drag the socfpga_arria10_socdk_sdmmc.dtb file to the FAT partition of the SD card.
 
