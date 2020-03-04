@@ -20,7 +20,7 @@ This can be done with a Linux or Windows host. Both sets of instructions are lis
       **Legacy 2.0 carrier card** 
 [iwg24d_daq2_lc_20_20191205r1.img.tar.gz](https://s3.amazonaws.com/arrow_sjk/iwg24d_daq2_lc_20_20191205r1.img.tar.gz)
 
-      **Custom 2.0 carrier card (coming soon)** 
+      **Custom 2.0 carrier card** 
 [iwg24d_daq2_cc_20_20200304r1.img.tar.gz](https://s3.amazonaws.com/arrow_sjk/iwg24d_daq2_cc_20_20200304r1.img.tar.gz)
 
 2. Extract the SD card image from the binaries archive. 
@@ -58,7 +58,7 @@ This can be done with a Linux or Windows host. Both sets of instructions are lis
       **Legacy 2.0 carrier card** 
 [iwg24d_daq2_lc_20_20191205r1.img.tar.gz](https://s3.amazonaws.com/arrow_sjk/iwg24d_daq2_lc_20_20191205r1.img.tar.gz)
 
-      **Custom 2.0 carrier card (coming soon)** 
+      **Custom 2.0 carrier card** 
 [iwg24d_daq2_cc_20_20200304r1.img.tar.gz](https://s3.amazonaws.com/arrow_sjk/iwg24d_daq2_cc_20_20200304r1.img.tar.gz)
 
 2. Extract the SD card image from the binaries archive. 
