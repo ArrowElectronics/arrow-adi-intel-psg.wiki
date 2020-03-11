@@ -28,7 +28,7 @@ The AD-FMCDAQ2&trade; Platform uses 3 boards to implement a JESD204B interface b
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/iWave-RainboW-G24D_CC_bd.png" width="800" hspace="40"/>
 
 
-The iW-RainboW-G24D Arria 10SoC/FPGA Development Kit comprises of 2 boards, an [Arria 10 SoC/FPGA SOM](#iw-rainbow-g24m-Arria-10-som) and a custom carrier card. The SoM plugs into the carrier board via two 240-pin connectors.
+The iW-RainboW-G24D Arria 10SoC/FPGA Development Kit (Part #: iW-G24D-CU2F-4E002G-S008G-LCM) comprises of 2 boards, an [Arria 10 SoC/FPGA SOM](#iw-rainbow-g24m-Arria-10-som) and a custom carrier card. The SoM plugs into the carrier board via two 240-pin connectors.
 
 The major components of the iWave Development Kit are identified by numbers:
 
