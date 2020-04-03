@@ -1,6 +1,10 @@
 # Arrow High-Speed Converter Platforms featuring technology from Analog Devices & Intel PSG
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/wiki_intro_9371.png" width="800" />
+<p>
+<a href="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/wiki_intro_9371.png" >
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/wiki_intro_9371.png" width="800" >
+</a>
+</p>
 
 # Table of Contents
 1. [Introduction](#introduction)
