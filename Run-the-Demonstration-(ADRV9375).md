@@ -150,5 +150,10 @@ ___Important: DO NOT just click 'X' on the DHCP server command window to close i
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/terminal_terminate_x.png" width="500"  hspace="40"/>
 
+<br><br>
 
-[**Return to Quick Start Guide Table of Contents**](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9375-Platform-Quick-Start-Guide)
+[**Prev- Return to Quick Start Guide Table of Contents**](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9375-Platform-Quick-Start-Guide)
+
+__[Next- ADRV9375 Platform User Guide](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9375-Platform-User-Guide)__
+
+__[Next- Arrow High-Speed Converter Platforms Home](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki#platforms)__
