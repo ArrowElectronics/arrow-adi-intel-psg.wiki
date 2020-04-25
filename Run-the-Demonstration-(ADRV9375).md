@@ -155,7 +155,7 @@ ___Important: DO NOT just click 'X' on the DHCP server command window to close i
 __[Prev- Install Required Software](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/Install-Required-Software-(ADRV9375))__
 
 __Next Steps -__\
-   &nbsp; &nbsp; &nbsp; __[Explore ADRV9375 Platform Architecture](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9375-Platform-Architecture)__\
+   &nbsp; &nbsp; &nbsp; __[Explore the ADRV9375 Platform Architecture](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9375-Platform-Architecture)__\
    &nbsp; &nbsp; &nbsp; __[Build the ADRV9375 Example Design](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9375-Platform-Build-the-Example-Design)__
 
 
