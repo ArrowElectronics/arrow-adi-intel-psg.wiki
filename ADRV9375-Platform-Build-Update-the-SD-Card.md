@@ -19,7 +19,7 @@ In the previous sections methods are described to build the FPGA image, the Linu
 
 2. Navigate to the uboot image folder
 
-        $ cd <hdl-repo-directory>/hdl/projects/adrv9375x/mitysom_a10s/software/uboot_bsp
+        $ cd <hdl-repo-directory>/hdl/projects/adrv9371x/mitysom_a10s/software/uboot_bsp
  
 3. Use _dd_ utility to write the uboot image to the SD card binary partition. Use _soceds1_ as the password when prompted.  
   
