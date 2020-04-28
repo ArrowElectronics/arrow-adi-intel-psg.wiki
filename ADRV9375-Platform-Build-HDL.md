@@ -2,7 +2,7 @@
 
 This section describes how to download the HDL design from the Critical Link github repository. The designs can be built by using *make* in a *shell* (**Nios II&reg; command shell** is preferred, as it is installed with the Quartus&reg; download, and has access to its environment). The following steps describe how to do this.  A specific example would be
 
-	$ make adrv9371.mitySOM_a10s
+	$ make adrv9375.mitySOM_a10s
 	
 This will build the **Platform Designer&reg;** (formerly called *QSys&reg;*) and **Quartus&reg;** projects, and then generate and compile them. This approach guarantees quality of results for anyone initially working with these designs.
 
@@ -45,7 +45,7 @@ The shell will look something like this:
 - then do the following to update the files in the working tree...  
 
         $ cd hdl  
-        $ git checkout cl_dev 
+        $ git checkout R18.0_CL
 
 
 
