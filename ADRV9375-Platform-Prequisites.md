@@ -14,6 +14,8 @@ An installation of ___Quartus Prime Standard&trade;___ is required to build the 
 ## Virtual Machine
 A Virtual Machine (_VM_) running a Linux OS, is required when building the kernel, device tree and uboot for the target board. The VM needs to run inside of a player like _VMware_&reg;.
 
+## ___CAUTION : Do not make any symbolic links in the VM to the project on Windows file system.___
+
 ### Getting a VM
 1. Download a [VMware Workstation Player&reg;](https://www.vmware.com/products/workstation-player/workstation-player-evaluation.html) and install it.
 2. Download the Arrow [Ubuntu-64bit](https://s3.amazonaws.com/arrow_sjk/Ubuntu+64-bit.7z) VM and unzip it.
