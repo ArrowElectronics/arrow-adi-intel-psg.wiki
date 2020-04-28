@@ -38,7 +38,7 @@ As a prerequisite the [hdl must be built](https://github.com/ArrowElectronics/ar
 
 6. Build uboot
 
-        $ cd <hdl repository>/hdl/project/adrv9009x/mitysom_a10s/software/uboot_bsp
+        $ cd <folder where bsp-editor invoked from>/software/uboot_bsp
         $ make  
   
 7. uboot_w_dtb-mkpimage.bin is located in the uboot_bsp directory 
