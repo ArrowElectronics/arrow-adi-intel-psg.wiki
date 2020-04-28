@@ -37,6 +37,8 @@ In the previous sections methods are described to build the FPGA image, the Linu
 
 ### Convert the FPGA image file to the Raw Binary Format (RBF)
 
+#### Note, this is to be done on Windows or Linux, but NOT on VM.
+
 1. Open a Nios II Embedded Command Shell
 
 2. Navigate to the FPGA image folder
@@ -49,7 +51,7 @@ In the previous sections methods are described to build the FPGA image, the Linu
 
 ### Copy the RBF file to the SD card
 
- Note: This can be done on a Linux or Windows host 
+#### Note, this is to be done on Windows or Linux, but NOT on VM.
 
 1. Insert the SD card into the host computer
 
@@ -65,7 +67,7 @@ In the previous sections methods are described to build the FPGA image, the Linu
 
 ## Copy the Linux kernel image to the SD card
 
-Note: This must be done on a Linux host.
+#### Note: This must be done on a Linux host.
 
 1. Insert the SD card into the host computer
 
@@ -79,7 +81,7 @@ Note: This must be done on a Linux host.
 
 ## Copy the devicetree file to the SD card
 
-Note: This must be done on a Linux host.
+#### Note: This must be done on a Linux host.
 
 1. Insert the SD card into the host computer
 
