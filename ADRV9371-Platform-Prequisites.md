@@ -14,6 +14,9 @@ An installation of ___Quartus Prime Standard&reg;___ is required to build the hw
 ## Virtual Machine
 A Virtual Machine (_VM_) running a Linux OS, is required when building the kernel, device tree and uboot for the target board. The VM needs to run inside of a player like _VMware_&reg;.
 
+## ___CAUTION : Do not make any symbolic links in the VM to the project on Windows file system.___
+
+
 ### Getting a VM
 1. Download a [VMware Workstation Player&reg;](https://www.vmware.com/products/workstation-player/workstation-player-evaluation.html) and install it.
 2. Download the Arrow [Ubuntu-64bit](https://s3.amazonaws.com/arrow_sjk/Ubuntu+64-bit.7z) VM and unzip it.
@@ -23,7 +26,8 @@ A Virtual Machine (_VM_) running a Linux OS, is required when building the kerne
 4. Click \"*Play virtual machine*\". You will be asked about copying or moving it, select \"*I Copied it*\"
 You should see the Ubuntu 64-bit VM in the image below:
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/Ubuntu.png" width="700" hspace="40"/> 
-  
+
+
 <br><br>  
 
 __[Next - Build HDL](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9371-Platform-Build-HDL)__
