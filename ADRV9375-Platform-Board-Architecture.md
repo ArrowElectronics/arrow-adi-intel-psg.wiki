@@ -2,7 +2,7 @@
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/adrv9375_platform_bd_n.PNG" width="800" hspace="40"/>
 
-The ADRV9375 Platform uses 3 boards to implement a JESD204B interface between the Intel Arria&reg;-10's HPS and the AD9375.
+The ADRV9375 Platform uses 3 boards to implement a JESD204B interface between the Intel&reg; Arria&reg;-10's HPS and the AD9375.
 
 <br><br>
 
