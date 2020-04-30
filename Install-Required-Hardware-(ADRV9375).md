@@ -1,7 +1,7 @@
 ## Install Required Hardware
-The ADRV9375&reg; Evaluation Platform is comprised of three (3) components:
-* Analog Devices [ADRV9375-W/PCBZ]&reg; data converter board
-* Critical Link [MitySOM-A10S&reg; development kit] p/n: 80-001201 (includes MitySOM-A10S SOM p/n: 80-001124, Fansink, Ethernet cable, and AC/DC 12V@5A Power Supply)
+The ADRV9375 Evaluation Platform is comprised of three (3) components:
+* Analog Devices [ADRV9375-W/PCBZ] data converter board
+* Critical Link [MitySOM&reg;-A10S development kit] p/n: 80-001201 (includes MitySOM-A10S SOM p/n: 80-001124, Fansink, Ethernet cable, and AC/DC 12V@5A Power Supply)
 * (2) 9" [RG316 SMA RF Cable]
 
 ### Assemble the Hardware
@@ -11,7 +11,7 @@ The ADRV9375&reg; Evaluation Platform is comprised of three (3) components:
 * #### Install the included Fansink (if not installed already)
 
 1. Remove the backing from the underside of the heatsink to expose the thermal pad.
-2. Position the fansink on the Arria-10&reg; with the 2-clip side closest to J3, the fan header. Make sure the 2-clip feet are under the FPGA.
+2. Position the fansink on the Arria&reg; 10 with the 2-clip side closest to J3, the fan header. Make sure the 2-clip feet are under the FPGA.
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/Fansink_2-clip.png" width="200" hspace="40"/>
 
@@ -24,7 +24,7 @@ The ADRV9375&reg; Evaluation Platform is comprised of three (3) components:
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/fansink_j1.png" width="200" hspace="40"/>
 
 <br><br>
-<p>&nbsp;&nbsp;&nbsp; &#x25CF;  &nbsp;Plug the <b>ADRV9375&reg; board</b> <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_1.png" valign="middle">  into the FMC (J300) connector on the Critical Link carrier card.</p>  
+<p>&nbsp;&nbsp;&nbsp; &#x25CF;  &nbsp;Plug the <b>ADRV9375 board</b> <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_1.png" valign="middle">  into the FMC (J300) connector on the Critical Link carrier card.</p>  
 
 <p>&nbsp;&nbsp;&nbsp; &#x25CF;  &nbsp;Make sure the <b><i>POWER</i></b> switch <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_5.png" valign="middle"> is in the <b><i>OFF</i></b> position.</p>  
 
