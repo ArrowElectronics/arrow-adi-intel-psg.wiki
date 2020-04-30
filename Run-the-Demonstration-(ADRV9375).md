@@ -19,11 +19,11 @@ A wired point to point connection between the host PC and the embedded target is
 <br />
 <br />
 
-### Launch IIO Oscilloscope&trade;
+### Launch IIO Oscilloscope
 
-___Note:___ IIO Oscilloscope&trade; creates a .osc_profile.ini file in the home directory. The next time IIO Oscilloscope is opened, the existence of this file delays connection to the target. It is recommended to delete the .osc_profile.ini (if it exists) prior to launching IIO Oscilloscope.
+___Note:___ IIO Oscilloscope creates a .osc_profile.ini file in the home directory. The next time IIO Oscilloscope is opened, the existence of this file delays connection to the target. It is recommended to delete the .osc_profile.ini (if it exists) prior to launching IIO Oscilloscope.
 
-<p>Launch IIO Oscilloscope&trade; </p>
+<p>Launch IIO Oscilloscope </p>
 
 ### Connect to the target
 
@@ -142,8 +142,8 @@ Change the file selection to Tx_20MHz_245.76Msps_PeakScaling3.0dBFS_ETM1.1_PAR7.
 
         $ reboot : System Halted
 
-* Turn power off to the MitySOM-A10S&reg; dev kit with the power slider switch 
-* Close out IIO Oscilloscope&trade; and all associated windows
+* Turn power off to the MitySOM&reg;-A10S dev kit with the power slider switch 
+* Close out IIO Oscilloscope and all associated windows
 * Switch to the DHCP server command window and hit any key to terminate (it takes 2 times)
 
 ___Important: DO NOT just click 'X' on the DHCP server command window to close it as it will not properly end the script and restore proper settings to the PC___
