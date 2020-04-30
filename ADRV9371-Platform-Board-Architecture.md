@@ -2,14 +2,14 @@
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/adrv9371_platform_bd_n.PNG" width="800" hspace="40"/>
 
-The ADRV9371 Platform uses 3 boards to implement a JESD204B interface between the Intel Arria&reg;-10's HPS and the AD9371.
+The ADRV9371 Platform uses 3 boards to implement a JESD204B interface between the Intel&reg; Arria&reg;-10's HPS and the AD9371.
 
 <br><br>
 
 # Table of Contents
 
 <!-- 
-![1](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_1.png)  [Critical Link MitySOM-A10S Development Kit](#critical-link-mitysom-a10s-development-kit)
+![1](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_1.png)  [Critical Link MitySOM&reg;-A10S Development Kit](#critical-link-mitysom-a10s-development-kit)
 
 ![2](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_2.png)  [Critical Link MitySOM-A10S System On Module](#critical-link-mitysom-a10s-system-on-module)  
   
@@ -29,7 +29,7 @@ The ADRV9371 Platform uses 3 boards to implement a JESD204B interface between th
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/A10S_DK_n.png" width="700" hspace="40"/>
 
-The Critical Link MitySOM-A10S Development Kit is comprised of 2 boards, a SOM and a carrier board. The MitySOM-A10S&reg; SOM plugs into the carrier board via 2 connectors, a hirose 144-pin, and a VITA-57 HPC FMC connector.
+The Critical Link MitySOM-A10S Development Kit is comprised of 2 boards, a SOM and a carrier board. The MitySOM-A10S SOM plugs into the carrier board via 2 connectors, a hirose 144-pin, and a VITA-57 HPC FMC connector.
 
 The major components of the Critical Link MitySOM-A10S Development Kit are identified by numbers:
 
@@ -65,7 +65,7 @@ The major components of the Critical Link MitySOM-A10S Development Kit are ident
 
 <br><br>
 
-## [Critical Link MitySOM-A10S&reg; System On Module](https://www.CriticalLink.com/product/mitysom-a10s/)
+## [Critical Link MitySOM-A10S System On Module](https://www.CriticalLink.com/product/mitysom-a10s/)
 
 The Critical Link MitySOM-A10S system on a module featuring the Intel Arria 10 SoC  (system on a chip) with dual core Arm&reg; Cortex&reg; A9 32-bit RISC processors is a highly-configurable, medium-form-factor module.  In addition to the processor, the module includes on-board power supplies, two DDR4 RAM memory subsystems, optional eMMC, micro SD card, a fan controller, RTC, a USB 2.0 on the go (OTG) port, and a temperature sensor. The MitySOM-A10S provides a complete and flexible CPU infrastructure for highly integrated embedded systems.
 
