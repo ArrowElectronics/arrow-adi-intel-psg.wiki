@@ -4,9 +4,9 @@
 -->
 
 ## Install Required Hardware
-The ADRV9009&trade; Evaluation Platform is comprised of two (2) components:
-* Analog Devices [ADRV9009-W/PCBZ]&reg; data converter board
-* Critical Link [MitySOM-A10S&reg; development kit] p/n: 80-001201 (includes MitySOM-A10S SOM p/n: 80-001124, Fansink, Ethernet cable, and AC/DC 12V@5A Power Supply)
+The ADRV9009 Evaluation Platform is comprised of two (2) components:
+* Analog Devices [ADRV9009-W/PCBZ] data converter board
+* Critical Link [MitySOM&reg;-A10S development kit] p/n: 80-001201 (includes MitySOM-A10S SOM p/n: 80-001124, Fansink, Ethernet cable, and AC/DC 12V@5A Power Supply)
 
 ### Assemble the Hardware
 
@@ -15,7 +15,7 @@ The ADRV9009&trade; Evaluation Platform is comprised of two (2) components:
 * #### Install the included Fansink
 
 1. Remove the backing from the underside of the heatsink to expose the thermal pad.
-2. Position the fansink on the Arria-10&reg; with the 2-clip side closest to J3, the fan header. Make sure the 2-clip feet are under the FPGA.
+2. Position the fansink on the Arria&reh; 10 with the 2-clip side closest to J3, the fan header. Make sure the 2-clip feet are under the FPGA.
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/Fansink_2-clip.png" width="200" hspace="40"/>
 
@@ -28,7 +28,7 @@ The ADRV9009&trade; Evaluation Platform is comprised of two (2) components:
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/fansink_j1.png" width="200" hspace="40"/>
 
 <br><br>
-<p>&nbsp;&nbsp;&nbsp; &#x25CF;  &nbsp;Plug the <b>ADRV9009&reg; board</b> <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_1.png" valign="middle">  into the FMC (J300) connector on the Critical Link carrier card.</p>
+<p>&nbsp;&nbsp;&nbsp; &#x25CF;  &nbsp;Plug the <b>ADRV9009 board</b> <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_1.png" valign="middle">  into the FMC (J300) connector on the Critical Link carrier card.</p>
 <p>&nbsp;&nbsp;&nbsp; &#x25CF; &nbsp;Connect the <b>12VDC power source</b> <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_2.png" valign="middle"> to P700 of the Critical Link Carrier board </p>
 
 <p>&nbsp;&nbsp;&nbsp; &#x25CF; &nbsp;Connect the <b>Ethernet cable</b> <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_3.png" valign="middle"> between J400 and a PC</p>
@@ -81,4 +81,4 @@ __[Next- Install Required Software](https://github.com/ArrowElectronics/arrow-ad
 [**Return to Quick Start Guide Table of Contents**](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9009-Platform-Quick-Start-Guide)
 
 [ADRV9009-W/PCBZ]: <https://www.arrow.com/en/products/adrv9009-wpcbz/analog-devices>
-[MitySOM-A10S&reg; development kit]: <https://www.arrow.com/en/products/80-001201/critical-link>
+[MitySOM-A10S development kit]: <https://www.arrow.com/en/products/80-001201/critical-link>
