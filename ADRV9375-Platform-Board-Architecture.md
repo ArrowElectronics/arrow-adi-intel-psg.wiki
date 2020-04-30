@@ -2,30 +2,30 @@
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/adrv9375_platform_bd_n.PNG" width="800" hspace="40"/>
 
-The ADRV9375&trade; Platform uses 3 boards to implement a JESD204B interface between the IntelPSG Arria-10's&trade; HPS and the AD9375&trade;.
+The ADRV9375 Platform uses 3 boards to implement a JESD204B interface between the Intel Arria&reg;-10's HPS and the AD9375.
 
 <br><br>
 
 # Table of Contents
 
-![1](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_1.png)  [Critical Link MitySOM-A10S&trade; Development Kit](#critical-link-mitysom-a10s-development-kit)
+![1](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_1.png)  [Critical Link MitySOM&reg;-A10S Development Kit](#critical-link-mitysom-a10s-development-kit)
 
-![2](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_2.png)  [Critical Link MitySOM-A10S&trade; System On Module](#critical-link-mitysom-a10s-system-on-module)
+![2](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_2.png)  [Critical Link MitySOM-A10S System On Module](#critical-link-mitysom-a10s-system-on-module)
 
-![3](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_3.png)  [Analog Devices ADRV9375-W/PCBZ&trade; Development Board](#analog-devices-adrv9375-wideband-pcbz-development-board)
+![3](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_3.png)  [Analog Devices ADRV9375-W/PCBZ Development Board](#analog-devices-adrv9375-wideband-pcbz-development-board)
 
 <br><br>
 
 
-## [Critical Link MitySOM-A10S&trade; Development Kit (P/N: 80-001201)](https://www.criticallink.com/product/mitysom-a10s-development-kit/) 
+## [Critical Link MitySOM-A10S& Development Kit (P/N: 80-001201)](https://www.criticallink.com/product/mitysom-a10s-development-kit/) 
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/A10S_DK_n.png" width="700" hspace="40"/>
 
-The Critical Link MitySOM-A10S&trade; Development Kit is comprised of 2 boards, a SOM and a carrier board. The MitySOM-A10S&trade; SOM plugs into the carrier board via 2 connectors, a hirose 144-pin, and a VITA-57 HPC FMC connector.
+The Critical Link MitySOM-A10S& Development Kit is comprised of 2 boards, a SOM and a carrier board. The MitySOM-A10S SOM plugs into the carrier board via 2 connectors, a hirose 144-pin, and a VITA-57 HPC FMC connector.
 
-The major components of the Critical Link MitySOM-A10S&trade; Development Kit are identified by numbers:
+The major components of the Critical Link MitySOM-A10S Development Kit are identified by numbers:
 
-![1](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_1.png)  [MitySOM-A10S&trade;](#critical-link-mitysom-a10s-system-on-module)
+![1](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_1.png)  [MitySOM-A10S](#critical-link-mitysom-a10s-system-on-module)
 
 ![2](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_2.png)  Ethernet RJ-45 interface
 
@@ -41,17 +41,17 @@ The major components of the Critical Link MitySOM-A10S&trade; Development Kit ar
 
 <br><br>
 
-## [Critical Link MitySOM-A10S&trade; System On Module](https://www.CriticalLink.com/product/mitysom-a10s/)
+## [Critical Link MitySOM-A10S System On Module](https://www.CriticalLink.com/product/mitysom-a10s/)
 
-The Critical Link MitySOM-A10S&trade; system on a module featuring the Intel Arria10 SoC&trade;  (system on a chip) with dual core Arm Cortex&trade; A9 32-bit RISC processors is a highly-configurable, medium-form-factor module.  In addition to the processor, the module includes on-board power supplies, two DDR4 RAM memory subsystems, optional eMMC, micro SD card, a fan controller, RTC, a USB 2.0 on the go (OTG) port, and a temperature sensor. The MitySOM-A10S&trade; provides a complete and flexible CPU infrastructure for highly integrated embedded systems.
+The Critical Link MitySOM-A10S system on a module featuring the Intel Arria10 SoC  (system on a chip) with dual core Arm&reg; Cortex&reg; A9 32-bit RISC processors is a highly-configurable, medium-form-factor module.  In addition to the processor, the module includes on-board power supplies, two DDR4 RAM memory subsystems, optional eMMC, micro SD card, a fan controller, RTC, a USB 2.0 on the go (OTG) port, and a temperature sensor. The MitySOM-A10S provides a complete and flexible CPU infrastructure for highly integrated embedded systems.
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/A10S_SOM_n.PNG" width="500" hspace="40"/>
 
-The major components of the Critical Link MitySOM-A10S&trade; are identified by numbers:
+The major components of the Critical Link MitySOM-A10S are identified by numbers:
 
-![1](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_1.png)  [Intel Arria 10 SoC&trade;](https://www.intel.com/content/www/us/en/products/programmable/soc/arria-10.html)
+![1](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_1.png)  [Intel Arria 10 SoC](https://www.intel.com/content/www/us/en/products/programmable/soc/arria-10.html)
   - SX Processor:
-    -	Dual ARM Cortex&trade; A9 MPU
+    -	Dual ARM Cortex A9 MPU
     -	Up to 1500 MHz max clock speed
     -	Dual NEON SIMD Coprocessors
     -	32KB L1 Program Cache (per core)
@@ -99,35 +99,35 @@ The major components of the Critical Link MitySOM-A10S&trade; are identified by 
 
 <br><br>
 
-## [Analog Devices ADRV9375-Wideband PCBZ&trade; Development Board](https://www.analog.com/en/design-center/evaluation-hardware-and-software/evaluation-boards-kits/ADRV9375.html)
+## [Analog Devices ADRV9375-Wideband PCBZ Development Board](https://www.analog.com/en/design-center/evaluation-hardware-and-software/evaluation-boards-kits/ADRV9375.html)
 
-The ADRV9375-W/PRBZ&trade; FMC radio card features the [AD9375]&trade; highly integrated RF Transceiver. 
+The ADRV9375-W/PRBZ FMC radio card features the [AD9375] highly integrated RF Transceiver. 
  
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/ADRV9371_TB_n.PNG" width="900" hspace="40"/>
 
-![1](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_1.png) [AD9375&trade; Integrated, Dual RF Transceiver](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/AD9375-Device-Architecture)
+![1](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_1.png) [AD9375 Integrated, Dual RF Transceiver](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/AD9375-Device-Architecture)
   - 2x Differential Transmit outputs
   - 2x Differential Receive Inputs
   - 2x Observation Receiver Inputs
   - 1x Sniffer Receiver Path Input
   - JESD204B digital interface
 
-![2](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_2.png) [AD7291]&trade; - 8-Channel, I2C, 12-Bit SAR ADC with Temperature Sensor
+![2](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_2.png) [AD7291] - 8-Channel, I2C, 12-Bit SAR ADC with Temperature Sensor
 
 ![3](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_3.png) EEPROM - Board ID
 
-![4](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_4.png) [AD9528]&trade; - JESD204B Clock Generator with 14 LVDS/HSTL Outputs
+![4](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_4.png) [AD9528] - JESD204B Clock Generator with 14 LVDS/HSTL Outputs
 
 ![5](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_5.png) VCXO - 122.8MHz VCXO
 
-![6](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_6.png) [ADP5054]&trade; - Quad Buck Regulator PMIC
+![6](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_6.png) [ADP5054] - Quad Buck Regulator PMIC
 
 The develpment boardcomes with:
 * Two 8GB SD cards:
     - One for Linux driver and IIO Scope (AD-FMC-SDCARD)
-    - One for Windows-based GUI (ADRV9375&trade;-SDCARD)
+    - One for Windows-based GUI (ADRV9375-SDCARD)
 
-The block diagram of the ADRV9375-W/PCBZ&trade; Eval board (below) shows the major components.  The clock is being sourced from the onboard 122.88MHz voltage controller crystal oscillator feeding the AD9528&trade; JESD204B clock generator which provides all of the clocks to both the AD9375&trade; module and the FMC connector, where it will route to the Critical Link MitySOM A10S&trade;.  Also shown is the ADP5054&trade; quad buck regulator integrated power solution powered by the FMC connector, the AD7291&trade; 8-channel, 12-bit SAR voltage sensor, and the hi-speed RX and Tx links connecting from the AD9375&trade; to the FMC connector.
+The block diagram of the ADRV9375-W/PCBZ Eval board (below) shows the major components.  The clock is being sourced from the onboard 122.88MHz voltage controller crystal oscillator feeding the AD9528 JESD204B clock generator which provides all of the clocks to both the AD9375 module and the FMC connector, where it will route to the Critical Link MitySOM A10S.  Also shown is the ADP5054 quad buck regulator integrated power solution powered by the FMC connector, the AD7291 8-channel, 12-bit SAR voltage sensor, and the hi-speed RX and Tx links connecting from the AD9375 to the FMC connector.
 
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/adrv9375_bd.PNG" width="400" hspace="40"/>  
