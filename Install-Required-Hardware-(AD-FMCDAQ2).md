@@ -1,8 +1,8 @@
 ## Install Required Hardware
-The AD-FMCDAQ2&trade; Evaluation Platform is comprised of three (3) components:
-* Analog Devices [AD-FMCDAQ2-EBZ]&trade; data converter board
-* iWave [IW-G24D&trade; development kit] (includes iWave iW-RainboW-G24M
-Intel Arria 10 SoC SOM; SOM p/n: iW-G24M-CU2F-4E002G-S008G-LEI, Fansink, Ethernet cable, and AC/DC 12V@5A Power Supply)
+The AD-FMCDAQ2 Evaluation Platform is comprised of three (3) components:
+* Analog Devices [AD-FMCDAQ2-EBZ] data converter board
+* iWave [IW-G24D development kit] (includes iWave iW-RainboW-G24M
+Intel Arria&reg; 10 SoC SOM; SOM p/n: iW-G24M-CU2F-4E002G-S008G-LEI, Fansink, Ethernet cable, and AC/DC 12V@5A Power Supply)
 * (2) 9" [RG316 SMA RF Cable]
 
 ### Assemble the Hardware
@@ -13,7 +13,7 @@ Intel Arria 10 SoC SOM; SOM p/n: iW-G24M-CU2F-4E002G-S008G-LEI, Fansink, Etherne
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/kit_assembled-daq2_2.png" width="800" hspace="40"/>
 
 <br><br>
-<p>&nbsp;&nbsp;&nbsp; &#x25CF;  &nbsp;Plug the <b>AD-FMCDAQ2&trade; board</b> <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_1.png" valign="middle">  into the FMC  connector on the iWave carrier card.</p>
+<p>&nbsp;&nbsp;&nbsp; &#x25CF;  &nbsp;Plug the <b>AD-FMCDAQ2 board</b> <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_1.png" valign="middle">  into the FMC  connector on the iWave carrier card.</p>
 <p>&nbsp;&nbsp;&nbsp; &#x25CF; &nbsp;Connect the <b>12VDC power source</b> <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_2.png" valign="middle"> to the power jack of the iWave Carrier board </p>
 
 <p>&nbsp;&nbsp;&nbsp; &#x25CF; &nbsp;Connect the <b>Ethernet cable</b> <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_3.png" valign="middle"> between the Ethernet connector and a PC</p>
