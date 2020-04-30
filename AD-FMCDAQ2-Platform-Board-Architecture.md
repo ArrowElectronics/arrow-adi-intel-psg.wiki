@@ -3,7 +3,7 @@
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/daq2_dk_bd_CC_n.png" width="900" hspace="40"/>
 
-The AD-FMCDAQ2&trade; Platform uses 3 boards to implement a JESD204B interface between the IntelPSG Arria-10's&trade; HPS and the AD9144&trade; DAC and the AD9680&trade; ADC.
+The AD-FMCDAQ2 Platform uses 3 boards to implement a JESD204B interface between the Intel&reg Arria&reg-10's HPS and the AD9144 DAC and the AD9680 ADC.
 
 <br><br>
 
@@ -11,9 +11,9 @@ The AD-FMCDAQ2&trade; Platform uses 3 boards to implement a JESD204B interface b
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_1.png" valign="middle" />  [Arria10 SoC/FPGA FMC+ Development Platform](#arria10-soc/fpga-fmc+-development-platform)  
   
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_2.png" valign="middle" />  [iWave iW-RainboW-G24M&trade; SOM Board](#iw-rainbow-g24m-arria-10-som)  
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_2.png" valign="middle" />  [iWave iW-RainboW-G24M SOM Board](#iw-rainbow-g24m-arria-10-som)  
   
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_3.png" valign="middle" />  [Analog Devices AD-FMCDAQ2-EBZ&trade; Evaluation Board](#analog-devices-ad-fmcdaq2-ebz-evaluation-board)  
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_3.png" valign="middle" />  [Analog Devices AD-FMCDAQ2-EBZ Evaluation Board](#analog-devices-ad-fmcdaq2-ebz-evaluation-board)  
 
   
 
@@ -87,7 +87,7 @@ The SOM is equipped with 32-bit DDR4 memory support for HPS with optional ECC an
 
 <br><br>
 
-## [Analog Devices AD-FMCDAQ2-EBZ&trade; Evaluation Board](https://www.arrow.com/en/products/ad-fmcdaq2-ebz/analog-devices)
+## [Analog Devices AD-FMCDAQ2-EBZ Evaluation Board](https://www.arrow.com/en/products/ad-fmcdaq2-ebz/analog-devices)
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/FMCDAQ2.png" width="800" hspace="40"/>
 
