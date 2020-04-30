@@ -2,7 +2,7 @@
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/ADRV9371_platform.png" />
 
-The ADRV9371 Platform is a complete development platform for applications that require high-performance radios over a wideband frequency range. It connects an Intel Arria &reg; 10 SoC FPGA to an ADRV9371 evaluation board by using the space-saving high-speed _JESD204B_ serial interface. 
+The ADRV9371 Platform is a complete development platform for applications that require high-performance radios over a wideband frequency range. It connects an Intel Arria&reg; 10 SoC FPGA to an ADRV9371 evaluation board by using the space-saving high-speed _JESD204B_ serial interface. 
 
 The Arrow _High-Speed Radio Card Development Board_ is a complete development platform for applications that require high-performance radios over a wideband frequency range,  with the space-saving high-speed GSPS JESD204B serial interface. 
 Featuring Analog Devices’ AD9371, a highly integrated wideband RF transceiver with integrated synthesizers and DSP functions, and the Intel Arria 10 SoC FPGA on the Critical Link MitySOM&reg;-A10S, the kit allows them to communicate across 4 serial lanes in each direction at speeds of up to 6.144Gbps per lane.  Also provided are all the timing and power components required to both develop solutions and demonstrate the capabilities of JESD204B.  
