@@ -81,4 +81,5 @@ __[Next- Install Required Software](https://github.com/ArrowElectronics/arrow-ad
 [**Return to Quick Start Guide Table of Contents**](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9009-Platform-Quick-Start-Guide)
 
 [ADRV9009-W/PCBZ]: <https://www.arrow.com/en/products/adrv9009-wpcbz/analog-devices>
+[MitySOM&reg;-A10S development kit]: https://www.arrow.com/en/products/80-001201/critical-link
 [MitySOM-A10S development kit]: <https://www.arrow.com/en/products/80-001201/critical-link>
