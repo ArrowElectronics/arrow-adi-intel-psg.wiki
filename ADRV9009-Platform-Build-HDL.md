@@ -53,7 +53,7 @@ The shell will look something like this:
 
         $ make adrv9009_gen2.mitysom_a10s  
   
-The build can take a significant period of time to complete. Open and regularly refresh the adrv9009_mitysom_a10s_quartus.txt file in a text editor to monitor progress. This is located in the hdl/projects/adrv9009/mitysom_a10s subdirectory.
+The build can take a significant period of time to complete. Open and regularly refresh the adrv9009_mitysom_a10s_quartus.txt file in a text editor to monitor progress. This is located in the hdl/projects/adrv9009/mitysom_a10s_gen2 subdirectory.
 
   
 <br>  
