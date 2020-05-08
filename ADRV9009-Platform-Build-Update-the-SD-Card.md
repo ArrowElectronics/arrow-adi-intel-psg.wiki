@@ -19,7 +19,7 @@ In the previous sections methods are described to build the FPGA image, the Linu
 
 2. Navigate to the uboot image folder
 
-        $ cd <hdl-repo-directory>/hdl/projects/adrv9009x/mitysom_a10s/software/uboot_bsp
+        $ cd <hdl-repo-directory>/hdl/projects/adrv9009/mitysom_a10s_gen2/software/uboot_bsp
  
 3. Use _dd_ utility to write the uboot image to the SD card binary partition. Use _soceds1_ as the password when prompted.  
   
@@ -41,7 +41,7 @@ In the previous sections methods are described to build the FPGA image, the Linu
 
 2. Navigate to the FPGA image folder
 
-        $ cd <hdl-repo-directory>/hdl/projects/adrv9009x/mitysom_a10s 
+        $ cd <hdl-repo-directory>/hdl/projects/adrv9009/mitysom_a10s_gen2 
 
 3. Convert the FPGA image file to the RBF format
 
@@ -57,7 +57,7 @@ In the previous sections methods are described to build the FPGA image, the Linu
 
 3. Open a second File browser. Navigate to the FPGA image folder
 
-        $ cd <hdl-repo-directory>/hdl/projects/adrv9009x/mitysom_a10s
+        $ cd <hdl-repo-directory>/hdl/projects/adrv9009_gen2/mitysom_a10s
 
 4. Drop and drag the adrv9009x_mitysom_a10s.rbf file to the FAT partition of the SD card. 
 
