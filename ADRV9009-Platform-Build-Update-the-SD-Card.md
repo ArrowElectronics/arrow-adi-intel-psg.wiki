@@ -45,7 +45,7 @@ In the previous sections methods are described to build the FPGA image, the Linu
 
 3. Convert the FPGA image file to the RBF format
 
-        $ quartus_cpf -c -o bitstream_compression=on adrv9009x_mitysom_a10s.sof adrv9009x_mitysom_a10s.rbf
+        $ quartus_cpf -c -o bitstream_compression=on adrv9009_mitysom_a10s.sof adrv9009_mitysom_a10s.rbf
 
 ### Copy the RBF file to the SD card
 
