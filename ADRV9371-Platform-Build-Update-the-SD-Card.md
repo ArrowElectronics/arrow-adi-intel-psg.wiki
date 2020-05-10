@@ -23,7 +23,7 @@ In the previous sections methods are described to build the FPGA image, the Linu
  
 3. Use _dd_ utility to write the uboot image to the SD card binary partition. Use _soceds1_ as the password when prompted.  
   
-        $ $ sudo dd if=uboot_w_dtb-mkpimage.bin of=/dev/sdx3 bs=64k seek=0  
+        $ sudo dd if=uboot_w_dtb-mkpimage.bin of=/dev/sdx3 bs=64k seek=0  
 
 5. Use _sync_ utility to flush the changes to the SD card.  
   
