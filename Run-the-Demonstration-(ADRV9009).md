@@ -31,7 +31,7 @@ ___Note:___ IIO Oscilloscope creates a .osc_profile.ini file in the home directo
 * A successful connection results in discovery of the IIO devices. Press __OK__ to continue.  
 _(Note that ***Refresh*** may have to be clicked more than once if the connection is not successful)_
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/settings.png" width="400" hspace="40"/>
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/settings_adrv9009.png" width="400" hspace="40"/>
 
 ### Load a demonstration profile
 
@@ -39,11 +39,11 @@ The AD9009 is a highly programmable device. The local oscillator, low noise ampl
 
 * Load the indicated profile
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/profile.png" width="400" hspace="40"/><br>
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/profile_adrv9009.png" width="400" hspace="40"/><br>
 
 * Set the _Receiver Gain Control_ to ___Automatic___ mode
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/rcvr_gain_control.png" width="400" hspace="40"/>
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/rcvr_gain_control_adrv9009.png" width="400" hspace="40"/>
 
 
 ### Transmit DDS Waveforms
@@ -55,7 +55,7 @@ The IIO Oscilloscope includes _Transmit_ / _Direct Digital Synthesis_ (DDS) wave
 * Select the __One CW Tone__ option in the _DDS mode_ pulldown menu
 * Select an appropriate frequency in MHz. __5-20 MHz__ is suitable for the demo profile.
 * Select a _Scale_ of **-12 dB** (default)
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/one_cw_tone.png" width="400" hspace="40"/>
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/one_cw_tone_adrv9009.png" width="400" hspace="40"/>
 
 ## View the waveform
 
@@ -66,7 +66,7 @@ View the wave in the time domain:
 * In the _Plot Type_ section select the __Time Domain__ mode and __64 Samples__
 * Press the __Capture / Stop__ button for a continuous waveform. Press the __Single Shot capture__ to obtain a snapshot.
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/one_cw_tone_capture.png" width="600" hspace="40"/><br>
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/one_cw_tone_capture_adrv9009.png" width="600" hspace="40"/><br>
 
 View the wave in the frequency domain:
 
@@ -76,14 +76,14 @@ View the wave in the frequency domain:
 * Right click in the display plot and select __Peak Markers__  
 _(Note that your peak marker values may differ from those shown in the image)_
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/one_cw_tone_fft_capture.png" width="600" hspace="40"/>
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/one_cw_tone_fft_capture_adrv9009.png" width="600" hspace="40"/>
 
 ## Transmit Two CW tones
 
 * Select the __Two CW Tones__ option in the _DDS mode_ pulldown menu
 * Select appropriate frequencies in MHz. __5__ and __10 MHz__ are suitable choices.
 * Select a Scale of **-12 dB** (default)
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/two_cw_tones.png" width="400" hspace="40"/>
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/two_cw_tones_adrv9009.png" width="400" hspace="40"/>
 
 ## View the waveform
 
@@ -94,7 +94,7 @@ View the wave in the time domain:
 * In the _Plot Type_ section select the __Time Domain__ mode and __64 Samples__
 * Press the __Capture / Stop__ button for a continuous waveform. Press the __Single Shot__ capture to obtain a snapshot.
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/two_cw_tones_capture.png" width="600"  hspace="40"/>
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/two_cw_tones_capture_adrv9009.png" width="600"  hspace="40"/>
 
 View the wave in the frequency domain:
 
@@ -102,7 +102,7 @@ View the wave in the frequency domain:
 * Select a __4096 FFT Size__ and set _Average_ to __10__.
 * Press the __Capture / Stop__ button for a continuous display of the spectrum.
 * Right click in the display plot and select __Peak Markers__
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/two_cw_tones_fft_capture.png" width="600" hspace="40"/>
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/two_cw_tones_fft_capture_adrv9009.png" width="600" hspace="40"/>
 
 ## Transmit Complex waveforms
 
@@ -110,7 +110,7 @@ View the wave in the frequency domain:
 * Select __qam16_20M__ waveform
 * Select DAC Channels __voltage0__ and __voltage1__
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dac_buffer_output.png" width="400" hspace="40"/>
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dac_buffer_output_adrv9009.png" width="400" hspace="40"/>
 
 View the wave in the frequency domain:
 
@@ -118,15 +118,15 @@ View the wave in the frequency domain:
 * Select a __4096 FFT Size__ and set _Average_ to __10__.
 * Press the __Capture / Stop__ button for a continuous display of the spectrum.
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/qam16_20M_fft_capture.png" width="400" hspace="40"/>
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/qam16_20M_fft_capture_adrv9009.png" width="400" hspace="40"/>
 
 Change the file selection to __LTE20__
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/lte20_fft_capture.png" width="400" hspace="40"/>
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/lte20_fft_capture_adrv9009.png" width="400" hspace="40"/>
 
 Change the file selection to __Tx_20MHz_245.76Msps_PeakScaling3.0dBFS_ETM1.1_PAR7.5db_Offset0MHz_4Carrier__
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/4carrier_fft_capture.png" width="400"  hspace="40"/>
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/4carrier_fft_capture_adrv9009.png" width="400"  hspace="40"/>
 
 
 ### Create Plots
