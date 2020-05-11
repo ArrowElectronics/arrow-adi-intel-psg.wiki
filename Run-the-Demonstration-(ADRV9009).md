@@ -128,9 +128,6 @@ Change the file selection to __Tx_20MHz_245.76Msps_PeakScaling3.0dBFS_ETM1.1_PAR
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/4carrier_fft_capture_adrv9009.png" width="600"  hspace="40"/>
 
-
-### Create Plots
-
 ### Shutting down the demo
 
 * Connect the USB cable provided in the box to the __CONSOLE__ port of the baseboard (marked as such with silkscreen)
