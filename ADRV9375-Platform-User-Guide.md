@@ -1,5 +1,3 @@
-# Under construction
-
 ## Introduction
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/ADRV9371_platform.png" />
