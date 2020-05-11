@@ -118,15 +118,15 @@ View the wave in the frequency domain:
 * Select a __4096 FFT Size__ and set _Average_ to __10__.
 * Press the __Capture / Stop__ button for a continuous display of the spectrum.
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/qam16_20M_fft_capture_adrv9009.png" width="400" hspace="40"/>
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/qam16_20M_fft_capture_adrv9009.png" width="600" hspace="40"/>
 
 Change the file selection to __LTE20__
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/lte20_fft_capture_adrv9009.png" width="400" hspace="40"/>
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/lte20_fft_capture_adrv9009.png" width="600" hspace="40"/>
 
 Change the file selection to __Tx_20MHz_245.76Msps_PeakScaling3.0dBFS_ETM1.1_PAR7.5db_Offset0MHz_4Carrier__
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/4carrier_fft_capture_adrv9009.png" width="400"  hspace="40"/>
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/4carrier_fft_capture_adrv9009.png" width="600"  hspace="40"/>
 
 
 ### Create Plots
