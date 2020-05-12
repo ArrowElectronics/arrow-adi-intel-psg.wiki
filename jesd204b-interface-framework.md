@@ -104,6 +104,8 @@ Interfaces are a well-defined collection of wires that are used to communicate b
 
 ## JESD204B Rapid Prototyping Platforms
 
+  * [Critical Link&reg; MitySOM&reg;-A10S Development Kit](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9371-Platform-Board-Architecture)
+  * [iWave Arria 10 SoC/FPGA FMC Development Platform](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/AD-FMCDAQ2-Platform-Board-Architecture#arria10-soc/fpga-fmc+-development-platform)
   * [EVAL-ADRV9371](https://www.analog.com/en/design-center/evaluation-hardware-and-software/evaluation-boards-kits/EVAL-ADRV9371.html)  [(User Guide)](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9371-Platform-User-Guide)
   * [EVAL-ADRV9008](https://www.analog.com/en/design-center/evaluation-hardware-and-software/evaluation-boards-kits/EVAL-ADRV9008-9009.html)
   * [AD-FMCJESDADC1-EBZ](https://www.analog.com/en/design-center/evaluation-hardware-and-software/evaluation-boards-kits/Eval-AD-FMCJESDADC1-EBZ.html)
