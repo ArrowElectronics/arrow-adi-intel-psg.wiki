@@ -12,7 +12,7 @@
 [JESD204B Interface Framework](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/jesd204b-interface-framework)\
 [IIO Oscilloscope](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/iio-oscilloscope)\
 [IIO](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/iio)\
-[LibIIO](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/libiio)\
+[LibIIO](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/libiio)
 <!--
 [Terms of Use](#terms-of-use)
 -->
