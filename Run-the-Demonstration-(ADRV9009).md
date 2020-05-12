@@ -45,11 +45,11 @@ The AD9009 is a highly programmable device. The local oscillator, low noise ampl
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/rcvr_gain_control_adrv9009.png" width="400" hspace="40"/>
 
-### Tune the Arria 10 Transceivers
+### Tune the Arria&reg; 10 SoC Transceivers
 
 Ther Arria 10 gigabit transceivers require tuning to match the bandwidth of the chosen IIO Oscilloscope profile. Critical Link developed a Linux application (gxb_tuner) to implement this function.
 
-* Open the Putty terminal and select SSH. Stt the IP address to 192.168.0.2 and press open.
+* Open the Putty terminal and select SSH. Set the IP address to 192.168.0.2 and press open.
 * Login in remotely to the target using root, analog as the username and password.
 * Run gxb_tuner with the selected ini profile
 
