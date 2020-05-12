@@ -24,7 +24,7 @@ As a prerequisite the [hdl must be built](https://github.com/ArrowElectronics/ar
         Caution : Do not link from the VM to the Windows file system.
         Navigate to the hdl project hps_isw_handoff sub directory. Select "Open", then select "OK".
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/hps_isw_handoff.png" width="400" hspace="50" /> 
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/hps_isw_handoff_adrv9009.png" width="400" hspace="50" /> 
 
 5. Specify the rbf file  
 
@@ -32,7 +32,7 @@ As a prerequisite the [hdl must be built](https://github.com/ArrowElectronics/ar
         Enter the filename exactly as shown in the image below - adrv9009_mitysom_a10s.rbf. 
         Select "Generate" to create the uboot project. Select "Exit" to close bsp-editor.
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/bsp-editor-rbf.png" width="400" hspace="50" />  
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/bsp-editor-rbf_adrv9009.png" width="400" hspace="50" />  
 
 6. Apply custom uboot patch
 
@@ -74,7 +74,7 @@ As a prerequisite the [hdl must be built](https://github.com/ArrowElectronics/ar
         Copy <install path>/hdl/projects/adrv9009/mitysom_a10s_gen2 folder from the Windows build machine to the Linux host         
         Navigate to the hdl project hps_isw_handoff sub directory. Select "Open", then select "OK". 
         
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/hps_isw_handoff.png" width="400" hspace="50"/> 
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/hps_isw_handoff_adrv9009.png" width="400" hspace="50"/> 
 
 5. Specify the rbf file  
 
@@ -82,7 +82,7 @@ As a prerequisite the [hdl must be built](https://github.com/ArrowElectronics/ar
         Enter the filename exactly as shown in the image below - adrv9009_mitysom_a10s.rbf. 
         Select "Generate" to create the uboot project. Select "Exit" to close bsp-editor.
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/bsp-editor-rbf.png" width="400" hspace="50"/> 
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/bsp-editor-rbf_adrv9009.png" width="400" hspace="50"/> 
   
 6. Apply custom uboot patch
 
