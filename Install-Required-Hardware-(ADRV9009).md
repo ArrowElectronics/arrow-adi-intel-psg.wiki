@@ -11,7 +11,7 @@ The ADRV9009 Evaluation Platform is comprised of two (2) components:
 
 ### Assemble the Hardware
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/ADRV9009_kit_assembled_uc.png" width="800" hspace="40"/>
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/ADRV9009_kit_assembled_uc.png" width="800"/>
 
 * #### Install the included Fansink
 
