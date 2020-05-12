@@ -28,8 +28,8 @@ As a prerequisite the [hdl must be built](https://github.com/ArrowElectronics/ar
 
 5. Specify the rbf file  
 
-        uboot will read the FPFA image Raw Binary File (RBF) from the FAT partition of the SD card. Enter the filename 
-        exactly as shown in the image below - adrv9009_mitysom_a10s.rbf. 
+        uboot will read the FPFA image Raw Binary File (RBF) from the FAT partition of the SD card. 
+        Enter the filename exactly as shown in the image below - adrv9009_mitysom_a10s.rbf. 
         Select "Generate" to create the uboot project. Select "Exit" to close bsp-editor.
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/bsp-editor-rbf.png" width="400" hspace="50" />  
@@ -78,8 +78,8 @@ As a prerequisite the [hdl must be built](https://github.com/ArrowElectronics/ar
 
 5. Specify the rbf file  
 
-        uboot will read the FPFA image Raw Binary File (RBF) from the FAT partition of the SD card. Enter the filename 
-        exactly as shown in the image below - adrv9009_mitysom_a10s.rbf. 
+        uboot will read the FPFA image Raw Binary File (RBF) from the FAT partition of the SD card. 
+        Enter the filename exactly as shown in the image below - adrv9009_mitysom_a10s.rbf. 
         Select "Generate" to create the uboot project. Select "Exit" to close bsp-editor.
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/bsp-editor-rbf.png" width="400" hspace="50"/> 
