@@ -74,7 +74,7 @@ View the wave in the frequency domain:
 * Select a __4096 FFT Size__ and set Average to __10__.
 * Press the __Capture / Stop__ button for a continuous display of the spectrum.
 * Right click in the display plot and select __Peak Markers__  
-_(Note that your peak marker values may differ from those shown in the image)_
+_(Note that your peak marker values may differ from those shown in the image. The LO is set to 2335 MHz in this configuration)_
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/one_cw_tone_fft_capture_adrv9009.png" width="600" hspace="40"/>
 
