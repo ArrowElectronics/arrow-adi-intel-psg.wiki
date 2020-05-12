@@ -13,7 +13,9 @@
 [IIO Oscilloscope](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/iio-oscilloscope)\
 [IIO](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/iio)\
 [LibIIO](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/libiio)\
+<!--
 [Terms of Use](#terms-of-use)
+-->
 
 ## Introduction
 Arrow High-Speed Converter Platforms include example designs for high performance Analog to Digital (ADC) and Digital to Analog (DAC) converters. Typical end user applications of this technology include Software Defined Radio and Radar.
