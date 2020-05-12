@@ -3,7 +3,7 @@
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/daq2_dk_bd_CC_n.png" width="900" hspace="40"/>
 
-The AD-FMCDAQ2 Platform uses 3 boards to implement a JESD204B interface between the Intel&reg Arria&reg-10's HPS and the AD9144 DAC and the AD9680 ADC.
+The AD-FMCDAQ2 Platform uses 3 boards to implement a JESD204B interface between the Intel&reg; Arria&reg;-10's HPS and the AD9144 DAC and the AD9680 ADC.
 
 <br><br>
 
