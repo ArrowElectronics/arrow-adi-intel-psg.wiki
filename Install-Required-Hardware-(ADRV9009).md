@@ -34,9 +34,7 @@ The ADRV9009 Evaluation Platform is comprised of two (2) components:
 
 <p>&nbsp;&nbsp;&nbsp; &#x25CF; &nbsp;Connect the <b>Ethernet cable</b> <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_3.png" valign="middle"> between J400 and a PC</p>
 
-<!--
-* #### Connect the microUSB cable (#X) between the J600 ___CONSOLE___  and a PC.
--->
+<p>&nbsp;&nbsp;&nbsp; &#x25CF; &nbsp;Connect the <b>microUSB cable</b> <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_12.png" valign="middle"> between J600 and a PC</p>
 
 * #### Connect an RG316 SMA RF Cable between J304 ![6](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_6.png) and J202 ![7](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_7.png) of the ADRV9009 board.
 
