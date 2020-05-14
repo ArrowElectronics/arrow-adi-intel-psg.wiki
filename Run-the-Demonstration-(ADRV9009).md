@@ -43,7 +43,7 @@ The AD9009 is a highly programmable device. The local oscillator, low noise ampl
 
 * Clear the error message. Press Close.
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/load_failed_adrv9009.png" width="400" hspace="40"/><br>
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/load_failed_adrv9009.png" width="200" hspace="40"/><br>
 
 * Set the _Receiver Gain Control_ to ___slow_attack___ mode
 
