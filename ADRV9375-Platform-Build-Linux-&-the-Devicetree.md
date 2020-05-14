@@ -19,9 +19,9 @@
   
         $ cd linux  
 
-4. Check out the Altera 4.9 branch  
+4. Check out the Altera 4.14 branch  
   
-        $ git checkout altera_4.9  
+        $ git checkout altera_4.14  
   
 5. Set the defconfig  
 
@@ -33,7 +33,7 @@
   
 7. Build the device tree blob  
 
-        $ make mitysom_a10s_devkit_adrv9375.dtb 
+        $ make mitysom_a10s_devkit_gen2_adrv9375.dtb 
 
 ## Build with user Linux Host  
 ### a - Setting up the tool chain  
@@ -74,9 +74,9 @@ Call it _env.sh_ in _~/gcc-linaro/gcc-linaro-5.5.0-2017.10-x86_64_arm-linux-gnue
   
         $ cd linux  
 
-4. Check out the Altera 4.9 branch  
+4. Check out the Altera 4.14 branch  
   
-        $ git checkout altera_4.9  
+        $ git checkout altera_4.14  
   
 5. Set the defconfig  
 
@@ -88,7 +88,7 @@ Call it _env.sh_ in _~/gcc-linaro/gcc-linaro-5.5.0-2017.10-x86_64_arm-linux-gnue
   
 7. Build the device tree blob  
 
-        $ make mitysom_a10s_devkit_adrv9375.dtb  
+        $ make mitysom_a10s_devkit_gen2_adrv9375.dtb  
   
 <br><br>
   
