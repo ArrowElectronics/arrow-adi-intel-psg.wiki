@@ -7,7 +7,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;[IIO](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/iio)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;[LibIIO](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/libiio)<br>
 <!--
-&nbsp;&nbsp;&nbsp;&nbsp;[Terms of Use](#terms-of-use)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;[Terms of Use](#terms-of-use)
 -->  
 
 <br>
