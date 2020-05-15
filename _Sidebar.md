@@ -6,9 +6,6 @@
 &nbsp;&nbsp;&nbsp;&nbsp;[IIO Oscilloscope](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/iio-oscilloscope)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;[IIO](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/iio)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;[LibIIO](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/libiio)<br>
-<!--
-&nbsp;&nbsp;&nbsp;&nbsp;[Terms of Use](#terms-of-use)
--->  
 
 <br>
 [ADRV9371 Quick Start Guide](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9371-Platform-Quick-Start-Guide)<br>
