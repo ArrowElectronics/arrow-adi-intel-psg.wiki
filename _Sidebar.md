@@ -8,7 +8,8 @@
 &nbsp;&nbsp;&nbsp;&nbsp;[LibIIO](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/libiio)<br>
 <!--
 &nbsp;&nbsp;&nbsp;&nbsp;[Terms of Use](#terms-of-use)<br>
--->
+-->  
+
 <br>
 [ADRV9371 Quick Start Guide](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9371-Platform-Quick-Start-Guide)<br>
 [ADRV9375 Quick Start Guide](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9375-Platform-Quick-Start-Guide)<br>
