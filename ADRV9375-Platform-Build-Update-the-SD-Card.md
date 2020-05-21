@@ -87,9 +87,7 @@ In the previous sections methods are described to build the FPGA image, the Linu
 
 3. Open a second File browser. Navigate to the devicetree image folder located at &lt;linux-repo-directory&gt;/linux/arch/arm/boot/dts
 
-4. Rename the file **socfpga_arria10_socdk_adrv9375.dtb** to **socfpga_arria10_socdk_sdmmc.dtb**
-
-4. Drop and drag the socfpga_arria10_socdk_sdmmc.dtb file to the FAT partition of the SD card.
+4. Drop and drag the mitysom_a10s_devkit_gen2_adrv9375.dtb file to the FAT partition of the SD card.
 
 5. Eject the mounted drive before removing the SD card media.
 
