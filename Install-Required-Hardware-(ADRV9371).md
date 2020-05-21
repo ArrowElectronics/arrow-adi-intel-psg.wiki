@@ -1,7 +1,7 @@
 ## Install Required Hardware
 The ADRV9371 Evaluation Platform is comprised of three (3) components:
 * Analog Devices [ADRV9371-W/PCBZ] data converter board
-* Critical Link [MitySOM&reg;-A10S development kit] p/n: 80-001201 (includes MitySOM-A10S SOM p/n: 80-001124, Fansink, Ethernet cable, and AC/DC 12V@5A Power Supply)
+* Critical Link [MitySOM-A10S&reg; development kit] p/n: 80-001201 (includes MitySOM-A10S SOM p/n: 80-001124, Fansink, Ethernet cable, and AC/DC 12V@5A Power Supply)
 * (2) 9" [RG316 SMA RF Cable]
 
 ### Assemble the Hardware
@@ -87,5 +87,5 @@ __[Next- Install Required Software](https://github.com/ArrowElectronics/arrow-ad
 [**Return to Quick Start Guide Table of Contents**](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9371-Platform-Quick-Start-Guide)
 
 [ADRV9371-W/PCBZ]: <https://www.arrow.com/en/products/adrv9371-wpcbz/analog-devices>
-[MitySOM-A10S&reg; development kit]: <https://www.arrow.com/en/products/80-001201/critical-link>
+[MitySOM-A10S&reg; development kit]: <https://www.arrow.com/en/products/80-001201/critical-link>  
 [RG316 SMA RF Cable]: <https://www.arrow.com/en/products/135101-01-m0.25/amphenol-rf>
