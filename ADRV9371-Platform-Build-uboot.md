@@ -34,12 +34,16 @@ As a prerequisite the [hdl must be built](https://github.com/ArrowElectronics/ar
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/bsp-editor-rbf.png" width="400" hspace="50" />  
 
-6. Build uboot
+6. Apply custom uboot patch
 
-        $ cd <folder where bsp-editor invoked from>/software/uboot_bsp
+        $ cd <copy location>/mitysom_a10s_gen2/software/uboot_bsp
+        $ make patch-apply
+
+7. Build uboot
+
         $ make  
   
-7. uboot_w_dtb-mkpimage.bin is located in the uboot_bsp directory 
+8. uboot_w_dtb-mkpimage.bin is located in the uboot_bsp directory
   
 ## Build with user Linux Host  
 ### a - Setting up the tool chain  
@@ -79,12 +83,16 @@ As a prerequisite the [hdl must be built](https://github.com/ArrowElectronics/ar
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/bsp-editor-rbf.png" width="400" hspace="50"/> 
   
-6. Build uboot
+6. Apply custom uboot patch
 
-        $ cd <hdl repository>/hdl/project/adrv9371x/mitysom_a10s/software/uboot_bsp
+        $ cd <copy location>/mitysom_a10s_gen2/software/uboot_bsp
+        $ make patch-apply
+
+7. Build uboot
+
         $ make  
   
-7. uboot_w_dtb-mkpimage.bin is located in the uboot_bsp directory 
+8. uboot_w_dtb-mkpimage.bin is located in the uboot_bsp directory
   
 <br><br>
 
