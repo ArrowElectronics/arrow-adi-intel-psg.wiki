@@ -3,7 +3,7 @@
 2. [Build HDL](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9371-Platform-Build-HDL)
 3. [Build Linux / Devicetree](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9371-Platform-Build-Linux-&-the-Devicetree)
 4. [Build uboot](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9371-Platform-Build-uboot)
-5. [Update the SD Card](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9375-Platform-Build-Update-the-SD-Card)
+5. [Update the SD Card](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9371-Platform-Build-Update-the-SD-Card)
   
 <br>  
 
