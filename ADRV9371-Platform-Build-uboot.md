@@ -20,7 +20,7 @@ As a prerequisite the [hdl must be built](https://github.com/ArrowElectronics/ar
 
 4. Reference the Preloader settings directory  
 
-        If compiling the HDL on Windows, copy <install path>/hdl/projects/adrv9009/mitysom_a10s_gen2 folder to the VM.
+        If compiling the HDL on Windows, copy <install path>/hdl/projects/adrv9371x/mitysom_a10s_gen2 folder to the VM.
         Caution : Do not link from the VM to the Windows file system.
         Navigate to the hps_isw_handoff sub directory. Select "Open", then select "OK".
 
@@ -71,7 +71,8 @@ As a prerequisite the [hdl must be built](https://github.com/ArrowElectronics/ar
 
 4. Reference the Preloader settings directory  
 
-        Navigate to the hdl project hps_isw_handoff sub directory. Select "Open", then select "OK". 
+        Copy <install path>/hdl/projects/adrv9371x/mitysom_a10s_gen2 folder from the Windows build machine to the Linux host         
+        Navigate to the hdl project hps_isw_handoff sub directory. Select "Open", then select "OK".
         
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/hps_isw_handoff.png" width="400" hspace="50"/> 
 
