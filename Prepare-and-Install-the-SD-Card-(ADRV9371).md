@@ -33,11 +33,11 @@ Follow the instructions included in the case in which your kit was shipped to de
 6. Eject the mounted drive before removing the SD card media.
 
 ### Copy the bootable image to the SD card using a Windows host
-1. Download the SD card image [mitysom_a10s_gen2_9371_20200521r1.tar.gz](https://s3.amazonaws.com/arrow_sjk/mitysom_a10s_gen1_9372_20200521r1.tar.gz)
+1. Download the SD card image [mitysom_a10s_gen2_9371_20200521r1.tar.gz](https://s3.amazonaws.com/arrow_sjk/mitysom_a10s_gen2_9371_20200521r1.tar.gz)
 
 2. Extract the SD card image from the binaries archive using a _BASH_ shell  
   
-        $ tar -xvzf mitysom_a10s_gen1_9372_20200521r1.tar.gz  
+        $ tar -xvzf mitysom_a10s_gen2_9371_20200521r1.tar.gz  
 
 3. Get disk imaging software [Win32diskimager](http://sourceforge.net/projects/win32diskimager)
 
