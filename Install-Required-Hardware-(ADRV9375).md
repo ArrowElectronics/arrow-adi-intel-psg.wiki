@@ -58,5 +58,5 @@ __[Next- Install Required Software](https://github.com/ArrowElectronics/arrow-ad
 [**Return to Quick Start Guide Table of Contents**](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9375-Platform-Quick-Start-Guide)
 
 [ADRV9375-W/PCBZ]: <https://www.arrow.com/en/products/adrv9375-wpcbz/analog-devices>
-[MitySOM-A10S&reg; development kit]: <https://www.arrow.com/en/products/80-001201/critical-link> 
+[MitySOM&reg;-A10S development kit]: <https://www.arrow.com/en/products/80-001201/critical-link> 
 [RG316 SMA RF Cable]: <https://www.arrow.com/en/products/135101-01-m0.25/amphenol-rf>
