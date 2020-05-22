@@ -43,7 +43,7 @@ Follow the instructions included in the case in which your kit was shipped to de
 
 4. Insert the SD Adaptor. Use Windows Explorer to determine the drive letter
 
-5. Select the ___Image File___. Navigate to _mitysom_a10s_gen1_9371_20200521r1.img_
+5. Select the ___Image File___. Navigate to _mitysom_a10s_gen2_9371_20200521r1.img_
 
 6. Press the ___Write___ button
 
