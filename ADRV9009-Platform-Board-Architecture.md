@@ -25,7 +25,7 @@ The ADRV9009 Platform uses 3 boards to implement a JESD204B interface between th
 <br><br>
 
 
-## [Critical Link MitySOM&reg;-A10S Development Kit (P/N: 80-001201)](https://www.criticallink.com/product/mitysom-a10s-development-kit/) 
+## [Critical Link MitySOM-A10S Development Kit (P/N: 80-001201)](https://www.criticallink.com/product/mitysom-a10s-development-kit/) 
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/A10S_DK_n.png" width="700" hspace="40"/>
 
