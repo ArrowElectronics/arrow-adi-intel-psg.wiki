@@ -18,7 +18,7 @@ When using the IIO Oscilloscope application or any other User Space application 
 ## IIO Oscilloscope
 
 IIO Oscilloscope is a tool developed by Analog Devices. It can be downloaded for Windows or Linux from this web site: 
-https://github.com/analogdevicesinc/iio-oscilloscope/releases (Download and install v0.10)
+https://github.com/analogdevicesinc/iio-oscilloscope/releases (Download and install v0.11)
 
 
 __[Next- Run the Demonstration](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/Run-the-Demonstration-(ADRV9375))__ <br>
