@@ -29,7 +29,7 @@ The ADRV9009 Platform uses 3 boards to implement a JESD204B interface between th
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/A10S_DK_n.png" width="700" hspace="40"/>
 
-The Critical Link MitySOM-A10S Development Kit is comprised of 2 boards, a SOM and a carrier board. The MitySOM-A10S SOM plugs into the carrier board via 2 connectors, a hirose 144-pin, and a VITA-57 HPC FMC connector.
+The Critical Link MitySOM&reg;-A10S Development Kit is comprised of 2 boards, a SOM and a carrier board. The MitySOM-A10S SOM plugs into the carrier board via 2 connectors, a hirose 144-pin, and a VITA-57 HPC FMC connector.
 
 The major components of the Critical Link MitySOM-A10S Development Kit are identified by numbers:
 
