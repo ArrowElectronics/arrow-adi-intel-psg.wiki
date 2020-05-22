@@ -41,11 +41,11 @@ In the previous sections methods are described to build the FPGA image, the Linu
 
 2. Navigate to the FPGA image folder
 
-        $ cd <hdl-repo-directory>/hdl/projects/adrv9375x/mitysom_a10s 
+        $ cd <hdl-repo-directory>/hdl/projects/adrv9371x/mitysom_a10s 
 
 3. Convert the FPGA image file to the RBF format
 
-        $ quartus_cpf -c -o bitstream_compression=on adrv9375x_mitysom_a10s.sof adrv9375x_mitysom_a10s.rbf
+        $ quartus_cpf -c -o bitstream_compression=on adrv9371x_mitysom_a10s.sof adrv9371x_mitysom_a10s.rbf
 
 ### Copy the RBF file to the SD card
 
