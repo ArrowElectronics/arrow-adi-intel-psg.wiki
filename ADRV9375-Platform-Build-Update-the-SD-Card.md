@@ -57,9 +57,9 @@ In the previous sections methods are described to build the FPGA image, the Linu
 
 3. Open a second File browser. Navigate to the FPGA image folder
 
-        $ cd <hdl-repo-directory>/hdl/projects/adrv9375x/mitysom_a10s
+        $ cd <hdl-repo-directory>/hdl/projects/adrv9371x/mitysom_a10s
 
-4. Drop and drag the adrv9375x_mitysom_a10s.rbf file to the FAT partition of the SD card. 
+4. Drop and drag the adrv9371x_mitysom_a10s.rbf file to the FAT partition of the SD card. 
 
 5. Eject the mounted drive before removing the SD card media if using a Linux host.
 
