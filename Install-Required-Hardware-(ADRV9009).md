@@ -36,7 +36,7 @@ The ADRV9009 Evaluation Platform is comprised of two (2) components:
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/adrv9009_eval_rework.png" width="400" hspace="40"/>
 
-<br>
+<br><br>
 <p>&nbsp;&nbsp;&nbsp; &#x25CF;  &nbsp;Plug the <b>ADRV9009 board</b> <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_1.png" valign="middle">  into the FMC (J300) connector on the Critical Link carrier card.</p>
 <p>&nbsp;&nbsp;&nbsp; &#x25CF; &nbsp;Connect the <b>12VDC power source</b> <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_2.png" valign="middle"> to P700 of the Critical Link Carrier board </p>
 
