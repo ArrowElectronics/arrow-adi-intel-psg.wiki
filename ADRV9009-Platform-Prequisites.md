@@ -1,6 +1,7 @@
 Several tool installations are required to build the example. &nbsp;You will need the following:  
 - ___Quartus Prime Standard&reg;___ to build the project (this project uses ___version 18.0.0___)  _(see below)_
-- A linux virtual machine or a standalone linux host
+- A linux virtual machine or 
+- A standalone linux host with **_the appropriate gcc toolchain dependencies installed_**
 
 ### Install the Intel&reg; development tools  
 An installation of ___Quartus Prime Standard&reg;___ is required to build the hw reference design (this project uses ___version 18.0.0___)  
