@@ -30,7 +30,7 @@ There are a few steps to acquiring the Filter Wizard and installing it.
 
 ### Using the Filter Wizard ###
 
-Please read through the short text on the **Instruction** tab of the Wizard before using the it. Note also the links at the bottom of the **Instructions** tab, one of which takes you back to the ADI Wiki page and the other takes you to the ADI Engineer Zone forum. Any questions about the Wizard will be addressed in this forum.
+Please read through the short text on the **Instruction** tab of the Wizard before using it. Note also the links at the bottom of the **Instructions** tab, one of which takes you back to the ADI Wiki page and the other takes you to the ADI Engineer Zone forum. Any questions about the Wizard will be addressed in this forum.
 
 The Instructions page is one of several tabs in the GUI. The other tabs are used to display filter responses for each channel type after clicking on “Generate Profiles” as described below.
 
