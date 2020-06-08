@@ -3,7 +3,7 @@
 
 The ADRV9009 has many filters in its transmit and receive paths (seen in the ADRV9009 block diagram below).
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/ad9371_full_bd.PNG" width="750" />
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/adrv9009_full_bd.png" width="750" />
 
 The ADRV9009 Filter Design Wizard can be used to design programmable FIR filters based on custom sampling rate, bandwidth, and weighting parameters which affect passband ripple and stopband attenuation, save the input parameters and FIR coefficients to a file which can be loaded into the ADRV9009 .
 
