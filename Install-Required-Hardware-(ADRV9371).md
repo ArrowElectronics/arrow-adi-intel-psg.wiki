@@ -6,7 +6,7 @@ The ADRV9371 Evaluation Platform is comprised of three (3) components:
 
 ### Assemble the Hardware
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/kit_assembled.png" width="800" hspace="40"/>
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/kit_assembled.png" width="800"/>
 
 * #### Install the included Fansink (if not installed already)
 
