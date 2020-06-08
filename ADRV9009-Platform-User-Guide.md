@@ -22,6 +22,10 @@ With lane rates up to 12.288Gbps this is the ideal platform for developing a wid
 2. [Platform Architecture](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9009-Platform-Architecture)
 3. [Build the Example Design](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9009-Platform-Build-the-Example-Design)
 
+<!--
+4. [ADRV9009 MATLAB Profile Generator](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9009-MATLAB-Profile-Generator)
+-->
+
 <!-- 
 4. Additional pages
      - simple software example
