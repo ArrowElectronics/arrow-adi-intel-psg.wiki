@@ -13,7 +13,7 @@ Filter response can be viewed at the time of generation.
 
 It is available as source code to be compiled into MATLAB, or stand-alone executable which needs the MATLAB Runtime Engine to be installed.
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/AD9371%20Filter%20Design%20Wizard.jpg" width="800"/>
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/ADRV9009_Filter_Design_Wizard.png" width="800"/>
 
 ### Installing the MATLAB Runtime Engine ###
 
@@ -24,9 +24,10 @@ It is available as source code to be compiled into MATLAB, or stand-alone execut
 
 There are a few steps to acquiring the Filter Wizard and installing it.
 
-  1. Download the [AD9371 Filter Wizard](ftp://adirfbwacust:67f1BoY@ftp.analog.com/AD9371_Filter_Wizard/AD9371FilterWizard_EXE_v1.10.zip) ZIP file
+  1. Download the [ADRV9009 Filter Wizard](http://www.analog.com/media/en/evaluation-boards-kits/evaluation-software/ADRV9008-x-ADRV9009-profile-config-tool-filter-wizard-v2.4.zip) ZIP file
   2. Unzip it in a folder of your choice
   3. Execute the .exe file
+
 
 ### Using the Filter Wizard ###
 
