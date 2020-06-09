@@ -5,13 +5,18 @@ The ADRV9009 has many filters in its transmit and receive paths (seen in the ADR
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/adrv9009_full_bd.png" width="750" />
 
-The ADRV9009 Filter Design Wizard can be used to design programmable FIR filters based on custom sampling rate, bandwidth, and weighting parameters which affect passband ripple and stopband attenuation, save the input parameters and FIR coefficients to a file which can be loaded into the ADRV9009 .
+The ADRV9009 Profile Configuration Tool is used to design the receiver, transmitter, and observation receiver FIR filters for the ADRV9008-x and ADRV9009 wideband integrated transceivers. This tool creates filters which equalize the desired passband while compensating for the signal transfer functions through the entire analog and digital signal paths in the transceiver. The tool also generates ADC profiles and clock rates that can be used with the Transceiver Evaluation Software to evaluate system performance. Any custom configuration of sampling rates and bandwidths must use this tool to create a profile that can be used by in a customer system or with the evaluation kit. The profile tool is available as MATLAB&reg; source code, a MATLAB app, and as a stand-alone executable. The tool can be used without hardware connected until the time in which the new profile is transferred to the TES GUI and then loaded into the evaluation system or into the customer code and system.
 
-The AD9528 Clock settings are also selected by the user.
+With this tool, users can perform the following tasks:
+   - Design new profiles which are a combination of sampling rates and bandwidths which adhere to the transceiver minimum and maximum operating limits while also meeting the requirements the on-chip ARM algorithm processor
+   - Design programmable FIR filters for these new custom profiles, save the filter coefficients to a file and load them into a customer system or the Transceiver Evaluation System (TES) GUI which then loads them into the transceiver itself
+   - Use or bypass the AD9528 JESD204B Clock Generator which is included on board the ADRV9009 evaluation boards
+   - Examine the responses of the filters in each signal path, which consists of the composite analog, composite digital, and aggregate responses
+   -Perform “what if” experiments by adjusting filter weighting parameters to trade off pass band ripple with stop band rejection
 
 Filter response can be viewed at the time of generation.
 
-It is available as source code to be compiled into MATLAB, or stand-alone executable which needs the MATLAB Runtime Engine to be installed.
+It is available as source code to be compiled into MATLAB, a MATLAB App, or stand-alone executable which needs the MATLAB Runtime Engine to be installed.
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/ADRV9009_Filter_Design_Wizard.png" width="800"/>
 
@@ -35,15 +40,15 @@ Please read through the short text on the **Instruction** tab of the Wizard befo
 
 The Instructions page is one of several tabs in the GUI. The other tabs are used to display filter responses for each channel type after clicking on “Generate Profiles” as described below.
 
-It's important to understand that while the AD9371 has separate transmitter, receiver, observation receiver, and sniffer receiver signal paths, all of their digital filters and data converters receive their clocks from a common clocking system, referred to as the Clock PLL (and dividers). Even though the input fields show user configurable sampling rates for each of the different sections, there are rules that must be followed in order to generate a configuration that the AD9371 can use.
+While the transceiver has separate transmitter, receiver, and observation receiver signal paths, all of the digital filters and data converters in those paths receive their clocks from a common clocking system. Even though the input fields show user configurable sampling rates for each of the different sections, there are rules that must be followed to generate a configuration that the transceiver can use. While some limitations may be obvious such as the maximum sampling rate supported by the transceiver, others are can dependent on additional parameters and are not as intuitive. Some examples of invalid configurations that illustrate the following rules are shown later in this document.
 
-The complete set of rules used by the GUI is also listed further down this Wiki page.
+Some less intuitive rules that can come up frequently are listed below. The complete set of rules used by the GUI is also listed further down this Wiki page.
 
-1. The Tx Input Sample Rate must be the same as the ORx Output Sample Rate as internal and external AD9371 calibrations require these rates to be the same
-2. The ORx Output Sample Rate must be a power of 2 multiple of the Rx Output Rate to satisfy JESD204B requirements
-3. The Tx Synthesis (total) bandwidth must be less than 82% of the Tx sample rate
-4. The ORx RF BW must be greater than 33% and less than 82% of the ORx sample rate
-5. The Rx RF BW must be greater than 33% and less than 82% of the Rx sample rate
+1. The Tx Input Sample Rate must be the same as the ORx Output Sample Rate since internal and external transceiver calibrations require these rates to be the same
+2. The ORx Output Sample Rate must be a power of two multiple of the Rx Output Rate to satisfy JESD204B requirements
+3. The Tx Total RF BW must be less than 92% or 81% of the Tx sample rate depending on the configuration of the signal paths
+4. The ORx RF BW must be less than 92% or 82% of the ORx sample rate depending on the configuration of the signal paths
+5. The Rx RF BW must be greater than 40% and less than 82% of the Rx sample rate
 
 The “Tx Input Sample Rate” is the data rate of the “I” and “Q” samples. This is the data rate output from the baseband processor to the ADRV9009 . These samples are serialized and sent across the JESD204B interface. Once deserialized by the AD9371, the data rate input to the filtering blocks in the AD9371 is this same “Tx Input Sample Rate”.
 
@@ -77,34 +82,46 @@ When you click on the “Output Profile to Files” button, the wizard generates
 The wizard does limit/error checking when data is entered.  It indicates this with red text at the bottom of the Wizard as well as a pop up window. The rules are listed below:
 
 - Tx Rules
-   - 30 MSPS < = Tx Input Sample Rate < = 320 MSPS
-   - 10 MHz < = Tx Primary Signal BW < = 100 MHz
-   - 20 MHz < = Tx RF (Synthesis) BW < = 240 MHz
-   - Tx Primary Signal BW < = Tx RF (Synthesis) BW
-   - Tx Primary Signal BW < 0.33 * Tx Input Sample Rate
-   - Tx Synthesis BW < 0.82 * Tx Input Sample Rate
-   - 370 MHz < = DAC Clock Rate ⇐ 640 MHz
-   - Tx FIR number of coefficient options: 16, 32, 48, 64, 80 (max number may be less than 80 due for high sample rates)
-   - Tx Input Sample Rate = ORx Output Sample Rate
-   - Tx FIR decimation options: 1, 2, 4 (NOTE: 4 not currently supported by Wizard; to be added in future release)
+   - 30.625 MHz <= Tx Input Sample Rate <= 500 MHz, Must equal ORx Output Sample Rate
+   - 10 MHz <= Tx Total RF BW (Absolute Limits) <= 450MHz
+   - Tx Total RF BW [INT1,2,4 and 8 modes]* <= 0.92*Tx input Sample Rate (MHz)
+   - Tx Total RF BW [INT5 modes] <= 0.81*Tx input Sample Rate (MHz)
+   - 5 MHz < = Tx Primary Signal BW (Absolute Limits) < = 200 MHz
+   - Tx Primary Signal BW [INT1,2,4 and 8 modes]* <= 0.41*Tx input Sample Rate (MHz)
+   - Tx Primary Signal BW [DEC5 modes] <= 0.55*Tx input Sample Rate (MHz)
+   - 980 MHz < = DAC Clock Rate ⇐ 2000 MHz
+   - 2 <= Total Signal Path Interpolation <= 32
+   - Maximum Programmable FIR Input Rate = 500 MSPS
+   - Maximum Programmable FIR Output Rate = 500 MSPS
+   - Tx Programmable FIR Sample Processing Clock (DP_CLK) = (N*Tx Input Sample Rate) where N=1,2,4 or 8 AND (N*Tx Input Sample Rate) <= 500 MHz
+   - Tx Programmable FIR Taps = ((20*DP_CLK)/Tx Input Sample Rate (MHz)) with possible value of 20, 40, 60 or 80
+
+*The transmit signal path final (closest to DAC) half-band filter stages can be set up to interpolate by x1, x2, x4, x8, and x5. The Rx or ORx signal paths have decimate by 4 or 5 options for the first (closest to ADC) filter stages. When the Rx or ORx signal paths use the x5 decimation option, the Tx (if used) must use the interpolate-by-5 (INT5) stage. This filter stage introduces a tighter restriction on the bandwidth-to-sampling rate ratio.
+
 - Rx Rules
-   - 20 MSPS < = Rx Output Sample Rate < = 200 MSPS
-   - 8 MHz < = Rx Signal BW < = 100 MHz
-   - Rx Signal BW > = 0.4 * Rx Output Sample Rate
-   - Rx Signal BW < = 0.82 * Rx Output Sample Rate
-   - 800 MHz < = ADC Clock Rate < = 1600 MHz when using the “decimate-by-five” stage after the ADC
-   - 800 MHz < = ADC Clock Rate < = 1280 MHz when using the “decimate-by-four” stages after the ADC (currently not supported)
-   - Rx ADC clock rate must equal the ORx ADC clock rate which implies that the Rx and ORx sampling rates must be related by a power of 2 at a minimum and, depending on the filters which can be enabled and bypassed, possibly even more tightly contrained
-   - Rx FIR number of coefficients: 24, 48, 72 (maximum may be less than 72 for higher sampling rates)
-   - Rx FIR decimation options: 1, 2, 4
+   - 25 MSPS < = Rx Output Sample Rate < = 370 MSPS, ORx Output Sample Rate (MHz) must be a power-of-two multiple of the Rx Output Sample Rate (MHz)
+   - 5 MHz < = Rx RF BW (Absolute Limits) < = 200 MHz
+   - 0.4*ORx Output Sample Rate (MHz) <= Rx RF BW (Complex Mode) <= 0.82*ORx Output Sample Rate (MHz)
+   - 0.41*ORx Output Sample Rate (MHz) <= Rx RF BW (Real IF Mode), Final output spectrum must have entire BW on one side of the LO (DC)
+   - 40 MHz <= ORx TIA BW (Advanced Settings) <= 225 MHz
+   - 980 MHz < = ADC Clock Rate < = 2000 MHz, must equal ORx ADC Clock Rate for ADRV9009
+
 - ORx Rules
-   - 8 MHz < = ORx Signal BW < = 240 MHz
-   - 20 MSPS < = ORx Output Sample Rate < = 320 MSPS
-   - ORx Signal BW > = 0.4 * ORx Output Sample Rate
-   - ORx Signal BW < = 0.82 * ORx Output Sample Rate
-   - 800 MHz < = ADC Clock Rate < = 1600 MHz when using the “decimate-by-five” stage after the ADC
-   - 800 MHz < = ADC Clock Rate < = 1280 MHz when using the “decimate-by-four” stages after the ADC (currently not supported)
-   - ORx FIR number of coefficients: 24, 48, 72 (maximum may be less than 72 for higher sampling rates)
-   - ORx FIR decimation options: 1, 2, 4
-   - Tx Input Sample Rate = ORx Output Sample Rate
+   - 30.625 MHz< = ORx Output Sample Rate < = 500 MHz, Must be a power-of-two multiple of the Rx Output Sample Rate (MHz), Must equal the Tx Input Sample Rate (MHz)
+   - 5 MHz < = ORx RF BW (Absolute Limits) < = 450 MHz
+   - 0.4*ORx Output Sample Rate (MHz) < = Rx RF BW [DEC4 mode]+ < = 0.92*ORx Output Sample Rate (MHz)
+   - 0.4*ORx Output Sample Rate (MHz) < = Rx RF BW [DEC5]+ <= 0.82*ORx Output Sample Rate (MHz)
+   - 100 MHz <= ORx TIA BW (Advanced Settings) <= 225 MHz
+   - 980 MHz < = ADC Clock Rate < = 2000 MHz, must equal Rx ADC Clock Rate for ADRV9009
+   - Maximum Programmable FIR Input Rate (From HB1) = 500 MSPS
+   - Maximum Half-Band 1 (HB1) Input Rate = 500 MSPS
+   - 4 <= Total Signal Path Interpolation <= 32 (DEC4 Mode)+, 20 (DEC5 Mode)+
+   - Orx Programmable FIR Decimation = 1,2,4
+   - Orx Programmable FIR Dample Processing Clock (DP_CLK) = (N*Orx Outout Sample Rate) where N=1,2,4 or 8 AND (N*Orx Output Sample Rate <= 500MHz
+   - Orx Programmable FIR Taps = ((24*DP_CLK)/Orx Output Sample Rate (MHz)) with possible values of 24, 48 and 72
+
++ The first (closest to ADC) half-band stages in the Orx signal path can be configured to decimate by 4 or by 5 as shown in the hardware user guide. The two options have different RF BW and total decimation limits.
+
+For more information, refer to the ADRV9008-x and ADRV9009 Profile Configuration Tool (Filter Wizard) User Guide.pdf found in the .zip file downloaded earlier.
+
 
