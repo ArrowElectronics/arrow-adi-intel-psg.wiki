@@ -50,34 +50,8 @@ Some less intuitive rules that can come up frequently are listed below. The comp
 4. The ORx RF BW must be less than 92% or 82% of the ORx sample rate depending on the configuration of the signal paths
 5. The Rx RF BW must be greater than 40% and less than 82% of the Rx sample rate
 
-The “Tx Input Sample Rate” is the data rate of the “I” and “Q” samples. This is the data rate output from the baseband processor to the ADRV9009 . These samples are serialized and sent across the JESD204B interface. Once deserialized by the AD9371, the data rate input to the filtering blocks in the AD9371 is this same “Tx Input Sample Rate”.
 
-**Tx Profile** Section Tx Total RF BW and the Tx Primary Signal BW. The Tx Total RF BW in MHz is the total bandwidth used primarily by PA linerization algorithms such as digital predistortion. It is also referred to in user guides and the Wizard error messages as the “synthesis” bandwidth. It is expected that signals outside of the “Primary Signal BW” but inside the “Total RF BW” will be lower in level than the primary signals levels. As an example, a desired signal may occupy 18 MHz of bandwidth and an FPGA predistortion algorithm may linearize five times beyond that signal to reduce undesired emissions. The primary BW would then be 18 MHz and the total BW would be 90 MHz.
-
-The “Pass Band Weight” and “Stop Band Weight” are configurable. These values are used to create a ratio. If the ratio is “1”, then equal weighting is given to achieving low passband ripple and high stopband attenuation. The Wizard will use all FIR taps it has available to achieve this. Typical ripple values are less than 0.5 dB and typical attenuation values are greater than 50 dB. A specific configuration may make it difficult to generate a FIR filter with both expected ripple and attenuation performance. It may also be desirable to have better attenuation than the program generates by default. Changing the ratio of weights alters the emphasis the Wizard places on meeting its objectives. For example, changing the ratio by setting the Stop Band Weight to “100” will sacrifice some passband ripple but improve the stop band attenuation. It is difficult to quantify a ratio that always results in the same amount of emphasis and de-emphasis. If the Wizard can easily achieve good ripple and attenuation as mentioned above, then a ratio of 10:1 can make a significant difference in the results. If the change in filter performance is not large enough, increase the ratio. The values are real numbers so setting the weights to 1:10 (passband to stopband) is the same as setting them to 0.1:1.
-
-Next is the **ORx Profile** section. The ORx signal path input is intended to be used with PA linearization algorithms as mentioned above. While the main receive path (see below) is intended just for the desired signal, the ORx path was designed for use with PA linearization algorithms. It can support a wider bandwidth than the main Rx path because it is feeding back the desired signal plus the spectral regrowth to the baseband processor. The spectral regrowth is usually at least 2 times and occasionally as much as five times the bandwidth of the desired signal received by the main receive path.
-
-The sample rate is the output data rate sent to the JESD204B serializer.
-
-The RF BW is the complex bandwidth used by the ORx signal path.
-
-Weighting is described in the Tx section.
-
-The **Rx Profile** section is next. Sample rate, bandwidth, and weighting are described in previous sections.
-
-The **SnRx Profile** section allows for configuration of the sniffer receiver signal path. The maximum bandwidth of this path is 20 MHz and the maximum sampling rate is 30.72 MSPS. Otherwise, the user-configurable fields are as described in previous sections.
-
-The defaults populated at startup will generate valid FIR filters if the user merely presses the “Generate Profiles” button. The window to the right will show the resulting composite response for the entire signal path as well as responses for the various blocks within the chip.
-
-When you click on the “Output Profile to Files” button, the wizard generates four files as described below:
-
-1. <file_name>.txt - Used for configuring AD9371 in GUI and script generation
-2. <file_name>_AD9528.txt – Used for configuring AD9528 using TES GUI only, it will be generated if box is checked against “Write AD9528 settings to File” option.
-3. <file_name>_orxadc.txt – Used by GUI for plotting ORX ADC STF response only
-4. <file_name>_rxadc.txt - Used by GUI for plotting RX ADC STF response only
-
-### AD9371 Filter Wizard Rules ###
+### AD9009 Filter Wizard Rules ###
 
 The wizard does limit/error checking when data is entered.  It indicates this with red text at the bottom of the Wizard as well as a pop up window. The rules are listed below:
 
@@ -122,6 +96,6 @@ The wizard does limit/error checking when data is entered.  It indicates this wi
 
 + The first (closest to ADC) half-band stages in the Orx signal path can be configured to decimate by 4 or by 5 as shown in the hardware user guide. The two options have different RF BW and total decimation limits.
 
-For more information, refer to the ADRV9008-x and ADRV9009 Profile Configuration Tool (Filter Wizard) User Guide.pdf found in the .zip file downloaded earlier.
+For instructions and Examples, refer to the ADRV9008-x and ADRV9009 Profile Configuration Tool (Filter Wizard) User Guide.pdf found in the .zip file downloaded earlier.
 
 
