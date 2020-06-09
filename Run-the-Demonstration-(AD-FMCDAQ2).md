@@ -6,7 +6,10 @@ A wired point to point connection between the host PC and the embedded target is
 
 * Find the ___dhcp_server___ folder which contains the DHCP Server,
 * Right-click the ___JESD204B\_Demo.bat___ file and select "Run As Administrator" and agree to it,
-* Follow the instructions in the DHCP server command window until you arrive to the screen below and select the option that represents the appropriate Ethernet controller. In the example below option _6_ is the correct choice:
+* Follow the instructions in the DHCP server command window until you arrive to the screen below and select the option that represents the appropriate Ethernet controller. 
+**Note** You may need to keep pressing the "Enter" key until the "Ethernet" port shows up.
+
+In the example below option _6_ is the correct choice:
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/raw/master/images/daq2-ethernet_connection.png" width="500" hspace="40"/><br>
 * Wait until it starts listening
