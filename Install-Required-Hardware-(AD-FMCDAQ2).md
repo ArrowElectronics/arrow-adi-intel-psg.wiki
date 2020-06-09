@@ -1,7 +1,7 @@
 ## Install Required Hardware
 The AD-FMCDAQ2 Evaluation Platform is comprised of three (3) components:
 * Analog Devices [AD-FMCDAQ2-EBZ] data converter board
-* iWave [IW-G24D development kit] (includes iWave iW-RainboW-G24M
+* iWave [IW-G24D&trade; development kit] (includes iWave iW-RainboW-G24M
 Intel Arria&reg; 10 SoC SOM; SOM p/n: iW-G24M-CU2F-4E002G-S008G-BEI, Fansink, Ethernet cable, and AC/DC 12V@5A Power Supply)
 * (2) 9" [RG316 SMA RF Cable]
 
@@ -64,5 +64,5 @@ __[Next- Install Required Software](https://github.com/ArrowElectronics/arrow-ad
 [**Return to Quick Start Guide Table of Contents**](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/AD-FMCDAQ2-Platform-Quick-Start-Guide)
 
 [AD-FMCDAQ2-EBZ]: <https://www.arrow.com/en/products/ad-fmcdaq2-ebz/analog-devices>
-[IW-G24D development kit]: <https://www.arrow.com/en/products/iw-g24d-cu2f-4e002g-s008g-lcm/iwave-systems-technologies-pvt-ltd>
+[IW-G24D&trade; development kit]: <https://www.arrow.com/en/products/iw-g24d-cu2f-4e002g-s008g-lcm/iwave-systems-technologies-pvt-ltd>
 [RG316 SMA RF Cable]: <https://www.arrow.com/en/products/135101-01-m0.25/amphenol-rf>
