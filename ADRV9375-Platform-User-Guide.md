@@ -1,6 +1,6 @@
 ## Introduction
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/ADRV9371_platform.png" />
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/ADRV9371_platform_stamp.png" />
 
 The ADRV9375 Platform is a complete development platform for applications that require high-performance radios over a wideband frequency range. It connects an Intel Arria&reg; 10 SoC FPGA to an ADRV9375 evaluation board by using the space-saving high-speed _JESD204B_ serial interface. 
 
