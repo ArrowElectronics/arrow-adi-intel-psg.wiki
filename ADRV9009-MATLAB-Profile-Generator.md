@@ -58,43 +58,43 @@ The wizard does limit/error checking when data is entered.  It indicates this wi
 - Tx Rules
    - 30.625 MHz <= Tx Input Sample Rate <= 500 MHz, Must equal ORx Output Sample Rate
    - 10 MHz <= Tx Total RF BW (Absolute Limits) <= 450MHz
-   - Tx Total RF BW [INT1,2,4 and 8 modes]* <= 0.92*Tx input Sample Rate (MHz)
-   - Tx Total RF BW [INT5 modes] <= 0.81*Tx input Sample Rate (MHz)
+   - Tx Total RF BW [INT1,2,4 and 8 modes]\* <= 0.92\*Tx input Sample Rate (MHz)
+   - Tx Total RF BW [INT5 modes] <= 0.81\*Tx input Sample Rate (MHz)
    - 5 MHz < = Tx Primary Signal BW (Absolute Limits) < = 200 MHz
-   - Tx Primary Signal BW [INT1,2,4 and 8 modes]* <= 0.41*Tx input Sample Rate (MHz)
-   - Tx Primary Signal BW [DEC5 modes] <= 0.55*Tx input Sample Rate (MHz)
-   - 980 MHz < = DAC Clock Rate ⇐ 2000 MHz
+   - Tx Primary Signal BW [INT1,2,4 and 8 modes]\* <= 0.41\*Tx input Sample Rate (MHz)
+   - Tx Primary Signal BW [DEC5 modes] <= 0.55\*Tx input Sample Rate (MHz)
+   - 980 MHz <= DAC Clock Rate <= 2000 MHz
    - 2 <= Total Signal Path Interpolation <= 32
    - Maximum Programmable FIR Input Rate = 500 MSPS
    - Maximum Programmable FIR Output Rate = 500 MSPS
-   - Tx Programmable FIR Sample Processing Clock (DP_CLK) = (N*Tx Input Sample Rate) where N=1,2,4 or 8 AND (N*Tx Input Sample Rate) <= 500 MHz
-   - Tx Programmable FIR Taps = ((20*DP_CLK)/Tx Input Sample Rate (MHz)) with possible value of 20, 40, 60 or 80
+   - Tx Programmable FIR Sample Processing Clock (DP_CLK) = (N\*Tx Input Sample Rate) where N=1,2,4 or 8 AND (N\*Tx Input Sample Rate) <= 500 MHz
+   - Tx Programmable FIR Taps = ((20\*DP_CLK)/Tx Input Sample Rate (MHz)) with possible value of 20, 40, 60 or 80
 
-*The transmit signal path final (closest to DAC) half-band filter stages can be set up to interpolate by x1, x2, x4, x8, and x5. The Rx or ORx signal paths have decimate by 4 or 5 options for the first (closest to ADC) filter stages. When the Rx or ORx signal paths use the x5 decimation option, the Tx (if used) must use the interpolate-by-5 (INT5) stage. This filter stage introduces a tighter restriction on the bandwidth-to-sampling rate ratio.
+   \*The transmit signal path final (closest to DAC) half-band filter stages can be set up to interpolate by x1, x2, x4, x8, and x5. The Rx or ORx signal paths have decimate by 4 or 5 options for the first (closest to ADC) filter stages. When the Rx or ORx signal paths use the x5 decimation option, the Tx (if used) must use the interpolate-by-5 (INT5) stage. This filter stage introduces a tighter restriction on the bandwidth-to-sampling rate ratio.
 
 - Rx Rules
-   - 25 MSPS < = Rx Output Sample Rate < = 370 MSPS, ORx Output Sample Rate (MHz) must be a power-of-two multiple of the Rx Output Sample Rate (MHz)
-   - 5 MHz < = Rx RF BW (Absolute Limits) < = 200 MHz
-   - 0.4*ORx Output Sample Rate (MHz) <= Rx RF BW (Complex Mode) <= 0.82*ORx Output Sample Rate (MHz)
-   - 0.41*ORx Output Sample Rate (MHz) <= Rx RF BW (Real IF Mode), Final output spectrum must have entire BW on one side of the LO (DC)
+   - 25 MSPS <= Rx Output Sample Rate <= 370 MSPS, ORx Output Sample Rate (MHz) must be a power-of-two multiple of the Rx Output Sample Rate (MHz)
+   - 5 MHz <= Rx RF BW (Absolute Limits) <= 200 MHz
+   - 0.4\*ORx Output Sample Rate (MHz) <= Rx RF BW (Complex Mode) <= 0.82\*ORx Output Sample Rate (MHz)
+   - 0.41\*ORx Output Sample Rate (MHz) <= Rx RF BW (Real IF Mode), Final output spectrum must have entire BW on one side of the LO (DC)
    - 40 MHz <= ORx TIA BW (Advanced Settings) <= 225 MHz
-   - 980 MHz < = ADC Clock Rate < = 2000 MHz, must equal ORx ADC Clock Rate for ADRV9009
+   - 980 MHz <= ADC Clock Rate <= 2000 MHz, must equal ORx ADC Clock Rate for ADRV9009
 
 - ORx Rules
-   - 30.625 MHz< = ORx Output Sample Rate < = 500 MHz, Must be a power-of-two multiple of the Rx Output Sample Rate (MHz), Must equal the Tx Input Sample Rate (MHz)
-   - 5 MHz < = ORx RF BW (Absolute Limits) < = 450 MHz
-   - 0.4*ORx Output Sample Rate (MHz) < = Rx RF BW [DEC4 mode]+ < = 0.92*ORx Output Sample Rate (MHz)
-   - 0.4*ORx Output Sample Rate (MHz) < = Rx RF BW [DEC5]+ <= 0.82*ORx Output Sample Rate (MHz)
+   - 30.625 MHz <= ORx Output Sample Rate <= 500 MHz, Must be a power-of-two multiple of the Rx Output Sample Rate (MHz), Must equal the Tx Input Sample Rate (MHz)
+   - 5 MHz <= ORx RF BW (Absolute Limits) <= 450 MHz
+   - 0.4\*ORx Output Sample Rate (MHz) <= Rx RF BW [DEC4 mode]\*\* <= 0.92\*ORx Output Sample Rate (MHz)
+   - 0.4\*ORx Output Sample Rate (MHz) <= Rx RF BW [DEC5]\*\* <= 0.82\*ORx Output Sample Rate (MHz)
    - 100 MHz <= ORx TIA BW (Advanced Settings) <= 225 MHz
-   - 980 MHz < = ADC Clock Rate < = 2000 MHz, must equal Rx ADC Clock Rate for ADRV9009
+   - 980 MHz <= ADC Clock Rate <= 2000 MHz, must equal Rx ADC Clock Rate for ADRV9009
    - Maximum Programmable FIR Input Rate (From HB1) = 500 MSPS
    - Maximum Half-Band 1 (HB1) Input Rate = 500 MSPS
-   - 4 <= Total Signal Path Interpolation <= 32 (DEC4 Mode)+, 20 (DEC5 Mode)+
-   - Orx Programmable FIR Decimation = 1,2,4
-   - Orx Programmable FIR Dample Processing Clock (DP_CLK) = (N*Orx Outout Sample Rate) where N=1,2,4 or 8 AND (N*Orx Output Sample Rate <= 500MHz
-   - Orx Programmable FIR Taps = ((24*DP_CLK)/Orx Output Sample Rate (MHz)) with possible values of 24, 48 and 72
+   - 4 <= Total Signal Path Interpolation <= 32 (DEC4 Mode)\*\*, 20 (DEC5 Mode)\*\*
+   - ORx Programmable FIR Decimation = 1,2,4
+   - ORx Programmable FIR Dample Processing Clock (DP_CLK) = (N\*ORx Outout Sample Rate) where N=1,2,4 or 8 AND (N\*ORx Output Sample Rate <= 500MHz
+   - ORx Programmable FIR Taps = ((24\*DP_CLK)/ORx Output Sample Rate (MHz)) with possible values of 24, 48 and 72
 
-+ The first (closest to ADC) half-band stages in the Orx signal path can be configured to decimate by 4 or by 5 as shown in the hardware user guide. The two options have different RF BW and total decimation limits.
+   \*\* The first (closest to ADC) half-band stages in the ORx signal path can be configured to decimate by 4 or by 5 as shown in the hardware user guide. The two options have different RF BW and total decimation limits.
 
 For instructions and Examples, refer to the ADRV9008-x and ADRV9009 Profile Configuration Tool (Filter Wizard) User Guide.pdf found in the .zip file downloaded earlier.
 
