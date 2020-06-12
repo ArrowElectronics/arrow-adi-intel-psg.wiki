@@ -96,6 +96,6 @@ The wizard does limit/error checking when data is entered.  It indicates this wi
 
    \*\* The first (closest to ADC) half-band stages in the ORx signal path can be configured to decimate by 4 or by 5 as shown in the hardware user guide. The two options have different RF BW and total decimation limits.
 
-For instructions and Examples, refer to the ADRV9008-x and ADRV9009 Profile Configuration Tool (Filter Wizard) User Guide.pdf found in the .zip file downloaded earlier.
+For instructions and Examples, refer to the **ADRV9008-x and ADRV9009 Profile Configuration Tool (Filter Wizard) User Guide.pdf** found in the .zip file downloaded earlier.
 
 
