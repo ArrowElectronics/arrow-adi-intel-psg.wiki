@@ -54,7 +54,7 @@ Intel Arria&reg; 10 SoC SOM; SOM p/n: iW-G24M-CU2F-4E002G-S008G-BEI, Fansink, Et
 
 
 
-* #### [Prepare the microSD card](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/Prepare-and-Install-the-SD-Card-(AD-FMCDAQ2)) containing the software image and plug it into the slot on the bottom side of the SOM board.
+* #### [Prepare the microSD card](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/Prepare-and-Install-the-SD-Card-(AD-FMCDAQ2)) containing the software image and plug it into the slot on the SOM board.
 
 * #### Slide the **POWER** switch ![5](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_5.png) to the **ON** position.  
 -->  
