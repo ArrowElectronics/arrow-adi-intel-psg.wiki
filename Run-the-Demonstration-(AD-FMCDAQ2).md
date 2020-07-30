@@ -39,7 +39,7 @@ ___Note:___ IIO Oscilloscope creates a .osc_profile.ini file in the home directo
 
 ### Transmit DDS Waveforms
 
-The IIO Oscilloscope includes Transmit / Direct Digital Synthesis (DDS) waveform controls. Users specify, through the GUI, a selection of waveforms to be transmitted. Simpler waveforms are created and sent from the AD9371 device, while more complex waveforms are sent via the JESD interface from the FPGA to the AD9371.
+The IIO Oscilloscope includes Transmit / Direct Digital Synthesis (DDS) waveform controls. Users specify, through the GUI, a selection of waveforms to be transmitted.
 
 ## Transmit a One CW tone
 
