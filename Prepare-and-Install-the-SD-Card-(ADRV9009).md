@@ -12,11 +12,11 @@ Follow the instructions included in the case in which your kit was shipped to de
 
  ***Exercise caution: _dd_ targeted at an incorrect drive letter can brick your computer!***
 
-1. Download the SD card image [mitysom_a10_gen2_9009_2020200312r1.tar.gz](https://s3.amazonaws.com/arrow_sjk/mitysom_a10_gen2_9009_20200312r1.tar.gz)
+1. Download the SD card image [mitysom_a10_gen2_9009_20200903.tar.gz](https://s3.amazonaws.com/arrow_sjk/mitysom_a10_gen2_9009_20200903.tar.gz)
 
 2. Extract the SD card image from the binaries archive.  
   
-        $ tar -xvzf mitysom_a10_gen2_9009_2020200312r1.tar.gz  
+        $ tar -xvzf mitysom_a10_gen2_9009_20200903.tar.gz  
   
 
 3. Determine the device associated with the SD card on the host. Run the command below before and after inserting the SD card. The new drive letter will show up as _/dev/sdx/_ where ___x___ represents the actual letter (_a,b,c,d_ etc)  
@@ -34,11 +34,11 @@ Follow the instructions included in the case in which your kit was shipped to de
 6. Eject the mounted drive before removing the SD card media.
 
 ### Copy the bootable image to the SD card using a Windows host
-1. Download the SD card image [mitysom_a10_gen2_9009_2020200312r1.tar.gz](https://s3.amazonaws.com/arrow_sjk/mitysom_a10_gen2_9009_20200312r1.tar.gz)
+1. Download the SD card image [mitysom_a10_gen2_9009_20200903.tar.gz](https://s3.amazonaws.com/arrow_sjk/mitysom_a10_gen2_9009_20200903.tar.gz)
 
 2. Extract the SD card image from the binaries archive using a _BASH_ shell  
   
-        $ tar -xvzf mitysom_a10_gen2_9009_2020200312r1.tar.gz  
+        $ tar -xvzf mitysom_a10_gen2_9009_20200903.tar.gz  
 
 3. Get disk imaging software [Win32diskimager](http://sourceforge.net/projects/win32diskimager)
 
