@@ -19,7 +19,7 @@ The AD-FMCDAQ2 Platform uses 3 boards to implement a JESD204B interface between 
 
 <br><br>
 
-## [Arria10 SoC/FPGA FMC Development Platform](https://www.iwavesystems.com/arria-soc-fpga-fmc-kit.html)
+## [Arria10 SoC/FPGA FMC Development Platform](https://www.iwavesystems.com/product/arria10-soc-fpga-som/)
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/iWave Carrier Board_CC_n.png" width="800" hspace="40"/>
 
