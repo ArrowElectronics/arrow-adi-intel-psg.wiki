@@ -12,7 +12,7 @@ The ADRV9002 Platform uses 3 boards to implement a JESD204B interface between th
 
 ![2](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_2.png)  [Critical Link MitySOM-A10S System On Module](#critical-link-mitysom-a10s-system-on-module)  
   
-![3](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_3.png)  [Analog Devices ADRV9002-W/PCBZ Development Board](#analog-devices-adrv9009-wideband-pcbz-development-board)
+![3](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_3.png)  [Analog Devices ADRV9002NP/W1/PCBZ Development Board](#analog-devices-adrv9002-wideband-pcbz-development-board)
 -->  
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_1.png" valign="middle" />  [Critical Link MitySOM-A10S Development Kit](#critical-link-mitysom-a10s-development-kit)  
@@ -124,37 +124,48 @@ The major components of the Critical Link MitySOM-A10S are identified by numbers
 
 ## [Analog Devices ADRV9002-Wideband PCBZ Development Board](https://www.analog.com/en/design-center/evaluation-hardware-and-software/evaluation-boards-kits/eval-adrv9008-9009.html)
 
-The ADRV9002-W/PRBZ FMC radio card features the [ADRV9002] highly integrated RF Transceiver. 
- 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/ADRV9002_TB_n.png" width="900" hspace="40"/>
+The [EVAL-ADRV9002 development board](https://www.analog.com/en/design-center/evaluation-hardware-and-software/evaluation-boards-kits/eval-adrv9002.html) comes in 2 flavors, one is Low Band (EVAL-ADRV9002NP/W1/PCBZ) which supports a RF frequency range of 30MHz to 3GHz, and one High Band (EVAL-ADRV9002NP/W2/PCBZ) which supports a RF frequency range of 3GHz to 6GHz.
+Two power rails enter the board from the FMC connector, 12VDC and 3.3_AUX. The [ADP5056] is used to generate 3 other rails; 1.8V, 1.3V, and 1.0V. Each of these rails has an analog and a digital version where each can have their voltages and current consumption monitored by an [ADM1293] via I2C bus.
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_1.png" valign="middle" /> [ADRV9002 Integrated, Dual RF Transceiver](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9002-Device-Architecture)
- - 2x Differential Transmit outputs
- - 2x Differential Receive Inputs
- - 2x Observation Receiver Inputs
- - JESD204B digital interface
+The reference clock can come from an on-board 38.4MHz TCXO, or via J501 SMA connector. These 2 clock sources go thought an RF switch ([HMC849A]). The switch select is controlled by a mechanical slide switch (S501). The selected clock is then distributed to the ADRV9002 and FPGA usingthe [ADCLK944] clock fanout buffer.
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_2.png" valign="middle" /> [AD7291] - 8-Channel, I2C, 12-Bit SAR ADC with Temperature Sensor
-
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_3.png" valign="middle" /> EEPROM - Board ID
-
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_4.png" valign="middle" /> [AD9528] - JESD204B Clock Generator with 14 LVDS/HSTL Outputs
-
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_5.png" valign="middle" /> VCXO - 122.8MHz VCXO
-
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_6.png" valign="middle" /> [ADP5054] - Quad Buck Regulator PMIC
-
-The develpment boardcomes with:
-* Two 8GB SD cards:
-    - One for Linux driver and IIO Scope (AD-FMC-SDCARD)
-    - One for Windows-based GUI (ADRV9002-SDCARD)
-
-The block diagram of the ADRV9002-W/PCBZ Eval board (below) shows the major components.  The clock is being sourced from the onboard 122.88MHz voltage controller crystal oscillator feeding the AD9528 JESD204B clock generator which provides all of the clocks to both the ADRV9002 module and the FMC connector, where it will route to the Critical Link MitySOM A10S.  Also shown is the ADP5054 quad buck regulator integrated power solution powered by the FMC connector, the AD7291 8-channel, 12-bit SAR voltage sensor, and the hi-speed RX and Tx links connecting from the ADRV9002 to the FMC connector.
+A MultiChip Synchronization (MCS) signal source can be brought in via SMA J502 and distributed, by another ADCLK944, to the ADRV9002 and the FPGA..
 
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/adrv9009_bd.png" width="400" hspace="40"/>  
-  
-<br><br>  
+Full descriptions of these products are available in their respective data sheets, which must be consulted when using the corresponding evaluation board. 
+
+<img src="https://github.com/ArrowElectronics/data-storm-daq/blob/master/adrv9002/EVAL-ADRV9002_top_bottom_n.png" width="1100"/>   \
+<img src="https://github.com/ArrowElectronics/data-storm-daq/blob/master/images/dot_1.png" valign="middle" /> [ADRV9002] - RF Transceiver   \
+<img src="https://github.com/ArrowElectronics/data-storm-daq/blob/master/images/dot_2.png" valign="middle" /> [ADP1762] -  Low Noise CMOS LDO   \
+<img src="https://github.com/ArrowElectronics/data-storm-daq/blob/master/images/dot_3.png" valign="middle" /> [ADM1293] - Digital Power Monitor with PMbus   \
+<img src="https://github.com/ArrowElectronics/data-storm-daq/blob/master/images/dot_4.png" valign="middle" /> EEPROM   \
+<img src="https://github.com/ArrowElectronics/data-storm-daq/blob/master/images/dot_5.png" valign="middle" /> 38.4MHz TCXO   \
+<img src="https://github.com/ArrowElectronics/data-storm-daq/blob/master/images/dot_6.png" valign="middle" />   [ADP5056] - Triple Buck Regulator Integrated Power Solution   \
+<img src="https://github.com/ArrowElectronics/data-storm-daq/blob/master/images/dot_7.png" valign="middle" />   [LTC3621] - 17V Buck Regulator   \
+<img src="https://github.com/ArrowElectronics/data-storm-daq/blob/master/images/dot_8.png" valign="middle" />   [ADCLK944] 4 Output LVPECL Clock Fanout Buffer   \
+<img src="https://github.com/ArrowElectronics/data-storm-daq/blob/master/images/dot_9.png" valign="middle" />   [HMC849A] - High Isolation SPDT Switch, DC to 6GHz   \
+<img src="https://github.com/ArrowElectronics/data-storm-daq/blob/master/images/dot_10.png" valign="middle" />   [AD8045] - Ultralow Distortion, high speed OpAmp   \
+<img src="https://github.com/ArrowElectronics/data-storm-daq/blob/master/images/dot_11.png" valign="middle" />   [ADP1755] - 1.2A LDO   \
+<img src="https://github.com/ArrowElectronics/data-storm-daq/blob/master/images/dot_12.png" valign="middle" />   LPC FMC Connector   \
+<img src="https://github.com/ArrowElectronics/data-storm-daq/blob/master/images/dot_13.png" valign="middle" />   SMA - MCS Input   \
+<img src="https://github.com/ArrowElectronics/data-storm-daq/blob/master/images/dot_14.png" valign="middle" />   SMA - DEV_CLK Input   \
+<img src="https://github.com/ArrowElectronics/data-storm-daq/blob/master/images/dot_15.png" valign="middle" />   Clock Source Select slide switch   \
+<img src="https://github.com/ArrowElectronics/data-storm-daq/blob/master/images/dot_16.png" valign="middle" />   SMA - TX2 Output   \
+<img src="https://github.com/ArrowElectronics/data-storm-daq/blob/master/images/dot_17.png" valign="middle" />   SMA - Rx2A Input   \
+<img src="https://github.com/ArrowElectronics/data-storm-daq/blob/master/images/dot_18.png" valign="middle" />   SMA - LO2 Input   \
+<img src="https://github.com/ArrowElectronics/data-storm-daq/blob/master/images/dot_19.png" valign="middle" />   SMA - Rx2B Input   \
+<img src="https://github.com/ArrowElectronics/data-storm-daq/blob/master/images/dot_20.png" valign="middle" />   SMA - Rx1B Input   \
+<img src="https://github.com/ArrowElectronics/data-storm-daq/blob/master/images/dot_21.png" valign="middle" />   SMA - LO1 Input   \
+<img src="https://github.com/ArrowElectronics/data-storm-daq/blob/master/images/dot_22.png" valign="middle" />   SMA - Rx1A Input   \
+<img src="https://github.com/ArrowElectronics/data-storm-daq/blob/master/images/dot_23.png" valign="middle" />   SMA - Tx1 Output   
+
+
+### Analog Devices ADRV9002 Block Diagram
+
+The block diagram of the EVAL-ADRV9002NP/Wx/PCBZ board (below) shows the major components.  
+<img src="https://github.com/ArrowElectronics/data-storm-daq/blob/master/adrv9002/adrv9002_bd.png" width="500" hspace="40"/>
+
+---
   
 [**Return to Board Architecture Table of Contents**](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9002-Platform-Board-Architecture#table-of-contents)  
   
