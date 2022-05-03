@@ -4,7 +4,7 @@
 -->
 
 ## Install Required Hardware
-The ADRV9002 Evaluation Platform is comprised of two (2) components:
+The ADRV9002 Evaluation Platform is comprised of two (2) main components, and miscellaneous connections:
 * Analog Devices [EVAL-ADRV9002NP/W1/PCBZ] data converter board
 * Critical Link [MitySOM&reg;-A10S development kit] p/n: 80-001201 (includes MitySOM-A10S SOM p/n: 80-001124, Fansink, Ethernet cable, and AC/DC 12V@5A Power Supply)
 * (2) 9" [RG316 SMA RF Cable]
