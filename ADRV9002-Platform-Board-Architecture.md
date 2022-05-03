@@ -1,10 +1,9 @@
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/adrv9009_assembled_kit_n.png" width="800"/>
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/adrv9002_assembled_kit_n.png" width="800"/>
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/adrv9009_platform_bd_n.png" width="800"/>
 
 The ADRV9002 Platform uses 3 boards to implement a JESD204B interface between the Intel&reg; Arria&reg;-10's HPS and the ADRV9002.
 
-<br><br>
+<br>
 
 # Table of Contents
 
