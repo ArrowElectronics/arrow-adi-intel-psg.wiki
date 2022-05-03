@@ -48,7 +48,7 @@ The ADRV9002 Evaluation Platform is comprised of two (2) components:
 
 * #### Connect an RG316 SMA RF Cable between J303 ![8](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_8.png) and J201 ![9](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_9.png) of the ADRV9002 board.
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/adrv9009_loopback.png" width="500" hspace="80"/>
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/ADRV9002_loopback.png" width="500" hspace="80"/>
 <br><br>  
 
 <p>&nbsp;&nbsp;&nbsp; &#x25CF;  &nbsp;Ensure that the <b><i>SOM POWER</i></b> <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_11.png" valign="middle"> slide switch is in the <b><i>5V</i></b> position.</p>
