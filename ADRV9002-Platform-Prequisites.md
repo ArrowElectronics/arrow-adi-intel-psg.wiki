@@ -27,7 +27,7 @@ A Virtual Machine (_VM_) running a Linux OS, is required when building the kerne
 You should see the Ubuntu 64-bit VM in the image below:
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/Ubuntu.png" width="700" hspace="40"/> 
   
-<br><br>  
+---  
 
 __[Next - Build HDL](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9002-Platform-Build-HDL)__
 
