@@ -56,7 +56,7 @@ The shell will look something like this:
 The build can take a significant period of time to complete. Open and regularly refresh the adrv9009_mitysom_a10s_quartus.txt file in a text editor to monitor progress. This is located in the hdl/projects/adrv9009/mitysom_a10s_gen2 subdirectory.
 
   
-<br>  
+--- 
 
 **[Next - Build Linux / Devicetree](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9002-Platform-Build-Linux-&-the-Devicetree)**
 
