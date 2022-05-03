@@ -98,4 +98,7 @@ The wizard does limit/error checking when data is entered.  It indicates this wi
 
 For instructions and Examples, refer to the **ADRV9008-x and ADRV9002 Profile Configuration Tool (Filter Wizard) User Guide.pdf** found in the .zip file downloaded earlier.
 
+--- 
+
+**[Return to ADRV9002 Platform User Guide](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9002-Platform-User-Guide)**
 
