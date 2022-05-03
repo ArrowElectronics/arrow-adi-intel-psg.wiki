@@ -172,8 +172,13 @@ The block diagram of the EVAL-ADRV9002NP/Wx/PCBZ board (below) shows the major c
 
 [**Return to Platform Architecture Table of Contents**](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9002-Platform-Architecture)
 
-[ADRV9002]: <https://www.analog.com/en/products/adrv9009.html>
-[AD7291]: <https://www.analog.com/en/products/ad7291.html>
-[AD9528]: <https://www.analog.com/en/products/ad9528.html>
-[ADP5054]: <https://www.analog.com/en/products/adp5054.html>
+[ADRV9002]: <https://www.analog.com/en/products/adrv9002.html>
+[ADP5056]: <https://www.analog.com/en/products/adp5056.html>
+[ADM1293]: <https://www.analog.com/en/products/adm1293.html>
+[ADP1755]: <https://www.analog.com/en/products/adp1755.html>
+[ADP1762]: <https://www.analog.com/en/products/adp1762.html>
+[LTC3621]: <https://www.analog.com/en/products/ltc3621.html>
+[HMC849A]: <https://www.analog.com/media/en/technical-documentation/data-sheets/hmc849a.pdf>
+[ADCLK944]: <https://www.analog.com/en/products/adclk944.html>
+[AD8045]: <https://www.analog.com/en/products/ad8045.html>
 
