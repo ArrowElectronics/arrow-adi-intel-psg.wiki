@@ -19,7 +19,7 @@ In the previous sections methods are described to build the FPGA image, the Linu
 
 2. Navigate to the uboot image folder
 
-        $ cd <hdl-repo-directory>/hdl/projects/adrv9009/mitysom_a10s_gen2/software/uboot_bsp
+        $ cd <hdl-repo-directory>/hdl/projects/adrv9002/mitysom_a10s_gen2/software/uboot_bsp
  
 3. Use _dd_ utility to write the uboot image to the SD card binary partition. Use _soceds1_ as the password when prompted.  
   
@@ -41,11 +41,11 @@ In the previous sections methods are described to build the FPGA image, the Linu
 
 2. Navigate to the FPGA image folder
 
-        $ cd <hdl-repo-directory>/hdl/projects/adrv9009/mitysom_a10s_gen2 
+        $ cd <hdl-repo-directory>/hdl/projects/adrv9002/mitysom_a10s_gen2 
 
 3. Convert the FPGA image file to the RBF format
 
-        $ quartus_cpf -c -o bitstream_compression=on adrv9009_mitysom_a10s.sof adrv9009_mitysom_a10s.rbf
+        $ quartus_cpf -c -o bitstream_compression=on adrv9002_mitysom_a10s.sof adrv9002_mitysom_a10s.rbf
 
 ### Copy the RBF file to the SD card
 
@@ -57,9 +57,9 @@ In the previous sections methods are described to build the FPGA image, the Linu
 
 3. Open a second File browser. Navigate to the FPGA image folder
 
-        $ cd <hdl-repo-directory>/hdl/projects/adrv9009_gen2/mitysom_a10s
+        $ cd <hdl-repo-directory>/hdl/projects/adrv9002_gen2/mitysom_a10s
 
-4. Drop and drag the adrv9009_mitysom_a10s.rbf file to the FAT partition of the SD card. 
+4. Drop and drag the adrv9002_mitysom_a10s.rbf file to the FAT partition of the SD card. 
 
 5. Eject the mounted drive before removing the SD card media if using a Linux host.
 
@@ -87,11 +87,11 @@ In the previous sections methods are described to build the FPGA image, the Linu
 
 3. Open a second File browser. Navigate to the devicetree image folder located at &lt;linux-repo-directory&gt;/linux/arch/arm/boot/dts
 
-4. Drop and drag the mitysom_a10s_devkit_gen2_adrv9009.dtb file to the FAT partition of the SD card.
+4. Drop and drag the mitysom_a10s_devkit_gen2_adrv9002.dtb file to the FAT partition of the SD card.
 
 5. Eject the mounted drive before removing the SD card media.
 
-<br><br>
+---
 
 **[Return to Build the Example Design](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9002-Platform-Build-the-Example-Design)**  
 **[Return to ADRV9002 Platform User Guide](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9002-Platform-User-Guide)**  
