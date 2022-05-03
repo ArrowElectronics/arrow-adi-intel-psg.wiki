@@ -165,6 +165,7 @@ ___Important: DO NOT just click 'X' on the DHCP server command window to close i
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/terminal_terminate_x.png" width="500"  hspace="40"/><br>  
   
+---
 
 __[Prev- Install Required Software](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/Install-Required-Software-(ADRV9002))__
 
