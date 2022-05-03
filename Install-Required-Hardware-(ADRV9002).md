@@ -28,13 +28,6 @@ The ADRV9002 Evaluation Platform is comprised of two (2) components:
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/fansink_j1.png" width="200" hspace="40"/>
 
-* #### Rework the <b>ADRV9002 board</b>
-
-1. Rotate C804 90 degrees to C802 position
-2. Rotate C803 90 degrees to C801 position
-
-
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/adrv9009_eval_rework.png" width="400" hspace="40"/>
 
 <br><br>
 <p>&nbsp;&nbsp;&nbsp; &#x25CF;  &nbsp;Plug the <b>ADRV9002 board</b> <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_1.png" valign="middle">  into the FMC (J300) connector on the Critical Link carrier card.</p>
@@ -83,10 +76,11 @@ The ADRV9002 Evaluation Platform is comprised of two (2) components:
 
 * #### Slide the **POWER** switch ![5](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_5.png) to the **ON** position.  
 -->  
-  
-<br><br>  
+
+---
+
 __[Next- Install Required Software](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/Install-Required-Software-(ADRV9002))__
-<br>  
+
 [**Return to Quick Start Guide Table of Contents**](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9002-Platform-Quick-Start-Guide)
 
 [EVAL-ADRV9002NP/W1/PCBZ]: <https://www.arrow.com/en/products/adrv9002npw1pcbz/analog-devices>
