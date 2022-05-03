@@ -19,7 +19,7 @@ The ADRV9002 Platform uses 3 boards to implement a JESD204B interface between th
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_2.png" valign="middle" />  [Critical Link MitySOM-A10S System On Module](#critical-link-mitysom-a10s-system-on-module)  
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_3.png" valign="middle" />  [Analog Devices ADRV9002-W/PCBZ Development Board](#analog-devices-adrv9009-wideband-pcbz-development-board)  
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_3.png" valign="middle" />  [Analog Devices ADRV9002NP/W1/PCBZ Development Board](#analog-devices-adrv9002-wideband-pcbz-development-board)  
 
 <br><br>
 
