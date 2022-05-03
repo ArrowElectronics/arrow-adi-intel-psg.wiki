@@ -1,412 +1,1019 @@
-# Under construction
+___UNDER CONSTRUCTION___
 
-## Software architecture
+# ADRV9002 Integrated Dual RF Transceiver Linux device driver
 
-### Introduction
+The ADRV9002 is a highly integrated, RF transceiver offering dual channel transmitters and dual channel receivers, integrated synthesizers, and digital signal processing functions. The IC delivers a versatile combination of high performance and low power consumption required by battery powered radio equipment and can operate in both FDD and TDD modes. The ADRV9002 operates from 30 MHz to 6000 MHz covering the VHF, licensed and unlicensed cellular bands, and ISM bands. The IC is capable of supporting both narrowband and wideband standards up to 40 MHz bandwidth on both receive and transmit. The transceiver consists of direct conversion signal paths with state-of-the-art noise figure and linearity. Each complete receiver and transmitter sub-system includes DC offset correction, quadrature error correction, and programmable digital filters, eliminating the need for these functions in the digital baseband. In addition, several auxiliary functions such as an auxiliary ADC, auxiliary DACs, and GPIOs are integrated to provide additional monitoring and control capability.
 
-The MitySOM-A10S&reg; SoC FPGA module has dual core Cortex-A9&reg; processors that delivers 5000 DMIPS of performance.
-The ADRV9002&reg; reference platform runs embedded linux on this platform. Linux provides a rich set of infrastructure for networking, file access and system management. In addition it is a widely supported platform and grants the developer access to a library of system services and existing applications.
+## Supported Devices
+   * [ADRV9002](https://www.analog.com/en/products/adrv9002.html)
 
-_User space_ applications typically do not directly access hardware. This is done via system calls to drivers running in _kernel space_. The _Industrial Input/Output_ (_IIO_) framework is used to support access to ADC and DAC devices from within a linux user space application. Analog Devices Inc. has created _IIO_ device drivers to support many of their devices including the AD9009&reg;. 
+## Evaluation Boards
+   * Analog Devices [EVAL-ADRV9002NP/W1/PCBZ] data converter board
 
-## Target boot and device discovery
+## Description
+This is a Linux industrial I/O (IIO) subsystem driver, targeting RF Transceivers. The industrial I/O subsystem provides a unified framework for drivers for many different types of converters and sensors using a number of different physical interfaces (i2c, spi, etc). See IIO for more information.
 
-The target board boots linux from the inserted SD card. The SD card is partitioned into three separate partitions.
+## Files
 
-* binary partition which contains the _uboot_ boot loader
-* _fat_ partition which contains the fpga image file, the linux kernel and the [devicetree]
-* linux partition which contains the root file system
+|__Function__ | __File__ |
+|---|---|
+|driver	| [drivers/iio/adc/navassa/adrv9002.c](https://github.com/ArrowElectronics/linux/blob/altera_5.4/drivers/iio/adc/navassa/adrv9002.c)   
+|driver	| [drivers/iio/adc/navassa/adrv9002_conv.c](https://github.com/ArrowElectronics/linux/blob/altera_5.4/drivers/iio/adc/navassa/adrv9002_conv.c)   
+|include |	[drivers/iio/adc/navassa/adrv9002.h](https://github.com/ArrowElectronics/linux/blob/altera_5.4/drivers/iio/adc/navassa/adrv9002.h)   
+|Navassa API driver |	[drivers/iio/adc/navassa](https://github.com/ArrowElectronics/linux/tree/altera_5.4/drivers/iio/adc/navassa)   
 
-### Devicetree and the Embedded System
+### Interrelated Device Drivers
 
-The _devicetree_ is used to dynamically describe the embedded systems memory map for Linux. Linux reads the _devicetree_ at boot time and uses this information to install device drivers for the peripherals listed there. This includes peripherals in the _HPS_ and _FPGA_ portions of the SoC on the SoM module.
+#### Receive AXI-ADC driver
+|__Function__ | __File__ |
+|---|---|
+|driver	| [drivers/iio/adc/cf_axi_adc_core.c](https://github.com/ArrowElectronics/linux/blob/altera_5.4/drivers/iio/adc/cf_axi_adc_core.c)
+|include | [drivers/iio/adc/cf_axi_adc.h](https://github.com/ArrowElectronics/linux/blob/altera_5.4/drivers/iio/adc/cf_axi_adc.h)
+|driver | [drivers/iio/adc/ad_adc.c](https://github.com/ArrowElectronics/linux/blob/altera_5.4/drivers/iio/adc/ad_adc.c)
 
-The [devicetree for the ADRV9002 platform] lists all peripherals in the embedded systems memory map that require the installation of an associated linux driver. It lists the driver name and any pertinent settings that must be passed to the driver. 
+#### Transmit AXI-DAC / DDS driver
 
-For example the image below shows the instantiation of the JESD204B peripheral in the FPGA. There are two sections in this peripheral that require separate driver support. These are the _link management slave_ and the _link reconfiguration slave_. The associated Device Tree entry is shown for the link management and link reconfiguration slaves. Note the reference to the address and drivers for each slave.
+|__Function__ | __File__ |
+|---|---|
+|driver | [drivers/iio/frequency/cf_axi_dds.c](https://github.com/ArrowElectronics/linux/blob/altera_5.4/drivers/iio/frequency/cf_axi_dds.c)
+|include | [drivers/iio/frequency/cf_axi_dds.h](https://github.com/ArrowElectronics/linux/blob/altera_5.4/drivers/iio/frequency/cf_axi_dds.h)
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/platform_designer2.png" />
+## Device Driver Customization
 
-The snapshot of the boot log below shows these drivers being loaded and probed by the kernel. The driver probe for the link management slave is shown.
+Please follow the link here for detailed options and examples:
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/boot_log1.png" />
+[ADRV9001/ADRV9002 Device Driver Customization](https://wiki.analog.com/resources/tools-software/linux-drivers/iio-transceiver/adrv9002-customization)
 
-Further examination of the AD9009
-&reg; Device Tree will show all the peripherals and their associated drivers. 
+## Stream Processor Configuration
+What is a stream processor and what is the purpose of that?
 
-One other peripheral is worth investigating. The HPS component in Platform Designer also instantiates a SPI master. This is used to communicate with the AD9258&reg; timing device and the AD9009&reg; transceiver on the ADRV9002&reg; FMC board. At boot time the kernel loads and then probes the associated [AD9009] and [AD9258] drivers. Examining the driver source code shows that these devices associated _iio_dev_ structures are defined at boot time when the kernel drivers are probed. These _iio_ structures are then made available to user space applications which utilize them at run time. This is shown in the example application below.
+The stream processor is a processor within the device tasked with performing a series of configuration tasks upon an external request. Upon a request from the user, the stream processor performs a series of defined actions defined in the image loaded into the stream during device initialization. The stream processor therefore has “streams” (series of tasks) for:
 
-## The Linux IIO framework 
+   * Tx1 Enable/Tx1 Disable, Tx2 Enable/Tx2 Disable
+   * Rx1 Enable/Rx1 Disable, Rx2 Enable/Rx2 Disable
+   * ORx1 Enable/ORx1 Disable, ORx2 Enable/ORx2 Disable
 
-The reader is encouraged to view the following [presentation]. It provides an overview of the _IIO framework_. An associated [video] can be viewed for more detail and a deeper understanding.
+The stream is not limited to path enabling events and can also react to other events such as a GPIO input signal. The stream processor image needs to be changed with every different configuration. It is recommended to use TES GUI and generate stream file for required configuration.
 
-A typical Linux User Space application will utilize the _Libiio_ API calls to access the kernel space _IIO&trade;_ drivers. [Example] code is included in the Linux repository. It demonstrates how to configure the AD9009&reg; and to stream data to and from the device with the use of buffers.
+This was added to make sure the signal path is not disrupted when ARM crashes and still the link is available with reduced performance as tracking calibrations are not running.
 
-Devices that were discovered at boot time can be displayed by doing the following
-
-    root@analog:~# cd /sys/bus/iio/devices
-    root@analog:/sys/bus/iio/devices# ls
-    iio:device0  iio:device1  iio:device2  iio:device3  iio:device4
-    root@analog:/sys/bus/iio/devices# cat */name
-    ad9528-1
-    ad9009-phy
-    axi-ad9009-rx-obs-hpc
-    axi-ad9009-tx-hpc
-    axi-ad9009-rx-hpc
-
-## Example code
-
-<pre>/*
- * libiio - AD9009 IIO streaming example
- *
- * Copyright (C) 2014 IABG mbH
- * Author: Michael Feilen <feilen_at_iabg.de>
- * Copyright (C) 2017 Analog Devices Inc.
- *
- * This library is free software; you can redistribute it and/or
- * modify it under the terms of the GNU Lesser General Public
- * License as published by the Free Software Foundation; either
- * version 2.1 of the License, or (at your option) any later version.
- *
- * This library is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
- * Lesser General Public License for more details.
- *
- **/
-
-#include &lt;stdbool.h&gt;
-#include &lt;stdint.h&gt;
-#include &lt;string.h&gt;
-#include &lt;signal.h&gt;
-#include &lt;stdio.h&gt;
-
-#ifdef __APPLE__
-#include &lt;iio/iio.h&gt;
-#else
-#include &lt;iio.h&gt;
-#endif
-
-/* helper macros */
-#define MHZ(x) ((long long)(x*1000000.0 + .5))
-#define GHZ(x) ((long long)(x*1000000000.0 + .5))
-
-#define ASSERT(expr) { \
-	if (!(expr)) { \
-		(void) fprintf(stderr, "assertion failed (%s:%d)\n", __FILE__, __LINE__); \
-		(void) abort(); \
-	} \
-}
-
-/* RX is input, TX is output */
-enum iodev { RX, TX };
-
-/* common RX and TX streaming params */
-struct stream_cfg {
-	long long lo_hz; // Local oscillator frequency in Hz
-};
-
-/* static scratch mem for strings */
-static char tmpstr[64];
-
-/* IIO structs required for streaming */
-static struct iio_context *ctx   = NULL;
-static struct iio_channel *rx0_i = NULL;
-static struct iio_channel *rx0_q = NULL;
-static struct iio_channel *tx0_i = NULL;
-static struct iio_channel *tx0_q = NULL;
-static struct iio_buffer  *rxbuf = NULL;
-static struct iio_buffer  *txbuf = NULL;
-
-static bool stop;
-
-/* cleanup and exit */
-static void shutdown()
-{
-	printf("* Destroying buffers\n");
-	if (rxbuf) { iio_buffer_destroy(rxbuf); }
-	if (txbuf) { iio_buffer_destroy(txbuf); }
-
-	printf("* Disabling streaming channels\n");
-	if (rx0_i) { iio_channel_disable(rx0_i); }
-	if (rx0_q) { iio_channel_disable(rx0_q); }
-	if (tx0_i) { iio_channel_disable(tx0_i); }
-	if (tx0_q) { iio_channel_disable(tx0_q); }
-
-	printf("* Destroying context\n");
-	if (ctx) { iio_context_destroy(ctx); }
-	exit(0);
-}
-
-static void handle_sig(int sig)
-{
-	printf("Waiting for process to finish...\n");
-	stop = true;
-}
-
-/* check return value of attr_write function */
-static void errchk(int v, const char* what) {
-	 if (v < 0) { fprintf(stderr, "Error %d writing to channel \"%s\"\nvalue may not be supported.\n", v, what); shutdown(); }
-}
-
-/* write attribute: long long int */
-static void wr_ch_lli(struct iio_channel *chn, const char* what, long long val)
-{
-	errchk(iio_channel_attr_write_longlong(chn, what, val), what);
-}
-
-/* write attribute: long long int */
-static long long rd_ch_lli(struct iio_channel *chn, const char* what)
-{
-	long long val;
-
-	errchk(iio_channel_attr_read_longlong(chn, what, &val), what);
-
-	printf("\t %s: %lld\n", what, val);
-	return val;
-}
-
-#if 0
-/* write attribute: string */
-static void wr_ch_str(struct iio_channel *chn, const char* what, const char* str)
-{
-	errchk(iio_channel_attr_write(chn, what, str), what);
-}
-#endif
-
-/* helper function generating channel names */
-static char* get_ch_name_mod(const char* type, int id, char modify)
-{
-	snprintf(tmpstr, sizeof(tmpstr), "%s%d_%c", type, id, modify);
-	return tmpstr;
-}
-
-/* helper function generating channel names */
-static char* get_ch_name(const char* type, int id)
-{
-	snprintf(tmpstr, sizeof(tmpstr), "%s%d", type, id);
-	return tmpstr;
-}
-
-/* returns ad9009 phy device */
-static struct iio_device* get_ad9009_phy(struct iio_context *ctx)
-{
-	struct iio_device *dev =  iio_context_find_device(ctx, "ad9009-phy");
-	ASSERT(dev && "No ad9009-phy found");
-	return dev;
-}
-
-/* finds AD9009 streaming IIO devices */
-static bool get_ad9009_stream_dev(struct iio_context *ctx, enum iodev d, struct iio_device **dev)
-{
-	switch (d) {
-	case TX: *dev = iio_context_find_device(ctx, "axi-ad9009-tx-hpc"); return *dev != NULL;
-	case RX: *dev = iio_context_find_device(ctx, "axi-ad9009-rx-hpc");  return *dev != NULL;
-	default: ASSERT(0); return false;
-	}
-}
-
-/* finds AD9009 streaming IIO channels */
-static bool get_ad9009_stream_ch(struct iio_context *ctx, enum iodev d, struct iio_device *dev, int chid, char modify, struct iio_channel **chn)
-{
-	*chn = iio_device_find_channel(dev, modify ? get_ch_name_mod("voltage", chid, modify) : get_ch_name("voltage", chid), d == TX);
-	if (!*chn)
-		*chn = iio_device_find_channel(dev, modify ? get_ch_name_mod("voltage", chid, modify) : get_ch_name("voltage", chid), d == TX);
-	return *chn != NULL;
-}
-
-/* finds AD9009 phy IIO configuration channel with id chid */
-static bool get_phy_chan(struct iio_context *ctx, enum iodev d, int chid, struct iio_channel **chn)
-{
-	switch (d) {
-	case RX: *chn = iio_device_find_channel(get_ad9009_phy(ctx), get_ch_name("voltage", chid), false); return *chn != NULL;
-	case TX: *chn = iio_device_find_channel(get_ad9009_phy(ctx), get_ch_name("voltage", chid), true);  return *chn != NULL;
-	default: ASSERT(0); return false;
-	}
-}
-
-/* finds AD9009 local oscillator IIO configuration channels */
-static bool get_lo_chan(struct iio_context *ctx, enum iodev d, struct iio_channel **chn)
-{
-	switch (d) {
-	 // LO chan is always output, i.e. true
-	case RX: *chn = iio_device_find_channel(get_ad9009_phy(ctx), get_ch_name("altvoltage", 0), true); return *chn != NULL;
-	case TX: *chn = iio_device_find_channel(get_ad9009_phy(ctx), get_ch_name("altvoltage", 1), true); return *chn != NULL;
-	default: ASSERT(0); return false;
-	}
-}
-
-/* applies streaming configuration through IIO */
-bool cfg_ad9009_streaming_ch(struct iio_context *ctx, struct stream_cfg *cfg, enum iodev type, int chid)
-{
-	struct iio_channel *chn = NULL;
-
-	// Configure phy and lo channels
-	printf("* Acquiring AD9009 phy %s channel %d\n", type == TX ? "TX" : "RX", chid);
-	if (!get_phy_chan(ctx, type, chid, &chn)) {	return false; }
-
-	rd_ch_lli(chn, "rf_bandwidth");
-	rd_ch_lli(chn, "sampling_frequency");
-
-	// Configure LO channel
-	printf("* Acquiring AD9009 %s lo channel\n", type == TX ? "TX" : "RX");
-	if (!get_lo_chan(ctx, type, &chn)) { return false; }
-	wr_ch_lli(chn, type == TX ? "TX_LO_frequency" : "RX_LO_frequency" , cfg->lo_hz);
-	return true;
-}
-
-/* simple configuration and streaming */
-int main (int argc, char **argv)
-{
-	// Streaming devices
-	struct iio_device *tx;
-	struct iio_device *rx;
-
-	// RX and TX sample counters
-	size_t nrx = 0;
-	size_t ntx = 0;
-
-	// Stream configurations
-	struct stream_cfg rxcfg;
-	struct stream_cfg txcfg;
-
-	// Listen to ctrl+c and ASSERT
-	signal(SIGINT, handle_sig);
-
-	// RX stream config
-	rxcfg.lo_hz = GHZ(2.5); // 2.5 GHz rf frequency
-
-	// TX stream config
-	txcfg.lo_hz = GHZ(2.5); // 2.5 GHz rf frequency
-
-	printf("* Acquiring IIO context\n");
-	ASSERT((ctx = iio_create_default_context()) && "No context");
-	ASSERT(iio_context_get_devices_count(ctx) > 0 && "No devices");
-
-	printf("* Acquiring AD9009 streaming devices\n");
-	ASSERT(get_ad9009_stream_dev(ctx, TX, &tx) && "No tx dev found");
-	ASSERT(get_ad9009_stream_dev(ctx, RX, &rx) && "No rx dev found");
-
-	printf("* Configuring AD9009 for streaming\n");
-	ASSERT(cfg_ad9009_streaming_ch(ctx, &rxcfg, RX, 0) && "RX port 0 not found");
-	ASSERT(cfg_ad9009_streaming_ch(ctx, &txcfg, TX, 0) && "TX port 0 not found");
-
-	printf("* Initializing AD9009 IIO streaming channels\n");
-	ASSERT(get_ad9009_stream_ch(ctx, RX, rx, 0, 'i', &rx0_i) && "RX chan i not found");
-	ASSERT(get_ad9009_stream_ch(ctx, RX, rx, 0, 'q', &rx0_q) && "RX chan q not found");
-	ASSERT(get_ad9009_stream_ch(ctx, TX, tx, 0, 0, &tx0_i) && "TX chan i not found");
-	ASSERT(get_ad9009_stream_ch(ctx, TX, tx, 1, 0, &tx0_q) && "TX chan q not found");
-
-	printf("* Enabling IIO streaming channels\n");
-	iio_channel_enable(rx0_i);
-	iio_channel_enable(rx0_q);
-	iio_channel_enable(tx0_i);
-	iio_channel_enable(tx0_q);
-
-	printf("* Creating non-cyclic IIO buffers with 1 MiS\n");
-	rxbuf = iio_device_create_buffer(rx, 1024*1024, false);
-	if (!rxbuf) {
-		perror("Could not create RX buffer");
-		shutdown();
-	}
-	txbuf = iio_device_create_buffer(tx, 1024*1024, false);
-	if (!txbuf) {
-		perror("Could not create TX buffer");
-		shutdown();
-	}
-
-	printf("* Starting IO streaming (press CTRL+C to cancel)\n");
-	while (!stop)
-	{
-		ssize_t nbytes_rx, nbytes_tx;
-		char *p_dat, *p_end;
-		ptrdiff_t p_inc;
-
-		// Schedule TX buffer
-		nbytes_tx = iio_buffer_push(txbuf);
-		if (nbytes_tx < 0) { printf("Error pushing buf %d\n", (int) nbytes_tx); shutdown(); }
-
-		// Refill RX buffer
-		nbytes_rx = iio_buffer_refill(rxbuf);
-		if (nbytes_rx < 0) { printf("Error refilling buf %d\n",(int) nbytes_rx); shutdown(); }
-
-		// READ: Get pointers to RX buf and read IQ from RX buf port 0
-		p_inc = iio_buffer_step(rxbuf);
-		p_end = iio_buffer_end(rxbuf);
-		for (p_dat = iio_buffer_first(rxbuf, rx0_i); p_dat < p_end; p_dat += p_inc) {
-			// Example: swap I and Q
-			const int16_t i = ((int16_t*)p_dat)[0]; // Real (I)
-			const int16_t q = ((int16_t*)p_dat)[1]; // Imag (Q)
-			((int16_t*)p_dat)[0] = q;
-			((int16_t*)p_dat)[1] = i;
-		}
-
-		// WRITE: Get pointers to TX buf and write IQ to TX buf port 0
-		p_inc = iio_buffer_step(txbuf);
-		p_end = iio_buffer_end(txbuf);
-		for (p_dat = iio_buffer_first(txbuf, tx0_i); p_dat < p_end; p_dat += p_inc) {
-			// Example: fill with zeros
-			// 14-bit sample needs to be MSB alligned so shift by 2
-			// https://wiki.analog.com/resources/eval/user-guides/ad-fmcomms2-ebz/software/basic_iq_datafiles#binary_format
-			((int16_t*)p_dat)[0] = 0 << 2; // Real (I)
-			((int16_t*)p_dat)[1] = 0 << 2; // Imag (Q)
-		}
-
-		// Sample counter increment and status output
-		nrx += nbytes_rx / iio_device_get_sample_size(rx);
-		ntx += nbytes_tx / iio_device_get_sample_size(tx);
-		printf("\tRX %8.2f MSmp, TX %8.2f MSmp\n", nrx/1e6, ntx/1e6);
-	}
-
-	shutdown();
-
-	return 0;
-}
-</pre>
-
-This code can be built and run on a connected host or locally on the target.
-
-#### Build code on target
-
-The target file system includes a native compiler and the necessary iio and libiio code. Use a serial terminal to connect to the target.
-
-* compile the code
-
-        $ cd /usr/local/src/libiio/examples
-        $ make ad9009-iiostream.c
-
-* run the code
-
-        $ ./ad9009-iiostream.c
-
-#### Build code on the provided Linux VM
-
-* compile the code
-
-        $ cd ~/ad9009/libiio/examples
-        $ make ad9009-iiostream.c
-
-* declare the target's IP address to the _IIO_ daemon for remote access
-
-        $ export IIOD_REMOTE 192.168.0.2
-
-* run the code
-
-        $ ./ad9009-iiostream.c
+The stream binary `NavassaStream.bin` must be stored in the /lib/firmware folder, or compiled into the kernel using the CONFIG_FIRMWARE_IN_KERNEL, CONFIG_EXTRA_FIRMWARE config options. Multiple stream binaries can be added. However a unique name must be given.
 
+|__Function__ | __File__ |
+|---|---|
+|Stream	| [firmware/Navassa_Stream.bin](https://github.com/ArrowElectronics/linux/blob/altera_5.4/firmware/Navassa_Stream.bin) |
+
+For early versions of TES (before v0.14) streams were only made available in text form. However, the driver requires binary streams. To create the necessary binary stream, (1) generated the C Sample Code from TES and (2) pass the initialize.c file produced to this [python helper script](https://gist.github.com/tfcollins/c60f9d360454dfec3f87e3024a760d3f). This python script will extract the stream array and convert it to a binary file for the driver to consume.
+
+## Arm Binary Configuration
+The device incorporates an ARM processor that needs to be loaded with firmware during boot/setup phase. The processor is responsible, for example, to run the initial and the on the fly calibrations. The ARM binary is also loaded using the kernel firmware framework. Hence, the firmware image needs to be placed in the /lib/firmware folder or compiled into the kernel using the CONFIG_FIRMWARE_IN_KERNEL, CONFIG_EXTRA_FIRMWARE config options. The driver expects the file to have the following name:
+
+|__Function__ | __File__|
+|---|---|
+|ARM firmware|[firmware/Navassa_EvaluationFw.bin](https://github.com/ArrowElectronics/linux/blob/altera_5.4/firmware/Navassa_EvaluationFw.bin)|
+
+## Gain Tables
+The Gain tables for the RX, ORX and TX paths must also be loaded durint boot/setup phase. They are also loaded using the firmware framework.
+
+|__Function__|__File__|
+|---|---|
+|RX Gain table|[firmware/RxGainTable.csv](https://github.com/ArrowElectronics/linux/blob/altera_5.4/firmware/RxGainTable.csv)
+|ORX Gain table|[firmware/ORxGainTable.csv](https://github.com/ArrowElectronics/linux/blob/altera_5.4/firmware/ORxGainTable.csv)
+|TX Gain table|[firmware/TxAttenTable.csv](https://github.com/ArrowElectronics/linux/blob/altera_5.4/firmware/TxAttenTable.csv)
+
+
+## Example Linux Device-Tree Initialization
+The ADRV9002 driver is a spi-bus driver and can currently only be instantiated via device tree.
+
+Required devicetree properties:
+
+   * compatible: Should always be “adi,adrv9002” or “adi,adrv9002-rx2tx2”
+   * reg: SPI slave select number
+   * clocks: Device reference clock
+
+|__Function__|__File__|
+|---|---|
+|ADRV9002 Device Tree|socfpga_cyclone5_tei0022_03_axi_hdmi_adrv9002.dts
+|ADRV9002 Device Tree MIMO|[socfpga_cyclone5_tei0022_03_axi_hdmi_adrv9002_rx2tx2.dts](https://github.com/ArrowElectronics/linux/blob/altera_5.4/arch/arm/boot/dts/socfpga_cyclone5_tei0022_03_axi_hdmi_adrv9002_rx2tx2.dts)
+|ADRV9002 Bindings|adi,adrv9002.yaml (TBD)
+
+## Enabling Linux driver support
+Configure kernel with “make menuconfig” (alternatively use “make xconfig” or “make qconfig”)
+
+```The ADRV9002 driver depends on CONFIG_SPI```
+
+## Adding Linux driver support
+Configure kernel with “make menuconfig” (alternatively use “make xconfig” or “make qconfig”)
+
+Linux Kernel Configuration
+
+	Device Drivers  --->
+	<*>     Industrial I/O support --->
+	    --- Industrial I/O support
+	    -*-   Enable ring buffer support within IIO
+	    -*-     Industrial I/O lock free software ring
+	    -*-   Enable triggered sampling support
+
+	          *** Analog to digital converters ***
+	    [--snip--]
+
+		-*- Analog Devices High-Speed AXI ADC driver core
+		< > Analog Devices AD9361, AD9364 RF Agile Transceiver driver
+		< > Analog Devices AD9371 RF Transceiver driver
+		<*> Analog Devices ADRV9001/ADRV9002 RF Transceiver driver
+		< > Analog Devices AD6676 Wideband IF Receiver driver
+		< > Analog Devices AD9467, AD9680, etc. high speed ADCs
+		< > Analog Devices Motor Control (AD-FMCMOTCON) drivers
+
+	    [--snip--]
+	    
+
+	Frequency Synthesizers DDS/PLL  --->
+    		Direct Digital Synthesis  --->
+	 		<*> Analog Devices CoreFPGA AXI DDS driver			
+	
+## Hardware configuration
+### Device Modes
+Depending on the devicetree compatible string used, the driver will behave differently in some aspects. There are two main modes of operaton:
+
+|__compatible__|__Mode__|__Devicetree__|
+|---|---|---|
+|adi,adrv9002-rx2tx2|MIMO|[socfpga_cyclone5_tei0022_03_axi_hdmi_adrv9002-rx2tx2.dts](https://github.com/ArrowElectronics/linux/blob/altera_5.4/arch/arm/boot/dts/socfpga_cyclone5_tei0022_03_axi_hdmi_adrv9002_rx2tx2.dts)
+|adi,adrv9002|Independent|socfpga_cyclone5_tei0022_03_axi_hdmi_adrv9002.dts
+
+In “MIMO” mode, only one DMA buffer is used and both RX1/RX2 physical ports are mapped into the RX1 channel in the hdl axi core. The same happens for TX. For the hdl core is as TX2/RX2 don't exist. As the name implies, this is useful for use cases as MIMO/Diversity. Naturally, in this case, both RX1/RX2 must have the same baseband sample rate.
+
+In the Independent mode both channels are treated separately by the hdl core, each one with it's own DMA buffer. Useful for TDD applications for example.
+
+### Driver testing / API
+Each and every IIO device, typically a hardware chip, has a device folder under /sys/bus/iio/devices/iio:deviceX. Where X is the IIO index of the device. Under every of these directory folders reside a set of files, depending on the characteristics and features of the hardware device in question. These files are consistently generalized and documented in the IIO ABI documentation. In order to determine which IIO deviceX corresponds to which hardware device, the user can read the name file /sys/bus/iio/devices/iio:deviceX/name. In case the sequence in which the iio device drivers are loaded/registered is constant, the numbering is constant and may be known in advance.
+
+```
+TIP: An example program which uses the interface can be found here:
+
+   - IIO Oscilloscope
+   - ADRV9002 Control IIO Scope Plugin
+```
+
+#### General attribute naming convention:
+
+|__IIO sysfs attribute naming prefix__|__Target__|
+|---|---|
+|__Transceiver__||	
+|in_temp0_input	Device Temperature
+|in_voltage0_[…] | RX1
+|in_voltage1_[…] | RX2
+|out_voltage0_[…] | TX1
+|out_voltage1_[…] | TX2
+|out_altvoltage0_[…] | RX1 LO
+|out_altvoltage1_[…] | RX2 LO
+|out_altvoltage2_[…] | TX1 LO
+|out_altvoltage3_[…] | TX2 LO
+
+This specifies any shell prompt running on the target
+
+```
+cd /sys/bus/iio/devices/
+root@analog:/sys/bus/iio/devices# ls
+iio:device0  iio:device1  iio:device2  iio:device3  iio_sysfs_trigger
+root@analog:/sys/bus/iio/devices# cd iio:device1
+root@analog:/sys/bus/iio/devices/iio:device1# ls -la
+total 0
+drwxr-xr-x 3 root root     0 Jun  9 09:06 .
+drwxr-xr-x 5 root root     0 Jun  9 09:06 ..
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 dev
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 in_temp0_input
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 in_voltage0_agc_tracking_en
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 in_voltage0_bbdc_rejection_tracking_en
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 in_voltage0_decimated_power
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 in_voltage0_digital_gain_control_mode
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 in_voltage0_digital_gain_control_mode_available
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 in_voltage0_dynamic_adc_switch_en
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 in_voltage0_en
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 in_voltage0_ensm_mode
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 in_voltage0_ensm_mode_available
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 in_voltage0_gain_control_mode
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 in_voltage0_gain_control_mode_available
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 in_voltage0_hardwaregain
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 in_voltage0_hd_tracking_en
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 in_voltage0_interface_gain
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 in_voltage0_interface_gain_available
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 in_voltage0_nco_frequency
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 in_voltage0_port_en_mode
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 in_voltage0_port_en_mode_available
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 in_voltage0_quadrature_fic_tracking_en
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 in_voltage0_quadrature_w_poly_tracking_en
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 in_voltage0_rf_bandwidth
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 in_voltage0_rfdc_tracking_en
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 in_voltage0_rssi
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 in_voltage0_rssi_tracking_en
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 in_voltage0_sampling_frequency
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 in_voltage1_agc_tracking_en
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 in_voltage1_bbdc_rejection_tracking_en
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 in_voltage1_decimated_power
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 in_voltage1_digital_gain_control_mode
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 in_voltage1_digital_gain_control_mode_available
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 in_voltage1_dynamic_adc_switch_en
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 in_voltage1_en
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 in_voltage1_ensm_mode
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 in_voltage1_ensm_mode_available
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 in_voltage1_gain_control_mode
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 in_voltage1_gain_control_mode_available
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 in_voltage1_hardwaregain
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 in_voltage1_hd_tracking_en
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 in_voltage1_interface_gain
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 in_voltage1_interface_gain_available
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 in_voltage1_nco_frequency
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 in_voltage1_port_en_mode
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 in_voltage1_port_en_mode_available
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 in_voltage1_quadrature_fic_tracking_en
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 in_voltage1_quadrature_w_poly_tracking_en
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 in_voltage1_rf_bandwidth
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 in_voltage1_rfdc_tracking_en
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 in_voltage1_rssi
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 in_voltage1_rssi_tracking_en
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 in_voltage1_sampling_frequency
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 name
+lrwxrwxrwx 1 root root     0 Jun  9 09:06 of_node -> ../../../../../../../../firmware/devicetree/base/amba/spi@ff040000/adrv9002-phy@0
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 out_altvoltage0_RX1_LO_frequency
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 out_altvoltage1_RX2_LO_frequency
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 out_altvoltage2_TX1_LO_frequency
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 out_altvoltage3_TX2_LO_frequency
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 out_voltage0_atten_control_mode
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 out_voltage0_atten_control_mode_available
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 out_voltage0_close_loop_gain_tracking_en
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 out_voltage0_en
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 out_voltage0_ensm_mode
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 out_voltage0_ensm_mode_available
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 out_voltage0_hardwaregain
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 out_voltage0_lo_leakage_tracking_en
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 out_voltage0_loopback_delay_tracking_en
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 out_voltage0_pa_correction_tracking_en
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 out_voltage0_port_en_mode
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 out_voltage0_port_en_mode_available
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 out_voltage0_quadrature_tracking_en
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 out_voltage0_rf_bandwidth
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 out_voltage0_sampling_frequency
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 out_voltage1_atten_control_mode
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 out_voltage1_atten_control_mode_available
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 out_voltage1_close_loop_gain_tracking_en
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 out_voltage1_en
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 out_voltage1_ensm_mode
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 out_voltage1_ensm_mode_available
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 out_voltage1_hardwaregain
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 out_voltage1_lo_leakage_tracking_en
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 out_voltage1_loopback_delay_tracking_en
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 out_voltage1_pa_correction_tracking_en
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 out_voltage1_port_en_mode
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 out_voltage1_port_en_mode_available
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 out_voltage1_quadrature_tracking_en
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 out_voltage1_rf_bandwidth
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 out_voltage1_sampling_frequency
+drwxrwxrwx 2 root root     0 Jun  9 09:04 power
+-rw-rw-rw- 1 root root 73728 Jun  9 09:04 profile_config
+lrwxrwxrwx 1 root root     0 Jun  9 09:06 subsystem -> ../../../../../../../../bus/iio
+-rw-rw-rw- 1 root root  4096 Jun  9 09:04 uevent
+```
+
+### Show device name
+This specifies any shell prompt running on the target
+
+```
+root:/sys/bus/iio/devices/iio:device1> cat name
+adrv9002-phy
+```
+
+### Show device temperature
+This specifies any shell prompt running on the target
+```
+root@analog:/sys/bus/iio/devices/iio:device1# cat in_temp0_input 
+58000
+```
+
+### Channel Enable/Powerdown Controls
+For use cases where pin control mode is not used or required, these attributes can be used to enable/disable the Rx/Tx signal paths while in the ENSM radio_on state.
+
+   * in_voltage0_en
+   * in_voltage1_en
+   * out_voltage0_en
+   * out_voltage1_en
+
+This specifies any shell prompt running on the target
+
+```
+root@analog:/sys/bus/iio/devices/iio:device1# cat in_voltage0_en
+1
+root@analog:/sys/bus/iio/devices/iio:device1# echo 0 > in_voltage0_en
+root@analog:/sys/bus/iio/devices/iio:device1# cat in_voltage0_en
+0
+```
+
+#### Enable State Machine Controls
+The ADRV9002 transceiver includes an Enable State Machine (ENSM), allowing real time control over the current state of the device. The ENSM has two possible control methods – SPI control (writing ensm_mode), and pin control. For pin control the below attributes can be inspected:
+
+   * [in|out]_voltage[0|1]_port_en_mode_available
+   * [in|out]_voltage[0|1]_port_en_mode
+
+There are a pair of these attributes for all RX/TX channels.
+
+This specifies any shell prompt running on the target
+
+```
+root@analog:/sys/bus/iio/devices/iio:device1# cat in_voltage0_port_en_mode_available
+spi pin
+root@analog:/sys/bus/iio/devices/iio:device1# cat in_voltage0_port_en_mode
+spi
+root@analog:/sys/bus/iio/devices/iio:device1# echo pin > in_voltage0_port_en_mode
+root@analog:/sys/bus/iio/devices/iio:device1# cat in_voltage0_port_en_mode
+pin
+```
+
+For controlling the ENSM attribute there are also a pair of attributes for all the RX/TX channels:
+
+   * [in|out]_voltage[0|1]_ensm_mode_available
+   * [in|out]_voltage[0|1]_ensm_mode
+
+This specifies any shell prompt running on the target
+
+```
+root@analog:/sys/bus/iio/devices/iio:device1# cat in_voltage0_ensm_mode_available 
+calibrated primed rf_enabled
+root@analog:/sys/bus/iio/devices/iio:device1# cat in_voltage0_ensm_mode
+calibrated
+root@analog:/sys/bus/iio/devices/iio:device1# echo rf_enabled > in_voltage0_ensm_mod
+root@analog:/sys/bus/iio/devices/iio:device1# cat in_voltage0_ensm_mode
+rf_enabled
+```
+
+__Note:__ The above commands will only have any effect if the `port_en_mode` is set to spi
+
+### Local Oscillator Control (LO)
+The device contains two RF PLLs. Each RF PLL uses the PLL block common to all synthesizers in the device and employ a 4 core VCO block which provides a 6dB phase noise improvement over the single core VCO. The tuneable range of the RF LO is 30-6000 MHz.It is possible to set the LO frequency independently for each port.
+
+|__Attribute__|__Port__|
+|---|---|
+|out_altvoltage0_RX1_LO_frequency|RX1
+|out_altvoltage1_RX2_LO_frequency|RX2
+|out_altvoltage2_TX1_LO_frequency|TX1
+|out_altvoltage3_TX2_LO_frequency|TX2
+
+This specifies any shell prompt running on the target
+
+```
+root@analog:/sys/bus/iio/devices/iio:device1# cat out_altvoltage2_TX1_LO_frequency
+2700000000
+root@analog:/sys/bus/iio/devices/iio:device1# echo 2400000000 > out_altvoltage2_TX1_LO_frequency
+root@analog:/sys/bus/iio/devices/iio:device1# cat out_altvoltage2_TX1_LO_frequency
+2400000000
+```
+
+### Filter and Signal Path Configuration
+
+#### Profiles
+
+__Caution:__ Profiles are specific to the versions of ADRV9001/2 API that the driver uses. Therefore, they must be generated from the TES software that coincides with that API version. Unfortunately, profiles themselves are not versioned so it is recommended to note the API version in the generated profile filenames when created. The driver will print the API version during boot for reference.
+
+
+ADRV9002 uses profiles to designate different device configuration settings for the Tx/Rx channels. The profile dictates how the digital filters, analog filters, clock rates, and clock dividers are configured in the device. Some specific parameters set by profiles include the IQ data rate, ADC clock rate, analog filter corners, FIR filter coefficients, and interpolation/decimation factors in the half-band filters. Several profiles can be examined in the ADRV9002 Transceiver Evaluation Software for given device clock frequencies. If the desired profile exists in the software, it is recommended to set up the desired profile in and use the generated JSON file by pressing the `Generate Profile File` button. Custom profiles can be generated using other ADI software tools not described here [MATLAB Profile/Filter Generator for ADRV9002](https://www.analog.com/en/design-center/landing-pages/001/transceiver-evaluation-software.html).
+
+There are some constraints with the loaded profiles due to the architecture of the reference design:
+
+
+__Caution:__ TX cannot be enabled if the corresponding RX is also not enabled (eg: TX2 enabled and RX2 disabled). The driver will reject such a profile. The reason is that the TX SSI clock is derived from RX. This applies for all [device modes](#device-modes)!
+
+
+__Caution:__ In MIMO mode, RX1 cannot be disabled. In this mode, RX2 cannot be enabled without RX1!
+
+
+##### Loading a Stream Binary
+
+For each profile generated, there must be a correspondent stream binary that also must be loaded. To load a stream:
+
+This specifies any shell prompt running on the target
+
+```
+root@analog:/sys/bus/iio/devices/iio:device1# cat stream.bin > stream_config 
+root@analog:/sys/bus/iio/devices/iio:device1# 
+```
+
+__Caution:__ The interface is already supported on the driver, but there's still no easy way provided by [TES software](https://www.analog.com/en/design-center/landing-pages/001/transceiver-evaluation-software.html) or some other tool to generate the stream file for a given profile. This is expected to be supported soon…
+
+__Caution:__ The stream must be loaded before loading a new profile! The new stream is only configured in the device after loading the correspondent profile…
+
+##### Loading a Profile
+This specifies any shell prompt running on the target
+
+```
+root@analog:/sys/bus/iio/devices/iio:device1# cat LTE_2_4G_40BW_61MSPS.json > profile_config 
+root@analog:/sys/bus/iio/devices/iio:device1# 
+```
+
+__Note:__ The user can completely disable some channels with the profile. For example, the generated profile might just want to use RX1/TX1. In that case, all attributes related with RX2/TX2 will return error (No such device) if someone tries to access them.
+
+#### RX Signal Path
+The ADRV9002 offers dual receive channels. With a minimum number of external components, each receive channel could build a complete RF-to-bits signal chain which serves as RF front end for a wide range of applications. It supports both time division duplexing (TDD) and frequency division duplexing (FDD) modes and reception of both narrowband (NB) and wideband (WB) signals up to 40MHz. Each receive path RX1 or RX2 contains 2 major subsystems, the Analog Front End (AFE) and a Digital Front End (DFE). The AFE contains the programmable attenuator, matched I and Q mixer, Low pass filter and ADC. The device provides 2 pairs of ADCs, a pair of high performance ADC's for high dynamic range and a pair of low performance ADC's for lower power consumption. The DFE subsystem contains a series of digital signal processing components such as sample rate decimation (DEC), dc offset correction (DC), quadrature error correction (QEC), digital down conversion (DDC) with numerically controlled oscillator (NCO), a programmable 128-tap FIR filter (PFIR), receiver signal strength indicator (RSSI), frequency offset correction, phase offset correction and overload detectors.
+
+##### Sample Rate and Primary Signal Bandwidth
+To query the RX Sample Rate and Primary Signal Bandwidth:
+
+This specifies any shell prompt running on the target
+
+```
+root@analog:/sys/bus/iio/devices/iio:device1# cat in_voltage0_sampling_frequency 
+15360000
+root@analog:/sys/bus/iio/devices/iio:device1# cat in_voltage0_rf_bandwidth 
+10000000
+```
+
+##### RX Gain Control
+
+The ADRV9002 receivers (Rx1/Rx2) feature automatic and manual gain control modes for flexible gain control in a wide array of applications. Automatic Gain Control (AGC) allows for receivers to autonomously adjust the receiver gain depending on variations of the input signal. It controls the gain of the device based on the information from a number of signal detectors named peak detector and power detector. The use can also control the gain using API functions through SPI communications or using external PINs to increment/decrement the gain.
+
+###### Gain Control Modes
+
+|Mode|Description|
+|---|---|
+|spi|Provides the user full control over the current gain index. Gain controlled through sysfs file|
+|automatic|The AGC will determine when gain changes should be made. To setup the AGC block there are a vast number of properties the user can configure. This is done through devicetree. More info at [ADRV9001/ADRV9002 Device Driver Customization](https://wiki.analog.com/resources/tools-software/linux-drivers/iio-transceiver/adrv9002-customization)|
+|pin|The gain is controlled trough external pins. The user can also select which pins to use through devicetree. More in [ADRV9001/ADRV9002 Device Driver Customization](https://wiki.analog.com/resources/tools-software/linux-drivers/iio-transceiver/adrv9002-customization)|
+
+This specifies any shell prompt running on the target
+
+```
+root@analog:/sys/bus/iio/devices/iio:device1# cat in_voltage0_gain_control_mode_available
+spi pin automatic
+root@analog:/sys/bus/iio/devices/iio:device1# echo pin > in_voltage0_gain_control_mode
+root@analog:/sys/bus/iio/devices/iio:device1# cat in_voltage0_gain_control_mode
+pin
+```
+
+###### Manually control the Gain
+
+This specifies any shell prompt running on the target
+
+```
+root@analog:/sys/bus/iio/devices/iio:device1# cat in_voltage0_hardwaregain 
+36.000000 dB
+root@analog:/sys/bus/iio/devices/iio:device1# echo 25 > in_voltage0_hardwaregain
+root@analog:/sys/bus/iio/devices/iio:device1# cat in_voltage0_hardwaregain 
+25.000000 dB
+```
+
+__Caution:__ This will only work if gain_control_mode is set to spi
+
+##### Digital Gain Control
+The digital gain control has two major purposes, one for gain correction which is to correct the small step size inaccuracy in analog front-end attenuation and the other for gain compensation which is to compensate for the entire analog front-end attenuation. The digital gain block is controlled by the Rx gain table. Different digital gain will be applied when configured in gain correction or gain compensation mode. The Rx gain table has a unique front-end attenuator setting, with a corresponding amount of digital gain, programmed at each index of the table. In the end of the Rx data path, the interface gain could be further applied by using a “Slicer” block for 2 major purposes. One is to avoid digital saturation in gain compensation mode. The other one is to ensure the overall SNR is limited only by analog noise and unaffected by quantization noise.
+
+###### Gain Control Modes
+
+|Mode|Description|
+|---|---|
+|Gain_Correction_manual_control|The digital gain block is used. It applies a small amount of digital gain/attenuation to provide consistent gain steps in a gain table.|
+|Gain_Compensation_manual_control|In this mode gain compensation is used and the interface gain is determined manually by the user.|
+|Gain_Correction_automatic_control|Similar to 1 except that the device controls the interface gain automatically.|
+|Gain_Compensation_automatic_control|Similar to 2 except that the device controls the interface gain automatically|
+
+This specifies any shell prompt running on the target
+
+```
+root@analog:/sys/bus/iio/devices/iio:device1# cat in_voltage0_digital_gain_control_mode
+Gain_Correction_manual_control
+root@analog:/sys/bus/iio/devices/iio:device1# echo Gain_Compensation_manual_control > in_voltage0_digital_gain_control_mode
+root@analog:/sys/bus/iio/devices/iio:device1# cat in_voltage0_digital_gain_control_mode
+Gain_Compensation_manual_control
+```
+
+###### Manually change the Interface Gain
+
+The available values can be seen with:
+
+This specifies any shell prompt running on the target
+
+```
+root@analog:/sys/bus/iio/devices/iio:device1# cat in_voltage0_interface_gain_available 
+18dB 12dB 6dB 0dB -6dB -12dB -18dB -24dB -30dB -36dB
+```
+
+Ranges for setting the Slicer gain are:
+
+[0dB 18dB]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;NB and Correction table   \
+[0dB 0dB]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WB and Correction table   \
+[-36dB 18dB]&nbsp;&nbsp;&nbsp;&nbsp;NB and Compensation table   \
+[-36dB 0dB]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WB and Compensation table   
+
+Setting the value:
+
+This specifies any shell prompt running on the target
+
+```
+root@analog:/sys/bus/iio/devices/iio:device1# cat in_voltage0_interface_gain
+0dB
+root@analog:/sys/bus/iio/devices/iio:device1# echo -6dB > in_voltage0_interface_gain
+root@analog:/sys/bus/iio/devices/iio:device1# cat in_voltage0_interface_gain
+-6dB
+```
+
+__Caution:__ This will only work if digital_gain_control_mode is set to one of the manual options. Furthermore, the port Enable State must be rf_enabled for this to take effect
+
+###### RSSI and Decimated power
+This specifies any shell prompt running on the target
+
+```
+root@analog:/sys/bus/iio/devices/iio:device1# cat in_voltage0_decimated_power 
+60.750 dB
+```
+
+This specifies any shell prompt running on the target
+
+```
+root@analog:/sys/bus/iio/devices/iio:device1# cat in_voltage0_rssi
+65.535 dB
+```
+
+###### NCO frequency
+In the Rx data chain, a frequency offset correction block is provided as an option to further correct small carrier frequency offset in both NB and WB modes.
+
+This specifies any shell prompt running on the target
+
+```
+root@analog:/sys/bus/iio/devices/iio:device1# cat in_voltage0_nco_frequency 
+0
+root@analog:/sys/bus/iio/devices/iio:device1# echo 1200 > in_voltage0_nco_frequency
+root@analog:/sys/bus/iio/devices/iio:device1# cat in_voltage0_nco_frequency
+1200
+```
+
+###### BBDC
+The main difference between this setting and the bbdc tracking calibration is that disabling this setting will completely disable the bbdc algorithm and set the correction value to 0. Disabling the tracking calibration, just disables the algorithm but the last used correction value is still applied.
+
+This specifies any shell prompt running on the target
+
+```
+root@analog:/sys/bus/iio/devices/iio:device1# cat in_voltage0_bbdc_rejection_en
+1
+root@analog:/sys/bus/iio/devices/iio:device1# echo 0 > in_voltage0_bbdc_rejection_en
+root@analog:/sys/bus/iio/devices/iio:device1# cat in_voltage0_bbdc_rejection_en
+0
+```
+
+###### Dynamic ADC switch
+The device provides 2 pairs of ADCs, a pair of high performance ADC's for high dynamic range and a pair of low performance ADC's for lower power consumption. This setting enables the dynamic switch between this ADC's.
+
+This specifies any shell prompt running on the target
+
+```
+root@analog:/sys/bus/iio/devices/iio:device1# cat in_voltage0_dynamic_adc_switch_en
+0
+root@analog:/sys/bus/iio/devices/iio:device1# echo 1 > in_voltage0_dynamic_adc_switch_en
+root@analog:/sys/bus/iio/devices/iio:device1# cat in_voltage0_dynamic_adc_switch_en
+1
+```
+
+#### TX Signal Path
+
+The ADRV9001 device integrates dual direct-conversion (Zero-IF) transmitters. It supports both time division duplexing (TDD) and frequency division duplexing (FDD) modes and is capable of transmitting both narrowband (NB) and wideband (WB) signal. Each transmitter consists of an independent I and Q signal path with separate digital filters, DACs, analog Tx low pass filters (LPF) and upconversion mixers. After mixers, an analog attenuator is employed to control the Tx output signal power. There are several signal conditioning functions, such as TX gain control, PA protection, PA digital pre-distortion (DPD), Tx quadrature error correction (QEC) and Tx LO leakage handling, before the data is passed on to the DACs.
+
+##### Sample Rate and Primary Signal Bandwidth
+To query the RX Sample Rate and Primary Signal Bandwidth:
+
+This specifies any shell prompt running on the target
+
+```
+root@analog:/sys/bus/iio/devices/iio:device1# cat out_voltage0_sampling_frequency 
+15360000
+root@analog:/sys/bus/iio/devices/iio:device1# cat out_voltage0_rf_bandwidth 
+10000000
+```
+
+##### TX Attenuation Control
+The Tx attenuation block controls the Tx output power. A Tx gain table with 840 entries is loaded into the ADRV9002’s memory during initialization. Each entry equals a 0.05dB gain step giving a range of 42dB.
+
+###### Gain Control Modes
+
+|Mode|Description|
+|---|---|
+|spi|Provides the user full control over the current gain index. Gain controlled through sysfs file|
+|bypass|In this mode, the Tx attenuation functionality is not used which means 0dB total Tx attenuation|
+|pin|The gain is controlled trough external pins. The user can also select which pins to use through devicetree. More in ADRV9001/ADRV9002 Device 
+Driver Customization|
+
+This specifies any shell prompt running on the target
+
+```
+root@analog:/sys/bus/iio/devices/iio:device1# cat out_voltage0_atten_control_mode_available 
+bypass spi pin
+root@analog:/sys/bus/iio/devices/iio:device1# echo bypass > out_voltage0_atten_control_mode
+root@analog:/sys/bus/iio/devices/iio:device1# cat out_voltage0_atten_control_mode
+bypass
+```
+
+###### Manually control the Gain
+
+This specifies any shell prompt running on the target
+
+```
+root@analog:/sys/bus/iio/devices/iio:device1# cat out_voltage0_hardwaregain 
+0.000000 dB
+root@analog:/sys/bus/iio/devices/iio:device1# echo -10 > out_voltage0_hardwaregain
+root@analog:/sys/bus/iio/devices/iio:device1# cat out_voltage0_hardwaregain 
+-10.000000 dB
+```
+
+This will only work if gain_control_mode is set to spi
+
+##### NCO frequency
+As for the RX signal chain, it is also possible to apply a nco correction frequency on TX.
+
+This specifies any shell prompt running on the target
+
+```
+root@analog:/sys/bus/iio/devices/iio:device1# cat out_voltage0_nco_frequency 
+0
+root@analog:/sys/bus/iio/devices/iio:device1# echo 1200 > out_voltage0_nco_frequency
+root@analog:/sys/bus/iio/devices/iio:device1# cat out_voltage0_nco_frequency
+1200
+```
+
+#### Tracking calibrations
+In ADRV9002, to achieve optimal performance, an internal microcontroller performs calibrations which can be classified into two categories: initial calibrations performed at the initialization time before the device is operational; and tracking calibrations performed regularly while the device is operational. The following attributes control on the fly tracking calibrations.
+
+|Attribute|Data Path|
+|---|---|
+|in_voltage[01]_agc_tracking_en|RX1/RX2|
+|in_voltage[01]_bbdc_rejection_tracking_en|RX1/RX2|
+|in_voltage[01]_hd_tracking_en|RX1/RX2|
+|in_voltage[01]_quadrature_fic_tracking_en|RX1/RX2|
+|in_voltage[01]_quadrature_w_poly_tracking_en|RX1/RX2|
+|in_voltage[01]_rfdc_tracking_en|RX1/RX2|
+|in_voltage[01]_rssi_tracking_en|RX1/RX2|
+|out_voltage[01]_close_loop_gain_tracking_en|TX1/TX2|
+|out_voltage[01]_lo_leakage_tracking_en|TX1/TX2|
+|out_voltage[01]_loopback_delay_tracking_en|TX1/TX2|
+|out_voltage[01]_pa_correction_tracking_en|TX1/TX2|
+|out_voltage[01]_quadrature_tracking_en|TX1/TX2|
+
+This specifies any shell prompt running on the target
+
+```
+root@analog:/sys/bus/iio/devices/iio:device1# cat in_voltage0_agc_tracking_en
+1
+root@analog:/sys/bus/iio/devices/iio:device1# echo 0 > in_voltage0_agc_tracking_en
+root@analog:/sys/bus/iio/devices/iio:device1# cat in_voltage0_agc_tracking_en
+0
+```
+
+### Advanced Debug Facilities
+The ADRV9002 driver supports advanced debug controls via the kernel debugfs. These controls are mostly to debug which settings are currently configured in the device. How these device files/controls can be used is described here.
+
+#### Runtime Device Driver Customization
+There's a large number of options available. Through these controls, the user can debug if the device is properly configured with the wanted options or to test/tweak some features at runtime and then add them to the devicetree (if applicable). In order to identify if the IIO device in question (adrv9002-phy) you first need to identify the IIO device number. Therefore read the name attribute of each IIO device
+
+This specifies any shell prompt running on the target
+
+```
+root@analog:~# grep "" /sys/bus/iio/devices/iio\:device*/name
+/sys/bus/iio/devices/iio:device0/name:ams
+/sys/bus/iio/devices/iio:device1/name:adrv9002-phy
+/sys/bus/iio/devices/iio:device2/name:axi-adrv9002-rx-lpc
+/sys/bus/iio/devices/iio:device3/name:axi-adrv9002-tx-lpc
+root@analog:~# 
+```
+
+Change directory to __/sys/kernel/debug__/iio/ iio:deviceX.
+
+This specifies any shell prompt running on the target
+
+```
+root@analog:/sys/kernel/debug/iio/iio:device1# ls -la
+total 0
+drwxr-xr-x 2 root root 0 Jan  1  1970 .
+drwxr-xr-x 5 root root 0 Jan  1  1970 ..
+-rw-r--r-- 1 root root 0 Jan  1  1970 direct_reg_access
+-rw------- 1 root root 0 Jan  1  1970 initialize
+-r-------- 1 root root 0 Jan  1  1970 pll_status
+-r-------- 1 root root 0 Jan  1  1970 rx0_adc_type
+-r-------- 1 root root 0 Jan  1  1970 rx0_agc_config
+-r-------- 1 root root 0 Jan  1  1970 rx0_gain_control_pin_mode
+-r-------- 1 root root 0 Jan  1  1970 rx1_adc_type
+-r-------- 1 root root 0 Jan  1  1970 rx1_agc_config
+-r-------- 1 root root 0 Jan  1  1970 rx1_gain_control_pin_mode
+-r-------- 1 root root 0 Jan  1  1970 tx0_attenuation_pin_control
+-r-------- 1 root root 0 Jan  1  1970 tx0_dac_boost_en
+-rw------- 1 root root 0 Jan  1  1970 tx0_nco_frequency_hz
+-r-------- 1 root root 0 Jan  1  1970 tx1_attenuation_pin_control
+-r-------- 1 root root 0 Jan  1  1970 tx1_dac_boost_en
+-rw------- 1 root root 0 Jan  1  1970 tx1_nco_frequency_hz
+```
+
+##### Example of changing AGC
+All the options available to tweak the automatic gain control are exposed through debugfs files for each RX.
+
+This specifies any shell prompt running on the target
+
+```
+root@analog:/sys/kernel/debug/iio/iio:device1# ls | grep rx0_agc
+rx0_agc_agcMode
+rx0_agc_attackDelay_us
+rx0_agc_changeGainIfThreshHigh
+rx0_agc_config
+rx0_agc_enableFastRecoveryLoop
+rx0_agc_enableSyncPulseForGainCounter
+rx0_agc_gainUpdateCounter
+rx0_agc_lowThreshPreventGainInc
+rx0_agc_maxGainIndex
+rx0_agc_minGainIndex
+rx0_agc_peak.agcUnderRangeHighInterval
+rx0_agc_peak.agcUnderRangeLowInterval
+rx0_agc_peak.agcUnderRangeMidInterval
+rx0_agc_peak.apdGainStepAttack
+rx0_agc_peak.apdGainStepRecovery
+rx0_agc_peak.apdHighThresh
+rx0_agc_peak.apdLowThresh
+rx0_agc_peak.apdLowerThreshPeakExceededCount
+rx0_agc_peak.apdUpperThreshPeakExceededCount
+rx0_agc_peak.enableHbOverload
+rx0_agc_peak.feedback_high_threshold_counter_exceeded
+rx0_agc_peak.feedback_low_threshold_counter_exceeded
+rx0_agc_peak.hbGainStepHighRecovery
+rx0_agc_peak.hbGainStepLowRecovery
+rx0_agc_peak.hbGainStepMidRecovery
+rx0_agc_peak.hbHighThresh
+rx0_agc_peak.hbOverloadDurationCount
+rx0_agc_peak.hbOverloadPowerMode
+rx0_agc_peak.hbOverloadThreshCount
+rx0_agc_peak.hbUnderRangeHighThresh
+rx0_agc_peak.hbUnderRangeHighThreshExceededCount
+rx0_agc_peak.hbUnderRangeLowThresh
+rx0_agc_peak.hbUnderRangeLowThreshExceededCount
+rx0_agc_peak.hbUnderRangeMidThresh
+rx0_agc_peak.hbUnderRangeMidThreshExceededCount
+rx0_agc_peak.hbUpperThreshPeakExceededCount
+rx0_agc_peakWaitTime
+rx0_agc_power.feedback_high_threshold_exceeded
+rx0_agc_power.feedback_lowThreshold_gainChange
+rx0_agc_power.overRangeHighPowerGainStepAttack
+rx0_agc_power.overRangeHighPowerThresh
+rx0_agc_power.overRangeLowPowerGainStepAttack
+rx0_agc_power.overRangeLowPowerThresh
+rx0_agc_power.powerEnableMeasurement
+rx0_agc_power.powerMeasurementDelay
+rx0_agc_power.powerMeasurementDuration
+rx0_agc_power.rxTddPowerMeasDelay
+rx0_agc_power.rxTddPowerMeasDuration
+rx0_agc_power.underRangeHighPowerGainStepRecovery
+rx0_agc_power.underRangeHighPowerThresh
+rx0_agc_power.underRangeLowPowerGainStepRecovery
+rx0_agc_power.underRangeLowPowerThresh
+rx0_agc_resetOnRxon
+rx0_agc_resetOnRxonGainIndex
+rx0_agc_slowLoopSettlingDelay
+```
+
+The user can read/write on these files before committing the changes. For the changes to be applied, the user must do:
+
+This specifies any shell prompt running on the target
+
+```
+root@analog:/sys/kernel/debug/iio/iio:device1# echo 1 > rx0_agc_config
+```
+
+The configurations can be read afterwards by reading the file:
+
+This specifies any shell prompt running on the target
+
+```
+root@analog:/sys/kernel/debug/iio/iio:device1# cat rx0_agc_config 
+peakWaitTime: 4
+maxGainIndex: 255
+minGainIndex: 183
+gainUpdateCounter: 11520
+attackDelay_us: 10
+slowLoopSettlingDelay: 16
+lowThreshPreventGainInc: 0
+changeGainIfThreshHigh: 3
+agcMode: 0
+resetOnRxon: 0
+resetOnRxonGainIndex: 255
+enableSyncPulseForGainCounter: 0
+enableFastRecoveryLoop: 0
+power.powerEnableMeasurement: 1
+power.underRangeHighPowerThresh: 10
+power.underRangeLowPowerThresh: 4
+power.underRangeHighPowerGainStepRecovery: 2
+power.underRangeLowPowerGainStepRecovery: 4
+power.powerMeasurementDuration: 10
+power.powerMeasurementDelay: 2
+power.rxTddPowerMeasDuration: 0
+power.rxTddPowerMeasDelay: 0
+power.overRangeHighPowerThresh: 0
+power.overRangeLowPowerThresh: 7
+power.overRangeHighPowerGainStepAttack: 4
+power.overRangeLowPowerGainStepAttack: 4
+power.feedback_lowThreshold_gainChange: 0
+power.feedback_high_threshold_exceeded: 0
+peak.agcUnderRangeLowInterval: 50
+peak.agcUnderRangeMidInterval: 2
+peak.agcUnderRangeHighInterval: 4
+peak.apdHighThresh: 26
+peak.apdLowThresh: 18
+peak.apdUpperThreshPeakExceededCount: 6
+peak.apdLowerThreshPeakExceededCount: 3
+peak.apdGainStepAttack: 4
+peak.apdGainStepRecovery: 0
+peak.enableHbOverload: 1
+peak.hbOverloadDurationCount: 1
+peak.hbOverloadThreshCount: 1
+peak.hbHighThresh: 16383
+peak.hbUnderRangeLowThresh: 5826
+peak.hbUnderRangeMidThresh: 8230
+peak.hbUnderRangeHighThresh: 11626
+peak.hbUpperThreshPeakExceededCount: 6
+peak.hbUnderRangeHighThreshExceededCount: 3
+peak.hbGainStepHighRecovery: 4
+peak.hbGainStepLowRecovery: 6
+peak.hbGainStepMidRecovery: 4
+peak.hbGainStepMidRecovery: 4
+peak.hbOverloadPowerMode: 0
+peak.hbUnderRangeMidThreshExceededCount: 3
+peak.hbUnderRangeLowThreshExceededCount: 3
+peak.feedback_low_threshold_counter_exceeded: 0
+peak.feedback_high_threshold_counter_exceeded: 0
+```
+
+##### Example of configuring SSI test modes
+The data mode available can be different depending on whether CMOS or LVDS is being used. To check the available modes:
+
+This specifies any shell prompt running on the target
+
+```
+root@analog:/sys/kernel/debug/iio/iio:device1# cat rx_ssi_test_mode_data_available 
+TESTMODE_DATA_NORMAL
+TESTMODE_DATA_FIXED_PATTERN
+TESTMODE_DATA_RAMP_16_BIT
+TESTMODE_DATA_PRBS15
+TESTMODE_DATA_PRBS7
+```
+
+We then, set the desired mode:
+
+This specifies any shell prompt running on the target
+
+```
+root@analog:/sys/kernel/debug/iio/iio:device1# echo TESTMODE_DATA_PRBS15 > rx0_ssi_test_mode_data 
+root@analog:/sys/kernel/debug/iio/iio:device1# 
+```
+
+To start the test:
+
+This specifies any shell prompt running on the target
+
+```
+root@analog:/sys/kernel/debug/iio/iio:device1# echo 1 > rx0_ssi_test_mode_configure
+root@analog:/sys/kernel/debug/iio/iio:device1# 
+```
+
+__Note:__ For TESTMODE_DATA_FIXED_PATTERN, there is an additional file (rx[0/1]_ssi_test_mode_fixed_pattern) that can be written to set the pattern
+
+__Note:__ For TX, the process is identical.
+
+##### Example of configuring SSI delays
+The available configurations for the SSI delays are:
+
+This specifies any shell prompt running on the target
+
+```
+root@analog:/sys/kernel/debug/iio/iio:device1# ls | egrep [rt]x*.*_delay
+rx0_ssi_clk_delay
+rx0_ssi_i_data_delay
+rx0_ssi_q_data_delay
+rx0_ssi_strobe_delay
+rx1_ssi_clk_delay
+rx1_ssi_i_data_delay
+rx1_ssi_q_data_delay
+rx1_ssi_strobe_delay
+tx0_ssi_clk_delay
+tx0_ssi_i_data_delay
+tx0_ssi_q_data_delay
+tx0_ssi_refclk_delay
+tx0_ssi_strobe_delay_delay
+tx1_ssi_clk_delay
+tx1_ssi_i_data_delay
+tx1_ssi_q_data_delay
+tx1_ssi_refclk_delay
+tx1_ssi_strobe_delay_dela
+```
+
+After doing the wanted changes to the previous files, we apply them by:
+
+This specifies any shell prompt running on the target
+
+```
+root@analog:/sys/kernel/debug/iio/iio:device1# echo 1 > ssi_delays 
+root@analog:/sys/kernel/debug/iio/iio:device1#
+```
+
+__Caution:__ Writing on ssi_delays will have effect on all ports
+
+##### Example of reinitialize the device
+This specifies any shell prompt running on the target
+
+```
+echo 1 > initialize
+```
+
+##### Example of reading RX Gain Pin Control settings
+This specifies any shell prompt running on the target
+
+```
+root@analog:/sys/kernel/debug/iio/iio:device1# cat rx0_gain_control_pin_mode
+min_gain_index: 183
+max_gain_index: 255
+increment_step_size: 1
+decrement_step_size: 1
+increment_pin: dgpio2
+decrement_pin: dgpio1
+```
+
+#### Low level register access via debugfs (direct_reg_access)
+Some IIO drivers feature an optional debug facility, allowing users to read or write registers directly. Special care needs to be taken when using this feature, since you can modify registers on the back of the driver.
+
+__Tip:__ To simplify direct register access you may want to use the libiio [iio_reg](https://wiki.analog.com/resources/tools-software/linux-software/libiio/iio_reg) command line utility.
+
+Accessing debugfs requires root privileges.
+
+In order to identify if the IIO device in question feature this option you first need to identify the IIO device number.
+
+Therefore read the name attribute of each IIO device
+
+This specifies any shell prompt running on the target
+
+```
+root@analog:~# grep "" /sys/bus/iio/devices/iio\:device*/name
+/sys/bus/iio/devices/iio:device0/name:ad7291
+/sys/bus/iio/devices/iio:device1/name:ad9361-phy
+/sys/bus/iio/devices/iio:device2/name:xadc
+/sys/bus/iio/devices/iio:device3/name:adf4351-udc-rx-pmod
+/sys/bus/iio/devices/iio:device4/name:adf4351-udc-tx-pmod
+/sys/bus/iio/devices/iio:device5/name:cf-ad9361-dds-core-lpc
+/sys/bus/iio/devices/iio:device6/name:cf-ad9361-lpc
+root@analog:~# 
+```
+
+Change directory to __/sys/kernel/debug__/iio/ iio:deviceX and check if the direct_reg_access file exists.
+
+This specifies any shell prompt running on the target
+
+```
+root@analog:~# cd /sys/kernel/debug/iio/iio\:device1
+root@analog:/sys/kernel/debug/iio/iio:device1# ls direct_reg_access 
+direct_reg_access
+```
+
+##### Reading
+
+This specifies any shell prompt running on the target
+
+```
+root@analog:/sys/kernel/debug/iio/iio:device1# echo 0x7 > direct_reg_access                                                                                                                                 
+root@analog:/sys/kernel/debug/iio/iio:device1# cat direct_reg_access 
+0x40
+```
+
+##### Writing
+
+Write ADDRESS VALUE
+
+This specifies any shell prompt running on the target
+
+```
+root@analog:/sys/kernel/debug/iio/iio:device1# echo 0x7 0x50  > direct_reg_access                                                                                                                            
+root@analog:/sys/kernel/debug/iio/iio:device1# cat direct_reg_access 
+0x50
+```
+
+##### Accessing HDL CORE registers
+
+Special ADI device driver convention for devices that have both:
+   - a SPI/I2C control interface
+   - and some sort of HDL Core with registers (AXI)
+
+In this case when accessing the HDL Core Registers always set BIT31.
+
+The register map for typical ADI HDL cores can be found here: Register Map
+
+This specifies any shell prompt running on the target
+
+```
+root@analog:/sys/kernel/debug/iio/iio:device6# echo 0x80000000 > direct_reg_access                                                                                                                           
+root@analog:/sys/kernel/debug/iio/iio:device6# cat direct_reg_access 
+0x80062
+```
+
+---
 
 [**Return to Platform Architecture Table of Contents**](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9002-Platform-Architecture)
 
-[presentation]: https://archive.fosdem.org/2015/schedule/event/iiosdr/attachments/slides/708/export/events/attachments/iiosdr/slides/708/fosdem_2015_iio_sdr.pdf
+<table><tr><td border="0"><i>Information on this site was obtained from</i></td><td>
+<a href="https://wiki.analog.com/"><img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/ADI_Wiki.PNG" width="200" align="middle"/></a></td></tr></table>
 
-[video]: http://ftp.fau.de/fosdem/2015/devroom-software_defined_radio/iiosdr.mp4
-
-[Example]: https://github.com/analogdevicesinc/libiio/tree/master/examples
-
-[devicetree]: https://elinux.org/images/f/f9/Petazzoni-device-tree-dummies_0.pdf
-
-[devicetree for the ADRV9002 platform]: https://github.com/dvincelette/linux/blob/altera_4.9/arch/arm/boot/dts/mitysom_a10s_devkit_adrv9009.dts
-
-[AD9009]: https://github.com/dvincelette/linux/blob/altera_4.9/drivers/iio/adc/ad9009.c
-
-[AD9258]: https://github.com/dvincelette/linux/blob/altera_4.9/drivers/iio/frequency/ad9528.c
+[EVAL-ADRV9002NP/W1/PCBZ]: <https://www.analog.com/en/design-center/evaluation-hardware-and-software/evaluation-boards-kits/eval-adrv9002.html#eb-overview>
