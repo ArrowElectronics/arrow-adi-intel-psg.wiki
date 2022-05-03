@@ -50,8 +50,8 @@ Follow the instructions included in the case in which your kit was shipped to de
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/win32diskimager.jpg" hspace="40"/>
 
-<br><br>  
+---
 
 __[Next- Install Required Hardware](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/Install-Required-Hardware-(ADRV9002))__  
-<br>
+
 [**Return to Quick Start Guide Table of Contents**](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9002-Platform-Quick-Start-Guide)
