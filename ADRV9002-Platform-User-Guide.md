@@ -1,6 +1,6 @@
 ## Introduction
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/assembled_adrv9009_kit_stamp.png" />
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/assembled_adrv9002_kit_stamp.png" />
 
 The ADRV9002 Platform is a complete development platform for applications that require high-performance radios over a wideband frequency range. It connects an Intel Arria&reg; 10 SoC FPGA to an ADRV9002 evaluation board by using the space-saving high-speed _JESD204B_ serial interface. 
 
