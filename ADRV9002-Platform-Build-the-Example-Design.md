@@ -8,5 +8,4 @@
   
 --- 
 
-
 **[Return to ADRV9002 Platform User Guide](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9002-Platform-User-Guide)**
