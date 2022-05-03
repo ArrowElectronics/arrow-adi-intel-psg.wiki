@@ -44,9 +44,9 @@ The ADRV9002 Evaluation Platform is comprised of two (2) components:
 
 <p>&nbsp;&nbsp;&nbsp; &#x25CF; &nbsp;Connect the <b>microUSB cable</b> <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_12.png" valign="middle"> between J600 and a PC</p>
 
-* #### Connect an RG316 SMA RF Cable between J304 ![6](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_6.png) and J202 ![7](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_7.png) of the ADRV9002 board.
+* #### Connect an RG316 SMA RF Cable between TX2_OUT ![6](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_6.png) and RX2A_IN ![7](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_7.png) of the ADRV9002 board.
 
-* #### Connect an RG316 SMA RF Cable between J303 ![8](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_8.png) and J201 ![9](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_9.png) of the ADRV9002 board.
+* #### Connect an RG316 SMA RF Cable between TX1_OUT ![8](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_8.png) and RX1A_IN ![9](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/dot_9.png) of the ADRV9002 board.
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/ADRV9002_loopback.png" width="500" hspace="80"/>
 <br><br>  
