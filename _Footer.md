@@ -1,1 +1,1 @@
-![](https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/Arrow_CriticalLink_ADI_logos.png)
+ 
