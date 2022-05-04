@@ -34,7 +34,7 @@ Double click the IIO Oscilloscope application icon on the host Windows PC.
 
 * Select the __Remote Devices__ option and enter the IP address __192.168.0.2__ and click the ___Refresh___ button..
 * A successful connection results in discovery of the IIO devices. Press __OK__ to continue.  
-_(Note that ***Refresh*** may have to be clicked more than once if the connection is not successful)_
+__(Note that ***Refresh*** may have to be clicked more than once if the connection is not successful)__
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/settings_windows_adrv9001.png" width="400" hspace="40"/>
 
