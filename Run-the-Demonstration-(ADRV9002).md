@@ -2,22 +2,26 @@
 
 ### Define the host PC IP address
 
-A wired point to point connection between the host PC and the embedded target is required. Use the DHCP server utility to setup the host and target IP addresses. The target should be powered up for at least 30 seconds before the DHCP server utility is launched.
+A wired ethernet point-to-point connection between the host PC and the embedded target is required. __[Use this link for instructions on how to assign a static IP address](https://stevessmarthomeguide.com/setting-up-static-ip-address-windows-10/)__ to the host Ethernet adapter. Set the following values
 
-* Find the ___dhcp_server___ folder which contains the DHCP Server,
-* Right-click the ___JESD204B\_Demo.bat___ file and select __Run As Administrator__ and agree to let it run (click _Yes_),
-* Follow the instructions in the DHCP server command window until you arrive to the screen below and select the option that represents the appropriate Ethernet controller. 
-**Note** You may need to keep pressing the "Enter" key until the "Ethernet" port shows up.
+* IP address : 192.168.0.1
 
-In the example below option _2_ is the correct choice:
+* Subnet mask : 255.255.255.0
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/raw/master/images/ethernet_connection.png" width="500" hspace="40"/><br>
-* Wait until it starts listening
+* No entries required for the other fields
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/raw/master/images/ethernet_listening.png" width="500" hspace="40"/><br>
-* IP address is allocated to the target
+### Connect to the target terminal
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/raw/master/images/ethernet_allocated.png" width="500" hspace="40"/>
+* A wired Micro USB serial port connection between the host PC and the embedded target is required
+* Launch a terminal program (like _Tera Term VT_ or _Putty_) and connect using __serial port__
+* Select __115200__ baud
+* __[Select the appropriate target COM port](https://superuser.com/questions/1059447/how-to-check-com-ports-in-windows-10)__
+
+### Define the target IP address
+
+Type the following at the terminal prompt to set the target IP address
+
+* $ ifconfig eth0 192.168.0.2 up 
 
 <br />
 <br />
