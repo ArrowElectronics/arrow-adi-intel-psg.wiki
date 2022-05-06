@@ -23,9 +23,6 @@ Type the following at the terminal prompt to set the target IP address
 
 * $ ifconfig eth0 192.168.0.2 up 
 
-<br />
-<br />
-
 ### Launch IIO Oscilloscope
 
 ___Note:___ IIO Oscilloscope creates a .osc_profile.ini file in the home directory. The next time IIO Oscilloscope is opened, the existence of this file delays connection to the target. It is recommended to delete the .osc_profile.ini (if it exists) prior to launching IIO Oscilloscope.
