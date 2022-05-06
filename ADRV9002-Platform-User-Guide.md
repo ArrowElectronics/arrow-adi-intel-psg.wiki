@@ -4,7 +4,7 @@ The ADRV9002 Platform is a complete development platform for applications that r
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/assembled_adrv9002_kit.png" />
 
-This is a complete development platform featuring Analog Devices’ ADRV9002, a highly integrated wideband RF transceiver with integrated synthesizers and DSP functions, and the Intel Arria 10 SoC FPGA on the Critical Link MitySOM&reg;-A10S.   
+This is a complete development platform featuring Analog Devices’ ADRV9002, a highly integrated RF transceiver with integrated synthesizers and DSP functions, and the Intel Arria 10 SoC FPGA on the Critical Link MitySOM&reg;-A10S.   
   
 ## Table of Contents
 1. [Quick Start Guide](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9002-Platform-Quick-Start-Guide)
