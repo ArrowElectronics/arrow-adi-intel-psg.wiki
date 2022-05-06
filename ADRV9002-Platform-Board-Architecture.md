@@ -1,7 +1,7 @@
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/adrv9002_assembled_kit_n.png" width="800"/>
 
 
-The ADRV9002 Platform uses 3 boards to implement a JESD204B interface between the Intel&reg; Arria&reg;-10's HPS and the ADRV9002.
+The ADRV9002 Platform uses 3 boards to implement a CMOS or LVDS interface between the Intel&reg; Arria&reg;-10's HPS and the ADRV9002.
 
 <br>
 
