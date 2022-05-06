@@ -122,7 +122,7 @@ The major components of the Critical Link MitySOM-A10S are identified by numbers
 
 <br><br>
 
-## [Analog Devices ADRV9002-Wideband PCBZ Development Board](https://www.analog.com/en/design-center/evaluation-hardware-and-software/evaluation-boards-kits/eval-adrv9008-9009.html)
+## [Analog Devices ADRV9002-Wideband PCBZ Development Board](https://www.analog.com/en/design-center/evaluation-hardware-and-software/evaluation-boards-kits/eval-adrv9002.html)
 
 The [EVAL-ADRV9002 development board](https://www.analog.com/en/design-center/evaluation-hardware-and-software/evaluation-boards-kits/eval-adrv9002.html) comes in 2 flavors, one is Low Band (EVAL-ADRV9002NP/W1/PCBZ) which supports a RF frequency range of 30MHz to 3GHz, and one High Band (EVAL-ADRV9002NP/W2/PCBZ) which supports a RF frequency range of 3GHz to 6GHz.
 Two power rails enter the board from the FMC connector, 12VDC and 3.3_AUX. The [ADP5056] is used to generate 3 other rails; 1.8V, 1.3V, and 1.0V. Each of these rails has an analog and a digital version where each can have their voltages and current consumption monitored by an [ADM1293] via I2C bus.
