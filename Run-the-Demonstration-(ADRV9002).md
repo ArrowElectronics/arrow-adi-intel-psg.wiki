@@ -108,7 +108,9 @@ Download the 4-Lane stream and profile configuration files from the following li
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/adrv9002_profile_error.png" width="300" hspace="40"/><be>
 
-### LVDS-LSSI-2-Lane-mode (Under Construction)
+### LVDS-LSSI-2-Lane-mode
+
+ (Under Construction)
 
 ### Receiver / Transmitter settings
 
