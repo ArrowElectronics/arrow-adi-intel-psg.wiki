@@ -46,6 +46,7 @@ The IIO Oscilloscope includes option to configure stream and profile configurati
 ADRV9002 currently supports the following device configurations:
 - [CMOS-CSSI 1-Lane](#CMOS-CSSI-1-Lane-mode)
 - [CMOS-CSSI 4-Lane](#CMOS-CSSI-4-Lane-mode)
+- [LVDS-LSSI 2-Lane](#LVDS-LSSI-2-Lane-mode)
 
 ### CMOS-CSSI 1-Lane mode
 
@@ -105,7 +106,9 @@ Download the 4-Lane stream and profile configuration files from the following li
 
 - Clear the error message. Press **Close**
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/adrv9002_profile_error.png" width="300" hspace="40"/><br>
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/adrv9002_profile_error.png" width="300" hspace="40"/><be>
+
+### LVDS-LSSI-2-Lane-mode (Under Construction)
 
 ### Receiver / Transmitter settings
 
