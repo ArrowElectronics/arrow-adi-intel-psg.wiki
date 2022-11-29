@@ -12,7 +12,7 @@ Follow the instructions included in the case in which your kit was shipped to de
 
  ***Exercise caution: _dd_ targeted at an incorrect drive letter can brick your computer!***
 
-1. Download the SD card image [mitysom_a10_gen2_9002_yyyymmdd.tar.gz](https://s3.amazonaws.com/arrow_sjk/mitysom_a10_gen2_9002_yyyymmdd.tar.gz)
+1. Download the SD card image [mitysom_a10_gen2_adrv9002_06102022_cmos.tar.gz](https://datastormdaq.s3.us-east-2.amazonaws.com/mitysom_a10_gen2_adrv9002_06102022_cmos.tar.gz)
 
 2. Extract the SD card image from the binaries archive.  
   
