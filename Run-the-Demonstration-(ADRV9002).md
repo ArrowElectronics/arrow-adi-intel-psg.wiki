@@ -1,5 +1,23 @@
 ## Run the Demonstration
 
+### Connect to the target terminal
+
+* A wired Micro USB serial port connection between the host PC and the embedded target is required
+* Launch a terminal program (like _Tera Term VT_ or _Putty_) and connect using __serial port__
+* Select __115200__ baud
+* __[Select the appropriate target COM port](https://superuser.com/questions/1059447/how-to-check-com-ports-in-windows-10)__
+
+### Profile and Stream Configuration Settings
+
+SJK configure stream and profile configurations to select the desired mode of operation for ADRV9002. Users can specify, from the terminal command prompt, the stream and profile configuration files to run on that device configuration.
+
+ADRV9002 currently supports the following device configurations:
+- [LVDS-LSSI 2-Lane](#LVDS-LSSI-2-Lane-mode)
+
+### LVDS-LSSI-2-Lane-mode
+
+
+
 ### Define the host PC IP address
 
 A wired ethernet point-to-point connection between the host PC and the embedded target is required. __[Use this link for instructions on how to assign a static IP address](https://stevessmarthomeguide.com/setting-up-static-ip-address-windows-10/)__ to the host Ethernet adapter. Set the following values
@@ -9,13 +27,6 @@ A wired ethernet point-to-point connection between the host PC and the embedded 
 * Subnet mask : 255.255.255.0
 
 * No entries required for the other fields
-
-### Connect to the target terminal
-
-* A wired Micro USB serial port connection between the host PC and the embedded target is required
-* Launch a terminal program (like _Tera Term VT_ or _Putty_) and connect using __serial port__
-* Select __115200__ baud
-* __[Select the appropriate target COM port](https://superuser.com/questions/1059447/how-to-check-com-ports-in-windows-10)__
 
 ### Define the target IP address
 
@@ -39,78 +50,7 @@ __(Note that ***Refresh*** may have to be clicked more than once if the connecti
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/settings_windows_adrv9001.png" width="400" hspace="40"/>
 
-### Profile and Stream Configuration Settings
 
-The IIO Oscilloscope includes option to configure stream and profile configurations to select the desired mode of operation for ADRV9002. Users can specify, through the GUI, the stream and profile configuration files to run on that device configuration.
-
-ADRV9002 currently supports the following device configurations:
-- [CMOS-CSSI 1-Lane](#CMOS-CSSI-1-Lane-mode)
-- [CMOS-CSSI 4-Lane](#CMOS-CSSI-4-Lane-mode)
-- [LVDS-LSSI 2-Lane](#LVDS-LSSI-2-Lane-mode)
-
-### CMOS-CSSI 1-Lane mode
-
-Download the 1-Lane stream and profile configuration files from the following links respectively:
-1. [Stream Configuration File (1-Lane)](https://datastormdaq.s3.us-east-2.amazonaws.com/Custom_1Lane_CMOS.bin)
-2. [Profile Configuration File (1-Lane)](https://datastormdaq.s3.us-east-2.amazonaws.com/Custom_1Lane_CMOS.json)
-
-- Click on the box under **Load Stream**
-
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/adrv9002_remote_load_stream.png" width="600" hspace="40"/><br>
-
-- Navigate to the folder where given configuration files above have been downloaded in the PC. Select the _Custom_1Lane_CMOS.bin_ stream configuration file and click **Open**.
-
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/adrv9002_remote_1lane_select_stream.png" width="600" hspace="40"/><br>
-
-- Clear the error message. Press **Close**
-
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/adrv9002_stream_error.png" width="300" hspace="40"/><br>
-
-- Click on the box under **Load Profile**
-
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/adrv9002_remote_load_profile.png" width="600" hspace="40"/><br>
-
-- Navigate to the folder where given configuration files above have been downloaded in the PC. Select the _Custom_1Lane_CMOS.json_ profile configuration file and click **Open**.
-
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/adrv9002_remote_1lane_select_profile.png" width="600" hspace="40"/><br>
-
-- Clear the error message. Press **Close**
-
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/adrv9002_profile_error.png" width="300" hspace="40"/><br>
-
-### CMOS-CSSI 4-Lane mode
-
-Download the 4-Lane stream and profile configuration files from the following links respectively:
-1. [Stream Configuration File (4-Lane)](https://datastormdaq.s3.us-east-2.amazonaws.com/Custom_4Lane_CMOS.bin) 
-2. [Profile Configuration File (4-Lane)](https://datastormdaq.s3.us-east-2.amazonaws.com/Custom_4Lane_CMOS.json)
-
-- Click on the box under **Load Stream**
-
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/adrv9002_remote_load_stream.png" width="600" hspace="40"/><br>
-
-- Navigate to the folder where given configuration files above have been downloaded in the PC. Select the _Custom_4Lane_CMOS.bin_ stream configuration file and click on **Open**.
-
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/adrv9002_remote_4lane_select_stream.png" width="600" hspace="40"/><br>
-
-- Clear the error message. Press **Close**
-
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/adrv9002_stream_error.png" width="300" hspace="40"/><br>
-
-- Click on the box under **Load Profile**
-
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/adrv9002_remote_load_profile.png" width="600" hspace="40"/><br>
-
-- Navigate to the folder where given configuration files above have been downloaded in the PC. Select the _Custom_4Lane_CMOS.json_ profile configuration file and click on **Open**.
-
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/adrv9002_remote_4lane_select_profile.png" width="600" hspace="40"/><br>
-
-- Clear the error message. Press **Close**
-
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/adrv9002_profile_error.png" width="300" hspace="40"/><be>
-
-### LVDS-LSSI-2-Lane-mode
-
- (Under Construction)
 
 ### Receiver / Transmitter settings
 
