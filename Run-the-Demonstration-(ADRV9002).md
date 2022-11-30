@@ -9,13 +9,23 @@
 
 ### Profile and Stream Configuration Settings
 
-SJK configure stream and profile configurations to select the desired mode of operation for ADRV9002. Users can specify, from the terminal command prompt, the stream and profile configuration files to run on that device configuration.
+Stream and profile configurations can be used to specify the desired operational mode of the ADRV9002. Users can specify, from the terminal command prompt, the stream and profile configuration files to run on that device configuration.
 
-ADRV9002 currently supports the following device configurations:
-- [LVDS-LSSI 2-Lane](#LVDS-LSSI-2-Lane-mode)
+This example currently supports the  ADRV9002 in the LVDS LSSI 2-lane mode. This sets the converter sampling rates at about 54 Msps and provides about 27 MHz of bandwidth.
 
-### LVDS-LSSI-2-Lane-mode
+## Setup the LVDS-LSSI-2-Lane-mode
 
+- Navigate to the ADRV9002 PHY device in the terminal
+
+        $ cd /sys/bus/iio/devices/iio:device0
+
+- Send the LVDS-LSSI-2-Lane-mode stream configuration file to ADRV9002
+
+        $ cat /home/analog/configs/lvds-lssi/two_lane/LVDS_2_Lane_55.29MSPS.bin > stream_config
+
+- Send the LVDS-LSSI-2-Lane-mode profile configuration file to ADRV9002
+
+        $ cat /home/analog/configs/lvds-lssi/two_lane/LVDS_2_Lane_55.29MSPS.json > profile_config
 
 
 ### Define the host PC IP address
