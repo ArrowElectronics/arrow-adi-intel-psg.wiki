@@ -149,6 +149,7 @@ Change the file selection to __LTE20__
 Change the file selection to __Tx_20MHz_245.76Msps_PeakScaling3.0dBFS_ETM1.1_PAR7.5db_Offset0MHz_4Carrier__
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/4carrier_fft_capture_adrv9001.png" width="800"  hspace="40"/>
+<!---
 
 ### Software for the Python demonstration
 
@@ -273,7 +274,7 @@ The following capture shows the FFT output of the I channel of Channel 1 at 5kHz
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/adrv9002_remote_matlab_fft_channel1.png" width="600" hspace="40"/><br>
 
 **NOTE**: Output shown here is of only the DDS generated single tone waveforms. Examples for DMA/DAC Buffer and DDS Dual Tone signals have also been provided that can be utilized based on the desired application.
-
+-->
 ### Shutting down the demo
 
 * Power down the target. Type the following at the terminal prompt  
