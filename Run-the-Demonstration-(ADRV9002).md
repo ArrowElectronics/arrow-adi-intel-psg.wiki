@@ -75,7 +75,7 @@ The IIO Oscilloscope includes _Transmit_ / _Direct Digital Synthesis_ (DDS) wave
 ## Transmit a One CW tone
 
 * Select the __One CW Tone__ option in the _DDS mode_ pulldown menu
-* Select an appropriate frequency. 10 kHz is suitable for the 1.92 MSPS sample rate.
+* Select an appropriate frequency. .25 MHz is suitable for the 54 MSPS sample rate.
 * Select a _Scale_ of **-18 dB** (default)
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/one_cw_tone_adrv9001_2.png" width="400" hspace="40"/>
 
@@ -103,7 +103,7 @@ _(Note that your peak marker values may differ from those shown in the image.
 ## Transmit Two CW tones
 
 * Select the __Two CW Tones__ option in the _DDS mode_ pulldown menu
-* Select appropriate frequencies. __10__ and __30 kHz__ are suitable choices.
+* Select appropriate frequencies. __4__ and __10 MHz__ are suitable choices.
 * Select a Scale of **-18 dB** (default)
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/two_cw_tones_adrv9001_2.png" width="400" hspace="40"/>
 
