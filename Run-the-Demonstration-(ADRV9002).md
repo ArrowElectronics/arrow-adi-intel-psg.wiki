@@ -66,7 +66,7 @@ __(Note that ***Refresh*** may have to be clicked more than once if the connecti
 
 Set the Local Oscillator for the receiver and transmitter to be 2400 MHz. Set the transmitter attenuation to -24 dB.
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/rx_tx_settings.png" width="600" hspace="40"/><br>
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/rx_tx_settings2.png" width="600" hspace="40"/><br>
 
 ### Transmit DDS Waveforms
 
