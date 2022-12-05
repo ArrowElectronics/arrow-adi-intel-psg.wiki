@@ -149,6 +149,32 @@ Change the file selection to __LTE20__
 Change the file selection to __Tx_20MHz_245.76Msps_PeakScaling3.0dBFS_ETM1.1_PAR7.5db_Offset0MHz_4Carrier__
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/4carrier_fft_capture_adrv9001.png" width="800"  hspace="40"/>
+
+
+### Shutting down the demo
+
+* Power down the target. Type the following at the terminal prompt  
+  
+        $ poweroff  
+
+* Wait until the linux terminal shows
+
+        $ reboot : System Halted
+
+* Close out IIO Oscilloscope and all associated windows  
+
+***
+
+__[Prev- Install Required Software](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/Install-Required-Software-(ADRV9002))__
+
+__Next Steps -__\
+   &nbsp; &nbsp; &nbsp; __[Explore the ADRV9002 Platform Architecture](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9002-Platform-Architecture)__\
+   &nbsp; &nbsp; &nbsp; __[Build the ADRV9002 Example Design](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9002-Platform-Build-the-Example-Design)__
+
+__[Return to Quick Start Guide Table of Contents](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9002-Platform-Quick-Start-Guide)__\
+__[Return to ADRV9002 Platform User Guide](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9002-Platform-User-Guide)__\
+__[Return to Arrow High-Speed Converter Platforms Home](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki#platforms)__
+
 <!---
 
 ### Software for the Python demonstration
@@ -277,26 +303,3 @@ The following capture shows the FFT output of the I channel of Channel 1 at 5kHz
 
 -->
 
-### Shutting down the demo
-
-* Power down the target. Type the following at the terminal prompt  
-  
-        $ poweroff  
-
-* Wait until the linux terminal shows
-
-        $ reboot : System Halted
-
-* Close out IIO Oscilloscope and all associated windows  
-
-***
-
-__[Prev- Install Required Software](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/Install-Required-Software-(ADRV9002))__
-
-__Next Steps -__\
-   &nbsp; &nbsp; &nbsp; __[Explore the ADRV9002 Platform Architecture](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9002-Platform-Architecture)__\
-   &nbsp; &nbsp; &nbsp; __[Build the ADRV9002 Example Design](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9002-Platform-Build-the-Example-Design)__
-
-__[Return to Quick Start Guide Table of Contents](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9002-Platform-Quick-Start-Guide)__\
-__[Return to ADRV9002 Platform User Guide](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9002-Platform-User-Guide)__\
-__[Return to Arrow High-Speed Converter Platforms Home](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki#platforms)__
