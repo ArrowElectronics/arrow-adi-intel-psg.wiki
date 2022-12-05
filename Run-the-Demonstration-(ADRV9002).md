@@ -274,7 +274,9 @@ The following capture shows the FFT output of the I channel of Channel 1 at 5kHz
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/adrv9002_remote_matlab_fft_channel1.png" width="600" hspace="40"/><br>
 
 **NOTE**: Output shown here is of only the DDS generated single tone waveforms. Examples for DMA/DAC Buffer and DDS Dual Tone signals have also been provided that can be utilized based on the desired application.
+
 -->
+
 ### Shutting down the demo
 
 * Power down the target. Type the following at the terminal prompt  
