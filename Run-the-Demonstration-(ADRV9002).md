@@ -98,7 +98,7 @@ View the wave in the frequency domain:
 * Right click in the display plot and select __Peak Markers__  
 _(Note that your peak marker values may differ from those shown in the image.
 
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/one_cw_tone_fft_capture_adrv9001.png" width="800" hspace="40"/>
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/one_cw_tone_fft_capture_adrv9001_2.png" width="800" hspace="40"/>
 
 ## Transmit Two CW tones
 
@@ -124,7 +124,7 @@ View the wave in the frequency domain:
 * Select a __16384 FFT Size__ and set _Average_ to __10__.
 * Press the __Capture / Stop__ button for a continuous display of the spectrum.
 * Right click in the display plot and select __Peak Markers__
-<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/two_cw_tones_fft_capture_adrv9001.png" width="800" hspace="40"/>
+<img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/two_cw_tones_fft_capture_adrv9001_2.png" width="800" hspace="40"/>
 
 ## Transmit Complex waveforms
 
