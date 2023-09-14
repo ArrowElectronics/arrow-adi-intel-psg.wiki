@@ -45,7 +45,7 @@ The shell will look something like this:
 - then do the following to update the files in the working tree...  
 
         $ cd hdl  
-        $ git checkout R18.0_CL 
+        $ git checkout R20.0_CL 
 
 
 
