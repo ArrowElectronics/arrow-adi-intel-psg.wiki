@@ -1,5 +1,3 @@
-# Table of Contents
-
 1. Source the environment   
 
         $ source ~/gcc-linaro/gcc-linaro-5.5.0-2017.10-x86_64_arm-linux-gnueabi/env.sh  
