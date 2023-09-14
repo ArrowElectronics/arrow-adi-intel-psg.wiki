@@ -1,14 +1,4 @@
-Several tool installations are required to build the example. &nbsp;You will need the following:  
-- ___Quartus Prime Standard&reg;___ to build the project (this project uses ___version 18.0.0___)  _(see below)_
-- A linux virtual machine or 
-- A standalone linux host with **_the appropriate gcc toolchain dependencies installed_**
-
-### Install the Intel&reg; development tools  
-An installation of ___Quartus Prime Standard&reg;___ is required to build the hw reference design (this project uses ___version 18.0.0___)  
-- Download the tools from the [Download Center for FPGAs](http://fpgasoftware.intel.com/18.0/?edition=standard&platform=windows&download_manager=dlm3)  
-- Make sure to select ___standard edition___ and ___release 20.1___ in the pulldowns
-- Follow the instructions on the page.  
-- To obtain a quartus license, visit the [Self-Service Licensing Center](https://www.intel.com/content/www/us/en/programmable/support/support-resources/support-centers/licensing.html).  For a temporary license, select ___Generate Companion or Temporary Licenses___  in the navigation table.  
+Several tools are required to build the example. A Linux Virtual Machine is provided with all the required tools installed. 
 
 ### Install the VM and software  
 
