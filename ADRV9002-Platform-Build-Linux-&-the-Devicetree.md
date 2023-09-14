@@ -16,9 +16,9 @@
   
         $ cd linux  
 
-4. Check out the Altera 4.14 branch  
+4. Check out the Altera 5.4 branch  
   
-        $ git checkout altera_4.14  
+        $ git checkout altera_5.4  
   
 5. Set the defconfig  
 
