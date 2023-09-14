@@ -40,7 +40,7 @@ The build can take a significant period of time to complete. Open and regularly 
 <br>  
 
 ***
---- 
+
 
 **[Next - Build Linux / Devicetree](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/ADRV9002-Platform-Build-Linux-&-the-Devicetree)**
 
