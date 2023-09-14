@@ -16,6 +16,7 @@ A USB to Micro SD card adapter is required. [One like this](https://www.amazon.c
 The image below will be visible after the development kit JTAG port is connected to the host computer. 
   
 <img src="https://github.com/ArrowElectronics/data-storm-daq/blob/master/images/arrow_blaster.png" width="300" hspace="40"/>
+
 ## Install the VM and software  
 
 - A core i5 or i7 machine running Windows is required with at least 50 Gbytes of free disk space. 
