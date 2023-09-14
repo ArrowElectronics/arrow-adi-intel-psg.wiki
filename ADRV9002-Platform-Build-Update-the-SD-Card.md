@@ -38,11 +38,11 @@ Two file manager windows will open in the VM. The first called BOOT represents t
 
 1. Extract the SD card image from the binaries archive. 
   
-        $ tar -xvzf ~/Downloads/tei0022_gsrd_20220310.tar.gz  -C ~/Downloads
+        $ tar -xvzf ~/Downloads/mitysom_a10_gen2_adrv9002_12012022_lvds.tar.gz  -C ~/Downloads
   
 1. Use _dd_ utility to write the SD image to the SD card. Use _soceds1_ as the password when prompted. Substitute the letter x with the actual drive letter discovered above.
   
-        $ sudo dd if=~/Downloads/tei0022_gsrd_20220310.img of=/dev/sdx bs=1M status=progress
+        $ sudo dd if=~/Downloads/mitysom_a10_gen2_adrv9002_12012022_lvds.img of=/dev/sdx bs=1M status=progress
 
 1. Use _sync_ utility to flush the changes to the SD card.  
   
@@ -50,87 +50,41 @@ Two file manager windows will open in the VM. The first called BOOT represents t
 
 ## Copy the uboot image to the SD card
 
- Note: This must be done on a Linux host.
+Exercise caution: dd targeted at an incorrect drive letter can brick your computer.
 
- Exercise caution: dd targeted at an incorrect drive letter can brick your computer.
-
-1. Determine the device associated with the SD card on the host. Run the command below before and after inserting the SD card. The new drive letter will show up as _/dev/sdx/_ where 'x' represents the actual letter (a,b,c,d etc)  
+1. Use _dd_ utility to write the uboot image to the SD card binary partition. Use _soceds1_ as the password when prompted.  
   
-        $ cat /proc/partitions  
+        $ sudo dd if=~/adrv9002/hdl/projects/adrv9002/mitysom_a10s_gen2/software/uboot_bsp/uboot_w_dtb-mkpimage.bin of=/dev/sdx3 bs=64k seek=0  
 
-2. Navigate to the uboot image folder
-
-        $ cd <hdl-repo-directory>/hdl/projects/adrv9002/mitysom_a10s_gen2/software/uboot_bsp
- 
-3. Use _dd_ utility to write the uboot image to the SD card binary partition. Use _soceds1_ as the password when prompted.  
-  
-        $ sudo dd if=uboot_w_dtb-mkpimage.bin of=/dev/sdx3 bs=64k seek=0  
-
-5. Use _sync_ utility to flush the changes to the SD card.  
+1. Use _sync_ utility to flush the changes to the SD card.  
   
         $ sudo sync  
-
-6. Eject the mounted drive before removing the SD card media. 
 
 ## Copy the FPGA image to the SD card
 
 ### Convert the FPGA image file to the Raw Binary Format (RBF)
 
-#### Note: this is to be done on Windows or Linux, but NOT on VM.
+1. Open a Nios II Command Shell
 
-1. Open a Nios II Embedded Command Shell
+        $ ~/intelFPGA/20.1/nios2eds/nios2_command_shell.sh
 
-2. Navigate to the FPGA image folder
+1. Convert the FPGA image file to the RBF format
 
-        $ cd <hdl-repo-directory>/hdl/projects/adrv9002/mitysom_a10s_gen2 
-
-3. Convert the FPGA image file to the RBF format
+        $ cd ~/adrv9002/hdl/projects/adrv9002/mitysom_a10s_gen2
 
         $ quartus_cpf -c -o bitstream_compression=on adrv9002_mitysom_a10s.sof adrv9002_mitysom_a10s.rbf
 
 ### Copy the RBF file to the SD card
 
-#### Note: this is to be done on Windows or Linux, but NOT on VM.
-
-1. Insert the SD card into the host computer
-
-2. Open a File browser such as 'Files' in Ubuntu or 'Windows Explorer' in Windows. Navigate to the SD card FAT partition in the browser.
-
-3. Open a second File browser. Navigate to the FPGA image folder
-
-        $ cd <hdl-repo-directory>/hdl/projects/adrv9002_gen2/mitysom_a10s
-
-4. Drop and drag the adrv9002_mitysom_a10s.rbf file to the FAT partition of the SD card. 
-
-5. Eject the mounted drive before removing the SD card media if using a Linux host.
+        $ cp /home/soceds/adrv9002/hdl/projects/adrv9002/mitysom_a10s_gen2/adrv9002_mitysom_a10s.rbf /media/soceds/BOOT
 
 ## Copy the Linux kernel image to the SD card
 
-#### Note: This must be done on a Linux host.
-
-1. Insert the SD card into the host computer
-
-2. Open a File browser such as 'Files' in Ubuntu. Navigate to the SD card FAT partition in the browser.
-
-3. Open a second File browser. Navigate to the kernel image folder located at &lt;linux-repo-directory&gt;/linux/arch/arm/boot
-
-4. Drop and drag the zImage file to the FAT partition of the SD card.
-
-5. Eject the mounted drive before removing the SD card media.
+        $ cp /home/soceds/adrv9002/linux/arch/arm/boot/zImage /media/soceds/BOOT
 
 ## Copy the devicetree file to the SD card
 
-#### Note: This must be done on a Linux host.
-
-1. Insert the SD card into the host computer
-
-2. Open a File browser such as 'Files' in Ubuntu. Navigate to the SD card FAT partition in the browser.
-
-3. Open a second File browser. Navigate to the devicetree image folder located at &lt;linux-repo-directory&gt;/linux/arch/arm/boot/dts
-
-4. Drop and drag the mitysom_a10s_devkit_gen2_adrv9002.dtb file to the FAT partition of the SD card.
-
-5. Eject the mounted drive before removing the SD card media.
+        $ cp /home/soceds/adrv9002/linux/arch/arm/boot/dts/mitysom_a10s_devkit_gen2_adrv9002.dtb /media/soceds/BOOT
 
 ## Eject the SD card adapter
 
