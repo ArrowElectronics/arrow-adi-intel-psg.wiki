@@ -32,7 +32,7 @@ As a prerequisite the [hdl must be built](https://github.com/ArrowElectronics/da
 
 7. Apply custom uboot patch
 
-        $ cd <copy location>/mitysom_a10s_gen2/software/uboot_bsp
+        $ cd /home/soceds/adrv9002/hdl/projects/adrv9002/mitysom_a10s_gen2/software/uboot_bsp
         $ make patch-apply
 
 8. Build uboot
