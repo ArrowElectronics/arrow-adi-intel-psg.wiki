@@ -1,20 +1,24 @@
-1. Open an embedded command shell   
+As a prerequisite the [hdl must be built](https://github.com/ArrowElectronics/data-storm-daq/wiki/ADRV9002-Platform-Build-HDL) and referenced when creating a custom version of uboot.
 
-        $ ./intelFPGA/18.0/embedded/embedded_command_shell.sh  
+1. Open a shell (Ctrl+Alt+T)
   
-2. Launch bsp-editor  
+1. Setup up the environment for the Bootloader build. 
+
+        $ ~/intelFPGA_lite/18.1/embedded/embedded_command_shell.sh   
+  
+1. Launch bsp-editor  
 
         $ bsp-editor 
   
-3. Create a new BSP  
+1. Create a new BSP  
   
         File --> New HPS BSP  
 
-4. Reference the Preloader settings directory  
+1. Reference the Preloader settings directory  
 
-        If compiling the HDL on Windows, copy <install path>/hdl/projects/adrv9009/mitysom_a10s_gen2 folder to the VM.
-        Caution : Do not link from the VM to the Windows file system.
-        Navigate to the hdl project hps_isw_handoff sub directory. Select "Open", then select "OK".
+        Navigate to the /home/soceds/adrv9002/hdl/projects/adrv9001/tei0022/hps_isw_handoff/system_bd_sys_hps sub directory.   
+
+        Select "Open", then select "OK".
 
 <img src="https://github.com/ArrowElectronics/arrow-adi-intel-psg/blob/master/images/hps_isw_handoff_adrv9009.png" width="400" hspace="50" /> 
 
