@@ -24,7 +24,7 @@ The image below will be visible after the development kit JTAG port is connected
 
 ### Getting a VM
 1. Download a [VMware Workstation Player&reg;](https://www.vmware.com/products/workstation-player/workstation-player-evaluation.html) and install it.
-1. Download the Arrow [Ubuntu-64bit](https://s3.amazonaws.com/arrow_sjk/Ubuntu+64-bit+(ADI+50GB).7z) VM and unzip it.
+1. Download the Arrow [Ubuntu-64bit](https://datastormdaq.s3.us-east-2.amazonaws.com/Ubuntu+64-bit+(ADI+50GB).7z) VM and unzip it.
 1. Open the VMware Workstation Player.
     1. Click on the \"*Open a Virtual Machine*\"
     2. Navigate to the unzipped \"*Ubuntu 64-bit (ADI 50GB).vmx*\" file and double-click it.
