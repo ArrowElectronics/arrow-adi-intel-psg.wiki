@@ -1,9 +1,5 @@
 # Table of Contents
 
-1. [Build with provided Virtual Machine](#build-with-provided-virtual-machine)
-2. [Build with user Linux Host](#build-with-user-linux-host) 
-
-## Build with provided Virtual Machine  
 1. Source the environment   
 
         $ source ~/gcc-linaro/gcc-linaro-5.5.0-2017.10-x86_64_arm-linux-gnueabi/env.sh  
