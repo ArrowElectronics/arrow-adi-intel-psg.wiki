@@ -16,7 +16,7 @@ As a prerequisite the [hdl must be built](https://github.com/ArrowElectronics/da
 
 1. Reference the Preloader settings directory  
 
-        Navigate to the /home/soceds/adrv9002/hdl/projects/adrv9001/tei0022/hps_isw_handoff/system_bd_sys_hps sub directory.   
+        Navigate to the /home/soceds/adrv9002/hdl/projects/adrv9002/mitysom_a10s_gen2/hps_isw_handoff/system_bd_sys_hps sub directory.   
 
         Select "Open", then select "OK".
 
