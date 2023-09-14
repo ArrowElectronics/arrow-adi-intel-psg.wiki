@@ -1,4 +1,4 @@
-In the previous sections methods are described to build the FPGA image, the Linux kernel, the Linux devicetree and finally the uboot image. These files must be copied to the SD card in order for the system to boot. The following steps describe how to implement this. The instructions below assume that a partitioned SD card is being used. The easiest way to achieve this is to copy the complete SD card image as described [here](https://github.com/ArrowElectronics/arrow-adi-intel-psg/wiki/Prepare-and-Install-the-SD-Card-(ADRV9002)).
+In the previous sections methods are described to build the FPGA image, the Linux kernel, the Linux devicetree and finally the uboot image. These files must be copied to the SD card in order for the system to boot. The following steps describe how to implement this. The instructions below assume that a partitioned SD card is being used.
 
 # Table of Contents
 
@@ -34,7 +34,7 @@ Two file manager windows will open in the VM. The first called BOOT represents t
 
 1. Open a shell (Ctrl+Alt+T)
 
-1. Download the SD card image by clicking on the following hyperlink [tei0022_gsrd_20220310.tar.gz](https://datastormdaq.s3.us-east-2.amazonaws.com/tei0022_gsrd_20220310.tar.gz). Choose the option to __Save the File__. The file will be placed in the __Downloads__ folder. Allow a few minutes for the download to complete. 
+1. Download the SD card image by clicking on the following hyperlink [mitysom_a10_gen2_adrv9002_12012022_lvds.tar.gz](https://datastormdaq.s3.us-east-2.amazonaws.com/mitysom_a10_gen2_adrv9002_12012022_lvds.tar.gz). Choose the option to __Save the File__. The file will be placed in the __Downloads__ folder. Allow a few minutes for the download to complete. 
 
 1. Extract the SD card image from the binaries archive. 
   
