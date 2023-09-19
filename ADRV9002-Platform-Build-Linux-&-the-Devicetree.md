@@ -16,7 +16,11 @@
   
 5. Set the defconfig  
 
-        $ make socfpga_adi_defconfig  
+        $ make socfpga_adi_defconfig 
+
+6. Apply the MitySoM patch (only for commit 7911e21, omit this step if using the latest commit)
+
+         $ git apply drivers/iio/adc/navassa/mitysom_a10s_boot.patch
   
 6. Build the kernel  
   
